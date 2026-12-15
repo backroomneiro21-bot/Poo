@@ -320,6 +320,33 @@ def animate(f):
 def render_to(path):
     S.render.filepath = path; bpy.ops.render.render(write_still=True)
 
+
+# ---------------- GLB: exporta o cenário para o motor 3D (three.js) com materiais simples ----------------
+if MODE == 'glb':
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith('card') or ob.type in ('CAMERA', 'LIGHT'): bpy.data.objects.remove(ob, do_unlink=True)
+    for ob in bpy.data.objects:
+        for md in list(ob.modifiers):
+            if md.name == 'ink': ob.modifiers.remove(md)
+        if ob.type == 'MESH' and len(ob.data.materials) > 1 and ob.data.materials[-1] == INK: ob.data.materials.pop()
+    for k, m in list(MATS.items()):
+        n = m.node_tree; n.nodes.clear(); out = n.nodes.new('ShaderNodeOutputMaterial'); pb = n.nodes.new('ShaderNodeBsdfPrincipled')
+        n.links.new(pb.outputs[0], out.inputs[0]); pb.inputs['Roughness'].default_value = 1.0
+        if k[0] == 'glow':
+            pb.inputs['Base Color'].default_value = hexc(k[1]); pb.inputs['Emission Color' if 'Emission Color' in pb.inputs else 'Emission'].default_value = hexc(k[1]); pb.inputs['Emission Strength'].default_value = 1.0
+            m.name = 'glow_' + k[1]; continue
+        if k[0] == 'card': continue
+        col, tex, rep, emit = k
+        if tex:
+            t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(TEX, tex), check_existing=True)
+            if rep != (1, 1):
+                tcn = n.nodes.new('ShaderNodeTexCoord'); mp = n.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (rep[0], rep[1], 1)
+                n.links.new(tcn.outputs['UV'], mp.inputs[0]); n.links.new(mp.outputs[0], t.inputs[0])
+            n.links.new(t.outputs[0], pb.inputs['Base Color'])
+        else: pb.inputs['Base Color'].default_value = hexc(col)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'rua.glb'), export_format='GLB', export_apply=False, export_cameras=False, export_lights=False, export_yup=True)
+    print('GLB ok'); sys.exit(0)
+
 # ---------------- STILLS de concept ----------------
 if MODE == 'still':
     shots = [

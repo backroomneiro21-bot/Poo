@@ -1,0 +1,11 @@
+<canvas id=c></canvas><script type=module>
+import * as THREE from '/engine3d/lib/three.module.js';
+const W=1280,H=720; const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),preserveDrawingBuffer:true}); r.setSize(W,H,false);
+r.shadowMap.enabled=true;
+const s=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,W/H,0.1,500); cam.position.set(0,3,10); cam.lookAt(0,1,0);
+s.add(new THREE.HemisphereLight('#fff','#888',1)); const sun=new THREE.DirectionalLight('#fff',2); sun.position.set(5,10,5); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); s.add(sun);
+const m=new THREE.MeshToonMaterial({color:'#c84'}); for(let i=0;i<400;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(1,1+Math.random()*3,1),m); b.position.set((Math.random()-.5)*40,0.5,-Math.random()*60); b.castShadow=b.receiveShadow=true; s.add(b);}
+const rt=new THREE.WebGLRenderTarget(W,H,{samples:4,type:THREE.HalfFloatType});
+window.go=(n)=>{const t0=performance.now(); for(let i=0;i<n;i++){cam.position.x=i*0.1; r.setRenderTarget(rt); r.render(s,cam); r.setRenderTarget(null); r.render(s,cam);} const px=new Uint8Array(4); r.readRenderTargetPixels(rt,0,0,1,1,px); return {ms:(performance.now()-t0)/n, info:r.getContext().getParameter(r.getContext().VERSION), rend: (()=>{const g=r.getContext(); const e=g.getExtension('WEBGL_debug_renderer_info'); return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'?'})()};};
+window.ready=true;
+</script>

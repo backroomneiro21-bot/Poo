@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(LilitaOne.ttf)}body{margin:0}</style></head><body><script type="module">
+import { drawChar2, CAST, lagrimas, rubor, juntaExtras } from './chars.js';
+const W = 2400, H = 1500;
+const ch = (g, id, x, y, s, opts = {}, flip = false) => { g.save(); g.translate(x, y); g.scale(s * (flip ? -1 : 1), s); drawChar2(g, CAST[id], opts); g.restore(); };
+const lab = (g, t, x, y) => { g.font = '34px Lilita'; g.textAlign = 'center'; g.lineWidth = 7; g.strokeStyle = '#000'; g.strokeText(t, x, y); g.fillStyle = '#fff'; g.fillText(t, x, y); };
+window.render = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#7fb4d8'; g.fillRect(0, 0, W, H); g.fillStyle = '#9b8f84'; g.fillRect(0, 640, W, 60); g.fillRect(0, 1380, W, 120);
+  // linha 1: ciclo de corrida do Toninho (6 fases)
+  for (let i = 0; i < 6; i++) ch(g, 'toninho', 160 + i * 230, 660, 0.55, { run: i / 6, dir: 1, expr: 'effort', R: { sa: -40 + 80 * Math.sin(i / 6 * 6.28), ea: -90 }, L: { sa: -40 - 80 * Math.sin(i / 6 * 6.28), ea: -90 }, propR: null });
+  lab(g, 'CORRIDA (6 fases)', 720, 700 + 40);
+  // ataque da Zefa: preparo, golpe, impacto
+  const pan = [{ sa: 160, ea: 20 }, { sa: 90, ea: 0 }, { sa: 30, ea: 0 }];
+  pan.forEach((a, i) => ch(g, 'zefa', 1560 + i * 270, 660, 0.55, { R: { ...a, name: 'free' }, propR: 'pan', expr: i === 0 ? 'determined' : 'effort', L: 'hip' }));
+  lab(g, 'ATAQUE DA FRIGIDEIRA', 1830, 740);
+  // linha 2: emoções
+  ch(g, 'kaique', 170, 1400, 0.62, { expr: 'cry', after: lagrimas(1), L: 'mouth', R: 'hang' }); lab(g, 'Kaíque chorando', 170, 1450);
+  ch(g, 'kaique', 430, 1400, 0.62, { expr: 'holdtears', after: lagrimas(0.4), R: 'holdUp', propR: 'celular' }); lab(g, 'segurando o choro', 430, 1450);
+  ch(g, 'helena', 720, 1400, 0.55, { expr: 'gentle', L: 'hold', R: { sa: 60, ea: 30 } }); lab(g, 'Helena: "Olha pra mim"', 720, 1450);
+  ch(g, 'baltazar', 1000, 1400, 0.55, { expr: 'sadsmile', R: 'hold', propR: 'capacete', after: lagrimas(0.25) }); lab(g, 'Baltazar e o capacete', 1000, 1450);
+  ch(g, 'toninho', 1270, 1400, 0.55, { expr: 'scream', L: 'up', R: 'up', after: rubor(0.3) }); lab(g, 'Toninho em pânico', 1270, 1450);
+  ch(g, 'rose', 1560, 1400, 0.55, { expr: 'zumbiDanca', L: 'up', R: { sa: 120, ea: 40 }, dance: 0.2, walk: 0.2 }); lab(g, 'Dona Rose (zumbi)', 1560, 1450);
+  ch(g, 'jussara', 1830, 1400, 0.55, { expr: 'zumbi', L: { sa: 70, ea: 10 }, R: { sa: 60, ea: 20 } }); lab(g, 'Cabo Jussara (zumbi)', 1830, 1450);
+  ch(g, 'z_abada2', 2090, 1400, 0.55, { expr: 'zumbiAtento', run: 0.3, dir: -1, L: { sa: 95, ea: 0 }, R: { sa: 80, ea: 10 } }); ch(g, 'z_fada', 2280, 1400, 0.5, { expr: 'zumbi', walk: 0.6, L: 'point', R: 'up' }); lab(g, 'horda correndo', 2190, 1450);
+  return c.toDataURL('image/png'); };
+await document.fonts.load('30px Lilita'); window.ready = true;
+</script></body></html>
