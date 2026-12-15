@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden}
+.wrap{position:relative;width:1920px;height:1080px;padding:30px 40px}
+.top{display:flex;align-items:center;gap:20px} h1{font-family:Lilita;font-weight:400;font-size:80px;margin:0;line-height:1}
+.selo{font-family:Lilita;font-size:26px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg)}
+.tag{font-family:Lilita;font-size:22px;letter-spacing:1px;opacity:.75}
+.sub{font-size:23px;font-weight:800;margin-top:2px}
+.serie{position:absolute;right:40px;top:34px;font-family:Lilita;font-size:24px;text-align:right;line-height:1.05}
+.serie b{display:block;font-size:38px;font-weight:400}
+.grid{display:grid;grid-template-columns:520px 650px 1fr;gap:22px;margin-top:14px;height:840px}
+.card{background:rgba(255,255,255,.6);border:5px solid #2b1f1c;border-radius:24px;position:relative;overflow:hidden}
+.lab{font-family:Lilita;font-size:21px;position:absolute;left:16px;top:10px;z-index:2}
+.col2{display:grid;grid-template-rows:392px 1fr;gap:18px}
+.still img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.still .lab{background:#2b1f1c;color:#fff;padding:3px 12px;border-radius:10px;left:12px;top:10px;font-size:18px}
+.exps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:42px 12px 12px;height:100%}
+.exps div{text-align:center;font-family:Lilita;font-size:18px;background:#fff;border:4px solid #2b1f1c;border-radius:16px;padding-bottom:2px;overflow:hidden}
+.exps canvas{display:block;margin:0 auto}
+.info{padding:16px 22px;font-size:19.5px;line-height:1.25}
+.info p{margin:0 0 8px} .info b{font-family:Lilita;font-weight:400;font-size:21px;letter-spacing:.3px}
+.frase{font-family:Lilita;font-size:28px;line-height:1.1;margin:8px 0 12px}
+.ep2{background:#2b1f1c;color:#fff;border-radius:14px;padding:8px 12px;margin-top:6px}.ep2 b{color:#ffd23a}
+.pal{display:flex;gap:8px;position:absolute;left:40px;bottom:18px;align-items:center} .pal span{font-family:Lilita;font-size:21px;margin-right:6px} .pal i{width:42px;height:24px;border:4px solid #2b1f1c;border-radius:8px;display:block}
+.voz{position:absolute;right:40px;bottom:14px;font-family:Lilita;font-size:22px;background:#2b1f1c;color:#fff;padding:7px 16px;border-radius:14px}
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:40px 10px 10px;height:100%}.vistas img{width:100%;height:100%;object-fit:cover;border:4px solid #2b1f1c;border-radius:12px}
+.mini{position:absolute;font-family:Lilita;font-size:18px;background:#fff;border:3px solid #2b1f1c;border-radius:10px;padding:1px 8px}
+</style></head><body><div class="wrap" id="w"></div>
+<script type="module">
+import { drawChar2, CAST, headCenterY } from '/engine3d/chars.js';
+import { FICHAS } from '/ep02/fichas_ep02.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const id = new URLSearchParams(location.search).get('id'); const P = FICHAS.find((p) => p.id === id); const o = P.cast ? CAST[P.cast] : null;
+const NOMES = { grin: 'sorriso', laugh: 'gargalhada', shock: 'susto', think: 'pensando', nervous: 'nervoso', wink: 'piscadinha', stern: 'séria', smirk: 'ironia', bored: 'tédio', angry: 'brava', smugsmile: 'satisfeita', sleepy: 'sono', smile: 'sorriso', beam: 'alegria', sly: 'malandro', neutral: 'neutro',
+  sad: 'triste', cry: 'choro', holdtears: 'segurando o choro', scared: 'medo', scream: 'grito', determined: 'decidido', effort: 'esforço', worried: 'preocupada', gentle: 'carinho', sadsmile: 'sorriso triste',
+  zumbi: 'zumbi', zumbiDanca: 'dançando', zumbiQuieto: 'quieta', zumbiAtento: 'atenta (som!)' };
+const w = document.getElementById('w'); document.body.style.background = P.fundo;
+const vivo = (e) => (P.exprVivo || []).includes(e);
+w.innerHTML = `<div class="top"><h1>${P.nome}</h1><span class="selo">${P.selo}</span><span class="tag">FICHA DE PERSONAGEM · EPISÓDIO 2</span></div>
+<div class="sub">${P.completo} · ${P.idade} · ${P.origem}</div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z · Ep. 2 "Entrega Expressa"</div>
+<div class="grid"><div class="card hero" id="hero"><span class="lab">${P.carro ? 'MODELO 3D' : 'VISUAL ATUAL'}</span></div>
+<div class="col2"><div class="card still"><img src="/ep02/fichas/stills/${P.still}.jpg"><span class="lab">${P.stillLab}</span></div>
+<div class="card"><span class="lab">${P.carro ? 'VISTAS DO MODELO' : 'EXPRESSÕES (NOVAS NO EP. 2)'}</span><div class="${P.carro ? 'vistas' : 'exps'}" id="ex"></div></div></div>
+<div class="card info"><div class="frase">${P.frase}</div>
+<p><b>PAPEL:</b> ${P.papel}</p><p><b>PERSONALIDADE:</b> ${P.personalidade}</p><p><b>HISTÓRIA:</b> ${P.historia}</p>
+<p><b>HABILIDADE:</b> ${P.habilidade}</p><p><b>FRAQUEZA:</b> ${P.fraqueza}</p><p><b>RELAÇÕES:</b> ${P.relacoes}</p>
+<div class="ep2"><b>NO EP. 2:</b> ${P.ep2}</div></div></div>
+<div class="pal" id="pal"></div><div class="voz">VOZ: ${P.voz}</div>`;
+const hero = document.getElementById('hero');
+const tela = (wd, ht, x, y) => { const c = document.createElement('canvas'); c.width = wd; c.height = ht; c.style.cssText = `position:absolute;left:${x}px;top:${y}px`; hero.appendChild(c); return c; };
+const draw = (cv, s, cx, footY, cast, opts) => { const g = cv.getContext('2d'); g.save(); g.translate(cx, footY); g.scale(s, s); drawChar2(g, cast, opts); g.restore(); };
+const ex = document.getElementById('ex');
+if (P.carro) {
+  const im = document.createElement('img'); im.src = `/ep02/fichas/${P.heroImg || P.vistas[0]}.jpg`; im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover'; hero.appendChild(im);
+  const nomes = ['3/4 FRENTE', 'LADO', 'TRASEIRA', 'DE CIMA'];
+  P.vistas.forEach((v, i) => { const d = document.createElement('div'); d.style.position = 'relative'; d.innerHTML = `<img src="/ep02/fichas/${v}.jpg"><span class="mini" style="left:8px;top:8px">${nomes[i]}</span>`; ex.appendChild(d); });
+  const notas = [['ALTO-FALANTE CÔNICO', 150, 200], ['PLACA "OVO 30 POR R$10"', 190, 480], ['FIORINO BRANCA 2009', 40, 690]];
+  notas.forEach(([t, x, y]) => { const s = document.createElement('span'); s.className = 'mini'; s.style.cssText += `left:${x}px;top:${y}px;font-size:20px`; s.textContent = t; hero.appendChild(s); });
+} else {
+  const k = o.kid ? 0.9 : 0.78;
+  if (P.antes) { // personagens novos: "antes" (viva, foto do celular) e "agora" (zumbi)
+    draw(tela(520, 830, 0, 0), k * 1.22, 320, 800, o, P.hero); const c2 = tela(200, 360, 14, 450); draw(c2, 0.4, 100, 345, { ...o, zombie: false }, P.antes);
+    c2.style.background = '#fff'; c2.style.border = '4px solid #2b1f1c'; c2.style.borderRadius = '14px';
+    const a = document.createElement('span'); a.className = 'mini'; a.style.cssText += 'left:26px;top:432px'; a.textContent = 'ANTES (FOTO)'; hero.appendChild(a);
+    const b = document.createElement('span'); b.className = 'mini'; b.style.cssText += 'left:390px;top:52px'; b.textContent = 'AGORA'; hero.appendChild(b);
+  } else {
+    draw(tela(520, 830, 0, 0), k * 1.18, 190, 800, o, P.hero);
+    (P.poses || []).forEach((ps, i) => { const c = tela(170, 300, 345, 70 + i * 370); draw(c, o.kid ? 0.36 : 0.31, 85, ps.pose === 'sit' ? 220 : 292, o, ps); });
+  }
+  const hy = headCenterY(o);
+  P.expr.forEach((e) => { const d = document.createElement('div'); const cv = document.createElement('canvas'); cv.width = 190; cv.height = 140; d.appendChild(cv); d.append(NOMES[e] ?? e); ex.appendChild(d);
+    const g = cv.getContext('2d'); g.save(); g.beginPath(); g.rect(0, 0, 190, 140); g.clip(); g.translate(95, 84 - hy * 0.46); g.scale(0.46, 0.46);
+    drawChar2(g, vivo(e) ? { ...o, zombie: false } : o, { expr: e, L: 'hang', R: 'hang', tears: 0 }); g.restore(); });
+}
+const pal = document.getElementById('pal'); pal.innerHTML = '<span>PALETA</span>';
+[P.cor, ...(o ? Object.values(o).filter((v) => typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v)) : [])].filter(Boolean).filter((c, i, a) => a.indexOf(c) === i).slice(0, 8).forEach((c) => { const i = document.createElement('i'); i.style.background = c; pal.appendChild(i); });
+window.ready = true;
+</script></body></html>

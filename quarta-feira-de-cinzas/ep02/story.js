@@ -75,7 +75,7 @@ const rr = (g, x, y, w, h, r, fill, stroke, lw = 3) => { g.beginPath(); g.roundR
 const wrap = (g, s, max) => { const w = s.split(' '), out = []; let cur = ''; for (const p of w) { const t = cur ? cur + ' ' + p : p; if (g.measureText(t).width > max && cur) { out.push(cur); cur = p; } else cur = t; } if (cur) out.push(cur); return out; };
 const heart = (g, x, y, s, col = '#ff3a5a') => { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, 6); g.bezierCurveTo(-14, -4, -8, -16, 0, -8); g.bezierCurveTo(8, -16, 14, -4, 0, 6); g.fillStyle = col; g.fill(); g.lineWidth = 2.2 / s; g.strokeStyle = '#1a0a10'; g.stroke(); g.restore(); };
 const eye = (g, x, y) => { g.save(); g.translate(x, y); g.beginPath(); g.ellipse(0, 0, 13, 8, 0, 0, 7); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, 4.5, 0, 7); g.fillStyle = '#222'; g.fill(); g.restore(); };
-let LEG = true;
+let LEG = !(typeof location !== 'undefined' && location.search.includes('semlegenda'));
 const legenda = (g, t) => { const l = LINES.find((l) => t >= l.t0 - 0.05 && t < l.t1 + 0.3); if (!l || !LEG) return; g.font = '44px Lilita'; const ls = wrap(g, l.txt, 1040); const y0 = 684 - (ls.length - 1) * 52;
   ls.forEach((s, i) => T2(g, s, 640, y0 + i * 52, 44, '#ffffff', 'center', 10)); };
 const fmtK = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace('.', ',') + ' mil' : String(Math.round(n)));
@@ -226,7 +226,7 @@ const SC = {
       for (let i = 0; i < 70; i++) { const x = -40 + (i % 14) * 2.4 + hs(i) * 1.4, z = -8 + Math.floor(i / 14) * 2.6 + hs(i + 3); const p = zd(i, t, 0.9); zomb(st, i, x, z, p, { y: bob(p.dance, 0.05), roll: Math.sin(p.dance * 6.28) * 5 }); }
       for (const x of [-34, -12]) st.lights.push({ p: [x, 8.5, 0], c: '#ffb050', i: 6, d: 24 }); }
     else { ruaBase(st, t); KA(st, { tears: 0.5 }, { expr: 'sad' }); st.dof = { focus: 10, cinf: 1.5 }; st.lights.push({ p: [5.3, 5.1, -6.5], c: '#9fd8ff', i: 2.0, d: 3 }); } },
-  titulo(st, lt, Dd, t) { ruaBase(st, t); st.cam = cam([[-6, 1.4, 3], [10, 3, -2], 50], [[-6, 1.6, 3], [14, 22, -10], 54], lt / Dd, { dur: Dd, h: 0.02 }); st.dof = { focus: 30, cinf: 2.5 }; st.flash = lt < 0.15 ? 0.6 * (1 - lt / 0.15) : 0; LEG = true;
+  titulo(st, lt, Dd, t) { ruaBase(st, t); st.cam = cam([[-6, 1.4, 3], [10, 3, -2], 50], [[-6, 1.6, 3], [14, 22, -10], 54], lt / Dd, { dur: Dd, h: 0.02 }); st.dof = { focus: 30, cinf: 2.5 }; st.flash = lt < 0.15 ? 0.6 * (1 - lt / 0.15) : 0;
     st.hud.push((g) => titulo(g, lt / Dd, Dd)); },
   // ===== 3. O GRUPO =====
   giz(st, lt, Dd, t, sh) { const kg = cl(lt / Dd * 0.75); ruaBase(st, t, { giz: kg }); grupoRua(st, t, { bal: 'giz' });
