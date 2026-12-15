@@ -174,7 +174,7 @@ const avBase = (st, t, o = {}) => { st.set = 'avenida'; st.light = LUZ.horaAzul;
 const horda = (st, t, n, fn) => { for (let i = 0; i < n; i++) fn(i); };
 const qBase = (st, t, o = {}) => { st.set = 'quartel'; st.light = o.luz || LUZ.garagem; const k = o.gate ?? 1; const pg = Q.portoes[1]; pg.scale.y = Math.max(0.02, 1 - k); pg.position.y = 5.6 * k;
   const on = o.tubos ?? 1; Q.tubos.forEach((m, i) => (m.visible = on > 0.5 || (on > 0 && hs(i + Math.floor(t * 12)) < on))); Q.caminhao.position.set(0, 0, 0); Q.caminhao.rotation.y = -Math.PI / 2;
-  if (o.capPorta) { const c = Q.capacetes[0]; c.position.set(7.42, 1.02, -1.55); c.rotation.set(0.3, 0, 0.2); } else { const c = Q.capacetes[0]; c.position.set(-12, 2.15, -9.05); c.rotation.set(0, 0, 0); }
+  if (o.capPorta) { const c = Q.capacetes[0]; c.position.set(7.42, 1.02, -1.55); c.rotation.set(0.3, 0, 0.2); } else { const c = Q.capacetes[0]; c.position.set(-12, 2.35, -9.05); c.rotation.set(0, 0, 0); }
   Q.vidro.rotation.y = o.vidro ?? 0;
   if (on > 0.5 || (on > 0 && hs(Math.floor(t * 12)) < on)) { st.lights.push({ p: [-8, 7.5, -4], c: '#dff0ff', i: 7 * (o.li ?? 1), d: 26 }); st.lights.push({ p: [6, 7.5, -3], c: '#dff0ff', i: 6 * (o.li ?? 1), d: 24 }); } };
 const cabBase = (st, t, o = {}) => { st.set = 'cabine'; st.light = LUZ.cabine; const sir = o.sirene ?? 0;
@@ -267,7 +267,7 @@ const SC = {
     st.cam = cam([[-2.2, 0.6, 0.6], [6, 1.5, 0.4], 40], [[-1.4, 0.75, 0.3], [4, 1.8, 0.4], 44], lt / Dd, { dur: Dd, h: 0.02 }); st.dof = { focus: 5, cinf: 2 }; },
   // ===== 4. 41 GRAUS =====
   av41(st, lt, Dd, t) { avBase(st, t); for (let i = 0; i < 60; i++) { const x = -40 + (i % 12) * 2.2 + hs(i) * 1.3, z = -9 + Math.floor(i / 12) * 1.9 + hs(i + 3); const p = zd(i, t, 0.5, { expr: 'zumbiQuieto' }); zomb(st, i, x, z, p, { y: bob(p.dance, 0.03), roll: Math.sin(p.dance * 6.28) * 3 }); }
-    const r = seq(lt, Dd, [[0, C([[1.2, 4.4, 8.2], [4, 4.9, 12.6], 30], [[2.0, 4.6, 9.4], [4, 4.9, 12.6], 24], { h: 0.01 })], [2.2, C([[-8, 3.6, 15], [-28, 1.2, -4], 36], [[-12, 2.8, 14], [-28, 1.4, -4], 34], { h: 0.02 })]]);
+    const r = seq(lt, Dd, [[0, C([[4.2, 4.4, 8.2], [7, 4.9, 12.6], 30], [[5.0, 4.6, 9.4], [7, 4.9, 12.6], 24], { h: 0.01 })], [2.2, C([[-8, 3.6, 15], [-28, 1.2, -4], 36], [[-12, 2.8, 14], [-28, 1.4, -4], 34], { h: 0.02 })]]);
     st.cam = r; st.dof = r.seg ? { focus: 25, cinf: 1.5 } : { focus: 3.6, cinf: 4 }; for (const x of [-34, -12]) st.lights.push({ p: [x, 8.5, -6], c: '#ffb050', i: 5, d: 22 }); },
   calor(st, lt, Dd, t, sh) { avBase(st, t); hordaAv(st, t, 0); const gx = lerp(-22, -16, lt / Dd), ph = lt * 1.2; grupoAv(st, t, gx, { agach: true, ph, sh, lt });
     const L = (id) => lo(sh, id); const r = seq(lt, Dd, [[0, C([[gx + 4.0, 1.1, 10.7], [gx + 3.2, 1.2, 8.2], 40], [[gx + 3.9, 1.1, 10.5], [gx + 3.2, 1.22, 8.2], 35], { h: 0.012 })], [L('h03') + 3.6, C([[gx + 3.7, 1.15, 10.1], [gx + 3.2, 1.25, 8.2], 34], [[gx + 3.6, 1.15, 10.0], [gx + 3.2, 1.25, 8.2], 29], { h: 0.01 })],
@@ -316,7 +316,7 @@ const SC = {
   ovo2(st, lt, Dd, t) { avBase(st, t); const ox = ovoX(t); AV.ovo.position.set(ox, ovoY(ox), 21.5); AV.ovo.rotation.set(0, Math.PI, ox < 72 && ox > 8 ? -AV.ladeira.a : 0); const sp = AV.ovo.userData.falante; sp.scale.setScalar(1 + 0.08 * Math.sin(t * 50));
     fxNotes(st, t, [ox + 0.2, ovoY(ox) + 2.6, 21.5], 8, 1.4); for (let k = 0; k < 14; k++) { const u = (t * 0.8 + k / 14) % 1, x0 = ovoX(t - u * 1.2) - 2.2, y0 = ovoY(x0) + 1.6; const y = y0 + 3.5 * u - 9 * u * u; if (y < ovoY(x0) + 0.05) { st.fx.push({ p: [x0 + u * 3, ovoY(x0) + 0.08, 21.5 + Math.sin(k) * 2], s: 0.8, cel: 6, col: '#ffffff', rot: k }); continue; } st.fx.push({ p: [x0 + u * 3, y, 21.5 + Math.sin(k) * 2 * u], s: 0.35, cel: 7, col: '#ffffff', rot: u * 8 + k }); }
     for (let i = 0; i < 70; i++) { const zx = Math.max(ox + 8, 10) + (i % 10) * 1.6 + hs(i) * 2 + Math.floor(i / 10) * 1.5, zz = 18 + (i % 7) * 1.1 + hs(i + 1); if (zx > 75) continue; const p = zr(i, t, 1.6, { expr: i % 4 ? 'zumbiDanca' : 'zumbiAtento' }); zomb(st, i, zx, zz, p, { y: ovoY(zx) * (zz > 18 && zz < 25 ? 1 : 0) + bob(p.run, 0.06) }); }
-    const r = seq(lt, Dd, [[0, (u) => cam([[ox + 3, ovoY(ox) + 3.2, 31], [ox - 1, ovoY(ox) + 1.2, 21.5], 38], [[ox + 2, ovoY(ox) + 3.0, 31], [ox - 2, ovoY(ox) + 1.2, 21.5], 40], u, { h: 0.02, T: t })], [2.3, C([[4, 0.8, 17.4], [24, 3.0, 21.5], 50], [[4, 0.8, 17.4], [-4, 1.4, 21.5], 54], { h: 0.025, ease: (u) => u })], [4.6, C([[-30, 14, 40], [0, 1, 21], 40], [[-40, 12, 38], [-14, 1, 21], 42], { h: 0.02 })], [6.8, C([[24.2, 0.95, 8.4], [29, 2.6, 18], 42], [[24.6, 0.95, 8.6], [28, 2.8, 18], 40], { h: 0.015 })]]);
+    const r = seq(lt, Dd, [[0, (u) => cam([[ox + 3, ovoY(ox) + 3.2, 31], [ox - 1, ovoY(ox) + 1.2, 21.5], 38], [[ox + 2, ovoY(ox) + 3.0, 31], [ox - 2, ovoY(ox) + 1.2, 21.5], 40], u, { h: 0.02, T: t })], [2.3, (u) => cam([[ox - 2, ovoY(ox) + 2.6, 13.0], [ox + 1.5, ovoY(ox) + 1.0, 21.5], 46], [[ox - 4, ovoY(ox) + 2.2, 13.5], [ox + 1, ovoY(ox) + 1.0, 21.5], 42], u, { h: 0.02, T: t })], [4.6, C([[-20, 10, 36], [34, 4, 21], 38], [[-22, 9, 35], [10, 1.5, 21], 40], { h: 0.02 })], [6.8, C([[24.2, 0.95, 8.4], [29, 2.6, 18], 42], [[24.6, 0.95, 8.6], [28, 2.8, 18], 40], { h: 0.015 })]]);
     st.cam = r; st.dof = { focus: [9, 8, 36, 3.6][r.seg], cinf: 2 }; if (r.seg === 3) { actor(st, 'zefa', 26.6, 11.0, { expr: 'shock', R: 'hold', propR: 'pan' }); actor(st, 'kaique2', 27.8, 11.3, { expr: 'shock', R: 'hold', propR: 'selfie' }); actor(st, 'toninho', 29.2, 11.2, { expr: 'effort', L: 'hip', R: 'hip' }); }
     if (r.seg === 1 && r.su > 0.3 && r.su < 0.6) st.blur = [40, 0]; },
   promo(st, lt, Dd, t, sh) { avBase(st, t); const ox = ovoX(t); AV.ovo.position.set(ox, ovoY(ox), 21.5); const L = (id) => lo(sh, id);
@@ -336,7 +336,7 @@ const SC = {
     [['baltazar', 0.5, 6.6], ['helena', 2.2, 7.6], ['kaique2', -1.4, 7.4, 'selfie'], ['zefa', 1.0, 8.6, 'pan'], ['toninho', -0.6, 8.2]].forEach(([c, x, z, pr]) => actor(st, c, x, z - lt * 0.3, { expr: 'worried', R: 'hang', propR: pr, look: -0.5 }));
     st.cam = cam([[1.8, 1.7, 11.5], [-3, 2.4, -6], 52], [[0.8, 1.9, 10.2], [-5, 2.4, -8], 50], lt / Dd, { dur: Dd, h: 0.02 }); st.dof = { focus: 4, cinf: 1.5 }; },
   capacetes(st, lt, Dd, t, sh) { qBase(st, t); const L0 = lo(sh, 'b05');
-    const r = seq(lt, Dd, [[0, C([[-1.2, 2.4, -7.5], [-1.8, 2.3, -9.1], 40], [[-11.0, 2.4, -7.5], [-11.6, 2.3, -9.1], 40], { h: 0.008, ease: (u) => u })], [L0 + 2.2, C([[-9.4, 1.75, -6.2], [-11.8, 1.8, -8.8], 38], [[-9.7, 1.7, -6.5], [-11.8, 1.8, -8.8], 34], { h: 0.01 })], [L0 + 4.4, C([[-10.4, 1.65, -6.4], [-11.4, 1.72, -8.2], 34], [[-10.45, 1.66, -6.6], [-11.4, 1.74, -8.2], 30], { h: 0.008 })]]);
+    const r = seq(lt, Dd, [[0, C([[-0.8, 2.2, -7.4], [-1.4, 2.12, -9.1], 42], [[-10.6, 2.2, -7.4], [-11.2, 2.12, -9.1], 42], { h: 0.008, ease: (u) => u })], [L0 + 2.2, C([[-9.4, 1.75, -6.2], [-11.8, 1.8, -8.8], 38], [[-9.7, 1.7, -6.5], [-11.8, 1.8, -8.8], 34], { h: 0.01 })], [L0 + 4.4, C([[-10.4, 1.65, -6.4], [-11.4, 1.72, -8.2], 34], [[-10.45, 1.66, -6.6], [-11.4, 1.74, -8.2], 30], { h: 0.008 })]]);
     actor(st, 'baltazar', -11.4, -8.2, { expr: lt > L0 + 4.2 ? 'cry' : 'sad', R: r.seg >= 1 ? { sa: 165, ea: -25 } : 'hang', L: 'hang' }, { tears: lt > L0 + 4.4 ? 0.5 : 0 });
     actor(st, 'kaique2', -6.8, -5.0, { expr: 'sad', R: 'hold', propR: 'selfie' }); actor(st, 'zefa', -5.2, -4.4, { expr: 'sad', R: 'hold', propR: 'pan' });
     st.cam = r; st.dof = { focus: [1.6, 3.0, 1.25][r.seg], cinf: r.seg === 2 ? 5 : 3 }; },
@@ -349,7 +349,7 @@ const SC = {
   turno(st, lt, Dd, t) { qBase(st, t); const ph = q8(t * 0.4);
     actor(st, 'jussara', 1.0, -6.6, { expr: lt > 2.4 ? 'zumbiQuieto' : 'zumbiQuieto', dance: ph, L: { sa: 30, ea: 10 }, R: { sa: 30, ea: 10 }, headTilt: lt > 2.4 ? 14 : Math.sin(ph * 6.28) * 8, look: -0.6 }, { roll: Math.sin(t * 1.1) * 3 });
     actor(st, 'baltazar', -0.4, -5.4, { expr: 'sad', R: { sa: 60, ea: 30 }, L: 'hang', look: 0.6 });
-    const r = seq(lt, Dd, [[0, C([[2.8, 1.65, -3.6], [0.2, 1.65, -6.0], 40], [[2.6, 1.65, -3.9], [0.2, 1.68, -6.0], 36], { h: 0.01 })], [2.3, C([[0.2, 1.72, -5.2], [1.0, 1.78, -6.6], 34], [[0.25, 1.72, -5.3], [1.0, 1.8, -6.6], 30], { h: 0.008 })]]);
+    const r = seq(lt, Dd, [[0, C([[2.8, 1.65, -3.6], [0.2, 1.65, -6.0], 40], [[2.6, 1.65, -3.9], [0.2, 1.68, -6.0], 36], { h: 0.01 })], [2.3, C([[0.0, 1.58, -4.85], [1.0, 1.52, -6.6], 36], [[0.05, 1.58, -4.95], [1.0, 1.54, -6.6], 32], { h: 0.008 })]]);
     st.cam = r; st.dof = { focus: r.seg ? 1.5 : 3.2, cinf: r.seg ? 5 : 3 }; },
   tranca(st, lt, Dd, t) { qBase(st, t, { vidro: lt < 2.5 ? 1.4 : 1.4 - ez((lt - 2.5) / 0.6) * 1.4, capPorta: lt > 3.4 }); const k = ez(lt / 2.3);
     actor(st, 'jussara', lerp(5.5, 6.9, k), lerp(-0.2, -2.8, k), { expr: 'zumbiQuieto', walk: q8(lt * 0.8), L: { sa: 30, ea: 10 }, R: { sa: 60, ea: 10 }, headTilt: 8 }, { roll: Math.sin(t * 1.1) * 3 });

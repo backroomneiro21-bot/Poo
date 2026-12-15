@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+.cena{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;left:-30px;top:-20px;width:1340px;height:760px;object-fit:cover;filter:saturate(1.35) contrast(1.08) brightness(1.05)}
+.vin{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 72% 55%,rgba(0,0,0,0) 40%,rgba(20,0,30,.55) 100%),linear-gradient(90deg,rgba(25,0,40,.75) 0%,rgba(25,0,40,.35) 30%,rgba(0,0,0,0) 48%)}
+.raio{position:absolute;left:-200px;top:-200px;width:1100px;height:1100px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,80,200,.16) 0 6deg,rgba(255,80,200,0) 6deg 18deg);border-radius:50%;mask:radial-gradient(circle,#000 20%,transparent 62%)}
+canvas{position:absolute;left:0;top:0}
+.txt{position:absolute;font-family:Lilita;color:#ffd23a;-webkit-text-stroke:16px #120818;paint-order:stroke fill;line-height:.9;letter-spacing:2px;text-shadow:0 10px 0 #120818}
+.mae{right:34px;top:18px;font-size:200px;transform:rotate(-5deg)}
+.ep{position:absolute;left:26px;bottom:24px;font-family:Lilita;font-size:58px;color:#fff;background:#e0242a;border:7px solid #120818;border-radius:22px;padding:2px 26px 6px;transform:rotate(-3deg);box-shadow:0 7px 0 #120818}
+.serie{position:absolute;right:28px;bottom:16px;font-family:Lilita;font-size:38px;color:#fff;-webkit-text-stroke:9px #120818;paint-order:stroke fill;letter-spacing:1px}
+.live{position:absolute;left:34px;top:34px;display:flex;align-items:center;gap:10px;font-family:Lilita;font-size:30px;color:#fff;background:#e0242a;border:5px solid #120818;border-radius:18px;padding:2px 16px 4px;transform:rotate(-3deg);box-shadow:0 5px 0 #120818}
+.live i{width:16px;height:16px;border-radius:50%;background:#fff;display:block}
+.live span{font-size:22px;opacity:.95}
+</style></head><body><div class="cena" id="c">
+<img class="bg" src="/youtube/thumb_ep02_fundo.jpg"><div class="raio"></div><div class="vin"></div><div style="position:absolute;left:740px;top:200px;width:420px;height:520px;background:radial-gradient(ellipse at 50% 45%,rgba(255,190,240,.38),rgba(255,190,240,0) 65%);mix-blend-mode:screen"></div>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div class="txt mae">MÃE?!</div>
+<div class="live"><i></i>AO VIVO <span>· 104 mil</span></div>
+<div class="ep">EP. 2</div><div class="serie">QUARTA-FEIRA DE CINZAS</div>
+</div>
+<script type="module">
+import { drawChar2, CAST, lagrimas, rubor, juntaExtras } from '/engine3d/chars.js';
+await document.fonts.load('40px Lilita');
+await new Promise((r) => { const im = document.querySelector('.bg'); im.complete ? r() : (im.onload = r); });
+const g = document.getElementById('cv').getContext('2d');
+// Dona Rose em destaque: círculo vermelho e seta
+const rx = 946, ry = 402; // cabeça dela no fundo (já com a escala e o deslocamento da imagem)
+g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+const circ = (w, c) => { g.beginPath(); g.ellipse(rx, ry - 8, 118, 128, -0.12, 0, Math.PI * 2); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+circ(26, '#120818'); circ(13, '#ff2a2a');
+g.restore();
+// Kaíque em primeiro plano, chorando, com o pau de selfie
+const o = CAST.kaique2; const K = { expr: 'holdtears', look: 1, L: 'hang', R: 'hold', propR: 'selfie', headTilt: -5, after: juntaExtras(lagrimas(1), rubor(0.45)) };
+g.save(); g.shadowColor = 'rgba(255,70,210,0.95)'; g.shadowBlur = 38; g.translate(290, 1060); g.scale(1.55, 1.55);
+drawChar2(g, o, K); g.restore();
+g.save(); g.translate(290, 1060); g.scale(1.55, 1.55); drawChar2(g, o, K); g.restore();
+window.ready = true;
+</script></body></html>

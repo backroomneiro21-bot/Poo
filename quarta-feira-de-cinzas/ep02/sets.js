@@ -105,7 +105,7 @@ export function avenida(E) {
   X.lampadas = []; for (let x = -150; x <= 150; x += 22) for (const s of [-1, 1]) { const p = poste(st, x, s * 12.2, 9, s > 0 ? Math.PI : 0); p.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; X.lampadas.push(p); }
   for (let x = -150; x < 150; x += 22) for (const s of [-1, 1]) for (let k = 0; k < 2; k++) fio(st, [x, 8.6 - k * 0.3, s * 12.2], [x + 22, 8.6 - k * 0.3, s * 12.2], 0.6 + k * 0.2);
   // relógio de rua 41 °C
-  { const g = new THREE.Group(); g.position.set(4, 0, 12.6); st.add(g); add(g, cyl(0.12, 0.14, 4.4), toon('#5c5f66'), 0, 2.2, 0); add(g, box(2.4, 1.1, 0.3), toon('#1d1d22'), 0, 4.9, 0);
+  { const g = new THREE.Group(); g.position.set(7, 0, 12.6); S.add(g); add(g, cyl(0.12, 0.14, 4.4), toon('#5c5f66'), 0, 2.2, 0); add(g, box(2.4, 1.1, 0.3), toon('#1d1d22'), 0, 4.9, 0);
     const c = document.createElement('canvas'); c.width = 512; c.height = 240; const x = c.getContext('2d'); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
     const tela = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.95), new THREE.MeshBasicMaterial({ map: tx, fog: true })); tela.position.set(0, 4.9, -0.16); tela.rotation.y = Math.PI; g.add(tela); tela.userData.noink = true;
     const tela2 = tela.clone(); tela2.position.z = 0.16; tela2.rotation.y = 0; g.add(tela2);
@@ -150,7 +150,7 @@ export function quartel(E) {
     for (let j = 0; j < 7; j++) add(g, box(7.8, 0.05, 0.18), toon('#9a2620'), 0, 0.6 + j * 0.75, 0, { cast: false }); X.portoes.push(g); }
   // garagem por dentro: faixas no piso, armários, ganchos com capacetes, porta de vidro do vestiário, luzes tubulares
   for (const k of [-1, 0, 1]) { add(st, box(0.18, 0.02, Dd - 2), toon('#f5d23a'), k * 9.47 - 3.6, 0.13, 0, { cast: false }); add(st, box(0.18, 0.02, Dd - 2), toon('#f5d23a'), k * 9.47 + 3.6, 0.13, 0, { cast: false }); }
-  for (let k = 0; k < 10; k++) { const x = -13 + k * 1.0; add(st, box(0.95, 2.1, 0.6), toon(k % 2 ? '#7d8a96' : '#86939f'), x, 1.05, -Dd / 2 + 0.6); for (let j = 0; j < 3; j++) add(st, box(0.5, 0.03, 0.02), toon('#3a3f48'), x, 1.7 + j * 0.06, -Dd / 2 + 0.92, { cast: false }); add(st, box(0.06, 0.2, 0.04), toon('#2b2f3d'), x + 0.3, 1.1, -Dd / 2 + 0.92); }
+  for (let k = 0; k < 13; k++) { const x = -13 + k * 1.0; add(st, box(0.95, 2.1, 0.6), toon(k % 2 ? '#7d8a96' : '#86939f'), x, 1.05, -Dd / 2 + 0.6); for (let j = 0; j < 3; j++) add(st, box(0.5, 0.03, 0.02), toon('#3a3f48'), x, 1.7 + j * 0.06, -Dd / 2 + 0.92, { cast: false }); add(st, box(0.06, 0.2, 0.04), toon('#2b2f3d'), x + 0.3, 1.1, -Dd / 2 + 0.92); }
   // vestiário com porta de vidro (fundo direito)
   add(st, tbox(0.3, 3.2, 8, 3), bege, 6, 1.6, -Dd / 2 + 4); X.vidro = dyn(new THREE.Group()); X.vidro.position.set(6, 0, -Dd / 2 + 8.3); S.add(X.vidro);
   const caix = toon('#5c6670'); add(X.vidro, box(0.15, 2.4, 0.08), caix, 0.075, 1.2, 0); add(X.vidro, box(0.15, 2.4, 0.08), caix, 1.525, 1.2, 0); add(X.vidro, box(1.6, 0.25, 0.08), caix, 0.8, 2.275, 0); add(X.vidro, box(1.6, 0.4, 0.08), caix, 0.8, 0.2, 0);
@@ -160,10 +160,10 @@ export function quartel(E) {
   add(st, tbox(Wd / 2 - 6, 3.2, 0.3, 3), bege, 6 + (Wd / 2 - 6) / 2 + 1.6, 1.6, -Dd / 2 + 8.3);
   // ganchos com capacetes e nomes
   X.capacetes = []; const nomes = ['CB JUSSARA', 'SD PAIVA', 'SD ROCHA', 'SD LIMA', 'CB SOUZA', 'SGT BALTAZAR'];
-  nomes.forEach((n, k) => { const x = -12 + k * 2.2, y = 2.2, z = Dd / 2 - 0.5 - 18.9 + 0.1; add(st, cyl(0.03, 0.03, 0.25), toon('#c9ced6'), x, y, -Dd / 2 + 0.6 + 0.12).rotation.x = Math.PI / 2;
+  nomes.forEach((n, k) => { const x = -12 + k * 2.2, y = 2.4; add(st, cyl(0.03, 0.03, 0.25), toon('#c9ced6'), x, y, -Dd / 2 + 0.6 + 0.12).rotation.x = Math.PI / 2;
     const cap = dyn(new THREE.Group()); cap.position.set(x, y - 0.05, -Dd / 2 + 0.95); S.add(cap); add(cap, new THREE.SphereGeometry(0.22, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon(n.includes('BALTAZAR') ? '#f5f2ea' : '#c8322b'), 0, 0, 0); const aba = add(cap, cyl(0.3, 0.3, 0.03, 18), toon(n.includes('BALTAZAR') ? '#f5f2ea' : '#c8322b'), 0, 0, 0);
     add(cap, box(0.12, 0.1, 0.04), toon('#e5c158'), 0, 0.12, 0.2); X.capacetes.push(cap);
-    placa(st, n, 1.6, 0.28, { bg: '#2b2f3d', fg: '#f5d23a', borda: '#f5d23a' }, x, 1.45, -Dd / 2 + 0.66, 0); });
+    placa(st, n, 1.6, 0.28, { bg: '#2b2f3d', fg: '#f5d23a', borda: '#f5d23a' }, x, 1.88, -Dd / 2 + 0.935, 0); });
   // quadro de avisos, bandeira, mangueiras, cones, cartaz 193
   placa(st, ['193', 'EMERGÊNCIA'], 2.2, 1.6, { bg: '#c8322b' }, 9, 2.6, -Dd / 2 + 0.25, 0); placa(st, ['ESCALA', 'DE SERVIÇO'], 1.8, 1.2, { bg: '#f2efe4', fg: '#2b2f3d', borda: '#2b2f3d' }, -2.5, 2.4, -Dd / 2 + 0.25, 0);
   for (let k = 0; k < 4; k++) { const m = add(st, new THREE.TorusGeometry(0.4, 0.12, 8, 20), toon('#d9c46a'), Wd / 2 - 0.4, 1.0 + k * 0.5, -6 + k * 0.3); m.rotation.y = Math.PI / 2; }
