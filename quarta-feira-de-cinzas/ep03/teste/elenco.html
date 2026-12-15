@@ -1,0 +1,32 @@
+<!doctype html><html><body style="margin:0;background:#334">
+<canvas id="c" width="1800" height="1300"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawChar3, CAST } from '/engine3d/chars.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('30px Nunito');
+const g = document.getElementById('c').getContext('2d');
+const T = {
+  cam1: { name: 'Caminhoneiro', outfit: 'regata', gordo: true, hat: 'cap', hatCol: '#c0392b', moustache: '#3a2418', pants: '#3d5a86', hair: '#2a1a14' },
+  cam2: { name: 'Caminhoneiro', outfit: 'xadrez', hat: 'cap', hatCol: '#2f6fd0', moustache: '#6b4226', hair: '#6b4226', pants: '#2b2f3d' },
+  cam3: { name: 'Caminhoneiro', outfit: 'tee', top: '#58a845', hairStyle: 'bald', hair: '#2a1a14', moustache: '#2a1a14', pants: '#3b3f52' },
+  cam4: { name: 'Caminhoneiro', outfit: 'couro', hat: 'cap', hatCol: '#1b1b20', hair: '#8a8a8a', moustache: '#b0b0b0', pants: '#2b2f3d' },
+  cam5: { name: 'Caminhoneira', outfit: 'xadrez', hairStyle: 'rabo', rabo: true, hair: '#2a1a14', hat: 'cap', hatCol: '#f5c63a', pants: '#3f5f8f' },
+  cam6: { name: 'Caminhoneiro', outfit: 'regata', top: '#2b2f3d', hairStyle: 'curly', hair: '#1a1410', goatee: true, pants: '#3d5a86' },
+  cam7: { name: 'Caminhoneiro', outfit: 'tee', top: '#c0392b', hat: 'capFe', hatCol: '#1f6f4a', capTxt: 'SÓ DEUS', gordo: true, hair: '#d8d2c8', moustache: '#d8d2c8', pants: '#3b3f52' },
+  cam8: { name: 'Caminhoneiro', outfit: 'vest', hairStyle: 'hair', hair: '#8a6a4a', moustache: '#6a4a2a', pants: '#3b3f52' },
+  kaique3b: { ...CAST.kaique3, hat: 'bike', hatCol: '#7ed957' },
+  valdoT: { ...CAST.valdo3 },
+};
+const casos = [
+  [T.cam1, { expr: 'sad', R: 'holdUp', propR: 'copo' }], [T.cam2, { expr: 'sad', R: 'holdUp', propR: 'copo' }], [T.cam3, { expr: 'stern', R: 'holdUp', propR: 'copo' }], [T.cam4, { expr: 'sad' }], [T.cam5, { expr: 'sadsmile', R: 'holdUp', propR: 'copo' }], [T.cam6, { expr: 'sad' }],
+  [T.cam7, { expr: 'sad', R: 'holdUp', propR: 'copo' }], [T.cam8, { expr: 'sad', L: 'holdUp', propL: 'copo' }], [T.kaique3b, { expr: 'grin', R: 'holdUp', propR: 'selfie' }], [T.valdoT, { expr: 'smugsmile' }], [T.valdoT, { expr: 'smugsmile', view: 'costas', R: 'up' }], [CAST.toninho3, { expr: 'nervous', L: 'holdUp', propL: 'isopor', dano: { suor: 0.5, acai: 1 } }],
+  [CAST.tiao, { expr: 'effort', R: 'mouth', propR: 'fonePx', dano: { sangue: [{ onde: 'ombroD', k: 1, grande: true }, { onde: 'peito', k: 0.7 }, { onde: 'testa' }, { onde: 'maoD', k: 1 }], mordida: ['bracoE', 'bracoD'], suor: 1, palidez: 0.5 } }],
+  [CAST.mari3, { expr: 'scream', R: 'mouth', propR: 'fonePx', look: 1 }], [CAST.toninho3, { expr: 'gentle', L: { sa: 80, ea: 5 }, look: -1 }], [CAST.zefa3, { expr: 'gentle', R: 'cross', dano: { palidez: 0.9, suor: 0.6, farinha: 0.7 } }],
+  [CAST.baltazar3, { expr: 'stern', R: 'holdUp', propR: 'spray', L: 'hold', propL: 'bolsa', dano: { fuligem: 0.7 } }], [CAST.helena3, { expr: 'worried', R: 'holdUp', propR: 'tuboGotas', dano: { sujo: 0.45 } }],
+  [CAST.zefa3, { expr: 'determined', R: { sa: 70, ea: 10 }, propR: 'anil' }], [CAST.helena3, { expr: 'sleepy', pose: 'sit', headTilt: 18 }], [CAST.z_abada, { expr: 'zumbiAtento', pose: 'sit', L: { sa: 160, ea: 30 }, R: { sa: 120, ea: 30 } }],
+];
+casos.forEach(([c3, o], i) => { const col = i % 9, row = Math.floor(i / 9); const x0 = 10 + col * 198, y0 = 10 + row * 430, w = 190;
+  g.fillStyle = '#f7f3ea'; g.fillRect(x0, y0, w, 420); g.save(); g.beginPath(); g.rect(x0, y0, w, 420); g.clip(); const k = 0.25;
+  g.translate(x0 + w / 2, y0 + 400); g.scale(k, k); drawChar3(g, c3, o); g.restore(); g.fillStyle = '#000'; g.font = '14px Nunito'; g.fillText(i + ' ' + (c3.name || '') + ' ' + (o.expr || ''), x0 + 4, y0 + 416); });
+window.ready = true;
+</script></body></html>
