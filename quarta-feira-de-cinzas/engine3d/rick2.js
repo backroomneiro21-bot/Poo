@@ -92,7 +92,7 @@ const face = (g, cx, cy, expr, look = 0, o = {}) => {
   if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
   const mx = cx + lx * 0.6, my = cy + 28;
   if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
-  RMOUTH[o.talk ? (o.talk > 0.5 ? 'o' : 'small') : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
+  RMOUTH[o.talk ? ((typeof TALKM !== 'undefined' && TALKM[F.mouth]) ? TALKM[F.mouth][o.talk > 0.5 ? 1 : 0] : (o.talk > 0.5 ? 'o' : 'small')) : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
   if (o.goatee) { P(g, [[mx - 9, my + 18], [mx + 9, my + 18], [mx + 5, my + 38], [mx, my + 44], [mx - 5, my + 38]]); fillLine(g, o.goatee, 3, FC); }
 };
 

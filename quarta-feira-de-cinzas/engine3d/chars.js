@@ -92,7 +92,7 @@ const face = (g, cx, cy, expr, look = 0, o = {}) => {
   if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
   const mx = cx + lx * 0.6, my = cy + 28;
   if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
-  RMOUTH[o.talk ? (o.talk > 0.5 ? 'o' : 'small') : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
+  RMOUTH[o.talk ? ((typeof TALKM !== 'undefined' && TALKM[F.mouth]) ? TALKM[F.mouth][o.talk > 0.5 ? 1 : 0] : (o.talk > 0.5 ? 'o' : 'small')) : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
   if (o.goatee) { P(g, [[mx - 9, my + 18], [mx + 9, my + 18], [mx + 5, my + 38], [mx, my + 44], [mx - 5, my + 38]]); fillLine(g, o.goatee, 3, FC); }
 };
 
@@ -504,6 +504,13 @@ Object.assign(FACES, {
   zumbiAtento:{ eyes: ["vazio", "vazio"], brows: [[14, -6, 0], [14, -6, 0]], mouth: "grito" },
 });
 
+
+// boca falando conforme a emoção (choro fala chorando, grito fala gritando)
+var TALKM = { choro: ['treme', 'choro'], treme: ['treme', 'choro'], grito: ['o', 'grito'], dentes: ['dentes', 'grito'], zumbi: ['zumbi', 'grito'], sorrisoTriste: ['sorrisoTriste', 'o'], smile: ['smile', 'open'], frown: ['frown', 'o'], tinyfrown: ['tinyfrown', 'o'], flat: ['flat', 'o'], squiggle: ['squiggle', 'o'] };
+HATS.bike = (g, cx, cy, o) => { const c = o.hatCol ?? "#7ed957"; const d = [[cx - 108, cy - 20], ...qc([cx - 108, cy - 20], [cx - 118, cy - 150], [cx, cy - 152]), ...qc([cx, cy - 152], [cx + 118, cy - 150], [cx + 108, cy - 20]), [cx + 70, cy - 40], [cx - 70, cy - 40]];
+  softShade(g, d, cx, cy - 100, 110, c, mulc(c, 0.7)); clip(g, d, () => { for (const dx of [-50, -16, 18, 52]) { P(g, sup(cx + dx, cy - 112, 11, 26, 2, 2)); fillLine(g, "#1e2230", 0); } g.fillStyle = "#f5f5f5"; g.fillRect(cx - 120, cy - 62, 240, 10); });
+  inkRing(g, d, 10, 0.3, Math.PI * 0.5, FC); line(g, qc([cx - 96, cy - 26], [cx - 80, cy + 40], [cx - 40, cy + 70]), 4, "#1e2230"); line(g, qc([cx + 96, cy - 26], [cx + 80, cy + 40], [cx + 40, cy + 70]), 4, "#1e2230"); };
+
 // ---------- extras do rosto (opts.after) ----------
 export const lagrimas = (k) => (g, cx, cy) => { if (k <= 0) return; for (const s of [-1, 1]) { const x = cx + s * 30 * 1.2, y0 = cy + 6, len = 20 + 70 * k;
   line(g, qc([x, y0], [x + s * 6, y0 + len * 0.5], [x + s * 2, y0 + len]), 8, "#7fc8f2"); line(g, qc([x, y0], [x + s * 6, y0 + len * 0.5], [x + s * 2, y0 + len]), 3, "#d8f1ff");
@@ -567,6 +574,7 @@ export const drawChar2 = (g, o, opts = {}) => {
   if (o.saia) saiaBaiana(g, o, opts);
 };
 Object.assign(CAST, {
+  kaique2: { name: "Kaíque", kid: true, outfit: "hoodie", top: "#6c4fd6", print: "#e0413a", hair: "#2a1a14", hat: "bike", hatCol: "#7ed957" },
   rose: { name: "Dona Rose", outfit: "baiana", hat: "turbante", hatCol: "#2f6fd0", saia: true, zombie: true, sash: "#2f6fd0" },
   jussara: { name: "Cabo Jussara", outfit: "bombeiro", hat: "bombeiro", nome: "JUSSARA", zombie: true, pants: "#2b2f3d" },
   z_abada2: { name: "Folião", outfit: "abada", top: "#e0413a", print: "BLOCO", zombie: true, hairStyle: "hair", hair: "#3a2a22" },
