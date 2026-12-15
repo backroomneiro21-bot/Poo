@@ -1,0 +1,247 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(../LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(../Nunito.ttf)}
+body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+// Motor do episódio: fundo 3D do Blender (plate) + personagens do kit desenhados em 2D com a MESMA câmera (projeção),
+// boca pelo envelope da voz, piscadas, caminhada, multidão (viva -> zumbi), câmera que segue quem fala, legendas e overlays.
+import { drawChar, CAST, headCenterY } from './chars.js';
+const Q = new URLSearchParams(location.search), TL = await (await fetch(Q.get('tl'))).json();
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1280, H = 720, FPS = TL.fps;
+const UNIT = 2.46 / 900;          // metros por unidade do rick.js (card de 2,46 m = 900 unidades)
+const img = (src) => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+const PL = {};
+for (const [k, p] of Object.entries(TL.plates)) PL[k] = { ...p, img: await img(Q.get('base') + '/plates/' + k + '.jpg') };
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const LINES = TL.lines;
+const sm = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+function rnd(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+
+// ---------- projeção (câmera do Blender) ----------
+function project(P, p) {
+  const M = P.M, d = [p[0] - M[0][3], p[1] - M[1][3], p[2] - M[2][3]];
+  const x = d[0] * M[0][0] + d[1] * M[1][0] + d[2] * M[2][0], y = d[0] * M[0][1] + d[1] * M[1][1] + d[2] * M[2][1], z = d[0] * M[0][2] + d[1] * M[1][2] + d[2] * M[2][2];
+  const f = P.lens / P.sensor * P.W; if (-z < 0.3) return null;
+  return { x: P.W / 2 + f * x / -z, y: P.H / 2 - f * y / -z, depth: -z, k: f * UNIT / -z };
+}
+// ---------- boca: envelope da fala ----------
+function talkOf(who, t) {
+  if (!who) return 0;
+  for (const l of LINES) { if (l.who !== who) continue; const i = Math.floor((t - l.t0) * FPS); if (i >= 0 && i < l.env.length) { const e = l.env[i]; return e > 0.55 ? 1 : e > 0.18 ? 0.3 : 0; } }
+  return 0;
+}
+function speakingNow(shot, t) { for (const s of shot.speakers || []) if (t >= s.t0 - 0.1 && t <= s.t1 + 0.1) return s; return null; }
+function stateOf(a, t) {   // aplica keys de expressão/pose até t
+  const st = { expr: a.expr || 'neutral', L: a.L || 'hang', R: a.R || 'hang', propL: a.propL ?? null, propR: a.propR ?? null, headTilt: a.headTilt || 0, lean: a.lean || 0, zombie: a.zombie, dance: a.dance };
+  for (const [kt, v] of a.keys || []) if (t >= kt) Object.assign(st, v);
+  return st;
+}
+function actorPos(a, t) {
+  if (!a.walk) return { p: a.pos, walking: false };
+  const w = a.walk, u = (t - w.t0) / Math.max(0.01, w.t1 - w.t0);
+  if (u <= 0) return { p: a.pos, walking: false }; if (u >= 1) return { p: w.to, walking: false };
+  return { p: a.pos.map((v, i) => lerp(v, w.to[i], u)), walking: true };
+}
+// ---------- moto (adereço desenhado no estilo do kit) ----------
+function drawMoto(g) {
+  const ink = '#1c1410'; g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = ink;
+  for (const x of [-190, 200]) { g.beginPath(); g.arc(x, -70, 68, 0, 7); g.fillStyle = '#2a2a30'; g.fill(); g.stroke(); g.beginPath(); g.arc(x, -70, 26, 0, 7); g.fillStyle = '#c9c9d1'; g.fill(); g.stroke(); }
+  g.beginPath(); g.moveTo(-230, -150); g.quadraticCurveTo(-120, -260, 40, -210); g.lineTo(150, -190); g.lineTo(230, -120); g.lineTo(120, -110); g.lineTo(-60, -120); g.closePath(); g.fillStyle = '#d2362b'; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-170, -240); g.lineTo(-20, -250); g.lineTo(-30, -215); g.lineTo(-170, -205); g.closePath(); g.fillStyle = '#2a2a30'; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(150, -190); g.lineTo(170, -330); g.lineTo(120, -350); g.moveTo(170, -330); g.lineTo(220, -340); g.stroke();
+  g.fillStyle = '#d2362b'; g.fillRect(-300, -330, 170, 130); g.strokeRect(-300, -330, 170, 130);
+  g.fillStyle = '#fff3c4'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.fillText('RAPIDINHO', -215, -258);
+}
+// ---------- multidão ----------
+const CTYPES = ['z_abada', 'z_pirata', 'z_marinheiro', 'z_turista', 'z_crianca'];
+const ALIVE_EXPR = ['grin', 'beam', 'laugh', 'smile', 'wink'], ZEXPR = ['zumbi', 'zumbi2'];
+const crowdCache = new Map();
+function crowdOf(shot) {
+  if (crowdCache.has(shot.name)) return crowdCache.get(shot.name);
+  const c = shot.crowd, r = rnd(c.seed), list = [];
+  for (let i = 0; i < c.n; i++) {
+    let x, y, ok, tries = 0;
+    do { x = lerp(c.x[0], c.x[1], r()); y = lerp(c.y[0], c.y[1], r()); ok = !(c.avoid || []).some(([ax, ay, rr]) => Math.hypot(x - ax, y - ay) < rr); } while (!ok && ++tries < 20);
+    const type = CTYPES[Math.floor(r() * 5)];
+    list.push({ type, x, y, ph: r() * 6.28, sp: 0.9 + r() * 0.5, ex: ALIVE_EXPR[Math.floor(r() * 5)], zx: ZEXPR[Math.floor(r() * 2)], turn: c.turn ? lerp(c.turn[0], c.turn[1], r()) : null, flip: r() < 0.5 && type !== 'z_abada' && type !== 'z_crianca', arms: Math.floor(r() * 3) });
+  }
+  crowdCache.set(shot.name, list); return list;
+}
+const DANCE = [['up', { a: 'point', b: 'up', t: 0.4 }], [{ a: 'point', b: 'up', t: 0.3 }, 'up'], ['wave', 'up'], ['point', 'point']];
+function crowdItems(shot, P, t) {
+  if (!shot.crowd) return [];
+  const c = shot.crowd, out = [];
+  for (const m of crowdOf(shot)) {
+    const zombie = c.mode === 'zombie' || (m.turn != null && t >= m.turn);
+    const stopped = c.stop != null && t >= c.stop;
+    const ph = m.ph + t * 2 * Math.PI * 1.05 * m.sp, s = Math.sin(ph);
+    const turning = m.turn != null && t >= m.turn && t < m.turn + 0.4;
+    let L, R, tilt;
+    if (stopped) { L = 'hang'; R = 'hang'; tilt = 0; }
+    else if (zombie && !c.dance && c.mode !== 'zombie' && false) { L = 'point'; R = 'point'; tilt = 0; }
+    else { const d = DANCE[(m.arms + (s > 0 ? 0 : 1)) % 4]; L = d[0]; R = d[1]; tilt = 8 * s; }
+    if (turning) { L = 'up'; R = 'up'; }
+    const bob = stopped ? 0 : 0.05 * Math.abs(s);
+    const pr = project(P, [m.x, m.y, bob]); if (!pr) continue;
+    out.push({ pr, draw: (g) => {
+      const o = { ...CAST[m.type], zombie };
+      if (m.flip) g.scale(-1, 1);
+      g.rotate(stopped ? 0 : 0.06 * s);
+      drawChar(g, o, { expr: turning ? 'shock' : zombie ? m.zx : m.ex, L, R, headTilt: tilt, look: stopped ? 0 : 0, blink: false });
+    } });
+  }
+  return out;
+}
+// ---------- desenha um plano ----------
+function camOf(shot, P, t, actorsProj) {
+  const u = sm((t - shot.t0) / Math.max(0.1, shot.t1 - shot.t0)), cam = shot.cam || {};
+  const zr = cam.zoom || [1.04, 1.16]; let zoom = lerp(zr[0], zr[1], u);
+  let cx = (cam.center ? cam.center[0] : 0.5) * P.W, cy = (cam.center ? cam.center[1] : 0.5) * P.H;
+  // segue quem fala (enquadra a cabeça no terço superior), com transição suave
+  if (cam.follow !== false && shot.speakers && shot.speakers.length && actorsProj) {
+    let tgt = null, prev = null, w = 1;
+    for (let i = 0; i < shot.speakers.length; i++) { const s = shot.speakers[i]; if (t >= s.t0 - 0.35) { prev = tgt; tgt = s; w = sm((t - s.t0 + 0.35) / 0.7); } }
+    const ctr = (s) => { const a = s && actorsProj[s.who]; return a ? [a.x, a.y - a.headH * 0.55] : null; };
+    const all = Object.values(actorsProj); const mid = all.length ? [all.reduce((v, a) => v + a.x, 0) / all.length, all.reduce((v, a) => v + a.y - a.headH * 0.5, 0) / all.length] : [cx, cy];
+    const A = ctr(prev) || mid, B = ctr(tgt) || mid;
+    const fx = lerp(A[0], B[0], w), fy = lerp(A[1], B[1], w);
+    cx = lerp(mid[0], fx, 0.7); cy = lerp(mid[1], fy, 0.7) + 60; zoom = Math.max(zoom, 1.18 + 0.12 * u);
+  }
+  zoom += 0.012 * Math.sin(t * 0.9); // respiração
+  const hw = P.W / 2 / zoom, hh = P.H / 2 / zoom;
+  cx = Math.max(hw, Math.min(P.W - hw, cx + 6 * Math.sin(t * 1.7))); cy = Math.max(hh, Math.min(P.H - hh, cy + 4 * Math.sin(t * 1.3 + 1)));
+  return { zoom, cx, cy };
+}
+function drawShot(shot, t) {
+  if (shot.type === 'frames') return null; // tratado fora (imagem do teaser)
+  const P = PL[shot.plate];
+  // projeção dos atores
+  const items = [], aproj = {};
+  for (const a of shot.actors || []) {
+    const st = stateOf(a, t), { p, walking } = actorPos(a, t);
+    const pr = project(P, p); if (!pr) continue;
+    const o = a.cast === 'moto' ? null : { ...CAST[a.cast], ...(st.zombie != null ? { zombie: st.zombie } : {}) };
+    if (o) aproj[a.id] = { x: pr.x, y: pr.y, headH: -headCenterY(o) * pr.k };
+    items.push({ pr, draw: (g) => {
+      if (a.cast === 'moto') { g.scale(1.5, 1.5); drawMoto(g); return; }
+      const ph = t * 1.6 + (a.id.length * 1.7);
+      let lean = st.lean, rot = 0;
+      if (a.fall != null && t >= a.fall) { rot = -Math.min(1.45, (t - a.fall) * 7); }
+      if (rot) g.rotate(rot); else if (lean) g.rotate(lean);
+      const dancing = st.dance; const s = Math.sin(t * 2 * Math.PI * 1.05 + a.id.length);
+      let L = st.L, R = st.R, tilt = st.headTilt + 2.5 * Math.sin(ph);
+      if (dancing) { const d = DANCE[s > 0 ? 0 : 1]; L = d[0]; R = d[1]; tilt = 8 * s; g.rotate(0.06 * s); }
+      const blink = ((t * 1000 + a.id.length * 777) % 3600) < 120;
+      const opts = { expr: st.expr, L, R, propL: st.propL, propR: st.propR, headTilt: tilt, blink, talk: talkOf(a.speaker, t) };
+      if (walking) { opts.walk = (t * 1.6) % 1; }
+      else opts.squash = 0.008 * Math.sin(ph * 1.3);
+      drawChar(g, o, opts);
+    } });
+  }
+  items.push(...crowdItems(shot, P, t));
+  const cam = camOf(shot, P, t, aproj), s = (W / P.W) * cam.zoom;
+  return { P, cam, s, items };
+}
+function paintShot(shot, t, dx = 0, blur = 0) {
+  if (shot.type === 'frames') return;
+  const r = drawShot(shot, t); const { P, cam, s, items } = r;
+  g.save(); if (blur) g.filter = `blur(${blur}px)`;
+  g.setTransform(s, 0, 0, s, W / 2 - cam.cx * s + dx, H / 2 - cam.cy * s);
+  g.drawImage(P.img, 0, 0);
+  items.sort((a, b) => b.pr.depth - a.pr.depth);
+  for (const it of items) { g.save(); g.translate(it.pr.x, it.pr.y); g.scale(it.pr.k, it.pr.k); g.lineJoin = 'round'; g.lineCap = 'round'; it.draw(g); g.restore(); }
+  g.restore();
+}
+// ---------- overlays ----------
+function stroked(text, x, y, size, fill = '#fff', sw = 0.16, align = 'center', font = 'Lilita') {
+  g.font = `${size}px ${font}`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = size * sw; g.strokeStyle = '#000'; g.strokeText(text, x, y); g.fillStyle = fill; g.fillText(text, x, y);
+}
+function pill(x, y, w, h, fill, r = 12, line = 4) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); g.lineWidth = line; g.strokeStyle = '#000'; g.stroke(); }
+function wrap(text, size, maxw) { g.font = `${size}px Lilita`; const ws = text.split(' '), out = []; let cur = '';
+  for (const w of ws) { const tt = (cur + ' ' + w).trim(); if (g.measureText(tt).width > maxw && cur) { out.push(cur); cur = w; } else cur = tt; } return [...out, cur]; }
+function drawCaptions(t) {
+  for (const c of TL.captions) {
+    if (t < c.t0 || t > c.t1) continue;
+    const ls = wrap(c.text, 46, W * 0.82); let y = H - 66 - (ls.length - 1) * 52; const top = y;
+    const pop = sm((t - c.t0) / 0.12); g.save(); g.translate(W / 2, top); g.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop); g.translate(-W / 2, -top);
+    for (const l of ls) { stroked(l, W / 2, y, 46); y += 52; }
+    g.restore();
+    g.font = '22px Lilita'; const tw = g.measureText(c.name).width + 26; pill(W / 2 - tw / 2, top - 62, tw, 34, c.color, 10, 3); stroked(c.name, W / 2, top - 45, 22, '#fff', 0.14);
+  }
+}
+function drawOverlay(ov, t) {
+  const u = t - ov.t0; if (u < 0 || t > ov.t1) return;
+  const a = sm(u / 0.3), out = sm((ov.t1 - t) / 0.3);
+  if (ov.type === 'title') {
+    g.fillStyle = `rgba(20,10,30,${0.45 * a})`; g.fillRect(0, 0, W, H);
+    const sc = 0.7 + 0.3 * sm(u / 0.25) + 0.04 * Math.max(0, 1 - u * 3);
+    g.save(); g.translate(W / 2, H * 0.4); g.scale(sc, sc); g.globalAlpha = a;
+    stroked('QUARTA-FEIRA', 0, -60, 108, '#fff', 0.15); stroked('DE CINZAS', 0, 50, 108, '#ffd23f', 0.15); g.restore();
+    if (u > 0.5) { g.globalAlpha = sm((u - 0.5) / 0.3); pill(W / 2 - 300, H * 0.4 + 120, 600, 64, '#2fbf71', 14, 5); stroked(ov.sub, W / 2, H * 0.4 + 153, 34, '#fff', 0.14); g.globalAlpha = 1; }
+  } else if (ov.type === 'tag') {
+    const dur = 4.2; if (u > dur) return; const o2 = sm((dur - u) / 0.35), x = -560 + 600 * sm(u / 0.35) * o2 + (1 - o2) * -40;
+    g.save(); g.translate(x, 70); g.rotate(-0.025);
+    pill(0, 0, 560, 64, ov.color, 14, 5); stroked(ov.name, 22, 33, 40, '#fff', 0.15, 'left');
+    g.font = '20px Lilita'; const ls = wrap(ov.sub, 20, 520); pill(10, 70, 540, 14 + ls.length * 26, '#fff', 10, 4);
+    ls.forEach((l, i) => { g.fillStyle = '#1c1410'; g.font = '20px Lilita'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(l, 26, 84 + i * 26); });
+    g.restore();
+  } else if (ov.type === 'live') {
+    pill(24, 24, 250, 48, '#e0413a', 12, 4); stroked('● AO VIVO', 40, 48, 26, '#fff', 0.12, 'left');
+    const v = Math.floor(ov.viewers * (1 + u * 0.08)).toLocaleString('pt-BR'); pill(284, 24, 190, 48, '#1c1410', 12, 4); stroked('👁 ' + v, 300, 48, 24, '#fff', 0.1, 'left');
+    const msgs = ['KKKKKKK', 'é o Rio mano', 'cadê meu açaí', 'isso é real??', 'CORRE', 'F no chat', '🔥🔥🔥', 'manda salve'];
+    for (let i = 0; i < 4; i++) { const k = Math.floor(u * 1.6) + i, yy = H - 250 - i * 40 + ((u * 1.6) % 1) * 40; g.globalAlpha = 0.85 - i * 0.18; pill(W - 300, yy - 16, 270, 32, 'rgba(255,255,255,0.9)', 10, 3); g.fillStyle = '#1c1410'; g.font = '18px Lilita'; g.textAlign = 'left'; g.fillText('@fã' + (k * 37 % 900) + ': ' + msgs[k % msgs.length], W - 288, yy); g.globalAlpha = 1; }
+  } else if (ov.type === 'rules') {
+    ov.items.forEach(([kt, txt], i) => { const v = t - kt; if (v < 0) return; const p = sm(v / 0.25); g.save(); g.translate(W / 2, 60 + i * 66); g.rotate(i ? 0.02 : -0.02); g.scale(0.6 + 0.4 * p, 0.6 + 0.4 * p); g.globalAlpha = p;
+      g.font = '30px Lilita'; const tw = g.measureText(txt).width + 40; pill(-tw / 2, -26, tw, 52, i ? '#ff8a3d' : '#ff5fa2', 14, 5); stroked(txt, 0, 1, 30, '#fff', 0.14); g.restore(); });
+  } else if (ov.type === 'timer') {
+    const left = ov.still ? 30 * 3600 - 9 * 60 : 30 * 3600 - Math.max(0, u) * 1; const hh = Math.floor(left / 3600), mm = Math.floor(left / 60) % 60, ss = Math.floor(left % 60);
+    const x = W - 330 * a - 10 + 340 * (1 - a); pill(x, 22, 310, 96, '#1c1410', 14, 4);
+    stroked('KM  0 / 402', x + 18, 48, 30, '#ffd23f', 0.1, 'left'); stroked(`GELO  ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, x + 18, 90, 30, '#7fd6ff', 0.1, 'left');
+  } else if (ov.type === 'bam') {
+    const v = u; if (v > 1.0) return; const p = sm(v / 0.12), q = 1 - sm((v - 0.7) / 0.3);
+    g.save(); g.translate(ov.x * W, ov.y * H); g.rotate(-0.15); g.scale(p * (1.1 - 0.1 * p), p); g.globalAlpha = q;
+    g.beginPath(); for (let i = 0; i < 24; i++) { const r = i % 2 ? 90 : 160, an = i / 24 * Math.PI * 2; g.lineTo(Math.cos(an) * r * 1.4, Math.sin(an) * r); } g.closePath(); g.fillStyle = ov.color; g.fill(); g.lineWidth = 8; g.strokeStyle = '#000'; g.stroke();
+    stroked(ov.text, 0, 4, 92, '#fff', 0.16); g.restore();
+  } else if (ov.type === 'phone') {
+    const y = H - 520 * sm(u / 0.4) + 40; g.save(); g.translate(W - 380, y); g.rotate(0.04);
+    pill(0, 0, 330, 560, '#22232b', 40, 6); pill(18, 40, 294, 480, '#fff7e6', 16, 3);
+    pill(18, 40, 294, 76, '#d2362b', 16, 3); stroked('⚡ RAPIDINHO', 165, 80, 32, '#fff', 0.12);
+    const rows = [['Entregador', 'Toninho'], ['Nota', '⭐ 5,0'], ['Entregas', '3.800'], ['Canceladas', '0']];
+    rows.forEach(([k, v], i) => { const yy = 160 + i * 84; g.fillStyle = '#7a5a3a'; g.font = '22px Lilita'; g.textAlign = 'left'; g.fillText(k, 40, yy); stroked(v, 40, yy + 34, 36, i === 3 ? '#2fbf71' : '#1c1410', 0.0, 'left'); });
+    g.restore();
+  } else if (ov.type === 'endcard') {
+    g.fillStyle = `rgba(20,10,30,${0.5 * a})`; g.fillRect(0, 0, W, H); g.globalAlpha = a;
+    stroked('NO PRÓXIMO EPISÓDIO', W / 2, 150, 44, '#ffd23f', 0.15);
+    g.save(); g.translate(W / 2, 250); g.rotate(-0.02); pill(-330, -52, 660, 104, '#ff8a3d', 18, 6); stroked('EP. 2 · ENTREGA EXPRESSA', 0, 2, 50, '#fff', 0.15); g.restore();
+    pill(W / 2 - 330, 340, 660, 96, '#1c1410', 16, 4); stroked('KM  20 / 402', W / 2 - 300, 372, 34, '#ffd23f', 0.1, 'left'); stroked('GELO  27:00:00', W / 2 - 300, 412, 34, '#7fd6ff', 0.1, 'left');
+    if (u > 1.2) { const p = sm((u - 1.2) / 0.3), pulse = 1 + 0.04 * Math.sin(u * 6); g.save(); g.translate(W / 2, 540); g.scale(p * pulse, p * pulse); pill(-220, -44, 440, 88, '#e0413a', 20, 6); stroked('▶ INSCREVA-SE', 0, 2, 46, '#fff', 0.14); g.restore(); }
+    g.globalAlpha = 1;
+  }
+}
+// ---------- quadro final ----------
+let frameImgCache = null;
+window.frame = async (f) => {
+  const t = f / FPS; let si = TL.shots.findIndex((s) => t >= s.t0 && t < s.t1); if (si < 0) si = TL.shots.length - 1;
+  const shot = TL.shots[si], prev = TL.shots[si - 1];
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.filter = 'none';
+  // tremida do "PÁ!"
+  let shake = 0; for (const ov of shot.overlays || []) if (ov.type === 'bam' && t - ov.t0 > 0 && t - ov.t0 < 0.35) shake = 14 * (1 - (t - ov.t0) / 0.35);
+  g.save(); if (shake) g.translate(shake * Math.sin(t * 90), shake * Math.cos(t * 77));
+  if (shot.type === 'frames') {
+    const n = shot.frame0 + Math.floor((t - shot.t0) * FPS);
+    const im = await img(Q.get('frames') + '/f' + String(n).padStart(4, '0') + '.jpg'); g.drawImage(im, 0, 0, W, H);
+  } else {
+    const tw = 0.2, u = (t - shot.t0) / tw;   // chicote (whip pan) entre planos
+    if (prev && prev.type !== 'frames' && u < 1) {
+      const e = sm(u); paintShot(prev, t, -W * e, 18 * (1 - Math.abs(0.5 - e) * 2) + 4); g.globalAlpha = e; paintShot(shot, t, W * (1 - e), 14 * (1 - e)); g.globalAlpha = 1;
+    } else paintShot(shot, t);
+  }
+  g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none';
+  for (const s of [shot]) for (const ov of s.overlays || []) drawOverlay(ov, t);
+  drawCaptions(t);
+  if (Q.get('png')) return cv.toDataURL('image/png');
+  return cv.toDataURL('image/jpeg', 0.92);
+};
+window.ready = true;
+</script></body></html>

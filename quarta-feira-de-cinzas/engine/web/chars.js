@@ -389,6 +389,12 @@ PROPS.axe = (g, x, y) => { // machado de bombeiro
   P(g, [[x + 50, y - 132], [x + 62, y - 136], [x + 68, y - 86], [x + 56, y - 88]]); fillLine(g, "#dfe4ea", 3, FC);
   P(g, [[x + 2, y - 118], [x - 30, y - 104], [x + 2, y - 96]]); fillLine(g, "#c8322b", 4, FC);
 };
+PROPS.tubo = (g, x, y0) => { // a amostra de anticorpo: tubinho de vidro com líquido azul brilhante
+  const y = y0 - 30;
+  P(g, [[x - 11, y - 50], [x + 11, y - 50], [x + 11, y + 26], [x - 11, y + 26]]); fillLine(g, "#e8f6ff", 4, FC);
+  P(g, [[x - 9, y - 6], [x + 9, y - 6], [x + 9, y + 24], [x - 9, y + 24]]); fillLine(g, "#35c4ff", 0);
+  P(g, [[x - 14, y - 66], [x + 14, y - 66], [x + 14, y - 48], [x - 14, y - 48]]); fillLine(g, "#e0413a", 4, FC);
+};
 PROPS.bottle = (g, x, y0) => { // "ZumbiZero" — a cura falsa; a mão segura o gargalo
   const y = y0 - 70;
   P(g, [[x - 8, y - 70], [x + 8, y - 70], [x + 8, y - 50], [x + 20, y - 34], [x + 20, y + 30], [x - 20, y + 30], [x - 20, y - 34], [x - 8, y - 50]]); fillLine(g, "#4fbf6a", 4, FC);

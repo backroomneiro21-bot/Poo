@@ -118,6 +118,7 @@ CORES = ['#f28c8c', '#f5c84a', '#6fb7e0', '#8fd18a', '#f29a4a', '#c79ae0', '#f2e
 LOJAS = ['padaria.png', 'acai.png', 'bar.png', 'farmacia.png']
 WHITE = cel('#f6f3ea'); GLASS = cel('#34405e'); SHUT = cel('#2f7a52'); DOOR = cel('#5a3a24'); TELHA = cel('#b5532e'); IRON = cel('#2a2a30'); VASO = cel('#b8663a'); PLANTA = cel('#4f9a3a')
 balcony_spots = []
+SHOPS = []
 def casarao(x0, w, side, idx):
     floors = 2 if rnd.random() < 0.65 else 3; fh = 3.6; h = floors * fh + 0.8; d = 9
     y_face = side * 7.4; yc = side * (7.4 + d / 2); col = CORES[idx % len(CORES)]
@@ -135,6 +136,7 @@ def casarao(x0, w, side, idx):
         for xx in xs: box(0.12, 0.2, 2.8, (xx - w / nwin / 2 + 0.06, fy - side * 0.08, 1.55), WHITE, ink=0.028)
         sg = plane(w * 0.84, w * 0.84 * 0.25, (x0 + w / 2, fy - side * 0.3, 3.15), cel('#fff', LOJAS[(idx // 3) % 4]), rot=(math.pi / 2, 0, 0 if side > 0 else math.pi), ink=0.0)
         sg.rotation_euler = (math.pi / 2, 0, 0) if side > 0 else (math.pi / 2, 0, math.pi)
+        SHOPS.append({'loja': LOJAS[(idx // 3) % 4], 'x': x0 + w / 2, 'y': fy, 'w': w, 'side': side})
         box(w * 0.86, 0.08, w * 0.86 * 0.27, (x0 + w / 2, fy - side * 0.25, 3.15), cel('#2b1f1c'), ink=0)
     else:
         for i, xx in enumerate(xs):
@@ -331,6 +333,23 @@ if MODE == 'still':
         for who, cn in [('toninho', 'toninho_grin'), ('helena', 'helena_stern'), ('kaique', 'kaique_live'), ('zefa', 'zefa_pan'), ('baltazar', 'baltazar_axe')]:
             globals()[who].set(sw.get(who, cn), cam=cam.location)
         render_to(os.path.join(OUT, name + '.jpg'))
+    sys.exit(0)
+
+# ---------------- PLATES: fundos sem personagens + câmera exportada (para o motor 2D do episódio) ----------------
+if MODE == 'plates':
+    import json
+    for ob in bpy.data.objects:
+        if ob.name.startswith('card'): ob.hide_render = True
+    specs = json.load(open(arg('--spec', ''))) if arg('--spec', '') else []
+    info = {'balcony': balcony_spots, 'shops': SHOPS, 'kaique': list(kaique.base), 'plates': {}}
+    for sp in specs:
+        camd.lens = sp.get('lens', 26); look(sp['pos'], sp['tgt'], sp.get('roll', 0), sp.get('focus')); animate(sp.get('frame', 37))
+        S.render.resolution_x, S.render.resolution_y = sp.get('res', [1920, 1080])
+        bpy.context.view_layer.update()
+        info['plates'][sp['name']] = {'M': [list(r) for r in cam.matrix_world], 'lens': camd.lens, 'sensor': camd.sensor_width,
+                                      'W': S.render.resolution_x, 'H': S.render.resolution_y, 'pos': sp['pos'], 'tgt': sp['tgt']}
+        if not sp.get('skip'): render_to(os.path.join(OUT, sp['name'] + '.jpg'))
+    json.dump(info, open(os.path.join(OUT, 'plates.json'), 'w'), indent=1)
     sys.exit(0)
 
 # ---------------- TEASER (uma câmera contínua, ver teaser.md) ----------------

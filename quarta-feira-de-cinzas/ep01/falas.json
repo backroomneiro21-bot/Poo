@@ -1,0 +1,218 @@
+[
+ [
+  "t01",
+  "V3",
+  "TONINHO",
+  "[excited] Licença, licença, açaí passando! [pause] Moça, é seu? Não? Tio, é seu? Também não."
+ ],
+ [
+  "t02",
+  "V3",
+  "TONINHO",
+  "Gente, alguém pediu um açaí de setecentos ml com leite ninho e granola sem passas?!"
+ ],
+ [
+  "k01",
+  "V4",
+  "KAÍQUE",
+  "[excited] Chat, olha isso! O cara tá entregando açaí no meio do bloco! Isso é muito Rio!"
+ ],
+ [
+  "n02",
+  "V1",
+  "NARRADOR",
+  "[storytelling] Antônio Carlos da Silva, o Toninho. Entregador do aplicativo Rapidinho. Três mil e oitocentas entregas. [pause] Nenhuma cancelada."
+ ],
+ [
+  "h01",
+  "V5",
+  "HELENA",
+  "[frustrated] Quarenta e sete e-mails. Quarenta e sete. [sighs] Doutora, depois do Carnaval a gente vê."
+ ],
+ [
+  "n03",
+  "V1",
+  "NARRADOR",
+  "A doutora Helena Siqueira, da Fiocruz, tinha avisado. Um vírus novo, que adorava calor e gente junta. [pause] Ela só não sabia que ia começar no maior bloco do ano."
+ ],
+ [
+  "h02",
+  "V5",
+  "HELENA",
+  "Moço! Moço do açaí! Você viu um rapaz vestido de pirata? Mordido no braço?"
+ ],
+ [
+  "t03",
+  "V3",
+  "TONINHO",
+  "[laughs] Senhora, aqui todo mundo é pirata, todo mundo tá mordido e ninguém lembra o próprio nome. É Carnaval!"
+ ],
+ [
+  "b01",
+  "V2",
+  "BALTAZAR",
+  "[serious] Calma, cidadão. Isso aqui tem protocolo. O senhor está desidratado, vamos pra sombra..."
+ ],
+ [
+  "b02",
+  "V2",
+  "BALTAZAR",
+  "[nervous] ...O protocolo não cobre isso."
+ ],
+ [
+  "h03",
+  "V5",
+  "HELENA",
+  "[urgent] Regra número um: dez minutos depois da mordida, vira. Regra número dois: eles seguem o som mais alto."
+ ],
+ [
+  "t04",
+  "V3",
+  "TONINHO",
+  "[panicked] Senhora, o som mais alto da cidade inteira tá em cima daquele caminhão!"
+ ],
+ [
+  "k02",
+  "V4",
+  "KAÍQUE",
+  "[shouting] Chat, não é fantasia não! NÃO É FANTASIA! Se inscreve aí que a gente vai MORRER!"
+ ],
+ [
+  "h04",
+  "V5",
+  "HELENA",
+  "[whispers] Eu tenho uma amostra. A única amostra de anticorpo. Precisa ficar abaixo de oito graus. Com esse calor, ela estraga em trinta horas."
+ ],
+ [
+  "t05",
+  "V3",
+  "TONINHO",
+  "Trinta horas? [pause] Senhora, a minha bolsa térmica segura gelo por trinta horas. E isso aqui é um isopor do Açaí do Bigode. Confia."
+ ],
+ [
+  "f01",
+  "V5",
+  "VÓ ZEFA",
+  "[warmly] Meu filho, quem passou pela seca de oitenta e três não tem medo de defunto com fome."
+ ],
+ [
+  "f02",
+  "V5",
+  "VÓ ZEFA",
+  "[laughs] Quem dança com a vó, dança no chão."
+ ],
+ [
+  "h05",
+  "V5",
+  "HELENA",
+  "Olha... eles param pra dançar o último refrão. Quando a música acabar, a gente corre."
+ ],
+ [
+  "t06",
+  "V3",
+  "TONINHO",
+  "[excited] Então a gente precisa de uma música bem comprida!"
+ ],
+ [
+  "t07",
+  "V3",
+  "TONINHO",
+  "[laughs] Gente, isso aqui nunca falhou em nenhum Carnaval!"
+ ],
+ [
+  "k03",
+  "V4",
+  "KAÍQUE",
+  "Chat... eles tão dançando. Os zumbis tão dançando! Isso é muito Brasil, mano!"
+ ],
+ [
+  "t08",
+  "V3",
+  "TONINHO",
+  "[sad] Minha moto... [pause] Eu ainda tava pagando a moto."
+ ],
+ [
+  "h06",
+  "V5",
+  "HELENA",
+  "[serious] O único lugar que consegue produzir a cura em escala é o Instituto Butantan. Em São Paulo."
+ ],
+ [
+  "t09",
+  "V3",
+  "TONINHO",
+  "São Paulo? Senhora, são quatrocentos e dois quilômetros de Dutra. Sem moto. Sem gasolina. Com zumbi!"
+ ],
+ [
+  "h07",
+  "V5",
+  "HELENA",
+  "[quietly] Eu não erro conta. Eu erro de público. [pause] Ninguém me escutou. Você é a primeira pessoa que me escuta."
+ ],
+ [
+  "b03",
+  "V2",
+  "BALTAZAR",
+  "[serious] Senhora, o Corpo de Bombeiros vai junto. Tá no protocolo. [pause] Acho."
+ ],
+ [
+  "n04",
+  "V1",
+  "NARRADOR",
+  "[storytelling] Em vinte e três anos, o Toninho nunca tinha cancelado nada. Nem pedido, nem churrasco, nem namoro. [pause] Bom... namoro, uma vez."
+ ],
+ [
+  "k04",
+  "V4",
+  "KAÍQUE",
+  "[whispers] Chat... a música acabou."
+ ],
+ [
+  "h08",
+  "V5",
+  "HELENA",
+  "Preciso que você entregue isso em São Paulo."
+ ],
+ [
+  "n05",
+  "V1",
+  "NARRADOR",
+  "[excited] No próximo episódio: um carro do ovo, um bombeiro com protocolo... e a Dutra inteira parada. [pause] Entrega Expressa."
+ ],
+ [
+  "b04",
+  "V2",
+  "BALTAZAR",
+  "[shouting] Atenção, cidadãos! Evacuação imediata! Pela calçada, em fila, sem correria!"
+ ],
+ [
+  "k05",
+  "V4",
+  "KAÍQUE",
+  "Regra número um de todo jogo de zumbi, chat: nunca se separa do grupo! [pause] [nervous] Tô sozinho numa varanda. Ótimo."
+ ],
+ [
+  "t11",
+  "V3",
+  "TONINHO",
+  "[laughs] Gelo do Bar do Zé. [pause] Depois eu pago, Zé!"
+ ],
+ [
+  "f03",
+  "V5",
+  "VÓ ZEFA",
+  "[sighs] Agora alguém me ajuda a achar a minha dentadura."
+ ],
+ [
+  "h09",
+  "V5",
+  "HELENA",
+  "[softly] Sinto muito pela sua moto."
+ ],
+ [
+  "t12",
+  "V3",
+  "TONINHO",
+  "Tudo bem. [pause] Tava sem freio mesmo."
+ ]
+]

@@ -92,7 +92,8 @@ if __name__ == '__main__':
     import sys
     fs = sorted(glob.glob(os.path.join(FR, 'f*.jpg')))
     so = [int(a) for a in sys.argv[1:]]  # opcional: só estes frames (teste)
-    for src in fs:
+    if os.environ.get('SO_AUDIO'): fs_ = []
+    for src in (fs if not os.environ.get('SO_AUDIO') else []):
         i = int(os.path.basename(src)[1:5])
         if so and i not in so: continue
         compor(i, src)
@@ -100,13 +101,14 @@ if __name__ == '__main__':
     N = len(fs); dur = N / FPS
     V = os.path.join(R, 'vozes'); S = os.path.join(R, 'sfx'); out = os.path.join(R, 'teaser/teaser_quarta_feira_de_cinzas.mp4')
     ms = lambda x: int(x * 1000)
-    fc = (f"[1:a]adelay={ms(V1_AT)}|{ms(V1_AT)},volume=1.25[v1];"
-          f"[2:a]adelay={ms(V3_AT)}|{ms(V3_AT)},volume=1.3[v3];"
-          f"[3:a]volume=0.55,afade=t=out:st={TIT_AT - 0.6}:d=0.6[bat];"
-          f"[4:a]adelay={ms(ZB_AT)}|{ms(ZB_AT)},volume=0.7[zb];"
-          f"[5:a]adelay={ms(TIT_AT - 0.15)}|{ms(TIT_AT - 0.15)},volume=1.0[ti];"
+    # vozes normalizadas bem altas (-14 LUFS); música e efeitos por baixo, abaixando ainda mais quando alguém fala
+    fc = (f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,adelay={ms(V1_AT)}|{ms(V1_AT)}[v1];"
+          f"[2:a]loudnorm=I=-14:TP=-1.5:LRA=11,adelay={ms(V3_AT)}|{ms(V3_AT)}[v3];"
+          f"[3:a]volume=0.32,afade=t=out:st={TIT_AT - 0.6}:d=0.6[bat];"
+          f"[4:a]adelay={ms(ZB_AT)}|{ms(ZB_AT)},volume=1.6[zb];"
+          f"[5:a]adelay={ms(TIT_AT - 0.15)}|{ms(TIT_AT - 0.15)},volume=0.8[ti];"
           f"[v1][v3]amix=inputs=2:normalize=0[vox];[vox]asplit[vox1][vox2];"
-          f"[bat][vox1]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[batd];"
+          f"[bat][vox1]sidechaincompress=threshold=0.02:ratio=10:attack=10:release=350[batd];"
           f"[batd][zb][ti][vox2]amix=inputs=4:normalize=0,alimiter=limit=0.95,atrim=0:{dur}[a]")
     cmd = ['ffmpeg', '-y', '-framerate', str(FPS), '-i', os.path.join(CO, 'c%04d.jpg'),
            '-i', os.path.join(V, 'V1_narrador_lucas.mp3'), '-i', os.path.join(V, 'V3_toninho_rafael.mp3'),
