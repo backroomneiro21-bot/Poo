@@ -15,6 +15,7 @@ def font(rel, name):
 # imagens inseridas depois de certas seções
 EXTRA = {
     '## 4.': img('personagens/sheets/ficha_zumbis.png', 'Os Foliões: figurinos e regras do mundo'),
+    '## 6.': img('biblia/mapa_temporada.png', 'Mapa da temporada: a rota pela Dutra'),
     '## 8.': img('personagens/elenco_lineup.png', 'O elenco no estilo do kit') + ''.join(
         img(f'personagens/sheets/ficha_{k}.png', f'Ficha: {n}', 'sheet') for k, n in
         [('toninho', 'Toninho'), ('helena', 'Dra. Helena'), ('zefa', 'Vó Zefa'), ('baltazar', 'Sargento Baltazar'),

@@ -22,7 +22,7 @@ E se o Brasil sofresse um apocalipse zumbi? Não em Nova York e sem soldado amer
 | Fato | Como entra na história |
 |---|---|
 | A **Via Dutra** liga Rio e São Paulo em cerca de **402 km**, do Trevo das Margaridas (Rio) à Marginal Tietê (SP). | É o mapa da temporada. Cada episódio cobre um trecho, e a contagem de km aparece na tela. |
-| A **Serra das Araras** fica por volta do km 225–233, entre Piraí e Paracambi, com curvas e descida forte. | Ep. 3: o bitrem desce a serra com freio quente e zumbi no para-brisa. |
+| A **Serra das Araras** fica entre as placas km 225 e 233 da Dutra (a uns 70 km do Rio), entre Paracambi e Piraí, com curvas e subida forte. | Ep. 3: o bitrem sobe a serra com motor quente e zumbi no para-brisa. |
 | O **Carnaval de rua do Rio 2025** reuniu **mais de 8 milhões** de pessoas, cerca de **6,8 milhões nos blocos de rua**, com centenas de desfiles. | Explica a escala do surto: o vírus encontrou a maior aglomeração do planeta. |
 | Em **17/02/2025** o Rio registrou **44 °C** (Alerta Rio), a maior temperatura desde 2014. | O relógio de rua do Ep. 1 marca 44 °C. O calor acelera os zumbis (regra 3). |
 | O **Instituto Butantan** (SP) nasceu em **1901** para combater a peste, com Vital Brazil; hoje produz cerca de **metade das vacinas** do país e **90% dos soros**. | É o destino. Só o Butantan consegue produzir a cura em escala. |
@@ -57,7 +57,7 @@ Entrega: episódio em 16:9 (YouTube) + 2 cortes verticais 9:16 de 45 s por epis�
 
 ## 6. Arco da temporada
 
-- **Contador da temporada:** km 0 → km 402 e 30 h → 0 h de gelo.
+- **Contador da temporada:** km 0 → km 402 (km rodados desde o Rio) e 30 h → 0 h de gelo. Mapa em `biblia/mapa_temporada.png`.
 - **Ato 1 (Ep. 1–2):** o Rio cai. Toninho aceita "o pedido". O grupo se forma.
 - **Ato 2 (Ep. 3–6):** a estrada. Cada parada custa alguma coisa (gelo, gente, confiança). Valdo persegue. Baltazar é mordido e salvo. A cura funciona.
 - **Ato 3 (Ep. 7–8):** São Paulo. A garoa vira aliada. O Carnaval que começou o fim do mundo é usado para acabar com ele.
@@ -71,19 +71,19 @@ Sábado, 16h20, 44 °C. Toninho entrega açaí no meio do Bloco do Último Dia. 
 ### Ep. 2 — "Entrega Expressa" (km 0 → 20 · 27 h)
 Fuga do Rio. Truque: o carro do ovo ("Olha o ovo!") com alto-falante vira isca e leva a horda para o outro lado. O grupo encontra o Sargento Baltazar, que tenta organizar o caos com protocolo. A live do Kaíque passa de 100 mil pessoas. A Dutra está travada. **Gancho:** uma buzina de caminhão tão alta que todos os zumbis da pista viram a cabeça.
 
-### Ep. 3 — "A Rainha da Dutra" (km 20 → 230 · 22 h)
-Mari e seu bitrem "Saudade" abrem caminho. Os 40 km de engarrafamento viram uma armadilha: os carros prendem os zumbis. A descida da Serra das Araras com freio quente. Parada no posto onde Vó Zefa improvisa tapioca para 30 caminhoneiros. A live passa de 1 milhão. **Gancho:** numa TV do posto, Coach Valdo vê a caixa de isopor ao vivo e sorri.
+### Ep. 3 — "A Rainha da Dutra" (km 20 → 110 · 22 h)
+Mari e seu bitrem "Saudade" abrem caminho. Os 40 km de engarrafamento viram uma armadilha: os carros prendem os zumbis. A subida da Serra das Araras com o motor fervendo. Parada no posto onde Vó Zefa improvisa tapioca para 30 caminhoneiros. A live passa de 1 milhão. **Gancho:** numa TV do posto, Coach Valdo vê a caixa de isopor ao vivo e sorri.
 
-### Ep. 4 — "Zona Segura VIP" (km 230 → 260 · 18 h)
+### Ep. 4 — "Zona Segura VIP" (km 110 → 140 · 18 h)
 Em Resende, Valdo transformou um shopping em "Zona Segura VIP": entrada de R$ 9.999 no Pix, spray falso "ZUMBI ZERO". Ele rouba o isopor. **Virada:** Toninho tinha trocado tudo; a amostra estava na bolsa térmica de entrega. Furioso, Valdo liga o som do shopping inteiro e chama a horda. **Gancho:** a porta do shopping cede.
 
-### Ep. 5 — "Frigideira de Ferro" (km 260 → 300 · 12 h)
+### Ep. 5 — "Frigideira de Ferro" (km 140 → 200 · 12 h)
 O grande momento da Vó Zefa: sozinha no corredor, frigideira de 4 kg e ditado para cada golpe. Fuga para dentro de um caminhão frigorífico de carne: o frio congela os zumbis (regra 3), mas o gelo da amostra está acabando. **Gancho:** Baltazar segura a porta e é mordido. Restam 10 minutos.
 
-### Ep. 6 — "Aparecida" (km 300 → 330 · 8 h)
+### Ep. 6 — "Aparecida" (km 200 → 240 · 8 h)
 O Santuário de Aparecida virou abrigo para 30 mil pessoas. Helena tem uma escolha: usar uma gota da única amostra em Baltazar. Funciona — e funciona até diluída em água, borrifada como névoa. Baltazar: "Bombeiro não vira zumbi. Bombeiro apaga zumbi." **Gancho:** a live do Kaíque vaza a localização, e Valdo chega com um exército de clientes.
 
-### Ep. 7 — "Garoa" (km 330 → 402 · 1 h)
+### Ep. 7 — "Garoa" (km 240 → 402 · 1 h)
 Chegada a São Paulo pela Marginal Tietê. Valdo sequestra Helena. Um exército de motoboys de SP aparece para escoltar "o colega do Rio". O Butantan está cercado. A garoa começa. **Gancho:** resta uma hora de frio, e o grupo está do lado de fora do portão.
 
 ### Ep. 8 — "Quarta-Feira de Cinzas" (km 402 · 0 h)

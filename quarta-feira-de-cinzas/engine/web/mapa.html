@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(../LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(../Nunito.ttf)}
+body{margin:0;width:1920px;height:1080px;background:#fff7e6;font-family:Nunito;color:#1c1410;overflow:hidden}
+h1{font:76px Lilita;margin:0;position:absolute;left:60px;top:34px;-webkit-text-stroke:2px #1c1410;color:#ffd23f;text-shadow:5px 5px 0 #1c1410}
+.sub{position:absolute;left:64px;top:128px;font:700 26px Nunito}
+svg{position:absolute;left:0;top:0}
+.card{position:absolute;width:300px;background:#fff;border:4px solid #1c1410;border-radius:16px;box-shadow:5px 5px 0 #1c1410;padding:10px 14px 12px}
+.card b{font:24px Lilita;display:block;line-height:1.05}.card .ep{font:18px Lilita;color:#fff;background:#1c1410;border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.card p{margin:4px 0 0;font-size:15.5px;line-height:1.3;font-weight:600}
+.card .k{font:16px Lilita;margin-top:6px;display:flex;justify-content:space-between}
+.leg{position:absolute;right:60px;top:44px;background:#1c1410;color:#fff;border-radius:16px;padding:14px 22px;font:24px Lilita;line-height:1.5}
+</style></head><body>
+<h1>MAPA DA TEMPORADA 1</h1><div class="sub">Rio de Janeiro → São Paulo pela Via Dutra · 402 km · 30 horas de gelo</div>
+<div class="leg"><span style="color:#ffd23f">● km rodados desde o Rio</span><br><span style="color:#7fd6ff">❄ gelo restante</span></div>
+<svg width="1920" height="1080" id="s"></svg>
+<div id="cards"></div>
+<script>
+const EP=[
+ [1,'Bloco dos Mortos','Rio, sábado 16h20, 44 °C. O bloco vira horda. "Pedido aceito."',0,30,'#ff5fa2'],
+ [2,'Entrega Expressa','Carro do ovo como isca. Baltazar entra no grupo. A Dutra trava.',20,27,'#ff8a3d'],
+ [3,'A Rainha da Dutra','Bitrem "Saudade", 40 km de engarrafamento e a Serra das Araras.',110,22,'#2fbf71'],
+ [4,'Zona Segura VIP','Shopping do Coach Valdo em Resende. Ele rouba o isopor... errado.',140,18,'#6c4fd6'],
+ [5,'Frigideira de Ferro','Vó Zefa no corredor. Caminhão frigorífico. Baltazar mordido.',200,12,'#2f8fd0'],
+ [6,'Aparecida','Basílica com 30 mil pessoas. A cura funciona diluída em água.',240,8,'#f2a81d'],
+ [7,'Garoa','Marginal Tietê. Motoboys de SP. O Butantan cercado.',402,1,'#8a9aa8'],
+ [8,'Quarta-Feira de Cinzas','Trio elétrico na Paulista. A cura cai como garoa.',402,0,'#c8322b']];
+// rota (Rio à direita embaixo, SP à esquerda em cima, como no mapa)
+const P=[[1700,840],[1560,800],[1380,720],[1180,690],[1000,640],[820,560],[620,470],[420,420],[260,380]];
+const KM=[0,20,120,230,260,300,330,380,402];
+const s=document.getElementById('s'),ns='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+let d='M'+P[0];for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i];d+=` Q${(x0+x1)/2+(i%2?30:-30)},${(y0+y1)/2+(i%2?40:-40)} ${x1},${y1}`}
+el('path',{d,fill:'none',stroke:'#1c1410','stroke-width':34,'stroke-linecap':'round'});
+el('path',{d,fill:'none',stroke:'#5a5a62','stroke-width':24,'stroke-linecap':'round'});
+el('path',{d,fill:'none',stroke:'#ffd23f','stroke-width':4,'stroke-dasharray':'22 18'});
+// serra das araras
+el('path',{d:'M1240,690 l40,-70 l40,70 l30,-50 l40,50z',fill:'#2fbf71',stroke:'#1c1410','stroke-width':4});
+const t=el('text',{x:1250,y:600,'font-family':'Lilita','font-size':22});t.textContent='Serra das Araras · ~km 70';
+// cidades
+[[1700,840,'RIO DE JANEIRO','km 0'],[1180,690,'Piraí','km ~80'],[1000,640,'Resende','km ~140'],[620,470,'Aparecida','km ~240'],[260,380,'SÃO PAULO','km 402']].forEach(([x,y,n,k])=>{
+ el('circle',{cx:x,cy:y,r:n==n.toUpperCase()?24:16,fill:'#fff',stroke:'#1c1410','stroke-width':6});
+ const a=el('text',{x,y:y+(n=='RIO DE JANEIRO'?-44:58),'text-anchor':'middle','font-family':'Lilita','font-size':n==n.toUpperCase()?34:24});a.textContent=n;
+ if(k){const b=el('text',{x,y:y+(n=='RIO DE JANEIRO'?-76:84),'text-anchor':'middle','font-family':'Lilita','font-size':20,fill:'#7a5a3a'});b.textContent=k}
+});
+// cards
+const pos=[[1560,880],[1200,860],[880,780],[560,730],[60,690],[240,180+0],[580,180],[920,200]];
+pos[4]=[220,520];pos[5]=[300,180];pos[6]=[640,190];pos[7]=[980,230];
+pos[0]=[1560,890];pos[1]=[1200,870];pos[2]=[840,820];pos[3]=[480,760];pos[4]=[60,560];pos[5]=[460,170];pos[6]=[800,180];pos[7]=[1140,210];
+const C=document.getElementById('cards');
+EP.forEach(([n,ti,tx,km,gelo,cor],i)=>{const [x,y]=pos[i];const c=document.createElement('div');c.className='card';c.style.left=x+'px';c.style.top=y+'px';c.style.borderTop=`14px solid ${cor}`;
+ c.innerHTML=`<span class="ep">EP. ${n}</span><b>${ti}</b><p>${tx}</p><div class="k"><span style="color:#c98a00">● km ${km}</span><span style="color:#2f8fd0">❄ ${gelo}h</span></div>`;C.appendChild(c)});
+document.fonts.ready.then(()=>window.ready=true);
+</script></body></html>
