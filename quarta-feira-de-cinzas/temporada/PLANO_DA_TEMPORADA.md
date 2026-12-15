@@ -187,8 +187,8 @@ E a comédia não para: é ela que deixa a tristeza bater mais forte (ver os rot
 | **Dr. Kenji Hayashi** (61) | 6 (telefone), 7, 8 | Virologista do Butantan, colega antigo da Helena; o único que leu os e-mails | Vivo |
 | **Jairzão, o "Rei do Corredor"** (Jair Batista, 49) | 7, 8 | Motoboy mais famoso de SP, 31 anos de corredor, ídolo do Toninho no YouTube | Vivo |
 | **Bia** (Beatriz Lopes, 8) | 3 (foto), 7 (vídeo), 8 | Filha da Mari; desenha caminhões | Recebe a última entrega da mãe |
-| **Dona Rose** (Rosemeire Ferreira, 39) | 2, 8 | Mãe do Kaíque, a baiana do turbante azul | Curada no Ep. 8 |
-| **Cabo Jussara** (Jussara Prado, 29) | 2, 8 | Da equipe do Baltazar | Curada no Ep. 8 |
+| **Dona Rose** (Rosemary Ferreira, 38) | 2, 8 | Mãe do Kaíque, a baiana do turbante azul | Curada no Ep. 8 |
+| **Cabo Jussara** (Jussara Lima, 29) | 2, 8 | Da equipe do Baltazar | Curada no Ep. 8 |
 
 ### Mapa de relações (resumo)
 - Toninho ⇄ Kaíque: irmão mais velho; a promessa da Rose.

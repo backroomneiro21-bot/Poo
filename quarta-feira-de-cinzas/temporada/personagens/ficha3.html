@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden}
+.wrap{position:relative;width:1920px;height:1080px}
+.top{position:absolute;left:40px;top:20px;display:flex;align-items:center;gap:18px} h1{font-family:Lilita;font-weight:400;font-size:70px;margin:0;line-height:1}
+.selo{font-family:Lilita;font-size:24px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg);white-space:nowrap}
+.selo.morte{background:#3a2440} .selo.vilao{background:#5b2a86} .selo.volta{background:#2f8a5a}
+.tag{font-family:Lilita;font-size:21px;letter-spacing:1px;opacity:.72}
+.sub{position:absolute;left:40px;top:94px;font-size:21px;font-weight:800}
+.serie{position:absolute;right:40px;top:24px;font-family:Lilita;font-size:22px;text-align:right;line-height:1.05}
+.serie b{display:block;font-size:36px;font-weight:400}
+.card{position:absolute;background:rgba(255,255,255,.62);border:5px solid #2b1f1c;border-radius:24px;overflow:hidden}
+.lab{font-family:Lilita;font-size:20px;position:absolute;left:16px;top:8px;z-index:2}
+#vistas{left:40px;top:134px;width:930px;height:600px}
+#exps{left:990px;top:134px;width:450px;height:600px}
+#info{left:1460px;top:134px;width:420px;height:880px;padding:14px 20px;font-size:18px;line-height:1.27}
+#evo{left:40px;top:750px;width:1150px;height:264px}
+#obj{left:1206px;top:750px;width:234px;height:264px}
+.info p{margin:0 0 .42em} .info b{font-family:Lilita;font-weight:400;font-size:1.08em;letter-spacing:.3px}
+.frase{font-family:Lilita;font-size:1.55em;line-height:1.08;margin:2px 0 .6em}
+.dest{color:#fff;border-radius:14px;padding:8px 12px;margin-top:8px} .dest b{color:#ffd23a}
+.arco{background:#2b1f1c;color:#fff;border-radius:14px;padding:8px 12px;margin-top:6px}.arco b{color:#ffd23a}
+.cv{position:absolute;left:0;top:0}
+.vlab{position:absolute;font-family:Lilita;font-size:19px;background:#2b1f1c;color:#fff;padding:1px 12px;border-radius:10px;transform:translateX(-50%)}
+.guia{position:absolute;left:12px;font-family:Lilita;font-size:13px;opacity:.55}
+.alt{position:absolute;right:16px;top:10px;font-family:Lilita;font-size:20px;background:#fff;border:3px solid #2b1f1c;border-radius:10px;padding:0 10px}
+.exg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:38px 12px 12px;height:100%}
+.exg div{text-align:center;font-family:Lilita;font-size:16px;background:#fff;border:4px solid #2b1f1c;border-radius:16px;overflow:hidden;line-height:1.05}
+.exg canvas{display:block;margin:0 auto}
+.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:36px 10px 10px;height:100%}
+.slot{position:relative;border:4px solid #2b1f1c;border-radius:14px;background:#fff;overflow:hidden}
+.slot .ep{position:absolute;left:6px;top:5px;font-family:Lilita;font-size:15px;background:#2b1f1c;color:#fff;border-radius:8px;padding:0 7px;z-index:2}
+.slot .st{position:absolute;left:4px;right:4px;bottom:4px;font-size:12.2px;font-weight:800;line-height:1.1;text-align:center;z-index:2;background:rgba(255,255,255,.88);border-radius:8px;padding:2px 3px}
+.slot.aus{background:repeating-linear-gradient(45deg,#ece6da,#ece6da 8px,#e2dacb 8px,#e2dacb 16px);opacity:.75}
+.slot.morto{background:#3a2440}.slot.morto .st{background:rgba(255,255,255,.92)}
+.slot .cruz{position:absolute;right:6px;top:3px;font-family:Lilita;font-size:22px;color:#fff;z-index:2}
+.slot.morre{border-color:#8a1620;box-shadow:inset 0 0 0 3px #d2303c}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:36px 8px 8px;height:100%}
+.og div{background:#fff;border:3px solid #2b1f1c;border-radius:12px;text-align:center;font-weight:800;font-size:12px;line-height:1.05;overflow:hidden}
+.foot{position:absolute;left:40px;right:40px;top:1030px;display:flex;align-items:center;gap:8px}
+.foot span{font-family:Lilita;font-size:19px;margin-right:4px} .foot i{width:38px;height:22px;border:4px solid #2b1f1c;border-radius:8px;display:block}
+.voz{margin-left:auto;font-family:Lilita;font-size:19px;background:#2b1f1c;color:#fff;padding:5px 14px;border-radius:12px}
+.eps{font-family:Lilita;font-size:19px;background:#fff;border:3px solid #2b1f1c;border-radius:10px;padding:1px 10px;margin-left:18px}
+</style></head><body><div class="wrap" id="w"></div>
+<script type="module">
+import { drawChar3, CAST, headCenterY3, lagrimas, PROPS3 } from '/engine3d/chars.js';
+import { FICHAS } from './fichas_t1.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const id = new URLSearchParams(location.search).get('id'); const P = FICHAS.find((p) => p.id === id); const o = CAST[P.cast];
+const NOMES = { grin: 'sorriso', laugh: 'gargalhada', shock: 'susto', think: 'pensando', nervous: 'nervoso', wink: 'piscadinha', stern: 'sério', smirk: 'ironia', bored: 'tédio', angry: 'bravo', smugsmile: 'satisfeito', sleepy: 'cansaço', smile: 'sorriso', beam: 'alegria', sly: 'malandro', neutral: 'neutro',
+  sad: 'triste', cry: 'choro', holdtears: 'segurando o choro', scared: 'medo', scream: 'grito', determined: 'decidido', effort: 'esforço', worried: 'preocupação', gentle: 'carinho', sadsmile: 'sorriso triste',
+  zumbi: 'folião', zumbiDanca: 'dançando', zumbiQuieto: 'quieta', zumbiAtento: 'atenta (som!)' };
+const fem = ['helena', 'zefa', 'mari', 'socorro', 'bia', 'rose', 'jussara'].includes(P.id); if (fem) Object.assign(NOMES, { stern: 'séria', angry: 'brava', smugsmile: 'satisfeita', determined: 'decidida' });
+else Object.assign(NOMES, { zumbiQuieto: 'quieto', zumbiAtento: 'atento (som!)' });
+const w = document.getElementById('w'); document.body.style.background = P.fundo;
+const seloCls = P.morre ? 'morte' : P.selo === 'VILÃO' ? 'vilao' : P.selo.startsWith('VOLTA') ? 'volta' : '';
+w.innerHTML = `<div class="top"><h1>${P.nome}</h1><span class="selo ${seloCls}">${P.selo}</span><span class="tag">FICHA DE PERSONAGEM · TEMPORADA 1</span></div>
+<div class="sub">${P.completo} · ${P.idade} · ${P.origem}</div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z · Temporada 1 · 8 episódios</div>
+<div class="card" id="vistas"><span class="lab">MODELO V3 · FRENTE, 3/4, PERFIL E COSTAS</span><span class="alt">${P.altura}</span></div>
+<div class="card" id="exps"><span class="lab">EXPRESSÕES</span><div class="exg" id="ex"></div></div>
+<div class="card info" id="info"><div class="frase">${P.frase}</div>
+<p><b>PAPEL:</b> ${P.papel}</p><p><b>PERSONALIDADE:</b> ${P.personalidade}</p><p><b>HISTÓRIA:</b> ${P.historia}</p>
+<p><b>HABILIDADE:</b> ${P.habilidade}</p><p><b>FRAQUEZA:</b> ${P.fraqueza}</p><p><b>RELAÇÕES:</b> ${P.relacoes}</p>
+<div class="arco"><b>ARCO:</b> ${P.arco}</div><div class="dest" style="background:${P.destCor}"><b>DESTINO:</b> ${P.destino}</div></div>
+<div class="card" id="evo"><span class="lab">EVOLUÇÃO NA TEMPORADA (ESTADO EM CADA EPISÓDIO)</span><div class="slots" id="sl"></div></div>
+<div class="card" id="obj"><span class="lab">OBJETOS</span><div class="og" id="og"></div></div>
+<div class="foot" id="ft"><span>PALETA</span></div>`;
+const desenha = (g, s, cx, footY, oo, opts) => { g.save(); g.translate(cx, footY); g.scale(s, s); drawChar3(g, oo, opts); g.restore(); };
+// ---- vistas ----
+const V = document.getElementById('vistas'); const cv = document.createElement('canvas'); cv.width = 920; cv.height = 590; cv.className = 'cv'; V.appendChild(cv); const g = cv.getContext('2d');
+const S = 0.66, floor = 540; const LLb = o.mini ? 150 : o.kid ? 175 : 255 * (o.baixa ? 0.84 : 1);
+const hy = headCenterY3(o); const guias = [['topo da cabeça', hy - 95], ['ombro', hy + 62 + 30], ['cintura', -LLb - 20], ['joelho', -LLb / 2], ['chão', 0]];
+g.setLineDash([8, 7]); g.strokeStyle = 'rgba(43,31,28,0.28)'; g.lineWidth = 2; for (const [, y] of guias) { g.beginPath(); g.moveTo(10, floor + y * S); g.lineTo(910, floor + y * S); g.stroke(); } g.setLineDash([]);
+for (const [t, y] of guias) { const s = document.createElement('span'); s.className = 'guia'; s.style.top = `${floor + y * S - 18}px`; s.textContent = t; V.appendChild(s); }
+g.fillStyle = 'rgba(43,31,28,0.10)'; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(175 + i * 212, floor + 4, 90, 12, 0, 0, 6.3); g.fill(); }
+const vistas = [['frente', 'FRENTE'], ['tres', '3/4'], ['perfil', 'PERFIL'], ['costas', 'COSTAS']];
+vistas.forEach(([v, t], i) => { const x = 175 + i * 212; const op = v === 'frente' || v === 'tres' ? { ...P.hero, view: v } : { expr: P.hero.expr, view: v };
+  desenha(g, S, x, floor, v === 'costas' && P.castCostas ? CAST[P.castCostas] : o, op);
+  const l = document.createElement('span'); l.className = 'vlab'; l.style.left = `${x}px`; l.style.top = `${floor + 12}px`; l.textContent = t; V.appendChild(l); });
+// ---- expressões ----
+const ex = document.getElementById('ex'); const oz = P.castZ ? CAST[P.castZ] : { ...o, zombie: true };
+P.expr.forEach((e) => { const d = document.createElement('div'); const c = document.createElement('canvas'); c.width = 132; c.height = 142; d.appendChild(c); d.append((P.exprNomes ?? {})[e] ?? NOMES[e] ?? e); ex.appendChild(d);
+  const oo = (P.exprZ ?? []).includes(e) ? oz : o; const s = 0.5, hh = headCenterY3(oo); const gg = c.getContext('2d'); gg.save(); gg.translate(66, 86 - hh * s); gg.scale(s, s);
+  drawChar3(gg, oo, { expr: e, after: ['cry'].includes(e) ? lagrimas(0.5) : null }); gg.restore(); });
+// ---- evolução ----
+const sl = document.getElementById('sl');
+P.evo.forEach((q, i) => { const d = document.createElement('div'); d.className = 'slot' + (q.ausente ? ' aus' : '') + (q.morto ? ' morto' : '') + (/✝/.test(q.st) && !q.morto ? ' morre' : '');
+  d.innerHTML = `<span class="ep">${q.parte ?? 'EP ' + (i + 1)}</span>${q.morto ? '<span class="cruz">✝</span>' : ''}<span class="st">${q.st}</span>`; sl.appendChild(d);
+  const c = document.createElement('canvas'); c.width = 132; c.height = 214; c.style.cssText = 'position:absolute;left:0;top:0'; d.appendChild(c); const gg = c.getContext('2d');
+  const base = q.z ? oz : CAST[q.cast ?? P.cast]; const oo = { ...base, ...(q.o ?? {}) }; const H = -headCenterY3(oo) + 150; const s = Math.min(0.26, 170 / H);
+  if (q.ausente) { gg.globalAlpha = 0.16; desenha(gg, s, 66, 196, oo, { expr: 'neutral' }); return; }
+  if (q.morto) { drawProp(gg, q.obj, 66, 160, 1, 96, 100); return; }
+  if (q.silhueta) { const off = document.createElement('canvas'); off.width = 132; off.height = 214; const go = off.getContext('2d'); desenha(go, s, 66, 196, oo, { expr: 'neutral' }); go.globalCompositeOperation = 'source-in'; go.fillStyle = '#2b1f1c'; go.fillRect(0, 0, 132, 214); gg.drawImage(off, 0, 0); return; }
+  if (q.foto) { gg.save(); gg.translate(66, 110); gg.rotate(-0.08); gg.fillStyle = '#fff'; gg.fillRect(-46, -62, 92, 110); gg.strokeStyle = '#2b1f1c'; gg.lineWidth = 3; gg.strokeRect(-46, -62, 92, 110); gg.fillStyle = '#bfe3f5'; gg.fillRect(-38, -54, 76, 80); gg.restore();
+    gg.save(); gg.beginPath(); gg.rect(28, 52, 76, 80); gg.clip(); desenha(gg, 0.3, 66, 92 - headCenterY3(oo) * 0.3, oo, { expr: q.expr }); gg.restore(); return; }
+  desenha(gg, s, 66, 196, oo, { expr: q.expr, L: q.L, R: q.R, propL: q.propL, propR: q.propR, dano: q.dano, seed: i, after: q.tears ? lagrimas(q.tears) : null }); });
+// ---- objetos ----
+function drawProp(gg, nome, x, y, k = 1, bw = 96, bh = 76) { // desenha o objeto encaixado numa caixa (mede o tamanho real do desenho antes)
+  if (!PROPS3[nome]) return; const off = document.createElement('canvas'); off.width = 600; off.height = 600; const go = off.getContext('2d'); go.translate(300, 380); PROPS3[nome](go, 0, 0);
+  const d = go.getImageData(0, 0, 600, 600).data; let x0 = 600, y0 = 600, x1 = 0, y1 = 0; for (let j = 0; j < 600; j += 2) for (let i = 0; i < 600; i += 2) if (d[(j * 600 + i) * 4 + 3] > 20) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+  if (x1 <= x0) return; const sc = Math.min(bw / (x1 - x0), bh / (y1 - y0), 1.1) * k; gg.drawImage(off, x0, y0, x1 - x0, y1 - y0, x - (x1 - x0) * sc / 2, y - (y1 - y0) * sc, (x1 - x0) * sc, (y1 - y0) * sc); }
+const og = document.getElementById('og');
+for (const [nome, lab] of P.objetos) { const d = document.createElement('div'); const c = document.createElement('canvas'); c.width = 104; c.height = 80; d.appendChild(c); d.append(lab); og.appendChild(d); drawProp(c.getContext('2d'), nome, 52, 74, 1, 86, 64); }
+// ---- rodapé ----
+const ft = document.getElementById('ft');
+[P.cor, ...Object.values(o).filter((v) => typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v))].filter((c, i, a) => a.indexOf(c) === i).slice(0, 7).forEach((c) => { const i = document.createElement('i'); i.style.background = c; ft.appendChild(i); });
+const e = document.createElement('span'); e.className = 'eps'; e.textContent = 'EM CENA: ' + P.eps; ft.appendChild(e);
+const vz = document.createElement('div'); vz.className = 'voz'; vz.textContent = 'VOZ: ' + P.voz; ft.appendChild(vz);
+const inf = document.getElementById('info'); let fs = 18; while (inf.scrollHeight > inf.clientHeight + 1 && fs > 12) { fs -= 0.3; inf.style.fontSize = fs + 'px'; }
+window.ready = true;
+</script></body></html>
