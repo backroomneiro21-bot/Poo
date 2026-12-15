@@ -161,8 +161,9 @@ function pill(x, y, w, h, fill, r = 12, line = 4) { g.beginPath(); g.roundRect(x
 function wrap(text, size, maxw) { g.font = `${size}px Lilita`; const ws = text.split(' '), out = []; let cur = '';
   for (const w of ws) { const tt = (cur + ' ' + w).trim(); if (g.measureText(tt).width > maxw && cur) { out.push(cur); cur = w; } else cur = tt; } return [...out, cur]; }
 function drawCaptions(t) {
-  for (const c of TL.captions) {
-    if (t < c.t0 || t > c.t1) continue;
+  // só a legenda mais recente (as frases se sobrepõem 0,15 s na troca)
+  let cur = null; for (const c of TL.captions) if (t >= c.t0 && t <= c.t1 && (!cur || c.t0 > cur.t0)) cur = c;
+  for (const c of cur ? [cur] : []) {
     const ls = wrap(c.text, 46, W * 0.82); let y = H - 66 - (ls.length - 1) * 52; const top = y;
     const pop = sm((t - c.t0) / 0.12); g.save(); g.translate(W / 2, top); g.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop); g.translate(-W / 2, -top);
     for (const l of ls) { stroked(l, W / 2, y, 46); y += 52; }
@@ -212,10 +213,10 @@ function drawOverlay(ov, t) {
     g.restore();
   } else if (ov.type === 'endcard') {
     g.fillStyle = `rgba(20,10,30,${0.5 * a})`; g.fillRect(0, 0, W, H); g.globalAlpha = a;
-    stroked('NO PRÓXIMO EPISÓDIO', W / 2, 150, 44, '#ffd23f', 0.15);
-    g.save(); g.translate(W / 2, 250); g.rotate(-0.02); pill(-330, -52, 660, 104, '#ff8a3d', 18, 6); stroked('EP. 2 · ENTREGA EXPRESSA', 0, 2, 50, '#fff', 0.15); g.restore();
-    pill(W / 2 - 330, 340, 660, 96, '#1c1410', 16, 4); stroked('KM  20 / 402', W / 2 - 300, 372, 34, '#ffd23f', 0.1, 'left'); stroked('GELO  27:00:00', W / 2 - 300, 412, 34, '#7fd6ff', 0.1, 'left');
-    if (u > 1.2) { const p = sm((u - 1.2) / 0.3), pulse = 1 + 0.04 * Math.sin(u * 6); g.save(); g.translate(W / 2, 540); g.scale(p * pulse, p * pulse); pill(-220, -44, 440, 88, '#e0413a', 20, 6); stroked('▶ INSCREVA-SE', 0, 2, 46, '#fff', 0.14); g.restore(); }
+    stroked('NO PRÓXIMO EPISÓDIO', W / 2, 100, 44, '#ffd23f', 0.15);
+    g.save(); g.translate(W / 2, 190); g.rotate(-0.02); pill(-330, -52, 660, 104, '#ff8a3d', 18, 6); stroked('EP. 2 · ENTREGA EXPRESSA', 0, 2, 50, '#fff', 0.15); g.restore();
+    pill(W / 2 - 330, 268, 660, 96, '#1c1410', 16, 4); stroked('KM  20 / 402', W / 2 - 300, 300, 34, '#ffd23f', 0.1, 'left'); stroked('GELO  27:00:00', W / 2 - 300, 340, 34, '#7fd6ff', 0.1, 'left');
+    if (u > 1.2) { const p = sm((u - 1.2) / 0.3), pulse = 1 + 0.04 * Math.sin(u * 6); g.save(); g.translate(W / 2, 445); g.scale(p * pulse, p * pulse); pill(-220, -44, 440, 88, '#e0413a', 20, 6); stroked('▶ INSCREVA-SE', 0, 2, 46, '#fff', 0.14); g.restore(); }
     g.globalAlpha = 1;
   }
 }
