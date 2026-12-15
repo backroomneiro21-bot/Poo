@@ -1,7 +1,7 @@
 // Motor 3D da série (baseado no main_template do kit): mundo three.js toon + tinta + DOF + cards de personagem + FX + HUD.
 // A história (ep02/story.js) exporta init(E) e frame(f, E) -> estado do quadro. index.html?story=/ep02/story.js
 import * as THREE from 'three';
-import { drawChar2, CAST, lagrimas, rubor, juntaExtras } from './chars.js';
+import { drawChar2, drawChar3, CAST, lagrimas, rubor, juntaExtras } from './chars.js';
 import * as L3 from './lib3d.js';
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
 import { mergeGeometries } from './lib/utils/BufferGeometryUtils.js';
@@ -64,6 +64,7 @@ const UW = UX1 - UX0, UH = UY1 - UY0, CWm = UW * UNIT, CHm = UH * UNIT;
 const cardGeo = new THREE.PlaneGeometry(CWm, CHm); cardGeo.translate(0, CHm / 2 - UY1 * UNIT, 0);
 const TIERS = [[200, 306], [420, 642], [840, 1284]];
 const blobTex = L3.P.tex(L3.P.radial('20,14,30', 0.6));
+const drawA = (g, a) => (a.v3 ? drawChar3 : drawChar2)(g, CAST[a.c] || a.c, { ...a.o, after: afterFn(a) }); // a.v3: personagens v3 (Ep. 3+)
 const afterFn = (a) => juntaExtras(a.tears ? lagrimas(a.tears) : null, a.blush ? rubor(a.blush) : null, a.o && a.o.after);
 class Card {
   constructor() {
@@ -82,13 +83,13 @@ class Card {
     this.key = key; const g = this.g, w = this.c.width, h = this.c.height;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
     const k = w / UW; g.setTransform(k, 0, 0, k, -UX0 * k, -UY0 * k);
-    if (a.draw) a.draw(g); else drawChar2(g, CAST[a.c] || a.c, { ...a.o, after: afterFn(a) });
+    if (a.draw) a.draw(g); else drawA(g, a);
     this.t.needsUpdate = true;
   }
 }
 const SHT = new Map(); const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 const _v = new THREE.Vector3();
-const keyOf = (a) => a.key || (a.c + JSON.stringify(a.o || {}, (k, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : typeof v === 'function' ? undefined : v)) + (a.tears ? Math.round(a.tears * 20) : '') + (a.blush ? Math.round(a.blush * 20) : ''));
+const keyOf = (a) => a.key || ((a.v3 ? '3|' : '') + a.c + JSON.stringify(a.o || {}, (k, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : typeof v === 'function' ? undefined : v)) + (a.tears ? Math.round(a.tears * 20) : '') + (a.blush ? Math.round(a.blush * 20) : ''));
 function drawActors(list, tint) {
   cards.forEach((c) => { c.mesh.visible = c.blob.visible = false; });
   list.forEach((a, i) => {
@@ -100,7 +101,7 @@ function drawActors(list, tint) {
     if (a.shared) { // multidão: textura compartilhada por (pose, nível) — desenha uma vez, reusa em centenas de cards
       const k = keyOf(a) + '|' + tier; let t = SHT.get(k);
       if (!t) { const cv = document.createElement('canvas'); const [w, h] = TIERS[tier]; cv.width = w; cv.height = h; const g = cv.getContext('2d'), kk = w / UW; g.setTransform(kk, 0, 0, kk, -UX0 * kk, -UY0 * kk);
-        if (a.draw) a.draw(g); else drawChar2(g, CAST[a.c] || a.c, { ...a.o, after: afterFn(a) }); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; SHT.set(k, t); }
+        if (a.draw) a.draw(g); else drawA(g, a); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; SHT.set(k, t); }
       if (c.mat.map !== t) { c.mat.map = t; c.mesh.userData.nd.uniforms.map.value = t; c.mesh.customDepthMaterial.map = t; } c.key = '';
     } else {
       if (c.mat.map !== c.t) { c.mat.map = c.t; c.mesh.userData.nd.uniforms.map.value = c.t; c.mesh.customDepthMaterial.map = c.t; }
@@ -268,7 +269,7 @@ export const mergeStatic = (root) => {
 const loadGLB = (url, merge = true) => new Promise((ok, err) => new GLTFLoader().load(url, (g) => { toonify(g.scene); ok(merge ? mergeStatic(g.scene) : g.scene); }, undefined, err));
 const groups = {}; const set = (name) => (groups[name] || (groups[name] = (() => { const g = new THREE.Group(); g.name = name; g.visible = false; scene.add(g); return g; })()));
 
-export const E = { THREE, L3, drawChar2, mergeStatic, scene, camera, renderer, sky, hemi, sun, pts, set, groups, loadGLB, W, H, UNIT, CAST, FXI };
+export const E = { THREE, L3, drawChar2, drawChar3, mergeStatic, scene, camera, renderer, sky, hemi, sun, pts, set, groups, loadGLB, W, H, UNIT, CAST, FXI };
 
 // ---------- HUD (2D por cima) ----------
 const out = document.createElement('canvas'); out.width = W; out.height = H; const og = out.getContext('2d');

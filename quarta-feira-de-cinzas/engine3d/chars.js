@@ -1108,3 +1108,19 @@ Object.assign(CAST, {
   z_jonas: { name: "Jonas", outfit: "tee", top: "#1d1a22", pants: "#3b3f52", hat: "cap", hatCol: "#5b2a86", zombie: true },
 });
 export const PROPS3 = PROPS;
+
+// ---------- objetos do Ep. 3 ----------
+Object.assign(PROPS, {
+  // isopor de açaí: caixa branca, tampa roxa, etiqueta "AÇAÍ" (a cura vai aqui dentro)
+  isopor: (g, x, y) => { P(g, sup(x, y - 34, 46, 34, 3, 3)); fillLine(g, "#f6f4ee", 5); P(g, [[x - 48, y - 76], [x + 48, y - 76], [x + 46, y - 60], [x - 46, y - 60]]); fillLine(g, "#5b2a86", 4);
+    P(g, [[x - 30, y - 46], [x + 30, y - 46], [x + 30, y - 22], [x - 30, y - 22]]); fillLine(g, "#5b2a86", 0); g.save(); g.fillStyle = "#f5c63a"; g.font = "bold 17px Lilita, sans-serif"; g.textAlign = "center"; g.fillText("AÇAÍ", x, y - 28); g.restore();
+    for (const dx of [-36, 36]) line(g, [[x + dx, y - 56], [x + dx, y - 8]], 2, "rgba(0,0,0,0.12)"); },
+  // vidrinho de anil
+  anil: (g, x, y) => { P(g, sup(x, y - 22, 13, 22, 3, 3)); fillLine(g, "#2b4fd8", 3.5); P(g, [[x - 7, y - 52], [x + 7, y - 52], [x + 7, y - 42], [x - 7, y - 42]]); fillLine(g, "#f2f0ea", 3); line(g, [[x - 6, y - 30], [x - 2, y - 12]], 3, "rgba(255,255,255,0.5)"); },
+  // copo de café de garrafa térmica
+  copo: (g, x, y) => { P(g, [[x - 15, y - 38], [x + 15, y - 38], [x + 11, y], [x - 11, y]]); fillLine(g, "#f6f4ee", 3.5); ell(g, x, y - 38, 15, 5, "#5a3524", 2.5); },
+  // fone do rádio PX
+  fonePx: (g, x, y) => { P(g, sup(x, y - 22, 14, 24, 4, 4)); fillLine(g, "#2a2a30", 3.5); for (let i = 0; i < 3; i++) line(g, [[x - 7, y - 34 + i * 7], [x + 7, y - 34 + i * 7]], 2, "#666"); line(g, qc([x, y], [x + 14, y + 20], [x - 4, y + 40]), 3, "#1a1a1e"); },
+  // tapioca dobrada
+  tapioca: (g, x, y) => { P(g, [...qc([x - 34, y - 16], [x, y - 44], [x + 34, y - 16]), [x - 34, y - 16]]); fillLine(g, "#f8f2e2", 3.5); for (const dx of [-14, 2, 16]) ell(g, x + dx, y - 26, 4, 3, "#c8a878", 0); },
+});

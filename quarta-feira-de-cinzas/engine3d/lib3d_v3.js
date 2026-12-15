@@ -29,6 +29,13 @@ export const M = {
 const vidroTex = (escuro = false) => uma('vidro' + escuro, () => { const [c, g] = cv(256, 256); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, escuro ? '#2a2f3e' : '#5a7896'); gr.addColorStop(1, escuro ? '#0e1018' : '#1f3248'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.moveTo(40, 0); g.lineTo(110, 0); g.lineTo(30, 256); g.lineTo(-40, 256); g.fill(); g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.moveTo(140, 0); g.lineTo(165, 0); g.lineTo(85, 256); g.lineTo(60, 256); g.fill(); return texDe(c); });
 export const vidro = (escuro = false) => uma('vm' + escuro, () => toon('#ffffff', { map: vidroTex(escuro) }));
+// vidro transparente (cabines ocas): reflexo em faixas, sem tinta
+export const vidroT = () => uma('vidroT', () => { const [c, g] = cv(256, 256); g.fillStyle = 'rgba(110,150,190,0.16)'; g.fillRect(0, 0, 256, 256); g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(50, 0); g.lineTo(110, 0); g.lineTo(40, 256); g.lineTo(-20, 256); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.moveTo(150, 0); g.lineTo(170, 0); g.lineTo(100, 256); g.lineTo(80, 256); g.fill(); return new THREE.MeshBasicMaterial({ map: texDe(c), transparent: true, depthWrite: false, fog: true, side: THREE.DoubleSide }); });
+// perfil com furos (janelas) — casca fina
+export const perfilFuros = (pts, furos, esp) => { const s = new THREE.Shape(); pts.forEach((p, i) => { if (p[0] === 'q') s.quadraticCurveTo(p[1], p[2], p[3], p[4]); else if (i === 0) s.moveTo(p[0], p[1]); else s.lineTo(p[0], p[1]); });
+  for (const [x0, y0, x1, y1] of furos) { const h = new THREE.Path(); h.moveTo(x0, y0); h.lineTo(x0, y1); h.lineTo(x1, y1); h.lineTo(x1, y0); h.lineTo(x0, y0); s.holes.push(h); }
+  const g = new THREE.ExtrudeGeometry(s, { depth: esp, bevelEnabled: false, curveSegments: 10 }); g.translate(0, 0, -esp / 2); return g; };
 
 // ---------- texturas pintadas (adesivos, letreiros, cargas) ----------
 const txt = (g, s, x, y, size, fill, stroke, lw = 0, font = 'Lilita') => { g.font = `${size}px ${font}, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (lw) { g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = stroke; g.strokeText(s, x, y); } g.fillStyle = fill; g.fillText(s, x, y); };
@@ -110,14 +117,23 @@ const lameiro = (parent, x, y, z, s, frente = false) => { const t = TX.lameiro(s
 const chassi = (parent, x0, x1, y = 0.95, larg = 0.9) => { for (const s of [-1, 1]) add(parent, box(x1 - x0, 0.26, 0.12), M.escuro, (x0 + x1) / 2, y, s * larg / 2); for (let x = x0 + 0.3; x < x1; x += 1.2) add(parent, box(0.1, 0.18, larg), M.escuro, x, y, 0); };
 
 // ---------- cabine frontal (cara-chata) genérica: Saudade, Boi Bom, trio ----------
-export const cabineFrontal = (parent, { cor = '#23478c', cor2 = '#f5c63a', visor = 'SAUDADE', visorBg = '#1b2a4a', visorFg = '#f5c63a', porta = null, buzinas = true, defletor = true, alt = 3.9, lameiroTxt = 'DEUS É FIEL', emblema = '★' } = {}) => {
+export const cabineFrontal = (parent, { cor = '#23478c', cor2 = '#f5c63a', visor = 'SAUDADE', visorBg = '#1b2a4a', visorFg = '#f5c63a', porta = null, buzinas = true, defletor = true, alt = 3.9, lameiroTxt = 'DEUS É FIEL', emblema = '★', oca = false } = {}) => {
   const g = new THREE.Group(); parent.add(g); const c = toon(cor), c2 = toon(cor2), W = 2.45;
   const h = alt;
-  add(g, perfil([[0.55, 1.25], [3.0, 1.25], [3.06, 1.55], [3.08, 2.45], [2.98, h - 0.4], ['q', 2.95, h - 0.05, 2.62, h - 0.02], [0.8, h], ['q', 0.55, h, 0.55, h - 0.2]], W, 0.06), c, 0, 0, 0);
+  const pf = [[0.55, 1.25], [3.0, 1.25], [3.06, 1.55], [3.08, 2.45], [2.98, h - 0.4], ['q', 2.95, h - 0.05, 2.62, h - 0.02], [0.8, h], ['q', 0.55, h, 0.55, h - 0.2]];
+  const vid = { lados: {}, leito: {} }; const VD = oca ? vidroT : vidro;
+  if (!oca) add(g, perfil(pf, W, 0.06), c, 0, 0, 0);
+  else { // casca oca: laterais com furo das janelas + teto/fundo + frente + testeira + piso (dá pra ver dentro e de dentro pra fora)
+    for (const s of [-1, 1]) add(g, perfilFuros(pf, [[1.86, 2.56, 2.84, 3.44], [0.76, 2.91, 1.24, 3.39]], 0.07), c, 0, 0, s * (W / 2 - 0.035));
+    add(g, perfil([[0.55, 1.25], [0.63, 1.25], [0.63, h - 0.2], ['q', 0.63, h - 0.07, 0.8, h - 0.07], [2.62, h - 0.09], [2.62, h - 0.02], [0.8, h], ['q', 0.55, h, 0.55, h - 0.2]], W - 0.12, 0), c, 0, 0, 0);
+    add(g, perfil([[2.92, 1.25], [3.0, 1.25], [3.06, 1.55], [3.08, 2.45], [2.92, 2.45]], W - 0.12, 0), c, 0, 0, 0);
+    add(g, perfil([[2.5, h - 0.44], [2.98, h - 0.4], ['q', 2.95, h - 0.05, 2.62, h - 0.02], [2.5, h - 0.03]], W - 0.12, 0), c, 0, 0, 0);
+    add(g, box(2.4, 0.06, W - 0.12), M.preto, 1.78, 1.28, 0); }
   // vidros
-  const pb = add(g, box(0.04, h - 2.85 - 0.05, W - 0.25), vidro(), 3.1, (2.45 + h - 0.4) / 2 + 0.02, 0, { cast: false }); pb.rotation.z = Math.atan2(0.1, h - 0.4 - 2.45);
+  const pb = add(g, box(0.04, h - 2.85 - 0.05, W - 0.25), VD(), 3.1, (2.45 + h - 0.4) / 2 + 0.02, 0, { cast: false }); pb.rotation.z = Math.atan2(0.1, h - 0.4 - 2.45);
   add(g, box(0.05, h - 2.85, 0.07), c, 3.12, (2.45 + h - 0.4) / 2, 0); // coluna central
-  for (const s of [-1, 1]) { add(g, box(1.0, h - 3.0, 0.02), vidro(), 2.35, (2.55 + h - 0.45) / 2, s * (W / 2 + 0.01), { cast: false }); add(g, box(0.5, 0.5, 0.02), vidro(true), 1.0, h - 0.75, s * (W / 2 + 0.01), { cast: false });
+  vid.pb = pb; if (oca) pb.userData.ndSkip = true;
+  for (const s of [-1, 1]) { vid.lados[s] = add(g, box(1.0, h - 3.0, 0.02), VD(), 2.35, (2.55 + h - 0.45) / 2, s * (W / 2 + 0.01), { cast: false }); vid.leito[s] = add(g, box(0.5, 0.5, 0.02), oca ? VD() : vidro(true), 1.0, h - 0.75, s * (W / 2 + 0.01), { cast: false }); if (oca) vid.lados[s].userData.ndSkip = vid.leito[s].userData.ndSkip = true;
     // vinco da porta + maçaneta + degraus
     for (const [w, hh, x, y] of [[1.42, 0.03, 2.22, 1.32], [1.42, 0.03, 2.22, h - 0.32], [0.03, h - 1.62, 1.52, (1.32 + h - 0.32) / 2], [0.03, h - 1.62, 2.93, (1.32 + h - 0.32) / 2]]) add(g, box(w, hh, 0.02), M.escuro, x, y, s * (W / 2 + 0.012), { cast: false });
     add(g, box(0.2, 0.05, 0.04), M.cromo, 1.72, 2.35, s * (W / 2 + 0.03));
@@ -141,7 +157,7 @@ export const cabineFrontal = (parent, { cor = '#23478c', cor2 = '#f5c63a', visor
   const rodas = [rodaV3(g, 2.3, 0.53, 1.07), rodaV3(g, 2.3, 0.53, -1.07)]; paralama(g, 2.3, 0.55, 1.07, 0.66, 0.42); paralama(g, 2.3, 0.55, -1.07, 0.66, 0.42);
   for (const x of [-1.25, -2.55]) for (const s of [-1, 1]) { rodas.push(rodaV3(g, x, 0.53, s * 0.82, 0.53, 0.3), rodaV3(g, x, 0.53, s * 1.14, 0.53, 0.3)); }
   for (const s of [-1, 1]) { add(g, box(2.4, 0.05, 0.7), M.preto, -1.9, 1.2, s * 0.98); lameiro(g, -3.2, 0.62, s * 0.98, lameiroTxt); add(g, box(0.06, 0.1, 0.28), M.lanterna, -3.72, 0.95, s * 0.75, { cast: false }); }
-  g.userData.buzinas = buz; g.userData.rodas = rodas; return g; };
+  g.userData.buzinas = buz; g.userData.rodas = rodas; g.userData.vidros = vid; return g; };
 
 // ---------- carreta (semirreboque) ----------
 // tipo: 'melancia' (grade de madeira + carga), 'bau' (fechado, tex nos lados), 'palco' (trio). Frente em x=0, vai até -L.
@@ -194,17 +210,21 @@ export const bitremSaudade = (parent, { acoplado = true, carga = 1 } = {}) => {
   g.userData = { cavalo: cav, c1, c2, buzinas: cav.userData.buzinas, dyn: false }; return g; };
 
 // ---------- caminhão de gelo do Tião (bicudo, baú térmico) ----------
-export const caminhaoGelo = (parent, { abertas = 0, sangue = false, gelo = 1 } = {}) => {
+export const caminhaoGelo = (parent, { abertas = 0, sangue = false, gelo = 1, oca = false } = {}) => {
   const g = new THREE.Group(); parent.add(g); const az = toon('#3b7cc4'), br = toon('#f4f2ec'), W = 2.2;
   chassi(g, -5.5, 3.9, 0.85, 0.9);
   // cabine arredondada
-  add(g, perfil([[0.0, 1.15], [1.65, 1.15], [1.66, 2.0], [1.52, 2.9], ['q', 1.45, 3.15, 1.2, 3.15], [0.2, 3.15], ['q', 0.0, 3.15, 0.0, 2.9]], W, 0.07), az, 0, 0, 0);
+  const pf = [[0.0, 1.15], [1.65, 1.15], [1.66, 2.0], [1.52, 2.9], ['q', 1.45, 3.15, 1.2, 3.15], [0.2, 3.15], ['q', 0.0, 3.15, 0.0, 2.9]]; const VD = oca ? vidroT : vidro; const vid = { lados: {} };
+  if (!oca) add(g, perfil(pf, W, 0.07), az, 0, 0, 0);
+  else { for (const s of [-1, 1]) add(g, perfilFuros(pf, [[0.53, 2.16, 1.37, 2.8]], 0.07), az, 0, 0, s * (W / 2 - 0.035));
+    add(g, box(0.07, 1.75, W - 0.12), az, 0.035, 2.025, 0); add(g, perfil([[1.58, 1.15], [1.65, 1.15], [1.66, 2.0], [1.58, 2.0]], W - 0.12, 0), az, 0, 0, 0);
+    add(g, box(1.6, 0.05, W - 0.12), M.preto, 0.82, 1.18, 0); }
   add(g, perfil([[0.05, 2.95], [1.4, 2.95], ['q', 1.45, 3.17, 1.2, 3.18], [0.2, 3.18], ['q', 0.05, 3.18, 0.05, 2.95]], W + 0.02, 0.07), br, 0, 0.02, 0); // teto branco
-  for (const s of [-1, 1]) { add(g, box(1.0, 0.07, 0.02), br, 0.9, 2.02, s * (W / 2 + 0.01), { cast: false }); const jv = add(g, box(0.85, 0.65, 0.02), vidro(), 0.95, 2.48, s * (W / 2 + 0.008), { cast: false });
+  for (const s of [-1, 1]) { add(g, box(1.0, 0.07, 0.02), br, 0.9, 2.02, s * (W / 2 + 0.01), { cast: false }); const jv = add(g, box(0.85, 0.65, 0.02), VD(), 0.95, 2.48, s * (W / 2 + 0.008), { cast: false }); vid.lados[s] = jv; if (oca) jv.userData.ndSkip = true;
     for (const [w, hh, x, y] of [[1.25, 0.03, 0.85, 1.22], [0.03, 1.75, 0.25, 2.08], [0.03, 1.75, 1.47, 2.08]]) add(g, box(w, hh, 0.02), M.escuro, x, y, s * (W / 2 + 0.011), { cast: false });
     add(g, box(0.16, 0.05, 0.04), M.cromo, 0.4, 1.95, s * (W / 2 + 0.03)); espelho(g, 1.72, 2.4, s * (W / 2), s, 0.42);
     add(g, box(0.5, 0.06, 0.32), M.aco, 0.9, 0.82, s * (W / 2 - 0.02)); }
-  for (const s of [-1, 1]) { const pb = add(g, box(0.04, 0.72, W / 2 - 0.18), vidro(), 1.67, 2.5, s * (W / 4 + 0.02), { cast: false }); pb.rotation.z = 0.15; }
+  for (const s of [-1, 1]) { const pb = add(g, box(0.04, 0.72, W / 2 - 0.18), VD(), 1.67, 2.5, s * (W / 4 + 0.02), { cast: false }); pb.rotation.z = 0.15; (vid.pb = vid.pb || []).push(pb); if (oca) pb.userData.ndSkip = true; }
   const tst = add(g, box(0.34, 0.22, 1.8), [toon('#ffffff', { map: TX.viseira('PÉ-DE-CHUMBO', '#f4f2ec', '#1f4f9a') }), br, br, br, br, br], 1.52, 3.12, 0); tst.rotation.z = -0.25;
   // capô bicudo + paralamas
   add(g, perfil([[1.6, 1.35], [3.75, 1.35], [3.82, 1.55], ['q', 3.86, 2.0, 3.55, 2.05], ['q', 2.6, 2.12, 1.6, 2.15]], 1.25, 0.08), az, 0, 0, 0);
@@ -232,7 +252,7 @@ export const caminhaoGelo = (parent, { abertas = 0, sangue = false, gelo = 1 } =
     adesivo(B, TX.sangue(6), 0.5, 0.5, -L + 0.12, 2.0, -0.85, -PI / 2); }
   for (const s of [-1, 1]) { add(B, box(0.06, 0.14, 0.3), M.lanterna, -L - 0.02, 1.08, s * 0.95, { cast: false }); } add(B, box(0.12, 0.18, 2.2), M.escuro, -L - 0.04, 0.8, 0); adesivo(B, refl(4), 2.0, 0.12, -L - 0.105, 0.8, 0, -PI / 2);
   placaTraseira(B, -L - 0.12, 1.05, 0.5, 'GLO4D20');
-  g.userData = { portas, abrir: (t) => portas.forEach((p, i) => (p.rotation.y = (i ? 1 : -1) * t * PI * 0.92)), rodas, blocos }; g.userData.abrir(abertas); return g; };
+  g.userData = { portas, abrir: (t) => portas.forEach((p, i) => (p.rotation.y = (i ? 1 : -1) * t * PI * 0.92)), rodas, blocos, gelos, vidros: vid, bau: B }; g.userData.abrir(abertas); return g; };
 
 // ---------- helicóptero do Valdo (preto e roxo) ----------
 export const helicopteroValdo = (parent) => {

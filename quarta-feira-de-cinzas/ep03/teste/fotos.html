@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#334">
+<canvas id="c" width="1400" height="420"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawChar3, CAST } from '/engine3d/chars.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('30px Nunito');
+const g = document.getElementById('c').getContext('2d');
+const pai = { name: 'Jorge', outfit: 'tee', top: '#2f6fd0', pants: '#3b3f52', hair: '#2a1a14', moustache: '#2a1a14', nuca: '#2a1a14' };
+const casos = [[CAST.bia, 'beam', 1], [pai, 'smile', 0], [CAST.mari3, 'smirk', 0], [CAST.tiao, 'grin', 0]];
+casos.forEach(([c3, expr, kid], i) => { const x0 = 20 + i * 340, w = 300;
+  g.fillStyle = '#f7f3ea'; g.fillRect(x0, 20, w, 360); g.fillStyle = '#9fc6e8'; g.fillRect(x0 + 14, 34, w - 28, w - 28);
+  g.save(); g.beginPath(); g.rect(x0 + 14, 34, w - 28, w - 28); g.clip(); const span = kid ? 330 : 420, k = (w - 28) / span;
+  g.translate(x0 + w / 2, 34 + (w - 28)); g.scale(k, k); g.translate(0, kid ? 150 : 260); drawChar3(g, c3, { expr }); g.restore(); });
+window.ready = true;
+</script></body></html>
