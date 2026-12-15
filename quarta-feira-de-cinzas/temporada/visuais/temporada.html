@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fdf5e4;color:#1e1418;font-family:Nunito;position:relative}
+h1{font-family:Lilita;font-weight:400;font-size:70px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #1e1418;text-shadow:5px 5px 0 #1e1418;letter-spacing:1px}
+.top{position:absolute;left:56px;top:34px}.sub{font-size:25px;font-weight:800;margin-top:10px;opacity:.85}
+.serie{position:absolute;right:56px;top:38px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;background:#1e1418;color:#fff;border-radius:18px;padding:14px 22px}.serie b{display:block;font-size:34px;font-weight:400;color:#ffd23a}
+.card{position:absolute;width:420px;background:#fff;border:5px solid #1e1418;border-radius:18px;box-shadow:8px 8px 0 #1e1418;padding:12px 16px 12px;overflow:hidden}
+.card .faixa{position:absolute;left:0;right:0;top:0;height:12px}
+.card .ep{display:inline-block;font-family:Lilita;font-size:21px;background:#1e1418;color:#fff;border-radius:8px;padding:0 9px;margin-top:6px}
+.card .rel{float:right;font-family:Lilita;font-size:18px;margin-top:8px;opacity:.75}
+.card h3{font-family:Lilita;font-weight:400;font-size:31px;margin:4px 0 3px;line-height:1}
+.card p{margin:0 0 6px;font-size:16.5px;line-height:1.22;font-weight:600}
+.card .lin{display:flex;gap:10px;align-items:center;font-family:Lilita;font-size:18px;flex-wrap:wrap}
+.km{color:#c7800f}.gelo{color:#1d84c9}.tmp{color:#d2362b}
+.morte{display:inline-flex;align-items:center;gap:5px;background:#1e1418;color:#fff;border-radius:8px;padding:1px 9px 1px 6px;font-family:Lilita;font-size:17px}
+.sangue{display:inline-flex;gap:1px;align-items:center}
+.cor{font-size:15.5px;font-weight:800;color:#b42a6a;margin-top:6px;line-height:1.2}
+.leg{position:absolute;right:56px;bottom:40px;background:#1e1418;color:#fff;border-radius:16px;padding:14px 20px;font-family:Lilita;font-size:19px;line-height:1.55}
+</style></head><body>
+<script type="module">
+const pg = new URLSearchParams(location.search).get('p') || 'mapa';
+await document.fonts.load('40px Lilita'); await document.fonts.load('800 20px Nunito');
+const gota = (c = '#a3172a') => `<svg width="15" height="20" viewBox="0 0 15 20"><path d="M7.5 1 C9 6 14 9 14 13.2 A6.5 6.5 0 0 1 1 13.2 C1 9 6 6 7.5 1Z" fill="${c}" stroke="#1e1418" stroke-width="2"/><ellipse cx="5" cy="13" rx="1.6" ry="2.4" fill="#ff8a95"/></svg>`;
+const fita = `<svg width="15" height="20" viewBox="0 0 15 20"><path d="M7.5 9 C3 2 1 6 4 9 L1 19 L5 17 L7.5 11 L10 17 L14 19 L11 9 C14 6 12 2 7.5 9Z" fill="#fff" stroke="#fff" stroke-width="0.6"/></svg>`;
+const sangueN = (n) => n ? `<span class="sangue">${Array.from({ length: n }, () => gota()).join('')}</span>` : '<span style="opacity:.45">sem sangue</span>';
+const EPS = [
+  { n: 1, t: 'Bloco dos Mortos', cor: '#ff5fa2', km: '0', rel: 'sáb 16h20', gelo: '30h', tmp: '44°', txt: 'O bloco vira horda. Toninho perde a moto, ganha uma cientista e um isopor.', mortes: [], s: 1, emo: '"Pedido aceito. Tempo estimado: fim do mundo."' },
+  { n: 2, t: 'Entrega Expressa', cor: '#ff8a3d', km: '0 → 20', rel: 'sáb 21h40', gelo: '24h40', tmp: '41°', txt: 'Carro do ovo, quartel, Cabo Jussara trancada. Dona Rose dança no trevo. A buzina.', mortes: [], s: 1, emo: '"Ela não morreu. Ela tá doente."' },
+  { n: 3, t: 'A Rainha da Dutra', cor: '#2fbf71', km: '20 → 110', rel: 'dom 00h20', gelo: '22h', tmp: '27°', txt: 'Mari e o bitrem Saudade. O gelo do Tião. Chuva de melancia na Serra. Tapioca no posto. Valdo vê tudo na TV.', mortes: ['Tião'], s: 2, emo: '"Passei, pai."' },
+  { n: 4, t: 'Zona Segura VIP', cor: '#7a4ee0', km: '110 → 140', rel: 'dom 04h20', gelo: '18h', tmp: '25°', txt: 'O shopping do Coach Valdo. Ele rouba o isopor… que era isca. Liga o som e chama a horda.', mortes: ['clientes VIP'], s: 2, emo: 'Kaíque paga o remédio da Vó com o Pix do chat.' },
+  { n: 5, t: 'Frigideira de Ferro', cor: '#2f8fd6', km: '140 → 141', rel: 'dom 05h50', gelo: '16h30', tmp: '24°', txt: 'A Vó contra o corredor. O frigorífico vira armadilha. A porta corta-fogo. Baltazar mordido.', mortes: ['VÓ ZEFA'], s: 3, emo: '"Meu coração é velho, menino. Mas é grande."' },
+  { n: 6, t: 'Aparecida', cor: '#f2a81d', km: '141 → 240', rel: 'dom 12h20', gelo: '10h', tmp: '39°', txt: 'Uma gota, um litro: Baltazar curado. A névoa na Passarela da Fé cura mil. A live vaza.', mortes: [], s: 1, emo: '"Helena. Eu li os quarenta e sete."' },
+  { n: 7, t: 'Garoa', cor: '#7f93a8', km: '240 → 402', rel: 'dom 21h22', gelo: '0h58', tmp: '13°', txt: 'Helena sequestrada. 2.000 motoboys. A troca na Ponte das Bandeiras. O Tietê. A buzina da Saudade.', mortes: ['MARI'], s: 2, emo: '"A mamãe te ama do tamanho da Dutra."' },
+  { n: 8, t: 'Quarta-Feira de Cinzas', cor: '#d2362b', km: '402', rel: 'qua 10h', gelo: '0h', tmp: '16°', txt: '21 gotas vivas. Fake news do Valdo. "Abre a janela." O trio na Paulista. Rose e Jussara curadas.', mortes: [], s: 2, emo: '"Entrega concluída ⭐⭐⭐⭐⭐ — Ele me escutou."' },
+];
+const card = (e, x, y) => `<div class="card" style="left:${x}px;top:${y}px"><div class="faixa" style="background:${e.cor}"></div>
+  <span class="ep">EP. ${e.n}</span><span class="rel">${e.rel}</span><h3>${e.t}</h3><p>${e.txt}</p>
+  <div class="lin"><span class="km">● km ${e.km}</span><span class="gelo">❄ ${e.gelo}</span><span class="tmp">🌡 ${e.tmp}</span>${sangueN(e.s)}${e.mortes.map((m) => `<span class="morte">✝ ${m}</span>`).join('')}</div>
+  <div class="cor">♥ ${e.emo}</div></div>`;
+
+if (pg === 'mapa') {
+  document.body.insertAdjacentHTML('beforeend', `<div class="top"><h1>MAPA DA TEMPORADA 1</h1><div class="sub">Rio → São Paulo pela Via Dutra · 402 km · 30 horas de gelo · 8 episódios · 3 mortes que doem</div></div>
+  <div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>`);
+  // estrada
+  const W = 1920, H = 1080; const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2; cv.style = 'position:absolute;left:0;top:0;width:1920px;height:1080px'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.scale(2, 2);
+  const pts = [[1700, 610], [1560, 600], [1420, 585], [1300, 615], [1180, 585], [1040, 560], [940, 590], [820, 565], [700, 535], [560, 560], [420, 540], [300, 515], [200, 500]];
+  const curva = () => { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } g.lineTo(...pts.at(-1)); };
+  // serra
+  for (const [x, h, c] of [[1330, 110, '#2a9a5c'], [1400, 80, '#33b06a'], [1265, 75, '#3fbd77']]) { g.beginPath(); g.moveTo(x - h * 0.9, 620); g.lineTo(x, 620 - h); g.lineTo(x + h * 0.9, 620); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1e1418'; g.stroke(); }
+  // rio Paraíba e Tietê
+  g.strokeStyle = '#7cc4ef'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(1120, 650); g.bezierCurveTo(1000, 630, 800, 640, 640, 600); g.bezierCurveTo(540, 580, 460, 590, 380, 580); g.stroke(); g.fillStyle = '#3d8fc4'; g.font = '800 15px Nunito'; g.textAlign = 'center'; g.fillText('Rio Paraíba do Sul', 760, 660);
+  curva(); g.lineWidth = 36; g.strokeStyle = '#1e1418'; g.lineJoin = 'round'; g.stroke(); curva(); g.lineWidth = 26; g.strokeStyle = '#575a66'; g.stroke();
+  curva(); g.setLineDash([18, 16]); g.lineWidth = 4; g.strokeStyle = '#ffd23a'; g.stroke(); g.setLineDash([]);
+  // trecho já feito (Eps 1-2)
+  g.save(); g.beginPath(); g.rect(1560, 0, 400, 1080); g.clip(); curva(); g.lineWidth = 26; g.strokeStyle = 'rgba(255,95,162,.55)'; g.stroke(); g.restore();
+  const paradas = [
+    [1700, 610, 'RIO', 'km 0', 1, '#ff5fa2'], [1560, 601, 'Engarrafamento', 'km 20', 0, '#ff8a3d'], [1478, 594, 'Pedágio', 'km 44 · Tião', 2, '#2fbf71'], [1330, 607, 'Serra das Araras', 'km 62–70', 0, '#2fbf71'],
+    [1150, 580, 'Posto Rainha', 'km 110', 0, '#2fbf71'], [985, 577, 'Resende', 'km 140 · Vó Zefa', 2, '#7a4ee0'], [700, 537, 'Aparecida', 'km 240', 0, '#f2a81d'],
+    [470, 551, 'S. J. dos Campos', 'km 310', 0, '#7f93a8'], [300, 517, 'Guarulhos', 'km 385', 0, '#7f93a8'], [200, 500, 'BUTANTAN', 'km 402 · Mari', 2, '#d2362b']];
+  for (const [x, y, nome, k, tipo, c] of paradas) {
+    g.beginPath(); g.arc(x, y, tipo === 1 || nome === 'BUTANTAN' ? 20 : 14, 0, 7); g.fillStyle = tipo === 2 ? '#1e1418' : '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = tipo === 2 ? '#fff' : '#1e1418'; g.stroke();
+    if (tipo === 2) { g.fillStyle = '#fff'; g.font = '20px Lilita'; g.textAlign = 'center'; g.fillText('✝', x, y + 7); }
+    const acima = ['Engarrafamento', 'Serra das Araras', 'Resende', 'S. J. dos Campos', 'BUTANTAN', 'Posto Rainha'].includes(nome) ? -1 : 1;
+    g.textAlign = 'center'; g.font = `${nome === nome.toUpperCase() ? 34 : 23}px Lilita`; g.lineWidth = 7; g.strokeStyle = '#fdf5e4'; const ty = y + acima * (nome === 'Serra das Araras' ? 132 : 40) + (acima > 0 ? 14 : 0);
+    g.strokeText(nome, x, ty); g.fillStyle = '#1e1418'; g.fillText(nome, x, ty); g.font = '17px Lilita'; g.strokeText(k, x, ty + 22 * (acima > 0 ? 1 : 1)); g.fillStyle = '#8a5a12'; g.fillText(k, x, ty + 22);
+  }
+  // basílica
+  const bx = 760, by = 545 - 40; g.fillStyle = '#c4643c'; g.strokeStyle = '#1e1418'; g.lineWidth = 4; g.fillRect(bx - 34, by, 68, 34); g.strokeRect(bx - 34, by, 68, 34); g.beginPath(); g.arc(bx, by, 22, Math.PI, 0); g.fill(); g.stroke(); g.fillRect(bx + 30, by - 40, 14, 74); g.strokeRect(bx + 30, by - 40, 14, 74);
+  // cartões
+  const pos = [[1470, 660], [1470, 120 + 50], [1020, 660], [570, 660], [120, 660], [1020, 150], [570, 150], [120, 150]];
+  // ordem visual: ep1 e ep2 à direita
+  document.body.insertAdjacentHTML('beforeend', [card(EPS[0], 1470, 712), card(EPS[1], 1020, 712), card(EPS[2], 570, 712), card(EPS[3], 120, 712), card(EPS[4], 1470, 168), card(EPS[5], 1020, 168), card(EPS[6], 570, 168), card(EPS[7], 120, 168)].join(''));
+  document.querySelectorAll('.card').forEach((c) => { c.style.width = '400px'; });
+  document.body.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:1420px;top:690px;width:0;height:0"></div>`);
+}
+
+if (pg === 'tempo') {
+  document.body.insertAdjacentHTML('beforeend', `<div class="top"><h1>LINHA DO TEMPO</h1><div class="sub">Sábado 16h20 → domingo 22h20: as 30 horas da amostra, hora por hora · e depois, a Quarta-Feira de Cinzas</div></div>
+  <div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>`);
+  const W = 1920, H = 1080; const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2; cv.style = 'position:absolute;left:0;top:0;width:1920px;height:1080px'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.scale(2, 2);
+  const X0 = 250, X1 = 1500; const t2x = (h) => X0 + (h - 16 - 20 / 60) / 30 * (X1 - X0); // h = horas desde sáb 0h
+  const ink = '#1e1418', grade = 'rgba(30,20,24,.12)';
+  // eixo do tempo
+  const ticks = [[16.333, 'sáb 16h20'], [20, '20h'], [24, 'dom 0h'], [28, '4h'], [32, '8h'], [36, '12h'], [40, '16h'], [44, '20h'], [46.333, 'dom 22h20']];
+  // faixas
+  const rows = { ep: [190, 300], ev: [300, 470], km: [500, 650], gelo: [680, 830], tmp: [860, 930] };
+  g.font = '22px Lilita'; g.fillStyle = ink; g.textAlign = 'right';
+  const lab = [['EPISÓDIO', rows.ep], ['ACONTECE', rows.ev], ['KM RODADO', rows.km], ['GELO (vida da amostra)', rows.gelo], ['TEMPERATURA', rows.tmp]];
+  for (const [s, [a, b]] of lab) { const ws = s.split(' ('); g.fillText(ws[0], X0 - 22, (a + b) / 2 + 4); if (ws[1]) { g.font = '15px Nunito'; g.fillText('(' + ws[1], X0 - 22, (a + b) / 2 + 24); g.font = '22px Lilita'; } }
+  for (const [h, s] of ticks) { const x = t2x(h); g.strokeStyle = grade; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, 190); g.lineTo(x, 940); g.stroke(); g.fillStyle = 'rgba(30,20,24,.7)'; g.font = '16px Lilita'; g.textAlign = 'center'; g.fillText(s, x, 965); }
+  // episódios
+  const E = [[1, 16.333, 17, '#ff5fa2'], [2, 18.667, 21.667, '#ff8a3d'], [3, 21.667, 24.333, '#2fbf71'], [4, 24.333, 28.333, '#7a4ee0'], [5, 28.333, 29.833, '#2f8fd6'], [6, 29.833, 36.333, '#f2a81d'], [7, 36.333, 45.367, '#7f93a8'], [8, 45.367, 46.333, '#d2362b']];
+  for (const [n, a, b, c] of E) { const x0 = t2x(a) + 1, x1 = t2x(b) - 1; g.fillStyle = c; g.beginPath(); g.roundRect(x0, rows.ep[0] + 30, x1 - x0, 56, 8); g.fill(); g.lineWidth = 3; g.strokeStyle = ink; g.stroke();
+    g.fillStyle = '#fff'; g.font = `${x1 - x0 > 60 ? 26 : 20}px Lilita`; g.textAlign = 'center'; g.lineWidth = 5; g.strokeStyle = ink; g.strokeText(`EP ${n}`, (x0 + x1) / 2, rows.ep[0] + 67); g.fillText(`EP ${n}`, (x0 + x1) / 2, rows.ep[0] + 67); }
+  // eventos (alternando altura)
+  const EV = [[16.5, 'O trio'], [21.6, 'A buzina'], [22.2, 'Gelo do Tião'], [22.67, '✝ Tião', 1], [23.25, 'Chuva de melancia'], [23.83, 'Tapioca · 1 milhão'], [27, 'Isopor roubado'], [28.33, 'A porta cede'],
+    [29.67, '✝ VÓ ZEFA', 1], [29.83, 'Baltazar mordido'], [30, 'Uma gota: curado'], [35, 'Névoa + arco-íris'], [36.5, 'Helena sequestrada'], [42.5, 'Mari escolhe a missão'], [45, 'Ponte · Tietê'], [45.3, '✝ MARI', 1], [45.37, 'Tubo no bueiro'], [46.33, '"Viva."']];
+  const fim = [-1e9, -1e9, -1e9, -1e9, -1e9]; g.font = '17px Lilita';
+  for (const [h, s, morte] of EV) { const x = t2x(h), w = g.measureText(s).width + 16; let bx = Math.min(Math.max(x - w / 2, X0 - 40), X1 + 90 - w);
+    let lv = fim.findIndex((r) => r + 6 < bx); if (lv < 0) lv = 4; fim[lv] = bx + w; const y = rows.ev[0] + 20 + lv * 34;
+    g.strokeStyle = morte ? ink : 'rgba(30,20,24,.35)'; g.lineWidth = morte ? 3 : 2; g.beginPath(); g.moveTo(x, rows.ev[0] + 2); g.lineTo(x, y - 14); g.stroke();
+    g.fillStyle = morte ? ink : '#fff'; g.beginPath(); g.roundRect(bx, y - 16, w, 28, 8); g.fill(); g.strokeStyle = ink; g.lineWidth = 2.5; g.stroke(); g.fillStyle = morte ? '#fff' : ink; g.textAlign = 'left'; g.fillText(s, bx + 8, y + 5);
+    if (morte) { g.fillStyle = '#a3172a'; g.beginPath(); g.arc(x, rows.ev[0] + 4, 6, 0, 7); g.fill(); } }
+  // série: km (linha 2px+, um eixo)
+  const KM = [[16.333, 0], [18.667, 0], [21.667, 20], [22.17, 25], [22.67, 44], [23.25, 66], [23.83, 110], [25, 140], [29.83, 141], [31.5, 240], [36.5, 240], [42.5, 385], [45, 395], [45.3, 402], [46.333, 402]];
+  const y = (v, [a, b], vmax) => b - 10 - v / vmax * (b - a - 20);
+  const serie = (arr, row, vmax, cor, marcas) => { g.strokeStyle = 'rgba(30,20,24,.15)'; g.lineWidth = 1.5; for (const k of [0, 0.5, 1]) { const yy = y(vmax * k, row, vmax); g.beginPath(); g.moveTo(X0, yy); g.lineTo(X1, yy); g.stroke(); }
+    g.strokeStyle = cor; g.lineWidth = 4; g.lineJoin = 'round'; g.beginPath(); arr.forEach(([h, v], i) => (i ? g.lineTo : g.moveTo).call(g, t2x(h), y(v, row, vmax))); g.stroke();
+    g.fillStyle = 'rgba(30,20,24,.6)'; g.font = '15px Lilita'; g.textAlign = 'left'; for (const k of [0, 0.5, 1]) g.fillText(marcas(vmax * k), X1 + 10, y(vmax * k, row, vmax) + 5); };
+  serie(KM, rows.km, 402, '#c7800f', (v) => `${Math.round(v)} km`);
+  for (const [h, v, s] of [[21.667, 20, '20'], [23.83, 110, '110'], [25, 140, '140'], [31.5, 240, '240'], [45.3, 402, '402']]) { const xx = t2x(h), yy = y(v, rows.km, 402); g.fillStyle = '#c7800f'; g.beginPath(); g.arc(xx, yy, 6, 0, 7); g.fill(); g.strokeStyle = '#fdf5e4'; g.lineWidth = 2; g.stroke(); g.fillStyle = ink; g.font = '15px Lilita'; g.textAlign = 'center'; g.fillText(s, xx, yy - 12); }
+  serie([[16.333, 30], [46.333, 0]], rows.gelo, 30, '#1d84c9', (v) => `${Math.round(v)}h`);
+  for (const [h, s] of [[21.667, '24h40'], [24.333, '22h'], [28.333, '18h'], [29.833, '16h30'], [36.333, '10h'], [45.367, '0h58']]) { const xx = t2x(h), yy = y(46.333 - h, rows.gelo, 30); g.fillStyle = '#1d84c9'; g.beginPath(); g.arc(xx, yy, 6, 0, 7); g.fill(); g.strokeStyle = '#fdf5e4'; g.lineWidth = 2; g.stroke(); g.fillStyle = ink; g.font = '15px Lilita'; g.textAlign = 'left'; g.fillText(s, xx + 9, yy - 8); }
+  g.fillStyle = 'rgba(30,20,24,.75)'; g.font = '800 15px Nunito'; g.textAlign = 'left'; g.fillText('GELO = 30h − tempo desde sábado 16h20. Gelo novo não devolve tempo.', X0 + 640, rows.gelo[0] + 6);
+  // temperatura: faixa de células (sequencial: azul frio → vermelho quente, rotulada)
+  const TMP = [[16.333, 44], [18.667, 41], [21.667, 33], [22.67, 30], [23.25, 27], [24.333, 26], [28.333, 24], [31.5, 30], [34, 37], [35, 39], [36.333, 39], [40, 25], [42.5, 17], [45, 13], [46.333, 11]];
+  const corT = (t) => t >= 40 ? '#c0262d' : t >= 35 ? '#e0603a' : t >= 28 ? '#f2a03d' : t >= 20 ? '#f5d58a' : t >= 12 ? '#9ccbe8' : '#3f86c8';
+  for (let i = 0; i < TMP.length - 1; i++) { const x0 = t2x(TMP[i][0]), x1 = t2x(TMP[i + 1][0]); g.fillStyle = corT(TMP[i][1]); g.fillRect(x0, rows.tmp[0], x1 - x0 + 0.5, rows.tmp[1] - rows.tmp[0]); }
+  g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(X0, rows.tmp[0], X1 - X0, rows.tmp[1] - rows.tmp[0]);
+  for (const [h, t] of TMP.filter((_, i) => [0, 2, 5, 9, 12, 14].includes(i))) { g.fillStyle = ink; g.font = '17px Lilita'; g.textAlign = 'left'; g.fillText(`${t}°`, t2x(h) + 6, rows.tmp[0] + 44); }
+  g.font = '800 14px Nunito'; g.fillStyle = ink; g.textAlign = 'left'; g.fillText('vermelho: acima de 40°, eles correm · azul: abaixo de 12°, viram estátua', X0 + 10, rows.tmp[0] - 8);
+  // painel da direita: depois do relógio
+  document.body.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:1600px;top:190px;width:280px;display:flex;flex-direction:column;gap:14px">
+   <div class="card" style="position:static;width:auto"><div class="faixa" style="background:#7f93a8"></div><span class="ep">DOM → QUA</span><h3>3 noites de frente fria</h3><p>Biorreator multiplica 20 gotas em 2 milhões de litros. À noite, abaixo de 12°, SP vira museu de estátuas dançando.</p></div>
+   <div class="card" style="position:static;width:auto"><div class="faixa" style="background:#d2362b"></div><span class="ep">QUA 10h · 16°</span><h3>Quarta-Feira de Cinzas</h3><p>Trio elétrico na Paulista, garoa e mangueiras. "Abre a janela." Valdo recebe a conta.</p></div>
+   <div class="card" style="position:static;width:auto"><div class="faixa" style="background:#ff5fa2"></div><span class="ep">QUA 16h · QUI</span><h3>As entregas que faltavam</h3><p>Guarulhos: o boné da Mari para a Bia. Rio: Dona Rose e Cabo Jussara curadas.</p></div>
+   <div class="card" style="position:static;width:auto;background:#1e1418;color:#fff"><span class="ep" style="background:#ffd23a;color:#1e1418">GOTAS</span><h3 style="color:#ffd23a">40 → 39 → 29 → 21</h3><p>Baltazar · névoa de Aparecida · tubo trincado. O Butantan precisa de 20.</p></div></div>`);
+}
+window.ready = true;
+</script></body></html>
