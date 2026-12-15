@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden;background:#f3e6c8}
+h1{font-family:Lilita;font-weight:400;font-size:64px;margin:0;line-height:1;position:absolute;left:40px;top:24px}
+.sub{position:absolute;left:42px;top:94px;font-size:21px;font-weight:800}
+.serie{position:absolute;right:40px;top:24px;font-family:Lilita;font-size:22px;text-align:right;line-height:1.05}.serie b{display:block;font-size:36px;font-weight:400}
+.abs{position:absolute} .lab{font-family:Lilita}
+.nome{position:absolute;transform:translateX(-50%);text-align:center;font-family:Lilita;font-size:19px;line-height:1.05;white-space:nowrap}
+.chip{display:inline-block;font-family:Lilita;font-size:13px;color:#fff;border-radius:8px;padding:1px 7px;margin-top:3px}
+.card{position:absolute;background:rgba(255,255,255,.65);border:5px solid #2b1f1c;border-radius:22px}
+table{border-collapse:separate;border-spacing:5px;position:absolute;left:34px;top:128px}
+td,th{border-radius:10px;font-size:12.4px;font-weight:800;line-height:1.08;vertical-align:middle}
+th{font-family:Lilita;font-weight:400;font-size:19px;background:#2b1f1c;color:#fff;padding:5px 6px;text-align:center}
+td.p{width:196px;height:51px;padding:3px 7px;border:3px solid #2b1f1c;background:#fff}
+td.aus{background:repeating-linear-gradient(45deg,#ece2cd,#ece2cd 7px,#e3d7bf 7px,#e3d7bf 14px);border-color:#c9bb9f;color:#9c8f78}
+td.morre{background:#fbe1e3;border-color:#8a1620}
+td.morto{background:#3a2440;color:#fff;border-color:#3a2440}
+td.z{background:#dfeccd;border-color:#5f8a3c}
+td.cura{background:#d6f0e8;border-color:#2f8a5a}
+td.nm{width:190px;height:51px;padding:0 6px;font-family:Lilita;font-weight:400;font-size:18px;background:#fff;border:3px solid #2b1f1c;white-space:nowrap}
+td.nm canvas{vertical-align:middle;margin-right:6px}
+.leg{position:absolute;left:40px;bottom:16px;display:flex;gap:16px;font-weight:800;font-size:16px;align-items:center}.leg i{display:inline-block;width:26px;height:18px;border:3px solid #2b1f1c;border-radius:6px;vertical-align:middle;margin-right:6px}
+.regras{position:absolute;right:40px;top:132px;width:500px;bottom:40px;padding:18px 22px;font-size:17px;line-height:1.25}
+.regras h2{font-family:Lilita;font-weight:400;font-size:28px;margin:0 0 10px}.regras p{margin:0 0 10px}.regras b{font-family:Lilita;font-weight:400;font-size:20px;color:#8a1620}
+.rel{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:13.5px;background:#fff;border:3px solid #2b1f1c;border-radius:10px;padding:2px 8px;white-space:nowrap;text-align:center;line-height:1.1}
+</style></head><body><div id="w"></div>
+<script type="module">
+import { drawChar3, CAST, headCenterY3 } from '/engine3d/chars.js';
+import { FICHAS } from './fichas_t1.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const p = new URLSearchParams(location.search).get('p') || 'elenco'; const W = document.getElementById('w');
+const canvas = (w, h, x, y) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.style.cssText = `position:absolute;left:${x}px;top:${y}px`; W.appendChild(c); return c.getContext('2d'); };
+const cab = (oo, size, expr = 'smile', extra = {}) => { const c = document.createElement('canvas'); c.width = size; c.height = size; const g = c.getContext('2d'); const s = size / 250, hy = headCenterY3(oo);
+  g.save(); g.translate(size / 2, size * 0.6 - hy * s); g.scale(s, s); drawChar3(g, oo, { expr, ...extra }); g.restore(); return c; };
+const html = (s) => W.insertAdjacentHTML('beforeend', s);
+const F = Object.fromEntries(FICHAS.map((f) => [f.id, f]));
+const ordem = ['toninho', 'helena', 'zefa', 'baltazar', 'kaique', 'mari', 'valdo', 'tiao', 'brutus', 'socorro', 'kenji', 'jairzao', 'bia', 'rose', 'jussara'];
+const st = (f) => f.morre ? ['✝ ' + f.selo.replace(/.*✝\s*/, '').replace('MORRE NO ', ''), '#3a2440'] : f.id === 'valdo' ? ['VILÃO · PRESO', '#5b2a86'] : ['rose', 'jussara'].includes(f.id) ? ['CURADA', '#2f8a5a'] : f.id === 'bia' ? ['VIVA', '#2f8a5a'] : [/a$/.test(f.nome) || ['helena', 'socorro'].includes(f.id) ? 'VIVA' : 'VIVO', '#2f8a5a'];
+
+if (p === 'elenco') {
+  html(`<h1>Elenco da Temporada 1</h1><div class="sub">15 personagens · 8 episódios · do Rio ao Butantan (402 km) · modelos v3</div><div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>`);
+  // faixa: quem entra e quem sai em cada episódio
+  const EPS = [['Bloco dos Mortos', ['toninho', 'helena', 'zefa', 'baltazar', 'kaique'], ''], ['Entrega Expressa', ['rose', 'jussara'], 'Rose e Jussara viram foliãs'], ['A Rainha da Dutra', ['mari', 'tiao', 'valdo', 'bia'], '✝ Tião · Bia só na foto'],
+    ['Zona Segura VIP', ['brutus'], 'Valdo foge'], ['Frigideira de Ferro', [], '✝ Vó Zefa · Baltazar mordido'], ['Aparecida', ['socorro', 'kenji'], 'Baltazar: 1º curado'], ['Garoa', ['jairzao'], '✝ Mari'], ['Quarta-Feira de Cinzas', [], 'Valdo preso · Rose e Jussara curadas']];
+  EPS.forEach(([t, quem, ev], i) => { const x = 40 + i * 232; html(`<div class="card" style="left:${x}px;top:134px;width:222px;height:184px;border-width:4px;border-radius:16px;padding:6px 10px"><div class="lab" style="font-size:17px;line-height:1">EP ${i + 1} · ${t}</div><div class="q" id="q${i}" style="height:72px;margin:4px 0 4px;display:flex;gap:0;align-items:center;overflow:visible"></div><div style="font-size:13.5px;font-weight:800;line-height:1.1;color:${/✝/.test(ev) ? '#8a1620' : '#2b1f1c'}">${quem.length ? 'Entram: ' + quem.map((k) => F[k].nome.replace('Sargento ', 'Sgt. ').replace(' Pé-de-Chumbo', '').replace('Coach ', '').replace('Irmã ', '').replace('Dra. ', '').replace('Dr. ', '').replace('Dona ', '').replace('Cabo ', '')).join(', ') : 'Ninguém novo'}${ev ? '<br>' + ev : ''}</div></div>`);
+    const q = document.getElementById('q' + i); quem.forEach((k, j) => { const c = cab(CAST[F[k].cast], 64, F[k].hero.expr); c.style.marginLeft = j ? (quem.length > 4 ? '-30px' : quem.length > 3 ? '-16px' : '-4px') : '0'; c.style.flex = 'none'; q.appendChild(c); }); if (!quem.length) q.innerHTML = '<span style="font-family:Lilita;font-size:40px;color:#c9bb9f">—</span>'; });
+  const g = canvas(1920, 530, 0, 246); // parede de lineup com régua de altura
+  const CH = 500, M = 205; // chão em y=CH; 2,0 m de parede
+  g.fillStyle = '#e8d6b0'; g.fillRect(30, CH - 2.0 * M, 1860, 2.0 * M); g.strokeStyle = 'rgba(43,31,28,0.22)'; g.lineWidth = 2; g.font = '800 15px Nunito'; g.fillStyle = 'rgba(43,31,28,0.55)';
+  for (let m = 0.2; m < 1.9; m += 0.2) { const y = CH - m * M; g.beginPath(); g.moveTo(84, y); g.lineTo(1890, y); g.stroke(); g.fillText(m.toFixed(1).replace('.', ',') + ' m', 38, y + 5); }
+  g.fillStyle = '#cdb68a'; g.fillRect(30, CH, 1860, 16); g.lineWidth = 5; g.strokeStyle = '#2b1f1c'; g.strokeRect(30, CH - 2.0 * M, 1860, 2.0 * M + 16);
+  const dx = 1790 / ordem.length;
+  ordem.forEach((id, i) => { const f = F[id], oo = CAST[f.cast], x = 100 + dx * i + dx / 2 - 6, alt = parseFloat(f.altura.replace(',', '.'));
+    const S = (alt * M) / (-headCenterY3(oo) + 95); // topo da cabeça (sem chapéu) = altura real
+    g.save(); g.translate(x, CH); g.scale(S, S); drawChar3(g, oo, { ...f.hero, view: 'frente' }); g.restore();
+    const [t, c] = st(f); html(`<div class="nome" style="left:${x}px;top:${246 + CH + 20}px">${f.nome.replace('Pé-de-Chumbo', '').replace('Sargento ', 'Sgt. ')}<br><span style="font-family:Nunito;font-weight:800;font-size:13px">${f.idade} · ${f.altura}</span><br><span class="chip" style="background:${c}">${t}</span><div style="font-family:Nunito;font-weight:800;font-style:italic;font-size:12.5px;line-height:1.15;white-space:normal;width:${dx - 8}px;margin:6px auto 0;color:#5a4636">${f.frase}</div></div>`); });
+  html(`<div class="leg" style="bottom:14px;font-size:14px"><span>Régua: altura real de cada personagem até o topo da cabeça (chapéu e capacete ficam acima). Frase marcante de cada um embaixo do nome.</span></div>`);
+}
+
+if (p === 'folioes') {
+  html(`<h1>Os Foliões</h1><div class="sub">Quem são os "zumbis" de Brasil Z: gente doente, fantasiada, presa no último refrão. Os heróis nunca matam um folião.</div><div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>`);
+  html(`<div class="card" style="left:40px;top:132px;width:1320px;height:900px"></div>`);
+  const g = canvas(1320, 900, 40, 132); g.fillStyle = 'rgba(95,138,60,0.10)'; g.fillRect(10, 10, 1300, 880);
+  const L = [['z_abada', 'abadá de bloco'], ['z_abada2', 'abadá vermelho'], ['z_pirata', 'pirata'], ['z_marinheiro', 'marinheiro'], ['z_turista', 'turista'], ['z_fada', 'fada'], ['z_gari', 'gari'],
+    ['z_crianca', 'criança'], ['z_roupao', 'cliente VIP (roupão)'], ['z_polo', 'cliente VIP (polo)'], ['z_jonas', 'Jonas, o câmera'], ['roseZ', 'Dona Rose'], ['jussaraZ', 'Cabo Jussara'], ['z_abada4', 'folião do trio']];
+  const S = 0.4, por = 7; L.forEach(([id, t], i) => { const r = Math.floor(i / por), k = i % por, x = 110 + k * 180, y = 400 + r * 430; const dano = id.startsWith('z_roupao') || id === 'z_polo' ? { sangue: [{ onde: 'gola', k: 0.8 }, { onde: 'peito', k: 1 }] } : id === 'z_jonas' ? { sangue: [{ onde: 'ombroD', k: 1.1, grande: true }] } : { sujo: 0.4 };
+    const ex = ['zumbi', 'zumbiDanca', 'zumbiAtento', 'zumbiQuieto'][i % 4]; g.save(); g.translate(x, y); g.scale(S, S); drawChar3(g, CAST[id], { expr: ex, dano, seed: i, L: i % 3 === 0 ? { sa: 150, ea: 20 } : 'hang', R: i % 3 === 1 ? { sa: 130, ea: 30 } : 'hang', headTilt: (i % 2 ? 6 : -6) }); g.restore();
+    html(`<div class="nome" style="left:${40 + x}px;top:${132 + y + 6}px;font-size:16px">${t}</div>`); });
+  html(`<div class="card regras"><h2>As 7 regras (sem exceção)</h2>
+  <p><b>1 · Dez minutos.</b> Mordeu, em dez minutos a pessoa vira folião.</p>
+  <p><b>2 · Som.</b> Eles seguem o som mais alto: sino, buzina, trio, motor.</p>
+  <p><b>3 · Temperatura.</b> Acima de 40 °C correm; abaixo de 12 °C viram estátua.</p>
+  <p><b>4 · Refrão.</b> Param para dançar o último refrão de uma marchinha.</p>
+  <p><b>5 · Água.</b> Não nadam. Rio é muralha (Tietê, Ep. 7).</p>
+  <p><b>6 · Cura.</b> Uma gota por litro cura; um litro em névoa cura cerca de cem.</p>
+  <p><b>7 · Uma ou muitas.</b> Uma mordida transforma; muitas matam. Morto não volta e não tem cura.</p>
+  <p style="margin-top:16px;font-weight:800">Estados: dançando (regra 4) · congelado com gelo nas sobrancelhas (regra 3) · curado com cara de ressaca (regra 6).</p></div>`);
+}
+
+if (p === 'arcos') {
+  html(`<h1>Arcos da temporada</h1><div class="sub">Onde cada personagem está em cada episódio (e como sai dele)</div><div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>`);
+  const eps = ['1 · Bloco dos Mortos', '2 · Entrega Expressa', '3 · A Rainha da Dutra', '4 · Zona Segura VIP', '5 · Frigideira de Ferro', '6 · Aparecida', '7 · Garoa', '8 · Quarta-Feira de Cinzas'];
+  let t = '<table><tr><th style="background:transparent"></th>' + eps.map((e) => `<th>EP ${e}</th>`).join('') + '</tr>';
+  // o Tião só vive o Ep. 3: as 8 casas da ficha dele são horas daquela noite; aqui ele ganha uma linha por episódio
+  const LINHA = { tiao: [{ ausente: true, st: 'Na estrada, rumo a SP' }, { ausente: true, st: 'Ouve a buzina da Saudade' }, { st: 'Abre o baú do gelo. "Câmbio… e desligo." ✝' },
+    { morto: true, st: 'O gelo dele segura a amostra' }, { morto: true, st: 'Cada hora de GELO é dele' }, { morto: true, st: 'O último gelo, ainda no isopor' }, { morto: true, st: 'Mari no PX: "Última viagem."' }, { morto: true, st: 'O gelo dele chega ao Butantan' }] };
+  ordem.forEach((id) => { const f = F[id]; t += `<tr><td class="nm" data-id="${id}"><span>${f.nome.replace('Sargento ', 'Sgt. ').replace(' Pé-de-Chumbo', '')}</span></td>`;
+    (LINHA[id] || f.evo).forEach((q) => { const cls = q.ausente ? 'aus' : q.morto ? 'morto' : /✝/.test(q.st) ? 'morre' : q.z ? 'z' : /Curad|curado/.test(q.st) ? 'cura' : ''; t += `<td class="p ${cls}">${q.ausente && q.st === '—' ? '' : q.st}</td>`; }); t += '</tr>'; });
+  html(t + '</table>');
+  document.querySelectorAll('td.nm').forEach((td) => { const f = F[td.dataset.id]; td.prepend(cab(CAST[f.cast], 44, f.hero.expr)); });
+  html(`<div class="leg"><span><i style="background:#fff"></i>em cena</span><span><i style="background:#fbe1e3;border-color:#8a1620"></i>morre neste episódio</span><span><i style="background:#3a2440"></i>memória (o objeto que fica)</span><span><i style="background:#dfeccd;border-color:#5f8a3c"></i>folião</span><span><i style="background:#d6f0e8;border-color:#2f8a5a"></i>curado</span><span><i style="background:#ece2cd;border-color:#c9bb9f"></i>fora de cena</span></div>`);
+}
+
+if (p === 'relacoes') {
+  html(`<h1>Mapa de relações</h1><div class="sub">Quem é o quê de quem, e o que cada laço faz na história</div><div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>`);
+  const pos = { toninho: [960, 560], kaique: [700, 700], helena: [1220, 420], zefa: [660, 430], baltazar: [470, 850], mari: [1230, 760], valdo: [1560, 300], tiao: [1480, 940], brutus: [1700, 560], socorro: [360, 560], kenji: [1560, 150], jairzao: [1000, 880], bia: [1580, 760], rose: [960, 222], jussara: [200, 900] };
+  const ligas = [['toninho', 'kaique', 'irmão mais velho'], ['toninho', 'helena', 'o 1º que a escuta'], ['toninho', 'zefa', 'neto adotivo · o lenço'], ['zefa', 'kaique', 'o segredo do coração'], ['baltazar', 'jussara', '"Eu volto pra te buscar"'], ['baltazar', 'kaique', 'mergulha no Tietê'],
+    ['mari', 'tiao', 'afilhada e padrinho'], ['mari', 'bia', 'mãe e filha'], ['helena', 'kenji', '30 anos · os 47 e-mails'], ['helena', 'valdo', 'espelhos: verdade × mentira'], ['valdo', 'brutus', 'chefe… até o Ep. 8'], ['toninho', 'jairzao', 'fã e ídolo'],
+    ['kaique', 'rose', 'mãe e filho'], ['toninho', 'mari', 'irmãos de estrada'], ['brutus', 'kaique', 'vê a filha nele', 0.22], ['toninho', 'bia', 'a última entrega'], ['socorro', 'zefa', '"Vira saudade"'], ['jairzao', 'helena', 'resgate na ponte', 0.3], ['toninho', 'rose', 'a promessa']];
+  const g = canvas(1920, 1080, 0, 0); g.lineCap = 'round';
+  for (const [a, b, t, u = 0.5] of ligas) { const [x0, y0] = pos[a], [x1, y1] = pos[b]; g.strokeStyle = a === 'valdo' || b === 'valdo' ? '#5b2a86' : '#2b1f1c'; g.lineWidth = 5; g.setLineDash(a === 'valdo' || b === 'valdo' ? [14, 10] : []); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.setLineDash([]);
+    html(`<div class="rel" style="left:${x0 + (x1 - x0) * u}px;top:${y0 + (y1 - y0) * u}px">${t}</div>`); }
+  for (const id of ordem) { const f = F[id], [x, y] = pos[id], r = id === 'toninho' ? 74 : 58; g.fillStyle = f.fundo; g.strokeStyle = f.morre ? '#3a2440' : '#2b1f1c'; g.lineWidth = 6; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); g.stroke();
+    const c = cab(CAST[f.cast], r * 2.1, f.hero.expr); g.save(); g.beginPath(); g.arc(x, y, r - 3, 0, 6.3); g.clip(); g.drawImage(c, x - r * 1.05, y - r * 1.05); g.restore();
+    html(`<div class="nome" style="left:${x}px;top:${y + r + 2}px;font-size:${id === 'toninho' ? 24 : 18}px;background:${f.morre ? '#3a2440' : '#2b1f1c'};color:#fff;border-radius:10px;padding:1px 10px">${f.morre ? '✝ ' : ''}${f.nome.replace('Sargento ', 'Sgt. ').replace(' Pé-de-Chumbo', '')}</div>`); }
+  html(`<div class="leg"><span><i style="background:#2b1f1c"></i>laço</span><span><i style="background:#fff;border-style:dashed;border-color:#5b2a86"></i>laço com o vilão</span><span><i style="background:#3a2440"></i>morre na temporada</span></div>`);
+}
+window.ready = true;
+</script></body></html>
