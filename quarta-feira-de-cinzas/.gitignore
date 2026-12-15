@@ -16,3 +16,9 @@ makingof/blender
 makingof/*.mp4
 makingof/*.wav
 *.zip
+# Ep. 3: gerados (vozes temporárias offline, cortes, quadros, mix, vídeo)
+ep03/vozes/*.wav
+ep03/vozes_trim/
+ep03/frames/
+ep03/mix/
+ep03/*.mp4

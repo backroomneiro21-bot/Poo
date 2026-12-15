@@ -1,0 +1,380 @@
+[
+ [
+  "m01",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[confident] Câmbio, Dutra. Aqui é a Rainha. [amused] Quem é que tá levando a cura do Brasil num isopor de açaí?",
+  "Câmbio, Dutra. Aqui é a Rainha. Quem é que tá levando a cura do Brasil, num isopor de açaí?"
+ ],
+ [
+  "t01",
+  "O4zHchxaTYyyLhoM3tNt",
+  "TONINHO",
+  "[nervous] [hesitant] ...Entrega do Rapidinho?",
+  "Entrega do Rapidinho?"
+ ],
+ [
+  "m02",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[firm] Sobe. [short pause] O isopor vai no colo.",
+  "Sobe. O isopor vai no colo."
+ ],
+ [
+  "b01",
+  "29Pm0vQJJRoVfMCsUKB6",
+  "SGT. BALTAZAR",
+  "[tired] O ABT-12 secou. Diesel zero. [serious] Eu trouxe o que coube na bolsa: machado, primeiros socorros... e o esguicho de neblina.",
+  "O A, Bê, Tê doze secou. Diesel zero. Eu trouxe o que coube na bolsa: machado, primeiros socorros, e o esguicho de neblina."
+ ],
+ [
+  "t02",
+  "O4zHchxaTYyyLhoM3tNt",
+  "TONINHO",
+  "[confused] Esguicho de neblina, sargento?",
+  "Esguicho de neblina, sargento?"
+ ],
+ [
+  "b02",
+  "29Pm0vQJJRoVfMCsUKB6",
+  "SGT. BALTAZAR",
+  "[deadpan] Nunca se sabe quando vai precisar de uma nuvem.",
+  "Nunca se sabe quando vai precisar de uma nuvem."
+ ],
+ [
+  "k01",
+  "HReOQZPV9tH5iTEnSbGo",
+  "KAÍQUE",
+  "[excited] [shouting] Chat, a gente tá num caminhão de NOVE eixos! Cento e oitenta mil assistindo! Moça, fala oi pro chat!",
+  "Chat! A gente tá num caminhão de nove eixos! Cento e oitenta mil assistindo! Moça, fala oi pro chat!"
+ ],
+ [
+  "m03",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[flatly] Oi, chat. [serious] Eu vi a live de vocês. Minha filha tá em Guarulhos. [determined] Se vocês tão levando a cura pra São Paulo, eu tô indo junto.",
+  "Oi, chat. Eu vi a live de vocês. Minha filha tá em Guarulhos. Se vocês tão levando a cura pra São Paulo, eu tô indo junto."
+ ],
+ [
+  "n01",
+  "urHXVUOxm0ZDI0ypEYDd",
+  "NARRADOR",
+  "[serious] [slowly] Os quarenta quilômetros de fila tinham virado quarenta quilômetros de jaula. [pause] Quem ficou dentro do carro... ficou.",
+  "Os quarenta quilômetros de fila tinham virado quarenta quilômetros de jaula. Quem ficou dentro do carro, ficou."
+ ],
+ [
+  "ti01",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[raspy] [cheerful] Rainha, aqui é o Pé de Chumbo, colado na tua traseira. Câmbio.",
+  "Rainha, aqui é o Pé de Chumbo, colado na tua traseira. Câmbio."
+ ],
+ [
+  "m04",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[warmly] Na escuta, padrinho.",
+  "Na escuta, padrinho."
+ ],
+ [
+  "h01",
+  "0ozreaQ0xnggCu2x9oFC",
+  "DRA. HELENA",
+  "[worried] [softly] Seis graus... sete. [sighs] O gelo virou água.",
+  "Seis graus. Sete. O gelo virou água."
+ ],
+ [
+  "t03",
+  "O4zHchxaTYyyLhoM3tNt",
+  "TONINHO",
+  "[nervous] Sete é ruim?",
+  "Sete é ruim?"
+ ],
+ [
+  "h02",
+  "0ozreaQ0xnggCu2x9oFC",
+  "DRA. HELENA",
+  "[grim] Oito, ela morre.",
+  "Oito, ela morre."
+ ],
+ [
+  "m05",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[urgent] Padrinho, o senhor ainda tem gelo nesse baú?",
+  "Padrinho, o senhor ainda tem gelo nesse baú?"
+ ],
+ [
+  "ti02",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[laughs] [proud] Menina... eu SOU o gelo. Duas toneladas pro Carnaval de São Paulo.",
+  "Menina, eu sou o gelo! Duas toneladas pro Carnaval de São Paulo!"
+ ],
+ [
+  "ti03",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[cheerful] Desce esse isopor, rapaz. Gelo de primeira. Gelo de Carnaval.",
+  "Desce esse isopor, rapaz. Gelo de primeira. Gelo de Carnaval!"
+ ],
+ [
+  "t04",
+  "O4zHchxaTYyyLhoM3tNt",
+  "TONINHO",
+  "[politely] Quanto é, seu Tião?",
+  "Quanto é, seu Tião?"
+ ],
+ [
+  "ti04",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[warmly] Pra Rainha não tem preço. [chuckles] [playful] Pra você... cinco estrelas no aplicativo.",
+  "Pra Rainha não tem preço. Pra você, cinco estrelas no aplicativo."
+ ],
+ [
+  "h03",
+  "0ozreaQ0xnggCu2x9oFC",
+  "DRA. HELENA",
+  "[serious] Isso não dá mais tempo pra ela, viu? Gelo não devolve hora. Só impede que ela morra antes.",
+  "Isso não dá mais tempo pra ela, viu? Gelo não devolve hora. Só impede que ela morra antes."
+ ],
+ [
+  "ti05",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[gently] Então que não morra antes, doutora.",
+  "Então que não morra antes, doutora."
+ ],
+ [
+  "m06",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[screaming] [panicked] Padrinho! PADRINHO, SOBE!",
+  "Padrinho! Padrinho, sobe!"
+ ],
+ [
+  "ti06",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[breathless] [weak voice] Rainha... na escuta?",
+  "Rainha. Na escuta?"
+ ],
+ [
+  "m07",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[trembling voice] Na escuta.",
+  "Na escuta."
+ ],
+ [
+  "ti07",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[weak voice] [sad laugh] Uma, duas... perdi a conta das mordidas, menina.",
+  "Uma. Duas. Perdi a conta das mordidas, menina."
+ ],
+ [
+  "h04",
+  "0ozreaQ0xnggCu2x9oFC",
+  "DRA. HELENA",
+  "[whispers] Uma mordida vira. [pause] Muitas mordidas... matam.",
+  "Uma mordida vira. Muitas mordidas, matam."
+ ],
+ [
+  "m08",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[crying] [desperate] Padrinho, segura aí que a gente dá um jeito...",
+  "Padrinho, segura aí que a gente dá um jeito."
+ ],
+ [
+  "ti08",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[tenderly] [weak voice] Escuta. Teu pai subiu aquela Serra comigo mil vezes. [pause] Agora é tua. [exhales] Vai.",
+  "Escuta. Teu pai subiu aquela Serra comigo mil vezes. Agora é tua. Vai."
+ ],
+ [
+  "ti09",
+  "zoe2cQFqDDW4DteHDEWI",
+  "TIÃO",
+  "[whispers] [weak voice] Câmbio... [long pause] e desligo.",
+  "Câmbio. E desligo."
+ ],
+ [
+  "k02",
+  "HReOQZPV9tH5iTEnSbGo",
+  "KAÍQUE",
+  "[sad] [whispers] Chat... ninguém comenta nada agora. Por favor.",
+  "Chat. Ninguém comenta nada agora. Por favor."
+ ],
+ [
+  "m09",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[tense] Ela tá fervendo. A Saudade nunca ferveu na Serra.",
+  "Ela tá fervendo. A Saudade nunca ferveu na Serra."
+ ],
+ [
+  "z01",
+  "fs3nd19KF2GO2hLTzkBm",
+  "VÓ ZEFA",
+  "[excited] Radiador com sede? Dá melancia pra ele!",
+  "Radiador com sede? Dá melancia pra ele!"
+ ],
+ [
+  "m10",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[exasperated] Vó, isso não funciona.",
+  "Vó, isso não funciona."
+ ],
+ [
+  "z02",
+  "fs3nd19KF2GO2hLTzkBm",
+  "VÓ ZEFA",
+  "[deadpan] No sertão funcionou com jumento.",
+  "No sertão funcionou com jumento."
+ ],
+ [
+  "b03",
+  "29Pm0vQJJRoVfMCsUKB6",
+  "SGT. BALTAZAR",
+  "[breathless] [deadpan] Isso não tá em nenhum manual.",
+  "Isso não tá em nenhum manual."
+ ],
+ [
+  "t05",
+  "O4zHchxaTYyyLhoM3tNt",
+  "TONINHO",
+  "[breathless] [sarcastic] Sargento, o senhor ainda tem algum manual?",
+  "Sargento, o senhor ainda tem algum manual?"
+ ],
+ [
+  "m11",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[shouting] [fierce] Segura, Brasil!",
+  "Segura, Brasil!"
+ ],
+ [
+  "k03",
+  "HReOQZPV9tH5iTEnSbGo",
+  "KAÍQUE",
+  "[shouting] [panicked] CHAT! Calma! Não é sangue! É MELANCIA! [pause] [unsure] ...Acho.",
+  "Chat! Calma! Não é sangue! É melancia! Acho."
+ ],
+ [
+  "m12",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[sad] [softly] Meu pai ficou aqui. Eu tinha nove anos. [pause] Foi por isso que eu batizei ela de Saudade.",
+  "Meu pai ficou aqui. Eu tinha nove anos. Foi por isso que eu batizei ela de Saudade."
+ ],
+ [
+  "m13",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[emotional] O Tião me ensinou a dirigir pra eu nunca ter medo dessa curva.",
+  "O Tião me ensinou a dirigir, pra eu nunca ter medo dessa curva."
+ ],
+ [
+  "m14",
+  "E8coQI8QJIMu5Hxt4hIx",
+  "MARI",
+  "[trembling voice] [whispers] Passei, pai.",
+  "Passei, pai."
+ ],
+ [
+  "c01",
+  "H6CTgG0uZDmiNsMwijeo",
+  "CAMINHONEIROS",
+  "[solemn] [softly] Ao Tião. Ao Pé de Chumbo.",
+  "Ao Tião. Ao Pé de Chumbo."
+ ],
+ [
+  "k04",
+  "HReOQZPV9tH5iTEnSbGo",
+  "KAÍQUE",
+  "[breathless] [amazed] Chat... UM MILHÃO.",
+  "Chat. Um milhão."
+ ],
+ [
+  "h05",
+  "0ozreaQ0xnggCu2x9oFC",
+  "DRA. HELENA",
+  "[worried] Agora o Brasil inteiro sabe que a cura tá num isopor de açaí.",
+  "Agora o Brasil inteiro sabe que a cura tá num isopor de açaí."
+ ],
+ [
+  "t06",
+  "O4zHchxaTYyyLhoM3tNt",
+  "TONINHO",
+  "[thoughtful] Então o Brasil inteiro vai querer roubar isopor de açaí.",
+  "Então o Brasil inteiro vai querer roubar isopor de açaí."
+ ],
+ [
+  "z03",
+  "fs3nd19KF2GO2hLTzkBm",
+  "VÓ ZEFA",
+  "[warmly] Na seca de oitenta e três todo mundo roubava de todo mundo. Sabe onde eu guardava o dinheiro? [mischievously] Na lata de farinha. Ladrão nenhum rouba farinha.",
+  "Na seca de oitenta e três, todo mundo roubava de todo mundo. Sabe onde eu guardava o dinheiro? Na lata de farinha. Ladrão nenhum rouba farinha."
+ ],
+ [
+  "z04",
+  "fs3nd19KF2GO2hLTzkBm",
+  "VÓ ZEFA",
+  "[warmly] [teasing] Toma. Anil. Pra lavar essa tua farda imunda.",
+  "Toma. Anil. Pra lavar essa tua farda imunda."
+ ],
+ [
+  "k05",
+  "HReOQZPV9tH5iTEnSbGo",
+  "KAÍQUE",
+  "[worried] Vó? Vó, tá tudo bem?",
+  "Vó? Vó, tá tudo bem?"
+ ],
+ [
+  "z05",
+  "fs3nd19KF2GO2hLTzkBm",
+  "VÓ ZEFA",
+  "[weak voice] [reassuring] Tá, meu filho. É a pressão. Meu remédio ficou lá na padaria.",
+  "Tá, meu filho. É a pressão. Meu remédio ficou lá na padaria."
+ ],
+ [
+  "z06",
+  "fs3nd19KF2GO2hLTzkBm",
+  "VÓ ZEFA",
+  "[whispers] [gently] Isso é segredo de vó, viu? Vó não gosta de dar trabalho.",
+  "Isso é segredo de vó, viu? Vó não gosta de dar trabalho."
+ ],
+ [
+  "k06",
+  "HReOQZPV9tH5iTEnSbGo",
+  "KAÍQUE",
+  "[reluctant] [softly] ...Segredo.",
+  "Segredo."
+ ],
+ [
+  "v01",
+  "zhza6dIY7yb1xz5MKTvQ",
+  "COACH VALDO",
+  "[smooth] [slowly] Isopor de açaí...",
+  "Isopor de açaí."
+ ],
+ [
+  "v02",
+  "zhza6dIY7yb1xz5MKTvQ",
+  "COACH VALDO",
+  "[sinister] [softly] Achei o meu produto.",
+  "Achei o meu produto."
+ ],
+ [
+  "n02",
+  "urHXVUOxm0ZDI0ypEYDd",
+  "NARRADOR",
+  "[dramatically] No próximo episódio... Zona Segura VIP.",
+  "No próximo episódio: Zona Segura VIP."
+ ]
+]
