@@ -20,3 +20,14 @@ Quando terminar qualquer trabalho, envie para o usuário aqui no chat (com `Send
 - Não basta dizer onde o arquivo está: o arquivo tem que ser enviado.
 - Se o resultado tiver muitos arquivos, envie os principais e também um ZIP com tudo.
 - Se o trabalho for algo animado ou interativo (jogo, app, animação), grave também um vídeo MP4 mostrando funcionando e envie.
+
+## Histórias e trabalhos criativos: character sheets e desenvolvimento (obrigatório)
+
+Quando o trabalho for uma história (ou jogo, quadrinho, animação etc. com personagens), envie durante o trabalho o desenvolvimento, não só o texto final:
+
+- **Character sheet de cada personagem**, como imagem (desenhada em HTML/SVG e capturada com o Playwright), mostrando:
+  - como o personagem está visualmente (aparência, roupas, cores, expressões/poses);
+  - nome, idade, papel na história, personalidade, história de fundo, habilidades, relações com outros personagens.
+- **Atualizações do personagem**: quando um personagem mudar ou for desenvolvido, envie a character sheet atualizada mostrando como ele está agora.
+- **Desenvolvimento da história**: envie também o que está sendo feito, como resumo/enredo, mapa de capítulos, cenários/lugares e linha do tempo, conforme for avançando.
+- No final, envie a história completa e todas as character sheets finais (seguindo a regra dos arquivos do resultado final).
