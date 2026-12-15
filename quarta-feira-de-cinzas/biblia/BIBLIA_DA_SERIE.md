@@ -227,7 +227,7 @@ Para diferenciar a mesma voz: Baltazar fala devagar e com `[serious]`; Valdo fal
 - **Efeitos sonoros:** batucada com multidão, zumbis gemendo e impacto de título gerados no ElevenLabs (50 créditos cada) — em `sfx/`. Trilha musical de verdade (batucada gravada, marchinhas em domínio público) deve ser licenciada para os episódios.
 - **Personagens:** `engine/rick.js` + `engine/qfc_cast.js` (figurinos, chapéus, adereços e o visual zumbi). Rode `node engine/build.mjs` após editar.
 - **Cenários 3D:** Blender 4 + EEVEE, cel shading com sombra violeta e contorno por casco invertido. `engine/blender/rua_do_bloco.py` (modos `still` e `teaser`).
-- **Render:** o teaser foi renderizado na nuvem em 1280×720; para os episódios, renderizar em 1920×1080 no PC.
+- **Render:** o teaser foi renderizado na nuvem em 1280×720 (12 amostras nos primeiros ~200 frames, 6 no resto, para acelerar); para os episódios, renderizar em 1920×1080 no PC.
 
 ## 13. Fontes da pesquisa
 
