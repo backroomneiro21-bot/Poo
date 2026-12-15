@@ -318,7 +318,7 @@ const SC = {
     for (let i = 0; i < 70; i++) { const zx = Math.max(ox + 8, 10) + (i % 10) * 1.6 + hs(i) * 2 + Math.floor(i / 10) * 1.5, zz = 18 + (i % 7) * 1.1 + hs(i + 1); if (zx > 75) continue; const p = zr(i, t, 1.6, { expr: i % 4 ? 'zumbiDanca' : 'zumbiAtento' }); zomb(st, i, zx, zz, p, { y: ovoY(zx) * (zz > 18 && zz < 25 ? 1 : 0) + bob(p.run, 0.06) }); }
     const r = seq(lt, Dd, [[0, (u) => cam([[ox + 3, ovoY(ox) + 3.2, 31], [ox - 1, ovoY(ox) + 1.2, 21.5], 38], [[ox + 2, ovoY(ox) + 3.0, 31], [ox - 2, ovoY(ox) + 1.2, 21.5], 40], u, { h: 0.02, T: t })], [2.3, (u) => cam([[ox - 2, ovoY(ox) + 2.6, 13.0], [ox + 1.5, ovoY(ox) + 1.0, 21.5], 46], [[ox - 4, ovoY(ox) + 2.2, 13.5], [ox + 1, ovoY(ox) + 1.0, 21.5], 42], u, { h: 0.02, T: t })], [4.6, C([[-20, 10, 36], [34, 4, 21], 38], [[-22, 9, 35], [10, 1.5, 21], 40], { h: 0.02 })], [6.8, C([[24.2, 0.95, 8.4], [29, 2.6, 18], 42], [[24.6, 0.95, 8.6], [28, 2.8, 18], 40], { h: 0.015 })]]);
     st.cam = r; st.dof = { focus: [9, 8, 36, 3.6][r.seg], cinf: 2 }; if (r.seg === 3) { actor(st, 'zefa', 26.6, 11.0, { expr: 'shock', R: 'hold', propR: 'pan' }); actor(st, 'kaique2', 27.8, 11.3, { expr: 'shock', R: 'hold', propR: 'selfie' }); actor(st, 'toninho', 29.2, 11.2, { expr: 'effort', L: 'hip', R: 'hip' }); }
-    if (r.seg === 1 && r.su > 0.3 && r.su < 0.6) st.blur = [40, 0]; },
+    },
   promo(st, lt, Dd, t, sh) { avBase(st, t); const ox = ovoX(t); AV.ovo.position.set(ox, ovoY(ox), 21.5); const L = (id) => lo(sh, id);
     for (let i = 0; i < 50; i++) { const zx = ox + 10 + (i % 10) * 1.8 + hs(i) * 2, zz = 18.5 + (i % 6) * 1.2; if (zx > 70) continue; const p = zr(i, t, 1.6, { expr: 'zumbiDanca' }); zomb(st, i, zx, zz, p, { y: bob(p.run, 0.06) }); }
     const egg = L('b04') - 0.8, ke = (lt - egg) / 0.5;
