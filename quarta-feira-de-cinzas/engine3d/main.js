@@ -86,7 +86,7 @@ class Card {
     this.t.needsUpdate = true;
   }
 }
-const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
+const SHT = new Map(); const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 const _v = new THREE.Vector3();
 const keyOf = (a) => a.key || (a.c + JSON.stringify(a.o || {}, (k, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : typeof v === 'function' ? undefined : v)) + (a.tears ? Math.round(a.tears * 20) : '') + (a.blush ? Math.round(a.blush * 20) : ''));
 function drawActors(list, tint) {
@@ -97,7 +97,15 @@ function drawActors(list, tint) {
     _v.set(a.x, y + 1.0 * s, a.z); const d = Math.max(0.3, _v.distanceTo(camera.position));
     const px = (CHm * s) / (2 * d * Math.tan(rx(camera.fov) / 2)) * H;
     const tier = a.tier ?? (px > 620 ? 2 : px > 260 ? 1 : 0);
-    c.draw(keyOf(a), tier, a);
+    if (a.shared) { // multidão: textura compartilhada por (pose, nível) — desenha uma vez, reusa em centenas de cards
+      const k = keyOf(a) + '|' + tier; let t = SHT.get(k);
+      if (!t) { const cv = document.createElement('canvas'); const [w, h] = TIERS[tier]; cv.width = w; cv.height = h; const g = cv.getContext('2d'), kk = w / UW; g.setTransform(kk, 0, 0, kk, -UX0 * kk, -UY0 * kk);
+        if (a.draw) a.draw(g); else drawChar2(g, CAST[a.c] || a.c, { ...a.o, after: afterFn(a) }); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; SHT.set(k, t); }
+      if (c.mat.map !== t) { c.mat.map = t; c.mesh.userData.nd.uniforms.map.value = t; c.mesh.customDepthMaterial.map = t; } c.key = '';
+    } else {
+      if (c.mat.map !== c.t) { c.mat.map = c.t; c.mesh.userData.nd.uniforms.map.value = c.t; c.mesh.customDepthMaterial.map = c.t; }
+      c.draw(keyOf(a), tier, a);
+    }
     c.mesh.visible = true; c.mesh.position.set(a.x, y, a.z);
     c.mesh.scale.set(s * (a.flip ? -1 : 1) * (a.sx || 1), s * (a.sy || 1), s);
     c.mesh.rotation.set(0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z) + (a.yaw || 0), rx(a.roll || 0));
@@ -260,7 +268,7 @@ export const mergeStatic = (root) => {
 const loadGLB = (url, merge = true) => new Promise((ok, err) => new GLTFLoader().load(url, (g) => { toonify(g.scene); ok(merge ? mergeStatic(g.scene) : g.scene); }, undefined, err));
 const groups = {}; const set = (name) => (groups[name] || (groups[name] = (() => { const g = new THREE.Group(); g.name = name; g.visible = false; scene.add(g); return g; })()));
 
-export const E = { THREE, L3, mergeStatic, scene, camera, renderer, sky, hemi, sun, pts, set, groups, loadGLB, W, H, UNIT, CAST, FXI };
+export const E = { THREE, L3, drawChar2, mergeStatic, scene, camera, renderer, sky, hemi, sun, pts, set, groups, loadGLB, W, H, UNIT, CAST, FXI };
 
 // ---------- HUD (2D por cima) ----------
 const out = document.createElement('canvas'); out.width = W; out.height = H; const og = out.getContext('2d');

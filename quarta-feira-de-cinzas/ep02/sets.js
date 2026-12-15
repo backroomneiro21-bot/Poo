@@ -153,7 +153,9 @@ export function quartel(E) {
   for (let k = 0; k < 10; k++) { const x = -13 + k * 1.0; add(st, box(0.95, 2.1, 0.6), toon(k % 2 ? '#7d8a96' : '#86939f'), x, 1.05, -Dd / 2 + 0.6); for (let j = 0; j < 3; j++) add(st, box(0.5, 0.03, 0.02), toon('#3a3f48'), x, 1.7 + j * 0.06, -Dd / 2 + 0.92, { cast: false }); add(st, box(0.06, 0.2, 0.04), toon('#2b2f3d'), x + 0.3, 1.1, -Dd / 2 + 0.92); }
   // vestiário com porta de vidro (fundo direito)
   add(st, tbox(0.3, 3.2, 8, 3), bege, 6, 1.6, -Dd / 2 + 4); X.vidro = dyn(new THREE.Group()); X.vidro.position.set(6, 0, -Dd / 2 + 8.3); S.add(X.vidro);
-  add(X.vidro, box(1.6, 2.4, 0.08), toon('#5c6670'), 0.8, 1.2, 0); add(X.vidro, box(1.3, 1.9, 0.04), new THREE.MeshToonMaterial({ color: '#a8d4e8', transparent: true, opacity: 0.35, gradientMap: toon('#fff').gradientMap }), 0.8, 1.35, 0.03, { cast: false });
+  const caix = toon('#5c6670'); add(X.vidro, box(0.15, 2.4, 0.08), caix, 0.075, 1.2, 0); add(X.vidro, box(0.15, 2.4, 0.08), caix, 1.525, 1.2, 0); add(X.vidro, box(1.6, 0.25, 0.08), caix, 0.8, 2.275, 0); add(X.vidro, box(1.6, 0.4, 0.08), caix, 0.8, 0.2, 0);
+  { const vd = add(X.vidro, box(1.3, 1.75, 0.03), new THREE.MeshBasicMaterial({ color: '#bfe2f2', transparent: true, opacity: 0.18, depthWrite: false }), 0.8, 1.275, 0, { cast: false }); vd.userData.ndSkip = true; vd.userData.noink = true;
+    for (const [x0, y0] of [[0.35, 1.9], [0.55, 1.7]]) { const r = add(X.vidro, box(0.5, 0.03, 0.01), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.5 }), x0, y0, 0.03, { cast: false }); r.rotation.z = 0.7; r.userData.noink = true; r.userData.ndSkip = true; } }
   add(X.vidro, box(0.06, 0.3, 0.08), toon('#d9dde2'), 1.45, 1.15, 0.1); placa(X.vidro, 'VESTIÁRIO', 1.2, 0.25, { bg: '#2b2f3d' }, 0.8, 2.55, 0.06, 0);
   add(st, tbox(Wd / 2 - 6, 3.2, 0.3, 3), bege, 6 + (Wd / 2 - 6) / 2 + 1.6, 1.6, -Dd / 2 + 8.3);
   // ganchos com capacetes e nomes
@@ -166,6 +168,39 @@ export function quartel(E) {
   placa(st, ['193', 'EMERGÊNCIA'], 2.2, 1.6, { bg: '#c8322b' }, 9, 2.6, -Dd / 2 + 0.25, 0); placa(st, ['ESCALA', 'DE SERVIÇO'], 1.8, 1.2, { bg: '#f2efe4', fg: '#2b2f3d', borda: '#2b2f3d' }, -2.5, 2.4, -Dd / 2 + 0.25, 0);
   for (let k = 0; k < 4; k++) { const m = add(st, new THREE.TorusGeometry(0.4, 0.12, 8, 20), toon('#d9c46a'), Wd / 2 - 0.4, 1.0 + k * 0.5, -6 + k * 0.3); m.rotation.y = Math.PI / 2; }
   for (let k = 0; k < 6; k++) add(st, new THREE.ConeGeometry(0.2, 0.55, 10), toon('#f07a1e'), -14 + k * 0.5, 0.28, 8.5);
+  // detalhes da garagem: barrado vermelho, bandeira, relógio, extintores, abrigo de mangueira, banco, botas, mangueira no chão, manchas de óleo
+  { const barra = toon('#b8322b'), branco = toon('#f2efe4');
+    add(st, box(Wd - 0.9, 1.0, 0.04), barra, 0, 0.5, -Dd / 2 + 0.22, { cast: false }); add(st, box(Wd - 0.9, 0.08, 0.05), branco, 0, 1.04, -Dd / 2 + 0.22, { cast: false });
+    for (const sx of [-1, 1]) { add(st, box(0.04, 1.0, Dd - 0.9), barra, sx * (Wd / 2 - 0.22), 0.5, 0, { cast: false }); add(st, box(0.05, 0.08, Dd - 0.9), branco, sx * (Wd / 2 - 0.22), 1.04, 0, { cast: false }); }
+    add(st, box(8.6, 1.0, 0.04), barra, 11.3, 0.5, -Dd / 2 + 8.48, { cast: false }); add(st, box(8.6, 0.08, 0.05), branco, 11.3, 1.04, -Dd / 2 + 8.48, { cast: false });
+    // bandeira do Brasil
+    add(st, box(2.6, 1.8, 0.04), toon('#1f9e4a'), 2.4, 4.4, -Dd / 2 + 0.24, { cast: false }); const lz = add(st, box(1.3, 1.3, 0.03), toon('#f5d23a'), 2.4, 4.4, -Dd / 2 + 0.27, { cast: false }); lz.scale.set(1.35, 0.95, 1); lz.rotation.z = Math.PI / 4;
+    const ci = add(st, new THREE.CircleGeometry(0.42, 24), toon('#2f4fb0'), 2.4, 4.4, -Dd / 2 + 0.3, { cast: false }); const fa = add(st, box(0.86, 0.09, 0.01), branco, 2.4, 4.42, -Dd / 2 + 0.31, { cast: false }); fa.rotation.z = -0.25;
+    // relógio
+    const rel = add(st, cyl(0.42, 0.42, 0.08, 24), branco, -2.5, 4.3, -Dd / 2 + 0.26); rel.rotation.x = Math.PI / 2; add(st, cyl(0.46, 0.46, 0.06, 24), toon('#2b2f3d'), -2.5, 4.3, -Dd / 2 + 0.23).rotation.x = Math.PI / 2;
+    const pon = add(st, box(0.04, 0.3, 0.02), toon('#2b2f3d'), -2.5, 4.42, -Dd / 2 + 0.32, { cast: false }); pon.rotation.z = 0.5; add(st, box(0.03, 0.36, 0.02), toon('#c8322b'), -2.42, 4.3, -Dd / 2 + 0.33, { cast: false }).rotation.z = -1.9;
+    // extintores
+    for (const [x, z, ry] of [[-14.55, 2.5, Math.PI / 2], [-14.55, -6, Math.PI / 2], [5.3, -9.55, 0], [9.0, -1.45, 0]]) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; st.add(g);
+      add(g, cyl(0.13, 0.13, 0.62, 14), toon('#d2362b'), 0, 1.0, 0); add(g, sph(0.13, 12, 8), toon('#d2362b'), 0, 1.31, 0); add(g, box(0.12, 0.08, 0.06), toon('#2b2f3d'), 0, 1.45, 0); add(g, box(0.18, 0.2, 0.01), branco, 0, 1.0, 0.135, { cast: false });
+      add(g, cyl(0.025, 0.025, 0.5, 6), toon('#1a1a20'), 0.14, 1.15, 0.04).rotation.z = 0.25; add(g, box(0.5, 0.5, 0.02), toon('#d2362b'), 0, 1.95, -0.02, { cast: false }); }
+    // abrigo de mangueira (caixa vermelha com vidro)
+    { const g = new THREE.Group(); g.position.set(-14.6, 0, 5.5); g.rotation.y = Math.PI / 2; st.add(g); add(g, box(1.0, 1.2, 0.3), toon('#c8322b'), 0, 1.5, 0); add(g, box(0.8, 0.9, 0.02), toon('#e8eef2'), 0, 1.5, 0.16, { cast: false });
+      const mg = add(g, new THREE.TorusGeometry(0.3, 0.07, 8, 18), toon('#e0c860'), 0, 1.5, 0.19); placa(g, 'MANGUEIRA', 0.9, 0.18, { bg: '#c8322b' }, 0, 2.25, 0.16, 0); }
+    // banco de madeira e botas
+    add(st, box(0.5, 0.08, 3.2), toon('#8a5a32'), -14.3, 0.48, -2.2); for (const dz of [-1.4, 0, 1.4]) add(st, box(0.42, 0.44, 0.08), toon('#5a3a24'), -14.3, 0.22, -2.2 + dz);
+    for (let k = 0; k < 7; k++) { const x = -12.8 + k * 1.3; for (const d of [-0.1, 0.1]) { add(st, box(0.14, 0.42, 0.16), toon('#1d1d22'), x + d, 0.21, -Dd / 2 + 1.12); add(st, box(0.14, 0.06, 0.3), toon('#1d1d22'), x + d, 0.03, -Dd / 2 + 1.2); add(st, box(0.15, 0.05, 0.17), toon('#f5d23a'), x + d, 0.32, -Dd / 2 + 1.12); } }
+    // mangueira enrolada solta no chão
+    { const pts = []; for (let k = 0; k <= 40; k++) { const u = k / 40; pts.push(new THREE.Vector3(-9 + u * 6 + Math.sin(u * 9) * 0.7, 0.08, 4 + Math.cos(u * 7) * 1.1 + u * 1.5)); }
+      add(st, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.06, 6, false), toon('#e0c860'), 0, 0, 0, { cast: false }); add(st, cyl(0.1, 0.08, 0.25, 10), toon('#b8b8c0'), -3, 0.1, 5.5).rotation.z = Math.PI / 2; }
+    // manchas de óleo
+    for (const [x, z, r] of [[1.2, 3.2, 0.9], [-1.4, -1.5, 0.6], [10.5, 4, 0.7], [-8, -3, 0.5]]) { const m = add(st, new THREE.CircleGeometry(r, 20), new THREE.MeshBasicMaterial({ color: '#2a2a30', transparent: true, opacity: 0.35, depthWrite: false }), x, 0.14, z, { cast: false }); m.rotation.x = -Math.PI / 2; m.userData.noink = true; m.userData.ndSkip = true; }
+    // quadro do turno e cartaz na parede do vestiário
+    placa(st, ['TURNO 14H', 'GUARNIÇÃO ABT-12', '6 BOMBEIROS'], 1.8, 1.1, { bg: '#f2efe4', fg: '#2b2f3d', borda: '#c8322b' }, 11.5, 2.3, -Dd / 2 + 8.48, 0);
+    placa(st, ['SEGURANÇA', 'EM 1º LUGAR'], 2.0, 0.9, { bg: '#f5d23a', fg: '#2b2f3d', borda: '#2b2f3d' }, -14.75, 3.4, -1.5, Math.PI / 2);
+    // engradado de água e balde
+    for (let k = 0; k < 6; k++) add(st, cyl(0.12, 0.12, 0.42, 10), new THREE.MeshToonMaterial({ color: '#7fc8ff', gradientMap: toon('#fff').gradientMap }), 13.8 + (k % 3) * 0.26, 0.26, 3 + Math.floor(k / 3) * 0.26);
+    add(st, box(0.85, 0.06, 0.6), toon('#2b2f3d'), 14.06, 0.03, 3.13); add(st, cyl(0.22, 0.18, 0.4, 14), toon('#f5d23a'), 12.6, 0.2, 5.5);
+  }
   // luminárias tubulares (brilho) no teto
   X.tubos = []; for (let j = 0; j < 3; j++) for (let k = 0; k < 4; k++) { const m = add(st, box(2.4, 0.08, 0.18), glowM('#e8f4ff'), -10.5 + k * 7, Hd - 0.3, -6 + j * 6, { cast: false }); m.userData.noink = true; X.tubos.push(m); }
   // caminhão dentro, portão do meio
@@ -204,7 +239,7 @@ export function dutra(E) {
   X.carroRadio = carro(S, '#e8e4da', { x: -392, z: 18, ry: 0.5, portaAberta: true }); dyn(X.carroRadio);
   // engarrafamento km 20 (x 0..400): centenas de carros nas duas pistas
   const cc = ['#c0392b', '#2f6fd0', '#e8e4da', '#2b2f3d', '#58a845', '#f5d23a', '#8a8f99', '#f07a1e', '#e8e4da', '#7a5434'];
-  for (let k = 0; k < 150; k++) { const lane = k % 3, s = k % 6 < 3 ? 1 : -1; const x = -40 + Math.floor(k / 6) * 6.2 + r() * 1.5; if (s > 0 && lane === 1 && x < 18 && x > -8) continue;
+  for (let k = 0; k < 150; k++) { const lane = k % 3, s = k % 6 < 3 ? 1 : -1; const x = -40 + Math.floor(k / 6) * 6.2 + r() * 1.5; if (s > 0 && lane === 1 && x < 18 && x > -34) continue;
     const z = s * (3.8 + lane * 3.7); carro(st, cc[Math.floor(r() * cc.length)], { x, z, ry: (s > 0 ? Math.PI : 0) + (r() - 0.5) * 0.25, tipo: ['sedan', 'hatch', 'suv'][Math.floor(r() * 3)], portaAberta: r() < 0.2 }); }
   for (const [x, z, ry] of [[60, 7.5, Math.PI], [130, -7.4, 0], [210, 3.8, Math.PI]]) onibus(st, { x, z, ry, cor: '#e8e4da', faixa: '#2f6fd0', linha: 'RIO x SÃO PAULO' });
   // caminhão do grupo e o bitrem
