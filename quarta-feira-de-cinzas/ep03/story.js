@@ -291,10 +291,10 @@ const SC = {
     st.cam = r; foliaoVan(st, t); A(st, 'tiao', TIA[0], TIA[1], { expr: 'smile', R: 'hold', propR: 'gelo', L: 'hang', look: 1 }); A(st, 'toninho3', TON[0], TON[1], { expr: 'neutral', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'sad', L: 'cross', R: 'cross' });
     if (r.seg === 0) { const sh2 = Math.sin(t * 60) * 0.004; PE.gelo.position.y = sh2; } else PE.gelo.position.y = 0; fxVapor(st, t, [-7.5, 1.3, 9.0], 12, 0.8, '#e8f4ff', 0.35, -0.9, 0.7);
     st.dof = r.seg ? { focus: 6, cinf: 2 } : { focus: 2.2, cinf: 4 }; if (r.seg && lt > 2.5) fxExcl(st, [-7.9, 2.6, 6.8], (lt - 2.5) * 0.8, 0.6); },
-  sobe(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, frio: 0.9, van: 1, vidro: 1 }); const r = seq(lt, Dd, [[0, CF(() => [[0.9, 1.45, 9.6], cw(2.12, 2.95, -0.9), 42], { h: 0.02 })], [1.7, C([[-10.6, 1.6, 10.8], [-8.2, 1.4, 7.4], 42], [[-10.4, 1.6, 10.6], [-8.2, 1.4, 7.4], 38], { h: 0.02 })]]);
+  sobe(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, frio: 0.9, van: 1, vidro: 1 }); const r = seq(lt, Dd, [[0, CCk(null, { c: [[3.75, 2.8, -0.7], [2.0, 2.72, -0.8], 34], h: 0.025, roll: 2, push: 0.12 })], [1.7, C([[-10.6, 1.6, 10.8], [-8.2, 1.4, 7.4], 42], [[-10.4, 1.6, 10.6], [-8.2, 1.4, 7.4], 38], { h: 0.02 })]]);
     st.cam = r; foliaoVan(st, t, { dentro: false }); const p = cw(2.12, 1.89, -0.86); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: 'scream', R: 'point', L: 'up', look: -1 }, { y: p[1] + 0.08, blob: false });
     A(st, 'tiao', TIA[0], TIA[1], { expr: r.seg ? 'shock' : 'neutral', R: 'hold', propR: 'gelo', L: 'hang', look: -1 }); A(st, 'toninho3', TON[0], TON[1], { expr: 'scared', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'scared', L: 'hang', R: 'hang' });
-    st.lights.push({ p: cw(2.4, 3.0, -1.6), c: '#ffe2b0', i: 1.2, d: 3 }); st.dof = r.seg ? { focus: 2.6, cinf: 3 } : { focus: 3.0, cinf: 3 }; },
+    st.lights.push({ p: cw(2.6, 3.0, -0.5), c: '#ffe2b0', i: 1.4, d: 3 }); if (r.seg) st.dof = { focus: 2.6, cinf: 3 }; },
   ataque(st, lt, Dd, t) { const sg = lt < 1.2 ? 0 : lt < 3.6 ? 1 : lt < 5.0 ? 2 : 3; pedBase(st, t, { portas: 1, frio: 0.6, van: 1, cubos: lt > 1.25, sangue: cl((lt - 1.5) / 1.8), mao: cl((lt - 5.55) / 0.9), sodio: 4 * (0.75 + 0.25 * Math.sin(t * 23)) });
     const r = seq(lt, Dd, [[0, C([[-12.4, 1.9, 7.6], [-8.4, 1.35, 9.6], 44], [[-12.1, 1.85, 7.8], [-8.4, 1.35, 9.7], 41], { h: 0.035 })], [1.2, C([[-11.2, 0.42, 9.3], [-8.7, 0.1, 10.6], 40], [[-10.8, 0.38, 9.5], [-8.7, 0.1, 10.6], 34], { h: 0.008 })],
       [3.6, CCk('par', { h: 0.035, roll: 3, push: 0.15, zoom: 4 })], [5.0, C([[-0.3, 2.62, 10.2], [-1.05, 2.55, 9.45], 54], [[-0.3, 2.62, 10.2], [-1.05, 2.55, 9.45], 46], { h: 0.01, near: 0.02 })]]);
@@ -325,9 +325,9 @@ const SC = {
     if (r.seg === 1 || r.seg === 3) { tiaoCab(st, { expr: larga ? 'sleepy' : 'gentle', R: larga ? 'hang' : 'mouth', propR: larga ? null : 'fonePx', roll: larga ? 14 : 6, headTilt: larga ? 16 : 4, ex: { tears: 0.35 } }); PE.tiao.fone.visible = larga; PE.tiao.balanca(t, larga ? 0.6 : 0); st.lights.push({ p: [-0.5, 2.6, 9.2], c: '#ffb070', i: 1.2, d: 3 }); st.dof = { focus: dist(r), cinf: 5 }; }
     else { cabCast(st, t, { mari3: { expr: r.seg === 2 ? 'cry' : 'holdtears', R: 'mouth', propR: 'fonePx', ex: { tears: r.seg === 2 ? 0.75 : 0.35 } } }); cabLights(st, t, { pass: false }); } },
   fone(st, lt, Dd, t) { pedBase(st, t, { portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 2.5, foneP: true, bal: lerp(0.9, 0.35, lt / Dd) });
-    st.cam = cam([[-0.08, 1.48, 9.92], [-0.44, 1.22, 9.36], 34], [[-0.14, 1.44, 9.84], [-0.44, 1.2, 9.36], 26], lt / Dd, { dur: Dd, h: 0.003, near: 0.02 });
-    tiaoCab(st, { expr: 'sleepy', R: 'hang', propR: null, roll: 14, headTilt: 16 }); const hp = ow(PE.tiao.fone, 0.02, -0.64, 0.02); fxDrip(st, t, hp, 0.9, '#8a1420', 0.045, 0.75);
-    st.lights.push({ p: [-0.25, 1.55, 9.7], c: '#ffc890', i: 9, d: 2.4 }); st.lights.push({ p: [-0.7, 1.9, 9.6], c: '#ff6a4a', i: 4, d: 2.2 }); st.dof = { focus: dist(st.cam), cinf: 6 }; st.fade = ez((lt - (Dd - 0.5)) / 0.5) * 0.6; },
+    st.cam = cam([[3.4, 2.8, 9.35], [-0.8, 2.36, 9.42], 27], [[3.0, 2.78, 9.36], [-0.85, 2.4, 9.42], 21], lt / Dd, { dur: Dd, h: 0.003 });
+    tiaoCab(st, { expr: 'sleepy', R: 'hang', propR: null, roll: 14, headTilt: 16 }); 
+    st.lights.push({ p: [-0.2, 2.8, 9.4], c: '#ffc890', i: 2.0, d: 2.6 }); st.dof = { focus: dist(st.cam), cinf: 2 }; st.fade = ez((lt - (Dd - 0.5)) / 0.5) * 0.6; },
   cancela(st, lt, Dd, t) { const s = Math.max(0, lt - 0.6), sx = -0.8 + 0.85 * s * s; pedBase(st, t, { sx, portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 3, cancela: cl((lt - 2.0) / 0.35), pula: lt > 0.6 ? 0.8 : 0 });
     const r = seq(lt, Dd, [[0, CCk('mari', { push: 0.16, zoom: 4, h: 0.012 })], [1.3, C([[7.4, 0.55, 9.3], [2.0, 1.8, 12.8], 44], [[7.2, 0.6, 9.4], [3.5, 1.8, 12.8], 42], { h: 0.03 })]]);
     st.cam = r; if (r.seg === 0) { cabCast(st, t, { mari3: { expr: 'determined', ex: { tears: 0.5 } }, zefa3: false, kaique3b: false, helena3: false, baltazar3: false }); cabLights(st, t, { pass: false }); }
