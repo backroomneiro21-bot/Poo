@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(Nunito.ttf)}
+body{margin:0;width:1920px;height:1080px;background:#c9e3b4;font-family:Nunito;color:#2b1f1c;overflow:hidden}
+.w{padding:34px 44px;position:relative} h1{font-family:Lilita;font-weight:400;font-size:84px;margin:0;line-height:1}
+.sub{font-size:24px;font-weight:700} .serie{position:absolute;right:44px;top:40px;font-family:Lilita;font-size:26px;text-align:right;line-height:1.05} .serie b{display:block;font-size:40px;font-weight:400}
+.row{display:grid;grid-template-columns:1080px 1fr;gap:26px;margin-top:16px}
+.card{background:rgba(255,255,255,.55);border:5px solid #2b1f1c;border-radius:26px;position:relative;height:840px}
+.lab{font-family:Lilita;font-size:22px;position:absolute;left:18px;top:12px}
+ol{margin:54px 20px 0 10px;font-size:22px;line-height:1.3} li{margin-bottom:14px} li b{font-family:Lilita;font-weight:400;font-size:25px}
+canvas{position:absolute;left:0;bottom:0}
+</style></head><body><div class="w"><h1>Os Foliões</h1><div class="sub">Os zumbis da série: gente que estava pulando Carnaval quando o vírus Folia pegou</div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z · Temporada 1</div>
+<div class="row"><div class="card"><span class="lab">FIGURINO DOS ZUMBIS (FANTASIAS DE CARNAVAL)</span><canvas id="c" width="1070" height="830"></canvas></div>
+<div class="card"><span class="lab">AS REGRAS DO MUNDO</span><ol>
+<li><b>10 minutos.</b> É o tempo entre a mordida e a virada.</li>
+<li><b>Seguem o som mais alto.</b> Trio elétrico, carro do ovo, caixa de som: tudo vira ímã. No país mais barulhento do mundo, isso é um problema.</li>
+<li><b>Calor acelera, frio trava.</b> A 40 °C correm; abaixo de 12 °C quase param. Fevereiro no Rio é o pior lugar possível.</li>
+<li><b>Ainda dançam.</b> Repetem o último refrão que ouviram vivos. Dá para saber de qual bloco cada um veio.</li>
+<li><b>Não nadam.</b> Afundam. Água é muralha.</li>
+<li><b>Têm cura.</b> O anticorpo da Dra. Helena funciona até diluído em água (descoberto no episódio 6).</li>
+</ol></div></div></div>
+<script type="module">
+import { drawChar, CAST } from './chars.js';
+await document.fonts.load('40px Lilita');
+const g = document.getElementById('c').getContext('2d');
+const Z = ['z_abada', 'z_pirata', 'z_marinheiro', 'z_turista', 'z_crianca'];
+const poses = [['zumbi', 'up', { a: 'point', b: 'up', t: 0.4 }], ['zumbi2', { a: 'point', b: 'up', t: 0.3 }, 'up'], ['zumbi', 'point', 'point'], ['zumbi2', 'up', 'hang'], ['zumbi', { a: 'point', b: 'up', t: 0.5 }, 'point']];
+Z.forEach((k, i) => { const o = CAST[k]; g.save(); g.translate(120 + i * 205, 760); g.rotate((i % 2 ? 1 : -1) * 0.05); g.scale(0.82, 0.82); const [e, L, R] = poses[i]; drawChar(g, o, { expr: e, L, R, headTilt: (i % 2 ? -8 : 9) }); g.restore();
+  g.fillStyle = '#2b1f1c'; g.font = '26px Lilita'; g.textAlign = 'center'; g.fillText(o.name, 120 + i * 205, 812); });
+window.ready = true;
+</script></body></html>

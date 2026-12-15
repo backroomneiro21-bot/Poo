@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden}
+.wrap{position:relative;width:1920px;height:1080px;padding:34px 44px}
+.top{display:flex;align-items:baseline;gap:22px} h1{font-family:Lilita;font-weight:400;font-size:84px;margin:0;line-height:1}
+.tag{font-family:Lilita;font-size:24px;letter-spacing:1px;opacity:.75}
+.sub{font-size:24px;font-weight:700;margin-top:4px}
+.serie{position:absolute;right:44px;top:40px;font-family:Lilita;font-size:26px;text-align:right;line-height:1.05}
+.serie b{display:block;font-size:40px;font-weight:400}
+.grid{display:grid;grid-template-columns:520px 610px 1fr;gap:26px;margin-top:16px;height:826px}
+.card{background:rgba(255,255,255,.55);border:5px solid #2b1f1c;border-radius:26px;position:relative}
+.hero canvas{position:absolute;left:10px;bottom:10px}
+.lab{font-family:Lilita;font-size:22px;position:absolute;left:18px;top:12px}
+.poses{display:grid;grid-template-rows:400px 1fr;gap:20px}
+.prow{display:flex;justify-content:space-around;align-items:flex-end;padding:40px 6px 6px}
+.prow canvas{display:block}
+.exps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:46px 14px 14px}
+.exps div{text-align:center;font-family:Lilita;font-size:19px;background:#fff;border:4px solid #2b1f1c;border-radius:18px;padding-bottom:4px}
+.info{padding:18px 24px;font-size:20.5px;line-height:1.28}
+.info p{margin:0 0 9px} .info b{font-family:Lilita;font-weight:400;font-size:22px;letter-spacing:.3px}
+.frase{font-family:Lilita;font-size:30px;line-height:1.1;margin:10px 0 12px}
+.pal{display:flex;gap:8px;position:absolute;left:44px;bottom:22px;align-items:center} .pal span{font-family:Lilita;font-size:22px;margin-right:6px} .pal i{width:44px;height:26px;border:4px solid #2b1f1c;border-radius:8px;display:block}
+.voz{position:absolute;right:44px;bottom:16px;font-family:Lilita;font-size:24px;background:#2b1f1c;color:#fff;padding:8px 18px;border-radius:14px}
+</style></head><body><div class="wrap" id="w"></div>
+<script type="module">
+import { drawChar, CAST, headCenterY } from './chars.js';
+import { PERSONAGENS, VOZES } from './personagens.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const id = new URLSearchParams(location.search).get('id'); const P = PERSONAGENS.find((p) => p.id === id), o = CAST[id];
+const NAMES = { grin: 'sorriso', laugh: 'gargalhada', shock: 'susto', think: 'pensando', nervous: 'nervoso', wink: 'piscadinha', stern: 'séria', smirk: 'ironia', bored: 'tédio', angry: 'brava', smugsmile: 'satisfeita', sleepy: 'sono', smile: 'sorriso', beam: 'alegria', sly: 'malandro', neutral: 'neutro' };
+const w = document.getElementById('w'); document.body.style.background = P.fundo;
+const V = VOZES[P.voz];
+w.innerHTML = `<div class="top"><h1>${P.nome}</h1><span class="tag">FICHA DE PERSONAGEM</span></div>
+<div class="sub">${P.completo} · ${P.idade} · ${P.origem}</div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z · Temporada 1</div>
+<div class="grid"><div class="card hero"><span class="lab">VISUAL PRINCIPAL</span><canvas id="hero" width="500" height="790"></canvas></div>
+<div class="poses"><div class="card"><span class="lab">POSES</span><div class="prow" id="pr"></div></div>
+<div class="card"><span class="lab">EXPRESSÕES</span><div class="exps" id="ex"></div></div></div>
+<div class="card info"><div class="frase">${P.frase}</div>
+<p><b>PAPEL:</b> ${P.papel}</p><p><b>PERSONALIDADE:</b> ${P.personalidade}</p><p><b>HISTÓRIA:</b> ${P.historia}</p>
+<p><b>HABILIDADE:</b> ${P.habilidade}</p><p><b>FRAQUEZA:</b> ${P.fraqueza}</p><p><b>ARCO:</b> ${P.arco}</p></div></div>
+<div class="pal" id="pal"></div><div class="voz">VOZ ${P.voz.slice(1)}: ${V.nome} · ${V.tipo.split(',')[0]}</div>`;
+const draw = (cv, s, cx, footY, opts) => { const g = cv.getContext('2d'); g.save(); g.translate(cx, footY); g.scale(s, s); drawChar(g, o, opts); g.restore(); };
+draw(document.getElementById("hero"), o.kid ? 1.12 : 1.0, 250, 770, P.hero);
+const pr = document.getElementById('pr');
+P.poses.forEach((ps) => { const cv = document.createElement('canvas'); cv.width = 190; cv.height = 340; pr.appendChild(cv); draw(cv, o.kid ? 0.48 : 0.42, 95, 330, ps); });
+const ex = document.getElementById('ex'); const hy = headCenterY(o);
+P.expr.forEach((e) => { const d = document.createElement('div'); const cv = document.createElement('canvas'); cv.width = 180; cv.height = 158; d.appendChild(cv); d.append(NAMES[e] ?? e); ex.appendChild(d);
+  const g = cv.getContext('2d'); g.save(); g.beginPath(); g.rect(0, 0, 180, 158); g.clip(); g.translate(90, 92 - hy * 0.52); g.scale(0.52, 0.52); drawChar(g, o, { expr: e, L: 'hang', R: 'hang' }); g.restore(); });
+const pal = document.getElementById('pal'); pal.innerHTML = '<span>PALETA</span>'; [P.cor, o.hatCol, o.top, o.pants, o.hair, o.bag].filter(Boolean).filter((c, i, a) => a.indexOf(c) === i).forEach((c) => { const i = document.createElement('i'); i.style.background = c; pal.appendChild(i); });
+window.ready = true;
+</script></body></html>
