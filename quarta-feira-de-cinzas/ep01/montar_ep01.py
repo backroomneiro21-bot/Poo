@@ -200,6 +200,11 @@ def montar():
 
 QUEM_IDS = {'toninho', 'helena', 'kaique', 'baltazar', 'zefa'}
 
+def media(x, k):  # média móvel centrada (igual a np.convolve(x, ones(k)/k, 'same')), em O(N)
+    c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)]); n = len(x); i = np.arange(n)
+    lo = np.clip(i + (k - 1) // 2 - k + 1, 0, n); hi = np.clip(i + (k - 1) // 2 + 1, 0, n)
+    return ((c[hi] - c[lo]) / k).astype(np.float32)
+
 def mixar(tl, linhas, linet):
     N = int(tl['total'] * SR) + SR; vox = np.zeros(N, np.float32); mus = np.zeros(N, np.float32); fx = np.zeros(N, np.float32)
     for id_, t0 in linhas:
@@ -218,7 +223,7 @@ def mixar(tl, linhas, linet):
     for s in SHOTS:
         if 'music' in s: g[int(s['t0'] * SR):int(s['t1'] * SR)] = s['music'][1]
         for at, gg in s.get('musicKeys', []): g[int(resolver(at, s, linet) * SR):int(s['t1'] * SR)] = gg
-    k = int(0.25 * SR); g = np.convolve(g, np.ones(k) / k, mode='same').astype(np.float32)  # rampas suaves
+    k = int(0.25 * SR); g = media(g, k)  # rampas suaves
     # "música bem comprida" do bar: batucada sobe forte do t06+3 até o silêncio
     mus += loop * g
     for s in SHOTS:
@@ -227,8 +232,8 @@ def mixar(tl, linhas, linet):
             t0 = resolver(at, s, linet); a = SFX[nome] * (ganho or 1.0); i = int(t0 * SR)
             if i < N: fx[i:i + len(a)] += a[:N - i]
     # ducking: música abaixa quando alguém fala
-    e = np.abs(vox); k = int(0.05 * SR); e = np.convolve(e, np.ones(k) / k, mode='same')
-    duck = 1.0 - 0.6 * np.clip(e / 0.05, 0, 1); k = int(0.3 * SR); duck = np.convolve(duck, np.ones(k) / k, mode='same')
+    e = np.abs(vox); k = int(0.05 * SR); e = media(e, k)
+    duck = 1.0 - 0.6 * np.clip(e / 0.05, 0, 1); k = int(0.3 * SR); duck = media(duck, k)
     mix = vox * 1.0 + mus * duck.astype(np.float32) + fx * 0.8
     mix = np.tanh(mix * 1.1) / 1.1
     out = os.path.join(AQUI, 'audio.wav')
