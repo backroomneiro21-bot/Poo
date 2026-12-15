@@ -181,7 +181,7 @@ E a comédia não para: é ela que deixa a tristeza bater mais forte (ver os rot
 ### Personagens novos
 | Personagem | Eps. | Quem é | Destino |
 |---|---|---|---|
-| **Tião "Pé-de-Chumbo"** (Sebastião Rocha, 58) | 3 | Caminhoneiro de gelo, 40 anos de Dutra, criou a Mari na estrada depois que o pai dela morreu | **Morre no Ep. 3** |
+| **Tião "Pé-de-Chumbo"** (Sebastião Moura, 58) | 3 | Caminhoneiro de gelo, 40 anos de Dutra, criou a Mari na estrada depois que o pai dela morreu | **Morre no Ep. 3** |
 | **Brutus** (Rogério Bastos, 38) | 4, 5 (voz), 7, 8 | Segurança do Valdo, ex-camarote da Sapucaí. Fala pouco. Tem uma filha de 11 anos. | Vira de lado no Ep. 8 |
 | **Irmã Socorro** (Maria do Socorro Lins, 66) | 6, 7 | Freira paraibana que administra o abrigo de 30 mil pessoas no Santuário com megafone e prancheta | Viva |
 | **Dr. Kenji Hayashi** (61) | 6 (telefone), 7, 8 | Virologista do Butantan, colega antigo da Helena; o único que leu os e-mails | Vivo |
