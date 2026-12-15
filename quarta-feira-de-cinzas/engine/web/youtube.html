@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Lilita; src: url(LilitaOne.ttf); }
+@font-face { font-family: Nunito; src: url(Nunito.ttf); font-weight: 400 900; }
+body { margin: 0; background: #111; }
+</style></head><body>
+<script type="module">
+import { drawChar, CAST } from './chars.js';
+const P = '/ep01/plates/';
+const img = (src) => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+const ch = (g, id, x, y, s, opts = {}, over = {}, flip = false) => {
+  g.save(); g.translate(x, y); g.scale(s * (flip ? -1 : 1), s); drawChar(g, { ...CAST[id], ...over }, opts); g.restore(); };
+const cover = (g, im, W, H, zoom = 1, cx = 0.5, cy = 0.5) => {
+  const k = Math.max(W / im.width, H / im.height) * zoom, w = im.width * k, h = im.height * k;
+  g.drawImage(im, (W - w) * cx, (H - h) * cy, w, h); };
+// texto estilo do kit: Lilita, contorno preto grosso + sombra dura
+const txt = (g, s, x, y, size, fill = '#fff', { align = 'center', stroke = 0.16, rot = 0, shadow = 0.07 } = {}) => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `${size}px Lilita`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = size * stroke; g.strokeStyle = '#000'; g.fillStyle = '#000';
+  g.save(); g.translate(size * shadow, size * shadow); g.strokeText(s, 0, 0); g.fillText(s, 0, 0); g.restore();
+  g.strokeText(s, 0, 0); g.fillStyle = fill; g.fillText(s, 0, 0); g.restore(); };
+const pill = (g, x, y, w, h, r, fill, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.strokeStyle = '#000'; g.stroke(); };
+const vignette = (g, W, H, a = 0.55) => { const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = v; g.fillRect(0, 0, W, H); };
+const burst = (g, x, y, r1, r2, n, col) => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, r = i % 2 ? r1 : r2; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 8; g.strokeStyle = '#000'; g.stroke(); };
+const confetti = (g, W, H, n, seed = 7) => { let s = seed; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; const cols = ['#ffd43b', '#e0413a', '#3d8fd6', '#2fbf71', '#c94fd6', '#fff'];
+  for (let i = 0; i < n; i++) { g.save(); g.translate(R() * W, R() * H); g.rotate(R() * 6); g.fillStyle = cols[i % cols.length]; g.fillRect(-6, -3, 12, 6); g.restore(); } };
+
+window.thumb = async () => {
+  const W = 1280, H = 720, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const bg = await img(P + 'B3_alto.jpg'); cover(g, bg, W, H, 1.15, 0.5, 0.35);
+  // tinta "cinzas": esverdeia e escurece o fundo para os personagens saltarem
+  g.fillStyle = 'rgba(40,10,60,0.35)'; g.fillRect(0, 0, W, H); vignette(g, W, H, 0.75);
+  // horda no fundo (direita)
+  const zs = [['z_abada', 900, 470, 0.36], ['z_pirata', 1010, 455, 0.33], ['z_turista', 1130, 480, 0.37], ['z_marinheiro', 1225, 465, 0.34], ['z_crianca', 1060, 520, 0.36]];
+  for (const [id, x, y, s] of zs) ch(g, id, x, y, s, { L: 'point', R: 'up', expr: 'angry', talk: 1 });
+  g.fillStyle = 'rgba(30,0,40,0.25)'; g.fillRect(820, 0, W - 820, H);
+  // zumbi grande avançando (direita, recortado)
+  ch(g, 'z_abada', 1110, 900, 0.95, { L: 'point', R: 'up', expr: 'angry', talk: 1, headTilt: -0.12 });
+  // estouro amarelo atrás do Toninho
+  burst(g, 360, 330, 250, 330, 14, '#ffd43b');
+  burst(g, 360, 330, 170, 230, 14, '#ff8a1f');
+  // Toninho (gritando, com a caixa de açaí)
+  ch(g, 'toninho', 330, 790, 0.86, { L: 'up', R: 'hold', propR: 'cooler', expr: 'shock', headTilt: 0.08, talk: 1 });
+  // Helena (tubo azul erguido)
+  ch(g, 'helena', 640, 830, 0.7, { L: 'holdUp', propL: 'tubo', R: 'point', expr: 'stern', headTilt: -0.06 });
+  confetti(g, W, H, 70);
+  // títulos
+  txt(g, 'CARNAVAL', 640, 92, 120, '#ffd43b', { rot: -0.04 });
+  txt(g, 'ZUMBI!', 975, 212, 150, '#7CFC4B', { rot: -0.04 });
+  pill(g, 34, 600, 230, 84, 18, '#e0413a', 7); txt(g, 'EP. 1', 149, 644, 64, '#fff', { stroke: 0.14 });
+  txt(g, 'QUARTA-FEIRA DE CINZAS', 1250, 680, 40, '#fff', { align: 'right', stroke: 0.2 });
+  return c.toDataURL('image/png');
+};
+
+window.banner = async () => {
+  const W = 2560, H = 1440, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const bg = await img(P + 'E1_fim_alto.jpg'); cover(g, bg, W, H, 1.0, 0.5, 0.5);
+  g.fillStyle = 'rgba(40,10,60,0.42)'; g.fillRect(0, 0, W, H); vignette(g, W, H, 0.6);
+  // faixa central (área segura 1546x423 em todos os aparelhos)
+  const sx = (W - 1546) / 2, sy = (H - 423) / 2;
+  const band = g.createLinearGradient(0, sy, 0, sy + 423); band.addColorStop(0, 'rgba(10,0,20,0.0)'); band.addColorStop(0.5, 'rgba(10,0,20,0.55)'); band.addColorStop(1, 'rgba(10,0,20,0.0)');
+  g.fillStyle = band; g.fillRect(0, sy - 120, W, 663);
+  confetti(g, W, H, 160, 11);
+  // elenco nas laterais (aparecem no computador e na TV; no celular fica só o título)
+  const fy = sy + 423 + 110;
+  ch(g, 'zefa', 330, 1250, 0.85, { L: 'holdUp', propL: 'pan', expr: 'stern' });
+  ch(g, 'helena', 150, 1310, 1.0, { L: 'holdUp', propL: 'tubo', expr: 'smile' });
+  ch(g, 'toninho', 470, 1310, 1.02, { L: 'wave', R: 'hold', propR: 'cooler', expr: 'grin', talk: 1 });
+  ch(g, 'z_turista', W - 330, 1250, 0.85, { L: 'point', R: 'up', expr: 'angry', talk: 1 });
+  ch(g, 'z_abada', W - 470, 1310, 1.02, { L: 'point', R: 'up', expr: 'angry', talk: 1 });
+  ch(g, 'z_pirata', W - 150, 1310, 1.0, { L: 'point', R: 'up', expr: 'angry' });
+  txt(g, 'QUARTA-FEIRA', W / 2, sy + 110, 175, '#ffd43b');
+  txt(g, 'DE CINZAS', W / 2, sy + 260, 175, '#ffd43b');
+  pill(g, W / 2 - 330, sy + 335, 660, 74, 37, '#e0413a', 7);
+  txt(g, 'BRASIL Z • NOVO EPISÓDIO TODA SEMANA', W / 2, sy + 373, 38, '#fff', { stroke: 0.14 });
+  return c.toDataURL('image/png');
+};
+
+window.avatar = async () => {
+  const W = 800, c = document.createElement('canvas'); c.width = W; c.height = W; const g = c.getContext('2d');
+  const bg = await img(P + 'B1_trio.jpg'); cover(g, bg, W, W, 1.2);
+  g.fillStyle = 'rgba(40,10,60,0.45)'; g.fillRect(0, 0, W, W);
+  burst(g, 400, 330, 260, 360, 14, '#ffd43b');
+  ch(g, 'toninho', 400, 1250, 1.6, { L: 'hang', R: 'thumb', expr: 'grin' });
+  txt(g, 'BRASIL Z', 400, 700, 150, '#7CFC4B', { rot: -0.05 });
+  return c.toDataURL('image/png');
+};
+await document.fonts.load('100px Lilita'); window.ready = true;
+</script></body></html>
