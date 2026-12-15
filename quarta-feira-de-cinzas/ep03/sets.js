@@ -122,8 +122,8 @@ export function saudade(E) {
   for (const dz of [-0.75, -0.55, -0.38]) { const p = add(I, box(0.04, 0.16, 0.1), escuro, 2.62, 1.52, dz); p.rotation.z = 0.4; }
   // bancos (assento + encosto alto + cabeceira) — tecido com faixa vinho
   const banco = (z) => { add(I, box(0.36, 0.44, 0.36), escuro, 1.78, 1.53, z); add(I, rbox(0.56, 0.14, 0.54, 0.05), tec, 1.78, 1.82, z); const e = grp(I, 1.5, 1.88, z); e.rotation.z = 0.12;
-    add(e, rbox(0.14, 0.82, 0.52, 0.05), tec, 0, 0.41, 0); add(e, box(0.02, 0.6, 0.2), toon('#7a1f2e'), 0.075, 0.42, 0, { cast: false }); add(e, rbox(0.12, 0.24, 0.32, 0.05), tec, -0.02, 0.98, 0); };
-  banco(-0.58); banco(0.58);
+    add(e, rbox(0.14, 0.82, 0.52, 0.05), tec, 0, 0.41, 0); add(e, box(0.02, 0.6, 0.2), toon('#7a1f2e'), 0.075, 0.42, 0, { cast: false }); add(e, rbox(0.12, 0.24, 0.32, 0.05), tec, -0.02, 0.98, 0); return e; };
+  const encostos = [banco(-0.58), banco(0.58)];
   // túnel do motor + console + garrafa térmica + isopor
   add(I, rbox(1.1, 0.36, 0.5, 0.06), plast, 2.15, 1.48, 0); add(I, cyl(0.06, 0.06, 0.3, 14), toon('#c8322b'), 2.0, 1.81, 0.05); add(I, cyl(0.035, 0.035, 0.05, 10), toon('#ececec'), 2.0, 1.98, 0.05);
   // leito com capitonê, colchão, travesseiro, cobertor, cortina vinho com franja
@@ -167,7 +167,7 @@ export function saudade(E) {
   const X = { S, root, bit, cav, c1, c2, I, agP, agV, fone, cabo, leds, fotos, terco, tampa, H: [H1, H2, H3, H4], visLed, facho: fc, pisca, vidros: cav.userData.vidros, buzinas: cav.userData.buzinas };
   X.luzes = (k) => { H1.visible = k > 0; H2.visible = k > 1; H3.visible = k > 2; H4.visible = visLed.visible = k > 3; };
   X.temp = (k) => { agP.rotation.z = 1.1 - k * 2.2; }; X.vel = (k) => { agV.rotation.z = 2.3 - k * 3.4; };
-  X.foneNaMao = (b) => { fone.visible = !b; cabo.visible = !b; };
+  X.encostos = (b) => encostos.forEach((e) => { e.visible = b; }); X.foneNaMao = (b) => { fone.visible = !b; cabo.visible = !b; };
   X.abreTampa = (k) => { tampa.rotation.x = k * 1.75; melC2.count = Math.max(0, Math.round(nMel2 * (1 - Math.min(1, k * 1.3)))); };
   X.pos = (x, y, z, ry = 0) => { root.position.set(x, y, z); root.rotation.set(0, ry, 0); c1.position.set(-0.75, 0, 0); c1.rotation.set(0, 0, 0); c2.position.set(-10.05, 0, 0); c2.rotation.set(0, 0, 0); };
   X.pula = (t, a = 1) => { melC1.position.y = Math.abs(Math.sin(t * 13)) * 0.06 * a; melC2.position.y = Math.abs(Math.sin(t * 11 + 1)) * 0.07 * a; cav.position.y = Math.sin(t * 17) * 0.015 * a; };
@@ -384,7 +384,7 @@ export function serra(E) {
   const melGeo = new THREE.SphereGeometry(0.2, 12, 9); melGeo.scale(1.35, 1, 1); X.melM = toon('#ffffff', { map: TX.melancia() });
   X.ava = new THREE.InstancedMesh(melGeo, X.melM, 420); X.ava.userData.dyn = true; X.ava.frustumCulled = false; X.ava.castShadow = true; S.add(X.ava);
   X.pedGeo = new THREE.SphereGeometry(0.2, 10, 6, 0, PI * 2, 0, PI / 2); X.pedacos = new THREE.InstancedMesh(X.pedGeo, toon('#e0344a'), 240); X.pedacos.userData.dyn = true; X.pedacos.frustumCulled = false; S.add(X.pedacos);
-  X.avaSeed = Array.from({ length: 420 }, (_, i) => { const q = rng(900 + i); return { t0: q() * 1.6, off: (q() - 0.5) * 8.2, v: 7 + q() * 7, ph: q() * 6, b: 0.3 + q() * 0.9, roll: q() * 6 }; });
+  X.avaSeed = Array.from({ length: 420 }, (_, i) => { let kk = 0; const q = () => { const x = Math.sin((i + 1) * 12.9898 + (++kk) * 78.233) * 43758.5453; return x - Math.floor(x); }; return { t0: q() * 1.6, off: (q() - 0.5) * 8.2, v: 7 + q() * 7, ph: q() * 6, b: 0.3 + q() * 0.9, roll: q() * 6 }; });
   const _o = new THREE.Object3D();
   // t: segundos desde que a tampa abriu; uGate: posição da carreta 2 na curva. Melancias saem pela lateral e rolam curva abaixo.
   X.avalanche = (t, uGate) => { let n = 0; for (const m of X.avaSeed) { const tt = t - m.t0; if (tt < 0) { _o.position.set(0, -50, 0); _o.scale.setScalar(0.001); _o.updateMatrix(); X.ava.setMatrixAt(n++, _o.matrix); continue; }

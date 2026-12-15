@@ -14,6 +14,7 @@ const SH = Object.fromEntries(SHOTS.map((s) => [s.id, s]));
 const lo = (sh, id) => sh.lines.find((l) => l.id === id).t0 - sh.t0, le = (sh, id) => sh.lines.find((l) => l.id === id).t1 - sh.t0;
 const fala = (sh, lt, id, a = -0.1, b = 0.2) => lt > lo(sh, id) + a && lt < le(sh, id) + b;
 const _v = new THREE.Vector3();
+const dist = (c) => Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
 
 // ---------------- elenco extra (figurantes caminhoneiros, Kaíque de capacete) ----------------
 const CAMS = ['cam1', 'cam2', 'cam3', 'cam4', 'cam5', 'cam6', 'cam7', 'cam8'];
@@ -107,18 +108,27 @@ const heroiPerto = (x) => D.herois.reduce((a, c) => (Math.abs(c.x - x) < Math.ab
 const Z3 = 14.2; const x3 = (t) => -245 + 2.8 * (t - SH.cabine1.t0);
 const cabLights = (st, t, o = {}) => { st.lights.push({ p: cw(1.75, 3.55, 0), c: '#3d7bff', i: o.led ?? 2.0, d: 4 }); st.lights.push({ p: cw(2.55, 2.6, -0.3), c: '#ffd9a0', i: 0.7, d: 2.5 });
   if (o.pass !== false) { const ph = (t * 0.45) % 1; st.lights.push({ p: cw(lerp(10, -10, ph), 1.3, -3.4), c: '#fff1c8', i: 4 * Math.sin(ph * Math.PI), d: 7 }); } };
-const cabBase = (st, t, o = {}) => { const x = x3(t); dutraBase(st, t, { sau: [x, Z3], emp: -4.6, luzes: 4, luz: o.ext ? LUZ.dutraN : LUZ.cabineN, gelo: [x - 24.9, 13.4], pula: 0.3, fone: o.fone, vidro: 0, farol: !!o.ext, abtLuz: !!o.ext });
+const cabBase = (st, t, o = {}) => { const x = x3(t); dutraBase(st, t, { sau: [x, Z3], emp: -4.6, luzes: 4, luz: o.ext ? LUZ.dutraN : LUZ.cabineN, gelo: [x - 24.9, 12.9], pula: 0.3, fone: o.fone, vidro: 0, farol: !!o.ext, abtLuz: !!o.ext });
   if (!o.ext) cabLights(st, t, o); };
 // os seis na cabine: motorista, carona (isopor no colo) e quatro sentados na beira do leito
 const cabCast = (st, t, ov = {}) => { const S = (c, lx, ly, lz, o) => { if (ov[c] === false) return; const p = cw(lx, ly, lz); const e = (ov[c] && ov[c].ex) || {}; const oo = { ...(ov[c] || {}) }; delete oo.ex;
-    return A(st, c, p[0], p[2], { pose: 'sit', ...o, ...oo }, { y: p[1], ground: p[1], blob: false, ...e }); };
+    return A(st, c, p[0], p[2], { pose: 'sit', ...o, ...oo }, { y: p[1], ground: p[1], blob: false, cab: true, ...e }); };
   S('mari3', 1.78, 1.89, -0.58, { expr: 'determined', R: 'hold', L: 'hold' }); S('toninho3', 1.78, 1.89, 0.58, { expr: 'nervous', L: 'hold', propL: 'isopor', R: 'hang' });
   S('baltazar3', 1.04, 1.99, -0.82, { expr: 'stern', L: 'hold', propL: 'bolsa', R: 'hang' }); S('zefa3', 1.04, 1.99, -0.28, { expr: 'neutral', R: 'hold', propR: 'pan' });
   S('kaique3b', 1.04, 1.99, 0.26, { expr: 'neutral', R: 'holdUp', propR: 'selfie' }); S('helena3', 1.04, 1.99, 0.8, { expr: 'worried', L: 'cross', R: 'cross' }); };
+// câmeras-padrão da cabine (coordenadas locais). [pos, alvo, fov, tras] — 'tras' = olhando pro leito: some com os bancos da frente (corte de cena)
+const CC = { par: [[4.1, 2.8, 0.2], [1.78, 2.62, 0], 40], mari: [[3.7, 2.75, -0.45], [1.78, 2.64, -0.58], 30], ton: [[3.7, 2.75, 0.45], [1.78, 2.64, 0.58], 30],
+  mariJ: [[3.2, 2.7, -0.9], [1.78, 2.64, -0.58], 40], osTon: [[2.25, 2.75, 0.95], [1.78, 2.64, -0.58], 42], osMari: [[2.25, 2.75, -0.95], [1.78, 2.64, 0.58], 42],
+  leito: [[2.6, 2.8, 0], [1.04, 2.58, 0], 58, 1], bal: [[2.35, 2.72, -0.3], [1.04, 2.62, -0.82], 38, 1], zefa: [[2.35, 2.72, -0.1], [1.04, 2.62, -0.28], 38, 1],
+  kai: [[2.35, 2.72, 0.1], [1.04, 2.62, 0.26], 38, 1], hel: [[2.35, 2.72, 0.3], [1.04, 2.62, 0.8], 38, 1], selfie: [[1.75, 2.8, 0.2], [1.04, 2.66, 0.26], 60, 1],
+  fone: [[1.25, 2.8, 0.15], [1.78, 2.66, -0.58], 55], fotos: [[2.45, 2.62, -0.2], [2.85, 2.55, -0.28], 38], radio: [[1.6, 3.0, 0.2], [2.5, 3.62, 0.3], 56],
+  relogios: [[2.02, 2.6, -0.58], [2.4, 2.3, -0.58], 26], dentro: [[2.75, 2.62, 0.0], [1.78, 2.58, 0.0], 62], zefaL: [[2.4, 2.72, 0.05], [1.3, 2.62, 0.0], 40, 1] };
+const CCk = (k, o = {}) => (u, dt, dur) => { const c = o.c || CC[k]; const pu = (o.push ?? 0.08) * ez(u); const p0 = V(c[0], c[1], pu); const fov = c[2] - (o.zoom ?? 2) * u; const A0 = [cw(...p0), cw(...c[1]), fov];
+  const r = cam(A0, A0, u, { h: o.h ?? 0.006, near: 0.03, rollAmp: o.roll ?? 0.4, dur, T: o.seed ?? 0 }); r.foc = Math.hypot(...[0, 1, 2].map((i) => c[0][i] - c[1][i])) * (1 - pu); r.tras = !!c[3]; return r; };
 const tiaoGD = (st, o = {}) => { const g = GD.position; A(st, 'tiao', g.x + 0.55, g.z - 0.5, { pose: 'sit', expr: 'grin', R: 'mouth', propR: 'fonePx', L: 'hold', ...o }, { y: 1.79, ground: 1.79, blob: false }); };
 
 // 4 — pedágio
-const TON = [-9.0, 11.0], HEL = [-9.9, 11.7], TIA = [-8.2, 8.5];
+const TON = [-9.0, 10.85], HEL = [-10.1, 10.75], TIA = [-8.2, 8.5];
 const T_ATQ = () => SH.ataque.t0;
 const pedBase = (st, t, o = {}) => { st.set = ['pedagio', 'saudade']; st.light = o.luz || LUZ.pedagio; SAU.pos(o.sx ?? -0.8, 0, PE.zSau, 0); SAU.luzes(4); SAU.pula(t, o.pula ?? 0); SAU.vidroMari(o.vidro ?? 0); SAU.foneNaMao(!!o.fone); SAU.temp(0.3); SAU.abreTampa(0);
   PE.gelo.position.x = o.gx ?? -1.6; PE.gelo.userData.abrir(o.portas ?? 0); PE.van.userData.abrir(o.van ?? 0); PE.mao(o.mao ?? 0); PE.sangue(o.sangue ?? 0); PE.cubos.visible = !!o.cubos; PE.cancela(o.cancela ?? 0);
@@ -140,15 +150,16 @@ const zv = (i, t) => { const T = SH.van.t0 + 2.45 + i * 0.16; const a = i / 12 *
 const foliaoVan = (st, t, o = {}) => { for (let i = 0; i < 12; i++) { const p = zv(i, t); if (p.dentro && o.dentro === false) continue;
   const ataca = !p.dentro && p.k >= 1; const ph = q8(t * 2.2 + hs(i)); const z = p.dentro ? { expr: 'zumbiAtento', L: { sa: 150, ea: 30 }, R: { sa: 120 + Math.round(30 * Math.sin(ph * 6.28)), ea: 30 } } : ataca ? { expr: 'zumbiAtento', L: { sa: 100 + Math.round(20 * Math.sin(ph * 6.28)), ea: 10 }, R: { sa: 95, ea: 10 } } : zr(i, t, 1.6);
   zomb(st, 200 + i, p.x, p.z, z, { y: p.dentro ? 0.42 : z.run !== undefined ? bob(z.run, 0.06) : 0, c: ['z_abada', 'z_abada2', 'z_abada3', 'z_fada', 'z_pirata', 'z_abada4'][i % 6] }); } };
-const tiaoCab = (st, o = {}) => A(st, 'tiao', -1.05, 9.45, { pose: 'sit', expr: 'effort', R: 'mouth', propR: 'fonePx', L: 'hang', dano: TIAO_D, ...o }, { y: 1.79, ground: 1.79, blob: false, roll: o.roll ?? 6 });
+const tiaoCab = (st, o = {}) => { const { ex = {}, roll, ...oo } = o; return A(st, 'tiao', -1.05, 9.45, { pose: 'sit', expr: 'effort', R: 'mouth', propR: 'fonePx', L: 'hang', dano: TIAO_D, ...oo }, { y: 1.79, ground: 1.79, blob: false, roll: roll ?? 6, ...ex }); };
 
 // 5 — serra
 const T_A = () => SH.avalanche.t0;
+const AVO = +(typeof location !== 'undefined' && new URLSearchParams(location.search).get('avo') || 3.5);
 const sSerra = (t) => { const T_C = SH.cruz.t0, tP = T_C + 2.6, sP = SE.uCruz + 1.0 / SLEN; if (t >= T_C) return sP + (t - tP) * 1.0 / SLEN; const sT = sP + (T_C - tP) * 1.0 / SLEN; return sT - (T_C - t) * 2.8 / SLEN; };
 const avaT = (t) => { const l = t - T_A() - 0.15; return l < 0 ? -1 : l < 4 ? l * 0.5 : 2 + (l - 4); }; // câmera lenta nos primeiros 4 s
-const uGate = () => sSerra(T_A()) - 14 / SLEN;
+const uGate = (t) => sSerra(t) - 14 / SLEN;
 const serraBase = (st, t, o = {}) => { st.set = ['serra', 'saudade']; st.light = o.luz || LUZ.serra; const s = sSerra(t); SAU.seguir(SE.curve, s); SAU.luzes(o.luzes ?? 4); SAU.pula(t, 0.2); SAU.vidroMari(0); SAU.foneNaMao(false);
-  SAU.temp(o.temp ?? 0.3); SAU.abreTampa(t > T_A() ? ezo((t - T_A()) / 0.6) : 0); if (t > T_A() && t < SH.cruz.t0) SE.avalanche(avaT(t), uGate()); else SE.avalanche(-1, 0.5);
+  SAU.temp(o.temp ?? 0.3); SAU.abreTampa(t > T_A() ? ezo((t - T_A()) / 0.6) : 0); if (t > T_A() && t < SH.cruz.t0) SE.avalanche(avaT(t), uGate(t)); else SE.avalanche(-1, 0.5);
   if ((o.luzes ?? 4) > 0) st.lights.push({ p: SE.ponto(s + 7 / SLEN, 0, 1.4).toArray(), c: '#fff2cc', i: 6, d: 28 }); return s; };
 const NH = 40;
 const horda = (st, t) => { const s = sSerra(t), T0 = SH.serra1.t0, TA = T_A(); const gap = lerp(34, 1.0, ez((t - T0) / (TA + 0.4 - T0)));
@@ -200,10 +211,6 @@ const relogio = (g, k, t) => { const gr = g.createRadialGradient(640, 360, 40, 6
   for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28; g.fillStyle = '#f5c63a'; g.fillRect(Math.cos(a) * 96 - 5, Math.sin(a) * 96 - 5, 10, 10); }
   g.strokeStyle = '#f5c63a'; g.lineWidth = 8; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(-1.2) * 60, Math.sin(-1.2) * 60); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(t * 2) * 90, Math.sin(t * 2) * 90); g.stroke();
   g.globalAlpha = 0.6; g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(-50, -60, 50, 20, -0.6, 0, 7); g.fill(); g.restore(); };
-// dedos do Valdo dando zoom (pinça) na tela
-const pinca = (g, k) => { const d = lerp(40, 190, ez(k)), cx = 640, cy = 400; for (const s of [-1, 1]) { g.save(); g.translate(cx + s * d * 0.7, cy + s * d * 0.5); g.rotate(s * 0.6 + 0.2);
-  g.fillStyle = '#f2e2d2'; g.strokeStyle = '#1a0a24'; g.lineWidth = 5; g.beginPath(); g.roundRect(-26, -10, 52, 260, 26); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.ellipse(0, 18, 14, 20, 0, 0, 7); g.fill();
-  if (s < 0) { g.fillStyle = '#e8b23a'; g.fillRect(-30, 120, 60, 26); g.strokeRect(-30, 120, 60, 26); } g.restore(); } };
 
 // ---------------- os planos ----------------
 const SC = {
@@ -212,8 +219,8 @@ const SC = {
     st.cam = cam([[70, 26, 14], [-60, 0, 2], 42], [[17, 7.8, 20], [-3, 2.4, 7.5], 40], lt / Dd, { dur: Dd, h: 0.03, ease: (u) => ez(u * 0.85 + 0.15 * u * u) }); st.dof = { focus: lerp(80, 22, ez(lt / Dd)), cinf: 0.8 };
     st.fade = 1 - ez(lt / 1.6); st.hud.push((g) => local(g, lt - 1.2, 'VIA DUTRA · KM 20', 'sábado, 21h40 · sentido São Paulo · 33 °C')); },
   buzina(st, lt, Dd, t) { const x = sauX1(t); dutraBase(st, t, { sau: [x, Z1], luzes: luz1(t), pula: 0.6 }); jamWalk(st, t); carZ(st, t, -45, 45);
-    const r = seq(lt, Dd, [[0, C([[4.6, 4.0, 12.6], [-0.6, 3.95, 7.6], 38], [[4.2, 4.05, 12.1], [-0.6, 4.0, 7.6], 33], { h: 0.012 })], [1.6, C([[0.8, 4.7, 8.5], [-60, 1.8, 7.5], 30], [[0.5, 4.7, 8.4], [-60, 2.3, 7.5], 25], { h: 0.02 })]]);
-    st.cam = r; const susto = lt > 0.35; topo(st, t, { susto, look: susto ? -1 : 0, ov: susto ? { zefa3: { expr: 'angry' } } : {} }); if (r.seg === 0) TOPO.forEach(([c, x2, z2], i) => fxExcl(st, [x2, 5.0, z2], (lt - 0.4 - i * 0.05) * 1.2, 0.5));
+    const r = seq(lt, Dd, [[0, C([[4.6, 4.0, 12.6], [-0.6, 3.95, 7.6], 38], [[4.2, 4.05, 12.1], [-0.6, 4.0, 7.6], 33], { h: 0.012 })], [1.6, C([[2.8, 5.7, 8.3], [-60, 0.4, 7.5], 34], [[2.5, 5.6, 8.2], [-60, 0.9, 7.5], 30], { h: 0.02 })]]);
+    st.cam = r; const susto = lt > 0.35; const cost = r.seg === 1 ? { view: 'costas' } : {}; topo(st, t, { susto, look: susto ? -1 : 0, ov: Object.fromEntries(TOPO.map(([c]) => [c, { ...cost, ...(susto && c === 'zefa3' ? { expr: 'angry' } : {}) }])) }); if (r.seg === 0) TOPO.forEach(([c, x2, z2], i) => fxExcl(st, [x2, 5.0, z2], (lt - 0.4 - i * 0.05) * 1.2, 0.5));
     st.dof = r.seg ? { focus: 50, cinf: 1.5 } : { focus: 5.8, cinf: 4 }; st.flash = lt > 0.25 && lt < 0.4 ? 0.25 : 0; },
   empurra(st, lt, Dd, t) { const x = sauX1(t); dutraBase(st, t, { sau: [x, Z1], luzes: 4, pula: 1.3 }); jamWalk(st, t); carZ(st, t, -45, 45);
     const r = seq(lt, Dd, [[0, CF((u) => { const xx = sauX1(t); return [[xx + 15, 19, 7.5 + 9], [xx + 3, 0, 7.5], 46]; }, { h: 0.03 })], [2.4, C([[-1.4, 0.8, 2.6], [-14, 2.4, 7.5], 42], [[-1.6, 0.85, 2.9], [-10, 2.6, 7.5], 40], { h: 0.03 })]]);
@@ -221,53 +228,47 @@ const SC = {
     for (const e of D.empurrados) { const k = (xF - (e.x0 - 2.2)) / 6; if (k > 0 && k < 0.18) { fxBang(st, [e.x0 + 1.5, 1.2, e.z0 + e.lado * 0.8], k * 5.5, 1.6); fxDust(st, t, e.x0, e.z0 + e.lado * 1.4, e.x0 | 0, 4, 1.1); } }
     st.dof = r.seg ? { focus: 9, cinf: 1.2 } : { focus: 22, cinf: 0.8 }; if (r.seg) fxDust(st, t, x - 2, Z1 + 1.2, 3, 4, 1.2); },
   mari(st, lt, Dd, t, sh) { dutraBase(st, t, { sau: [sauX1(t), Z1], vidro: ez(lt / 1.2), fone: lt > 1.0, pula: 0.15 }); jamWalk(st, t); carZ(st, t, -45, 45);
-    const l0 = lo(sh, 'm01'); const r = seq(lt, Dd, [[0, CF((u) => [cw(2.6, 3.4, -4.2 + u * 0.5), cw(1.8, 3.02, -0.6), lerp(34, 30, u)], { h: 0.01 })], [l0 + 3.7, C([[-3.4, 4.6, 0.6], [-0.8, 3.9, 7.6], 40], [[-3.2, 4.6, 0.9], [-0.8, 3.95, 7.6], 37], { h: 0.012 })]]);
-    st.cam = r; const p = cw(1.75, 1.89, -0.62); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: lt < l0 ? 'smirk' : 'determined', R: lt > 1.0 ? 'mouth' : 'hold', propR: lt > 1.0 ? 'fonePx' : null, L: 'hold', look: r.seg ? 0 : 1 }, { y: p[1], ground: p[1], blob: false });
+    const l0 = lo(sh, 'm01'); const r = seq(lt, Dd, [[0, CF((u) => [cw(2.55, 2.95, -4.1 + u * 0.7), cw(2.12, 2.82, -0.78), lerp(30, 26, u)], { h: 0.01 })], [l0 + 3.7, C([[-3.4, 4.6, 0.6], [-0.8, 3.9, 7.6], 40], [[-3.2, 4.6, 0.9], [-0.8, 3.95, 7.6], 37], { h: 0.012 })]]);
+    st.cam = r; const p = cw(2.12, 1.89, -0.78); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: lt < l0 ? 'smirk' : 'determined', R: lt > 1.0 ? 'mouth' : 'hold', propR: lt > 1.0 ? 'fonePx' : null, L: 'hold', look: r.seg ? 0 : 1 }, { y: p[1], ground: p[1], blob: false });
     topo(st, t, { look: 1, ov: { toninho3: { expr: 'nervous', look: -1 }, kaique3b: { expr: 'shock', look: -1 }, zefa3: { expr: 'think', look: 1 }, helena3: { expr: 'worried', look: -1 }, baltazar3: { expr: 'think', look: -1 } } });
-    st.dof = r.seg ? { focus: 6.5, cinf: 3 } : { focus: 4.3, cinf: 5 }; st.lights.push({ p: cw(1.8, 3.6, 0), c: '#3d7bff', i: 1.6, d: 4 }); },
+    st.dof = r.seg ? { focus: 6.5, cinf: 3 } : { focus: 3.4, cinf: 5 }; st.lights.push({ p: cw(1.8, 3.6, 0), c: '#3d7bff', i: 1.6, d: 4 }); st.lights.push({ p: cw(2.4, 3.0, -1.6), c: '#ffe2b0', i: 1.2, d: 3 }); },
   isopor(st, lt, Dd, t, sh) { dutraBase(st, t, { sau: [-8, Z1], vidro: 1, fone: true, pula: 0.15 }); jamWalk(st, t); carZ(st, t, -45, 45); const l1 = lo(sh, 'm02');
-    const r = seq(lt, Dd, [[0, C([[1.7, 4.45, 11.2], [-1.4, 4.1, 7.9], 34], [[1.5, 4.4, 10.8], [-1.4, 4.15, 7.9], 30], { h: 0.012 })], [l1 - 0.25, CF((u) => [cw(2.5, 3.3, -3.4), cw(1.8, 3.0, -0.6), 30], { h: 0.008 })], [le(sh, 'm02') + 0.2, C([[-7, 2.2, -2.5], [-3, 3.2, 7.5], 48], [[-6.5, 2.4, -2.2], [-3, 3.3, 7.5], 46], { h: 0.02 })]]);
+    const r = seq(lt, Dd, [[0, C([[1.7, 4.45, 11.2], [-1.4, 4.1, 7.9], 34], [[1.5, 4.4, 10.8], [-1.4, 4.15, 7.9], 30], { h: 0.012 })], [l1 - 0.25, CF((u) => [cw(2.5, 2.95, -3.4 + u * 0.4), cw(2.12, 2.82, -0.78), 28], { h: 0.008 })], [le(sh, 'm02') + 0.2, C([[-7, 2.2, -2.5], [-3, 3.2, 7.5], 48], [[-6.5, 2.4, -2.2], [-3, 3.3, 7.5], 46], { h: 0.02 })]]);
     st.cam = r; const sobe = r.seg === 2 ? r.sl : 0;
     topo(st, t, { anda: sobe, ov: { toninho3: { expr: r.seg ? 'scared' : 'nervous', L: lt < l1 - 0.3 && lt > 0.2 ? 'holdUp' : 'hold', blush: 0.3 }, baltazar3: { expr: 'stern' }, helena3: { expr: 'bored', look: -1 }, kaique3b: { expr: 'grin' }, zefa3: { expr: 'smugsmile' } } });
-    const p = cw(1.75, 1.89, -0.62); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: 'smirk', R: r.seg === 1 && lt > l1 + 0.7 ? 'point' : 'mouth', propR: r.seg === 1 && lt > l1 + 0.7 ? null : 'fonePx', L: 'hold', look: -1 }, { y: p[1], ground: p[1], blob: false });
-    st.dof = r.seg === 0 ? { focus: 4.4, cinf: 4 } : r.seg === 1 ? { focus: 3.6, cinf: 5 } : { focus: 9, cinf: 1.5 }; },
+    const p = cw(2.12, 1.89, -0.78); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: 'smirk', R: r.seg === 1 && lt > l1 + 0.7 ? 'point' : 'mouth', propR: r.seg === 1 && lt > l1 + 0.7 ? null : 'fonePx', L: 'hold', look: -1 }, { y: p[1], ground: p[1], blob: false });
+    st.lights.push({ p: cw(2.4, 3.0, -1.6), c: '#ffe2b0', i: 1.2, d: 3 }); st.dof = r.seg === 0 ? { focus: 4.4, cinf: 4 } : r.seg === 1 ? { focus: 3.0, cinf: 5 } : { focus: 9, cinf: 1.5 }; },
   // ===== 2. TÍTULO =====
   titulo(st, lt, Dd, t) { dutraBase(st, t, { sau: [-8, Z1], luz: LUZ.dutraLua }); jamWalk(st, t); st.cam = cam([[26, 3, 18], [-80, 8, 4], 40], [[24, 2.6, 18.5], [-80, 14, 4], 42], lt / Dd, { dur: Dd, h: 0.015 });
     st.dof = { focus: 60, cinf: 1 }; st.flash = lt < 0.15 ? 0.5 * (1 - lt / 0.15) : 0; st.hud.push((g) => titulo(g, lt / Dd, Dd)); },
   // ===== 3. A CABINE =====
   cabine1(st, lt, Dd, t, sh) { cabBase(st, t); const b0 = lo(sh, 'b01'), es = b0 + 6.3;
-    const r = seq(lt, Dd, [[0, CF((u) => [cw(2.3 - u * 0.15, 2.6, 0.05), cw(1.0, 2.45, -0.1), 72], { h: 0.008, near: 0.03 })], [b0 + 3.0, CF(() => [cw(1.85, 2.55, -0.32), cw(1.04, 2.55, -0.82), 44], { h: 0.006, near: 0.03 })],
-      [lo(sh, 't02') - 0.2, CF(() => [cw(2.55, 2.6, 0.85), cw(1.78, 2.55, 0.58), 42], { h: 0.006, near: 0.03 })], [lo(sh, 'b02') - 0.1, CF((u) => [cw(1.92 - u * 0.1, 2.52, -0.2), cw(1.04, 2.55, -0.62), 50], { h: 0.006, near: 0.03 })]]);
-    st.cam = r; cabCast(st, t, { baltazar3: { expr: 'stern', R: lt > es ? 'holdUp' : 'hang', propR: lt > es ? 'spray' : null, L: 'hold', propL: 'bolsa' }, toninho3: { expr: r.seg >= 2 ? 'think' : 'nervous' },
-      helena3: { expr: r.seg === 3 ? 'bored' : 'worried' }, zefa3: { expr: r.seg === 3 ? 'smugsmile' : 'neutral' }, kaique3b: { expr: r.seg === 3 ? 'grin' : 'neutral' } });
-    st.dof = { focus: r.seg === 0 ? 1.3 : 0.9, cinf: 4 }; },
+    const r = seq(lt, Dd, [[0, CCk('par', { push: 0.12 })], [2.4, CCk('leito', { push: 0.1 })], [b0 + 4.9, CCk('bal', { push: 0.1, zoom: 3 })], [lo(sh, 't02') - 0.2, CCk('ton')], [lo(sh, 'b02') - 0.1, CCk('leito', { push: 0.14, zoom: 4 })]]);
+    st.cam = r; cabCast(st, t, { baltazar3: { expr: r.seg === 4 ? 'smugsmile' : 'stern', R: lt > es ? 'holdUp' : 'hang', propR: lt > es ? 'spray' : null, L: 'hold', propL: 'bolsa' }, toninho3: { expr: r.seg >= 3 ? 'think' : 'nervous' },
+      helena3: { expr: r.seg === 4 ? 'bored' : 'worried' }, zefa3: { expr: r.seg === 4 ? 'smugsmile' : 'neutral' }, kaique3b: { expr: r.seg === 4 ? 'grin' : 'neutral' } }); },
   live(st, lt, Dd, t, sh) { cabBase(st, t); const k0 = lo(sh, 'k01'), m0 = lo(sh, 'm03');
-    const r = seq(lt, Dd, [[0, CF(() => [cw(1.55, 2.75, 0.3), cw(1.04, 2.62, 0.26), 55], { h: 0.02, near: 0.03, rollAmp: 2 })], [k0 + 4.8, CF((u) => [cw(1.42, 2.8, lerp(0.25, 0.05, ez(u * 3))), cw(1.85, 2.66, -0.58), 50], { h: 0.02, near: 0.03, rollAmp: 2 })],
-      [m0 + 2.4, CF((u) => [cw(2.45, 2.62, -0.2), cw(2.85, 2.55, -0.28), lerp(45, 30, u)], { h: 0.004, near: 0.02 })], [m0 + 5.2, CF(() => [cw(2.3, 2.62, 0.3), cw(1.78, 2.64, -0.58), 42], { h: 0.006, near: 0.03 })]]);
-    st.cam = r; cabCast(st, t, { kaique3b: { expr: r.seg === 0 ? (lt > k0 + 2 ? 'beam' : 'grin') : 'grin', R: 'holdUp', propR: 'selfie' }, mari3: { expr: r.seg === 1 ? (lt > m0 + 1.0 ? 'neutral' : 'smirk') : 'determined', look: r.seg === 1 ? 1 : 0 }, toninho3: { expr: 'smile' } });
-    st.dof = { focus: r.seg === 2 ? 0.45 : 0.6, cinf: 5 }; if (r.seg <= 1) st.hud.push((g) => liveUI(g, t, { viewers: lerp(180000, 186000, lt / Dd), n: 3 + Math.floor(lt * 1.2) }));
+    const r = seq(lt, Dd, [[0, CCk('selfie', { h: 0.02, roll: 2, push: 0 })], [k0 + 4.8, CCk('fone', { h: 0.02, roll: 2, push: 0.05 })], [m0 + 2.4, CCk('fotos', { push: 0.25, zoom: 6 })], [m0 + 5.2, CCk('mari', { push: 0.1 })]]);
+    st.cam = r; cabCast(st, t, { kaique3b: { expr: r.seg === 0 ? (lt > k0 + 2 ? 'beam' : 'grin') : 'grin', R: 'holdUp', propR: 'selfie' }, mari3: { expr: r.seg === 1 ? (lt > m0 + 1.0 ? 'neutral' : 'smirk') : r.seg === 3 ? 'gentle' : 'determined', look: r.seg === 1 ? 1 : 0 }, toninho3: { expr: 'smile' } });
+    if (r.seg <= 1) st.hud.push((g) => liveUI(g, t, { viewers: lerp(180000, 186000, lt / Dd), n: 3 + Math.floor(lt * 1.2) }));
     if (r.seg === 2) st.lights.push({ p: cw(2.6, 2.7, -0.25), c: '#ffe2b0', i: 0.8, d: 1.2 }); },
   jaula(st, lt, Dd, t, sh) { cabBase(st, t, { ext: true }); const H = heroiPerto(-95); carZ(st, t, -140, 45);
     const r = seq(lt, Dd, [[0, C([[H.x + 2.4, 1.15, H.z + 2.5], [H.x - 0.2, 1.05, H.z], 40], [[H.x + 1.6, 1.1, H.z + 2.4], [H.x - 0.6, 1.05, H.z], 36], { h: 0.01 })], [4.3, CF((u) => { const x = x3(t); return [[x + 30 + u * 4, 15 + u * 6, 26 + u * 2], [x + 2, 1.5, 10], 46]; }, { h: 0.02 })]]);
     st.cam = r; st.dof = r.seg ? { focus: 32, cinf: 0.8 } : { focus: 2.5, cinf: 3 }; },
   radio(st, lt, Dd, t, sh) { cabBase(st, t, { fone: lt > lo(sh, 'm04') - 0.4 }); const ti = lo(sh, 'ti01'), m0 = lo(sh, 'm04');
-    const r = seq(lt, Dd, [[0, CF((u) => [cw(1.6, 3.0, 0.2), cw(2.5, 3.62, 0.3 - u * 0.05), 60 - u * 6], { h: 0.004, near: 0.02 })], [ti + 1.4, CF(() => [cw(3.05, 3.05, -1.62), [GD.position.x + 2.5, 2.1, 13.0], 24], { h: 0.006 })],
-      [m0 - 0.1, CF(() => [cw(2.3, 2.62, 0.3), cw(1.78, 2.64, -0.58), 42], { h: 0.006, near: 0.03 })]]);
+    const r = seq(lt, Dd, [[0, CCk('radio', { push: 0.15, zoom: 6 })], [ti + 1.4, CF((u) => [cw(3.05, 3.05, -1.62), [GD.position.x + 3.6, 2.0, GD.position.z - 0.4], lerp(15, 12, u)], { h: 0.004 })], [m0 - 0.1, CCk('mari', { push: 0.06 })]]);
     st.cam = r; cabCast(st, t, { mari3: { expr: r.seg === 2 ? 'gentle' : 'neutral', R: r.seg === 2 ? 'mouth' : 'hold', propR: r.seg === 2 ? 'fonePx' : null } }); tiaoGD(st);
-    if (r.seg === 1) { st.hud.push((g) => retrovisor(g, 250, 120, 780, 470)); st.lights.push({ p: [GD.position.x + 6, 1.6, 13.4], c: '#fff2cc', i: 5, d: 16 }); }
-    st.dof = r.seg === 1 ? { focus: 26, cinf: 1 } : { focus: r.seg ? 0.65 : 0.8, cinf: 5 }; if (r.seg === 0) { const pk = ((t * 7) % 1) < 0.5 ? 1 : 0.6; st.lights.push({ p: cw(2.3, 3.62, 0.3), c: '#ff5a3a', i: 0.6 * pk, d: 0.8 }); } },
+    if (r.seg === 1) { st.hud.push((g) => retrovisor(g, 250, 120, 780, 470)); st.lights.push({ p: [GD.position.x + 6, 1.6, GD.position.z], c: '#fff2cc', i: 5, d: 16 }); st.dof = { focus: 26, cinf: 1 }; }
+    if (r.seg === 0) { const pk = ((t * 7) % 1) < 0.5 ? 1 : 0.6; st.lights.push({ p: cw(2.3, 3.62, 0.3), c: '#ff5a3a', i: 0.6 * pk, d: 0.8 }); } },
   termo(st, lt, Dd, t, sh) { cabBase(st, t); const h1 = lo(sh, 'h01'), t3 = lo(sh, 't03'), h2 = lo(sh, 'h02');
-    const r = seq(lt, Dd, [[0, CF((u) => [cw(1.62, 2.62, 0.5), cw(1.04, 2.62, 0.8), 40 - u * 4], { h: 0.006, near: 0.03 })], [t3 - 0.15, CF(() => [cw(2.55, 2.6, 0.85), cw(1.78, 2.55, 0.58), 42], { h: 0.006, near: 0.03 })],
-      [h2 - 0.1, CF((u) => [cw(1.6, 2.62, 0.62), cw(1.04, 2.64, 0.8), 32 - u * 4], { h: 0.004, near: 0.03 })]]);
+    const r = seq(lt, Dd, [[0, CCk('hel', { push: 0.1 })], [t3 - 0.15, CCk('ton')], [h2 - 0.1, CCk('hel', { push: 0.22, zoom: 4 })]]);
     st.cam = r; cabCast(st, t, { helena3: { expr: r.seg === 2 ? 'stern' : 'worried', R: 'holdUp', propR: 'tuboGotas', L: 'hang' }, toninho3: { expr: r.seg === 1 ? 'worried' : 'nervous' } });
-    const temp = lt < h1 + 2.2 ? 6 : 7; if (r.seg === 0) st.hud.push((g) => termometro(g, (lt - 0.3) / (t3 - 0.4), temp)); if (r.seg === 2) st.hud.push((g) => termometro(g, (lt - h2 + 0.1) / (Dd - h2), 7));
-    st.dof = { focus: 0.6, cinf: 6 }; },
-  gelo(st, lt, Dd, t, sh) { const ti = lo(sh, 'ti02'); const sg = lt < ti - 0.1 ? 0 : lt < ti + 3.2 ? 1 : 2; cabBase(st, t, { fone: sg === 0, ext: sg === 2 }); const r = seq(lt, Dd, [[0, CF(() => [cw(2.3, 2.62, 0.3), cw(1.78, 2.64, -0.58), 40], { h: 0.006, near: 0.03 })],
+    const temp = lt < h1 + 2.2 ? 6 : 7; if (r.seg === 0) st.hud.push((g) => termometro(g, (lt - 0.3) / (t3 - 0.4), temp)); if (r.seg === 2) st.hud.push((g) => termometro(g, (lt - h2 + 0.1) / (Dd - h2), 7)); },
+  gelo(st, lt, Dd, t, sh) { const ti = lo(sh, 'ti02'); const sg = lt < ti - 0.1 ? 0 : lt < ti + 3.2 ? 1 : 2; cabBase(st, t, { fone: sg === 0, ext: sg === 2 }); const r = seq(lt, Dd, [[0, CCk('mari', { push: 0.06 })],
       [ti - 0.1, CF((u) => { const g = GD.position; return [[g.x + 1.48, 2.42, g.z + 0.42], [g.x + 0.55, 2.3, g.z - 0.5], 52 - u * 6]; }, { h: 0.006, near: 0.03 })],
-      [ti + 3.2, CF((u) => { const g = GD.position; return [[g.x + 8 + u * 3, 2.0, 7.8], [g.x - 1, 2.0, 13.4], 40]; }, { h: 0.015 })]]);
+      [ti + 3.2, CF((u) => { const g = GD.position; return [[g.x + 8 + u * 3, 2.0, g.z - 5.6], [g.x - 1, 2.0, g.z], 40]; }, { h: 0.015 })]]);
     st.cam = r; cabCast(st, t, { mari3: { expr: 'determined', R: r.seg === 0 ? 'mouth' : 'hold', propR: r.seg === 0 ? 'fonePx' : null } });
     tiaoGD(st, { expr: lt > ti + 1.2 ? 'grin' : 'smugsmile' }); if (r.seg === 1) st.lights.push({ p: [GD.position.x + 1.4, 2.4, GD.position.z], c: '#ffc890', i: 1.4, d: 3 });
-    st.dof = r.seg === 2 ? { focus: 11, cinf: 1.2 } : { focus: r.seg ? 0.95 : 0.65, cinf: 5 }; },
+    st.dof = r.seg === 2 ? { focus: 11, cinf: 1.2 } : { focus: 0.95, cinf: 5 }; },
   // ===== 4. O GELO DO TIÃO =====
   pedagio(st, lt, Dd, t) { const sx = -0.8 - 38 * (1 - cl(lt / 2.6)) ** 2, gx = -1.6 - 44 * (1 - cl(lt / 2.8)) ** 2; pedBase(st, t, { sx, gx, pula: lt < 2.6 ? 0.4 : 0 });
     st.cam = cam([[-36, 10, -9], [0, 2, 14], 42], [[-31, 7.6, -5.5], [-4, 2, 11], 40], lt / Dd, { dur: Dd, h: 0.02 }); st.dof = { focus: 36, cinf: 0.8 };
@@ -290,96 +291,97 @@ const SC = {
     st.cam = r; foliaoVan(st, t); A(st, 'tiao', TIA[0], TIA[1], { expr: 'smile', R: 'hold', propR: 'gelo', L: 'hang', look: 1 }); A(st, 'toninho3', TON[0], TON[1], { expr: 'neutral', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'sad', L: 'cross', R: 'cross' });
     if (r.seg === 0) { const sh2 = Math.sin(t * 60) * 0.004; PE.gelo.position.y = sh2; } else PE.gelo.position.y = 0; fxVapor(st, t, [-7.5, 1.3, 9.0], 12, 0.8, '#e8f4ff', 0.35, -0.9, 0.7);
     st.dof = r.seg ? { focus: 6, cinf: 2 } : { focus: 2.2, cinf: 4 }; if (r.seg && lt > 2.5) fxExcl(st, [-7.9, 2.6, 6.8], (lt - 2.5) * 0.8, 0.6); },
-  sobe(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, frio: 0.9, van: 1, vidro: 1 }); const r = seq(lt, Dd, [[0, CF(() => [[0.7, 1.3, 9.8], cw(1.75, 3.15, -0.9), 46], { h: 0.02 })], [1.7, C([[-10.6, 1.6, 10.8], [-8.2, 1.4, 7.4], 42], [[-10.4, 1.6, 10.6], [-8.2, 1.4, 7.4], 38], { h: 0.02 })]]);
-    st.cam = r; foliaoVan(st, t, { dentro: false }); const p = cw(1.75, 1.89, -0.62); A(st, 'mari3', p[0], p[2] - 0.15, { pose: 'sit', expr: 'scream', R: 'point', L: 'up', look: -1 }, { y: p[1] + 0.1, blob: false });
+  sobe(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, frio: 0.9, van: 1, vidro: 1 }); const r = seq(lt, Dd, [[0, CF(() => [[0.9, 1.45, 9.6], cw(2.12, 2.95, -0.9), 42], { h: 0.02 })], [1.7, C([[-10.6, 1.6, 10.8], [-8.2, 1.4, 7.4], 42], [[-10.4, 1.6, 10.6], [-8.2, 1.4, 7.4], 38], { h: 0.02 })]]);
+    st.cam = r; foliaoVan(st, t, { dentro: false }); const p = cw(2.12, 1.89, -0.86); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: 'scream', R: 'point', L: 'up', look: -1 }, { y: p[1] + 0.08, blob: false });
     A(st, 'tiao', TIA[0], TIA[1], { expr: r.seg ? 'shock' : 'neutral', R: 'hold', propR: 'gelo', L: 'hang', look: -1 }); A(st, 'toninho3', TON[0], TON[1], { expr: 'scared', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'scared', L: 'hang', R: 'hang' });
-    st.dof = r.seg ? { focus: 2.6, cinf: 3 } : { focus: 3.4, cinf: 3 }; },
+    st.lights.push({ p: cw(2.4, 3.0, -1.6), c: '#ffe2b0', i: 1.2, d: 3 }); st.dof = r.seg ? { focus: 2.6, cinf: 3 } : { focus: 3.0, cinf: 3 }; },
   ataque(st, lt, Dd, t) { const sg = lt < 1.2 ? 0 : lt < 3.6 ? 1 : lt < 5.0 ? 2 : 3; pedBase(st, t, { portas: 1, frio: 0.6, van: 1, cubos: lt > 1.25, sangue: cl((lt - 1.5) / 1.8), mao: cl((lt - 5.55) / 0.9), sodio: 4 * (0.75 + 0.25 * Math.sin(t * 23)) });
-    const r = seq(lt, Dd, [[0, C([[-11.8, 1.6, 12.9], [-8.5, 1.3, 9.8], 44], [[-11.6, 1.6, 12.7], [-8.4, 1.3, 9.8], 42], { h: 0.035 })], [1.2, C([[-10.6, 0.36, 12.1], [-8.6, 0.05, 10.7], 40], [[-10.2, 0.32, 11.8], [-8.6, 0.05, 10.7], 34], { h: 0.008 })],
-      [3.6, CF(() => [cw(2.4, 2.6, 0.35), cw(1.5, 2.6, -0.6), 56], { h: 0.03, near: 0.03 })], [5.0, C([[-0.5, 2.55, 11.6], [-0.62, 2.35, 10.05], 38], [[-0.5, 2.5, 11.4], [-0.62, 2.3, 10.05], 34], { h: 0.008 })]]);
+    const r = seq(lt, Dd, [[0, C([[-12.4, 1.9, 7.6], [-8.4, 1.35, 9.6], 44], [[-12.1, 1.85, 7.8], [-8.4, 1.35, 9.7], 41], { h: 0.035 })], [1.2, C([[-11.2, 0.42, 9.3], [-8.7, 0.1, 10.6], 40], [[-10.8, 0.38, 9.5], [-8.7, 0.1, 10.6], 34], { h: 0.008 })],
+      [3.6, CCk('par', { h: 0.035, roll: 3, push: 0.15, zoom: 4 })], [5.0, C([[-0.3, 2.62, 10.2], [-1.05, 2.55, 9.45], 54], [[-0.3, 2.62, 10.2], [-1.05, 2.55, 9.45], 46], { h: 0.01, near: 0.02 })]]);
     st.cam = r; foliaoVan(st, t, { dentro: false });
     if (sg <= 1) { const tr = lt > 0.85 ? (lt - 0.85) : 0; A(st, 'tiao', TIA[0], TIA[1], { expr: sg ? 'scream' : 'effort', R: sg ? { sa: 120, ea: 40 } : 'point', L: sg ? 'up' : 'hang', look: 1, dano: sg ? { sangue: [{ onde: 'ombroD', k: 0.8 }], mordida: ['bracoE'] } : undefined });
       if (tr < 1.4) A(st, 'toninho3', TON[0] + tr * 3.6, TON[1] + tr * 0.3, tr > 0 ? { expr: 'scared', ...run(tr * 2.2, { dir: 1 }), L: 'holdUp', propL: 'gelo' } : { expr: 'scared', L: 'holdUp', propL: 'gelo', R: 'hang' }, { y: tr > 0 ? bob(tr * 2.2, 0.06) : 0 });
       A(st, 'helena3', HEL[0] + Math.min(lt, 0.8) * 3, HEL[1] + 0.4, { expr: 'scared', ...run(lt * 2.2, { dir: 1 }) }); }
     if (sg === 1) { for (let i = 0; i < 4; i++) fxSplat(st, [-8.6 + (i - 1.5) * 0.5, 0.2, 10.8 + (i % 2) * 0.3], (lt - 1.6 - i * 0.35) * 1.4, 6, '#e8f6ff', 0.09, 1.4); st.flash = Math.max(0, 0.18 - Math.abs(lt - 2.1) * 0.4); st.flashCol = '#ff2a2a'; }
-    if (sg === 2) { cabCast(st, t, { mari3: { expr: 'scream', L: 'up', R: 'hold', ex: { x: cw(1.78, 0, -0.72)[0] } }, baltazar3: { expr: 'effort', L: { sa: 80, ea: 10 }, R: 'hold', propL: null, propR: null }, toninho3: { expr: 'scared', L: 'holdUp', propL: 'isopor' },
+    if (sg === 2) { cabLights(st, t, { pass: false }); cabCast(st, t, { mari3: { expr: 'scream', L: 'up', R: 'hold', ex: { x: cw(1.78, 0, -0.72)[0] } }, baltazar3: { expr: 'effort', L: { sa: 80, ea: 10 }, R: 'hold', propL: null, propR: null }, toninho3: { expr: 'scared', L: 'holdUp', propL: 'isopor' },
       zefa3: { expr: 'scared' }, kaique3b: { expr: 'scared', R: 'hang', propR: null }, helena3: { expr: 'shock', L: 'hang', R: 'hang' } }); }
     if (sg === 3) tiaoCab(st, { expr: 'effort', R: 'hang', propR: null, roll: 10 });
     st.dof = sg === 1 ? { focus: 1.8, cinf: 7 } : sg === 2 ? { focus: 0.9, cinf: 5 } : sg === 3 ? { focus: 1.6, cinf: 3 } : { focus: 4, cinf: 2.5 }; },
   radio2(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 3 }); const m7 = lo(sh, 'm07'), t7 = lo(sh, 'ti07');
-    const r = seq(lt, Dd, [[0, C([[-0.28, 2.32, 9.8], [-1.05, 2.25, 9.42], 58], [[-0.3, 2.32, 9.78], [-1.05, 2.25, 9.42], 54], { h: 0.006, near: 0.03 })], [m7 - 0.1, CF(() => [cw(2.3, 2.62, 0.3), cw(1.78, 2.64, -0.58), 40], { h: 0.006, near: 0.03 })],
-      [t7 - 0.1, C([[-0.42, 2.36, 9.62], [-1.05, 2.3, 9.45], 44], [[-0.48, 2.35, 9.58], [-1.05, 2.3, 9.45], 38], { h: 0.005, near: 0.03 })]]);
-    st.cam = r; SAU.foneNaMao(r.seg === 1); if (r.seg !== 1) { tiaoCab(st, { expr: r.seg === 2 ? 'sadsmile' : 'effort' }); st.lights.push({ p: [-0.5, 2.6, 9.2], c: '#ffb070', i: 1.3, d: 3 }); }
+    const r = seq(lt, Dd, [[0, C([[-0.3, 2.62, 10.2], [-1.05, 2.55, 9.45], 50], [[-0.42, 2.63, 10.08], [-1.05, 2.57, 9.45], 46], { h: 0.006, near: 0.03 })], [m7 - 0.1, CCk('mari', { push: 0.08 })],
+      [t7 - 0.1, C([[-0.15, 2.68, 9.95], [-1.05, 2.62, 9.45], 48], [[-0.25, 2.67, 9.9], [-1.05, 2.62, 9.45], 40], { h: 0.005, near: 0.03 })]]);
+    st.cam = r; SAU.foneNaMao(r.seg === 1); if (r.seg !== 1) { tiaoCab(st, { expr: r.seg === 2 ? 'sadsmile' : 'effort', ex: { tears: r.seg === 2 ? 0.3 : 0 } }); st.lights.push({ p: [-0.5, 2.6, 9.2], c: '#ffb070', i: 1.3, d: 3 }); st.dof = { focus: dist(r), cinf: 5 }; }
     else { cabCast(st, t, { mari3: { expr: 'holdtears', R: 'mouth', propR: 'fonePx', ex: { tears: 0.25 } } }); cabLights(st, t, { pass: false }); }
-    foliaoVan(st, t, { dentro: false }); st.dof = { focus: r.seg === 1 ? 0.65 : 0.8, cinf: 5 }; },
+    foliaoVan(st, t, { dentro: false }); },
   helena(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 3, fone: true }); const h0 = lo(sh, 'h04');
-    st.cam = cam([cw(2.42, 2.6, 0.15), cw(1.45, 2.6, -0.55), 48], [cw(2.36, 2.6, 0.12), cw(1.45, 2.6, -0.55), 44], lt / Dd, { dur: Dd, h: 0.006, near: 0.03 });
-    cabCast(st, t, { mari3: { expr: 'holdtears', R: 'mouth', propR: 'fonePx', ex: { tears: 0.3 } }, helena3: { expr: 'sad', L: 'hang', R: 'hang', ex: { x: cw(1.3, 0, -0.18)[0], z: cw(1.3, 0, -0.18)[2] } }, baltazar3: { expr: 'sad' }, zefa3: false });
-    cabLights(st, t, { pass: false }); foliaoVan(st, t, { dentro: false }); st.dof = { focus: 0.8, cinf: 5 }; st.hud.push((g) => regra(g, (lt - h0 - 2.0) / Math.max(1, Dd - h0 - 2.0), 7, 'UMA MORDIDA VIRA.', 'MUITAS MORDIDAS... MATAM.')); },
+    st.cam = CCk(null, { c: [[3.9, 2.78, -0.22], [1.6, 2.66, -0.36], 34], push: 0.1, zoom: 3 })(lt / Dd, lt, Dd);
+    const hp = cw(1.34, 1.99, -0.12); cabCast(st, t, { mari3: { expr: 'holdtears', R: 'mouth', propR: 'fonePx', ex: { tears: 0.3 } }, helena3: { expr: 'sad', L: 'hang', R: 'hang', ex: { x: hp[0], z: hp[2] } }, baltazar3: { expr: 'sad' }, zefa3: false });
+    cabLights(st, t, { pass: false }); foliaoVan(st, t, { dentro: false }); const k = (lt - h0 - 2.0) / Math.max(1, Dd - h0 - 2.0);
+    st.hud.push((g) => { if (k > 0) { g.fillStyle = `rgba(0,0,0,${0.5 * cl(k * 4) * cl((1 - k) * 5)})`; g.fillRect(0, 0, 1280, 720); } regra(g, k, 7, 'UMA MORDIDA VIRA.', 'MUITAS MORDIDAS... MATAM.'); }); },
   adeus(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 3 }); const t8 = lo(sh, 'ti08'), t9 = lo(sh, 'ti09');
-    const r = seq(lt, Dd, [[0, CF((u) => [cw(2.3 - u * 0.08, 2.62, 0.3), cw(1.78, 2.64, -0.58), 40 - u * 4], { h: 0.005, near: 0.03 })], [t8 - 0.1, C([[-0.42, 2.36, 9.62], [-1.05, 2.3, 9.45], 40], [[-0.46, 2.36, 9.6], [-1.05, 2.3, 9.45], 34], { h: 0.004, near: 0.03 })],
-      [t8 + 3.6, CF((u) => [cw(2.22, 2.62, 0.22), cw(1.78, 2.64, -0.58), 34 - u * 3], { h: 0.004, near: 0.03 })], [t9 - 0.2, C([[-0.25, 2.3, 9.85], [-1.05, 2.15, 9.42], 54], [[-0.22, 2.34, 9.9], [-1.05, 2.1, 9.42], 58], { h: 0.004, near: 0.03 })]]);
+    const r = seq(lt, Dd, [[0, CCk('mari', { push: 0.1 })], [t8 - 0.1, C([[-0.15, 2.68, 9.95], [-1.05, 2.62, 9.45], 46], [[-0.24, 2.67, 9.9], [-1.05, 2.62, 9.45], 38], { h: 0.004, near: 0.03 })],
+      [t8 + 3.6, CCk('mariJ', { push: 0.18, zoom: 6 })], [t9 - 0.2, C([[-0.3, 2.62, 10.2], [-1.05, 2.5, 9.45], 46], [[-0.3, 2.62, 10.2], [-1.05, 2.42, 9.45], 56], { h: 0.004, near: 0.02 })]]);
     st.cam = r; const larga = lt > le(sh, 'ti09') + 0.15; SAU.foneNaMao(r.seg === 0 || r.seg === 2);
-    if (r.seg === 1 || r.seg === 3) { tiaoCab(st, { expr: larga ? 'sleepy' : 'gentle', R: larga ? 'hang' : 'mouth', propR: larga ? null : 'fonePx', roll: larga ? 14 : 6, headTilt: larga ? 16 : 4 }); PE.tiao.fone.visible = larga; PE.tiao.balanca(t, larga ? 0.6 : 0); st.lights.push({ p: [-0.5, 2.6, 9.2], c: '#ffb070', i: 1.2, d: 3 }); }
-    else { cabCast(st, t, { mari3: { expr: r.seg === 2 ? 'cry' : 'holdtears', R: 'mouth', propR: 'fonePx', ex: { tears: r.seg === 2 ? 0.75 : 0.35 } } }); cabLights(st, t, { pass: false }); }
-    st.dof = { focus: r.seg % 2 ? 0.8 : 0.55, cinf: 6 }; },
+    if (r.seg === 1 || r.seg === 3) { tiaoCab(st, { expr: larga ? 'sleepy' : 'gentle', R: larga ? 'hang' : 'mouth', propR: larga ? null : 'fonePx', roll: larga ? 14 : 6, headTilt: larga ? 16 : 4, ex: { tears: 0.35 } }); PE.tiao.fone.visible = larga; PE.tiao.balanca(t, larga ? 0.6 : 0); st.lights.push({ p: [-0.5, 2.6, 9.2], c: '#ffb070', i: 1.2, d: 3 }); st.dof = { focus: dist(r), cinf: 5 }; }
+    else { cabCast(st, t, { mari3: { expr: r.seg === 2 ? 'cry' : 'holdtears', R: 'mouth', propR: 'fonePx', ex: { tears: r.seg === 2 ? 0.75 : 0.35 } } }); cabLights(st, t, { pass: false }); } },
   fone(st, lt, Dd, t) { pedBase(st, t, { portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 2.5, foneP: true, bal: lerp(0.9, 0.35, lt / Dd) });
-    st.cam = cam([[-0.06, 1.32, 9.95], [-0.44, 1.2, 9.36], 42], [[-0.1, 1.3, 9.9], [-0.44, 1.18, 9.36], 36], lt / Dd, { dur: Dd, h: 0.004, near: 0.03 });
+    st.cam = cam([[-0.08, 1.48, 9.92], [-0.44, 1.22, 9.36], 34], [[-0.14, 1.44, 9.84], [-0.44, 1.2, 9.36], 26], lt / Dd, { dur: Dd, h: 0.003, near: 0.02 });
     tiaoCab(st, { expr: 'sleepy', R: 'hang', propR: null, roll: 14, headTilt: 16 }); const hp = ow(PE.tiao.fone, 0.02, -0.64, 0.02); fxDrip(st, t, hp, 0.9, '#8a1420', 0.045, 0.75);
-    st.lights.push({ p: [-0.4, 2.2, 9.6], c: '#ffb070', i: 0.9, d: 2.5 }); st.dof = { focus: 0.45, cinf: 8 }; st.fade = ez((lt - (Dd - 0.5)) / 0.5) * 0.6; },
+    st.lights.push({ p: [-0.25, 1.55, 9.7], c: '#ffc890', i: 9, d: 2.4 }); st.lights.push({ p: [-0.7, 1.9, 9.6], c: '#ff6a4a', i: 4, d: 2.2 }); st.dof = { focus: dist(st.cam), cinf: 6 }; st.fade = ez((lt - (Dd - 0.5)) / 0.5) * 0.6; },
   cancela(st, lt, Dd, t) { const s = Math.max(0, lt - 0.6), sx = -0.8 + 0.85 * s * s; pedBase(st, t, { sx, portas: 1, van: 1, cubos: true, sangue: 1, mao: 1, sodio: 3, cancela: cl((lt - 2.0) / 0.35), pula: lt > 0.6 ? 0.8 : 0 });
-    const r = seq(lt, Dd, [[0, CF((u) => [cw(2.28, 2.6, 0.25), cw(1.78, 2.58, -0.58), 40 - u * 4], { h: 0.02, near: 0.03 })], [1.3, C([[7.4, 0.55, 9.3], [2.0, 1.8, 12.8], 44], [[7.2, 0.6, 9.4], [3.5, 1.8, 12.8], 42], { h: 0.03 })]]);
+    const r = seq(lt, Dd, [[0, CCk('mari', { push: 0.16, zoom: 4, h: 0.012 })], [1.3, C([[7.4, 0.55, 9.3], [2.0, 1.8, 12.8], 44], [[7.2, 0.6, 9.4], [3.5, 1.8, 12.8], 42], { h: 0.03 })]]);
     st.cam = r; if (r.seg === 0) { cabCast(st, t, { mari3: { expr: 'determined', ex: { tears: 0.5 } }, zefa3: false, kaique3b: false, helena3: false, baltazar3: false }); cabLights(st, t, { pass: false }); }
     foliaoVan(st, t, { dentro: false }); fxBang(st, [4.4, 1.3, 13.0], (lt - 2.0) * 2, 2.2); fxSplat(st, [4.4, 1.3, 12.8], (lt - 2.0) * 1.2, 12, '#f2efe6', 0.12, 4); fxSplat(st, [4.4, 1.2, 13.2], (lt - 2.05) * 1.2, 8, '#d8302a', 0.1, 4);
-    st.dof = r.seg ? { focus: 7, cinf: 1.5 } : { focus: 0.6, cinf: 5 }; },
+    if (r.seg) st.dof = { focus: 7, cinf: 1.5 }; },
   k02(st, lt, Dd, t) { pedBase(st, t, { sx: 22 + lt * 3, sodio: 2, cubos: true, sangue: 1, mao: 1, portas: 1, van: 1, farol: true, cancela: 1, pula: 0.3 });
-    st.cam = cam([cw(1.52, 2.72, 0.3), cw(1.04, 2.62, 0.26), 54], [cw(1.5, 2.71, 0.28), cw(1.04, 2.62, 0.26), 50], lt / Dd, { dur: Dd, h: 0.015, near: 0.03, rollAmp: 1.5 });
+    st.cam = CCk('selfie', { h: 0.015, roll: 1.5, push: 0.04 })(lt / Dd, lt, Dd);
     cabCast(st, t, { kaique3b: { expr: 'sad', R: 'holdUp', propR: 'selfie' }, zefa3: { expr: 'sad' }, helena3: { expr: 'sad' }, baltazar3: { expr: 'sad' }, mari3: { expr: 'holdtears', ex: { tears: 0.5 } }, toninho3: { expr: 'sad' } }); cabLights(st, t, { pass: false });
-    st.dof = { focus: 0.55, cinf: 6 }; st.hud.push((g) => liveUI(g, t, { viewers: lerp(402000, 404000, lt / Dd), chat: false, hearts: 0 })); },
+    st.hud.push((g) => liveUI(g, t, { viewers: lerp(402000, 404000, lt / Dd), chat: false, hearts: 0 })); },
   // ===== 5. A SERRA =====
   serra1(st, lt, Dd, t) { const k = lt / Dd; const s = serraBase(st, t, { temp: lerp(0.55, 0.95, ez(k)) }); horda(st, t);
-    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(s + 0.035, 9, 6).toArray(), SE.ponto(s, 0, 1.5).toArray(), 44], { h: 0.02 })], [3.0, CF((u) => [cw(2.0, 2.5, -0.58), cw(2.45, 2.26, -0.58), 36 - u * 4], { h: 0.004, near: 0.02 })]]);
+    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(s + 0.035, 9, 6).toArray(), SE.ponto(s, 0, 1.5).toArray(), 44], { h: 0.02 })], [3.0, CCk('relogios', { push: 0.2, zoom: 4 })]]);
     st.cam = r; if (r.seg) cabLights(st, t, { pass: false }); if (lt > 2.6) fxVapor(st, t, cw(3.45, 1.7, 0), 14, 0.7, '#f2f6ff', 0.55, 1.6, 1.1);
     const pm = cw(1.78, 1.89, -0.58); A(st, 'mari3', pm[0], pm[2], { pose: 'sit', expr: 'worried', R: 'hold', L: 'hold' }, { y: pm[1], blob: false });
-    st.dof = r.seg ? { focus: 0.45, cinf: 8 } : { focus: 12, cinf: 1.2 }; st.hud.push((g) => local(g, lt - 0.3, 'SERRA DAS ARARAS · KM 64', '23h15 · 27 °C · neblina')); },
+    if (!r.seg) st.dof = { focus: 12, cinf: 1.2 }; st.hud.push((g) => local(g, lt - 0.3, 'SERRA DAS ARARAS · KM 64', '23h15 · 27 °C · neblina', 2.5)); },
   ferve(st, lt, Dd, t, sh) { serraBase(st, t, { temp: 0.95 + Math.sin(t * 30) * 0.02 }); horda(st, t); const z1 = lo(sh, 'z01'), m10 = lo(sh, 'm10'), z2 = lo(sh, 'z02');
-    const Mc = CF(() => [cw(2.3, 2.62, 0.3), cw(1.78, 2.64, -0.58), 40], { h: 0.008, near: 0.03 }), Zc = CF(() => [cw(1.95, 2.55, 0.1), cw(1.04, 2.58, -0.28), 44], { h: 0.008, near: 0.03 });
-    const r = seq(lt, Dd, [[0, Mc], [z1 - 0.1, Zc], [m10 - 0.1, Mc], [z2 - 0.1, Zc]]); st.cam = r; cabLights(st, t, { pass: false });
-    cabCast(st, t, { mari3: { expr: r.seg === 2 ? 'bored' : 'worried' }, zefa3: { expr: r.seg === 3 ? 'smugsmile' : 'determined', R: r.seg === 1 ? 'point' : 'hold', propR: r.seg === 1 ? null : 'pan', ex: { x: cw(1.2, 0, -0.28)[0], z: cw(1.2, 0, -0.28)[2] } },
+    const r = seq(lt, Dd, [[0, CCk('mari', { push: 0.06 })], [z1 - 0.3, CCk('zefaL', { push: 0.1, zoom: 3 })], [m10 - 0.1, CCk('mari', { push: 0.1, seed: 3 })], [z2 - 0.1, CCk(null, { c: [[3.75, 2.8, 0.25], [1.5, 2.64, 0.0], 36], push: 0.08 })]]); st.cam = r; cabLights(st, t, { pass: false });
+    const zp = cw(1.32, 1.99, 0.0); cabCast(st, t, { mari3: { expr: r.seg === 2 ? 'bored' : 'worried' }, zefa3: { expr: r.seg === 3 ? 'smugsmile' : 'determined', R: r.seg === 1 ? 'point' : 'hold', propR: r.seg === 1 ? null : 'pan', ex: r.seg >= 1 ? { x: zp[0], z: zp[2] } : {} },
       toninho3: { expr: r.seg >= 2 ? 'think' : 'nervous' }, baltazar3: { expr: 'think' }, kaique3b: { expr: r.seg === 3 ? 'laugh' : 'worried', R: 'hang', propR: null }, helena3: { expr: 'bored' } });
-    fxVapor(st, t, cw(3.45, 1.7, 0), 14, 0.7, '#f2f6ff', 0.6, 1.6, 1.1); st.dof = { focus: r.seg % 2 ? 0.95 : 0.65, cinf: 5 }; },
+    fxVapor(st, t, cw(3.45, 1.7, 0), 14, 0.7, '#f2f6ff', 0.32, 1.6, 1.1); },
   suco(st, lt, Dd, t, sh) { const b3 = lo(sh, 'b03'), t5 = lo(sh, 't05'); const s = serraBase(st, t, { temp: lerp(0.95, 0.55, ez((lt - 1.0) / (Dd - 1.0))) }); horda(st, t);
-    const r = seq(lt, Dd, [[0, CF(() => [cw(6.4, 2.0, 3.4), cw(3.1, 1.75, 0.3), 44], { h: 0.015 })], [b3 - 0.1, CF(() => [cw(4.9, 1.85, -1.4), cw(3.45, 1.65, -0.35), 38], { h: 0.01 })], [t5 - 0.1, CF(() => [cw(4.9, 1.85, 1.9), cw(3.45, 1.65, 0.55), 38], { h: 0.01 })]]);
+    const r = seq(lt, Dd, [[0, CF(() => [cw(6.4, 2.0, 3.4), cw(3.1, 1.75, 0.3), 44], { h: 0.015 })], [b3 - 0.1, CF(() => [cw(5.5, 2.45, -1.7), cw(3.5, 2.2, -0.42), 36], { h: 0.01 })], [t5 - 0.1, CF(() => [cw(5.5, 2.45, 2.2), cw(3.5, 2.2, 0.55), 36], { h: 0.01 })]]);
     st.cam = r; const ph = (lt * 1.6) % 1, bate = ph < 0.3;
     const pb = cw(3.5, 0.62, -0.42), pt = cw(3.5, 0.62, 0.55); A(st, 'baltazar3', pb[0], pb[2], { expr: r.seg === 1 ? 'stern' : 'effort', R: bate && r.seg === 0 ? { sa: 170, ea: 10 } : { sa: 60, ea: 40 }, L: 'hold', dano: { sangue: [{ onde: 'peito', k: 0.6 }] } }, { y: pb[1], ground: pb[1] });
     A(st, 'toninho3', pt[0], pt[2], { expr: r.seg === 2 ? 'think' : 'effort', L: !bate && r.seg === 0 ? { sa: 170, ea: 10 } : { sa: 60, ea: 40 }, R: 'hold', dano: { sangue: [{ onde: 'barriga', k: 0.5 }] } }, { y: pt[1], ground: pt[1] });
     if (r.seg === 0) for (let k = 0; k < 4; k++) fxSplat(st, cw(3.6, 1.6, 0.1), (lt - 0.4 - k * 0.62) * 2, 9, k % 2 ? '#e0344a' : '#3a8a3a', 0.1, 1.6);
     fxVapor(st, t, cw(3.45, 1.7, 0), 12, 0.7, '#f2f6ff', lerp(0.6, 0.15, cl(lt / Dd)), 1.6, 1.1); st.dof = { focus: r.seg ? 1.6 : 3.4, cinf: 3 }; },
   horda(st, lt, Dd, t) { const s = serraBase(st, t, { temp: 0.55 }); horda(st, t);
-    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(s - 20 / SLEN, 2.6, 3.4).toArray(), SE.ponto(s - 36 / SLEN, 0, 1.0).toArray(), 46], { h: 0.025 })], [2.0, CF(() => [SE.ponto(s - 48 / SLEN, -2.6, 0.6).toArray(), SE.ponto(s - 20 / SLEN, 0, 2.2).toArray(), 42], { h: 0.03 })]]);
+    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(s - 20 / SLEN, 2.6, 3.4).toArray(), SE.ponto(s - 36 / SLEN, 0, 1.0).toArray(), 46], { h: 0.025 })], [2.0, CF(() => [SE.ponto(s - 31 / SLEN, -1.5, 0.5).toArray(), SE.ponto(s - 18 / SLEN, 0, 2.5).toArray(), 48], { h: 0.03, rollAmp: 2 })]]);
+    st.lights.push({ p: SE.ponto(s - 20 / SLEN, 0, 1.2).toArray(), c: '#ff3a2a', i: 3, d: 12 }, { p: SE.ponto(s - 28 / SLEN, 0, 6).toArray(), c: '#c8d4ff', i: 4, d: 26 });
     st.cam = r; st.dof = { focus: r.seg ? 12 : 9, cinf: 1.5 }; },
-  segura(st, lt, Dd, t) { serraBase(st, t, { temp: 0.55 }); horda(st, t); st.cam = cam([cw(2.3, 2.62, 0.3), cw(1.78, 2.66, -0.58), 40], [cw(2.26, 2.62, 0.26), cw(1.78, 2.66, -0.58), 34], lt / Dd, { dur: Dd, h: 0.03, near: 0.03 });
-    cabCast(st, t, { mari3: { expr: 'scream', R: 'up', L: 'hold' }, toninho3: { expr: 'scared' } }); cabLights(st, t, { pass: false }); st.dof = { focus: 0.65, cinf: 5 }; },
-  avalanche(st, lt, Dd, t) { const s = serraBase(st, t, { temp: 0.5 }); horda(st, t); const uG = uGate();
-    const r = seq(lt, Dd, [[0, CF(() => [SE.ponto(uG + 0.004, 9.5, 2.6).toArray(), SE.ponto(uG - 0.012, 0, 1.0).toArray(), 48], { h: 0.02 })], [2.2, CF((u) => [SE.ponto(uG - 0.05, 2.0, 0.7).toArray(), SE.ponto(uG - 0.012, 0, 1.4).toArray(), 50], { h: 0.03 })],
-      [4.2, CF((u) => [SE.ponto(uG - 0.008, 15, 16 + u * 3).toArray(), SE.ponto(uG - 0.04, 0, 0).toArray(), 50], { h: 0.02 })]]);
+  segura(st, lt, Dd, t) { serraBase(st, t, { temp: 0.55 }); horda(st, t); st.cam = CCk('par', { h: 0.04, roll: 4, push: 0.2, zoom: 6 })(lt / Dd, lt, Dd);
+    cabCast(st, t, { mari3: { expr: 'scream', R: 'up', L: 'hold' }, toninho3: { expr: 'scared' }, zefa3: { expr: 'scared' }, kaique3b: { expr: 'scream', R: 'up', propR: null }, helena3: { expr: 'shock' }, baltazar3: { expr: 'shock' } }); cabLights(st, t, { pass: false }); },
+  avalanche(st, lt, Dd, t) { const s = serraBase(st, t, { temp: 0.5 }); horda(st, t); const uG = uGate(t);
+    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(uG + (2 - u * 2) / SLEN, AVO, 5.6).toArray(), SE.ponto(uG - 5 / SLEN, 0, 0.6).toArray(), 56], { h: 0.02 })], [2.2, CF((u) => [SE.ponto(uG - 15 / SLEN, -1.4, 0.65).toArray(), SE.ponto(uG - 4 / SLEN, 0.8, 1.1).toArray(), 52], { h: 0.035, rollAmp: 3 })],
+      [4.2, CF((u) => [SE.ponto(uG + 2 / SLEN, 12, 13 + u * 3).toArray(), SE.ponto(uG - 14 / SLEN, 0, 0).toArray(), 50], { h: 0.02 })]]);
+    st.lights.push({ p: SE.ponto(uG - 8 / SLEN, 0, 7).toArray(), c: '#c8d4ff', i: 6, d: 34 }, { p: SE.ponto(uG - 7 / SLEN, 0, 1.2).toArray(), c: '#ff3a2a', i: 2.5, d: 10 });
     st.cam = r; const at = avaT(t); for (let k = 0; k < 6; k++) { const u = uG - (8 + k * 9) / SLEN; fxSplat(st, SE.ponto(u, (hs(k) - 0.5) * 6, 0.4).toArray(), (at - 0.7 - k * 0.22) * 1.3, 12, '#e0344a', 0.16, 2.6); }
-    st.dof = { focus: r.seg === 1 ? 8 : 14, cinf: 1.2 }; },
+    st.dof = { focus: r.seg === 1 ? 6 : r.seg === 0 ? 8 : 16, cinf: 1.2 }; },
   k03(st, lt, Dd, t, sh) { serraBase(st, t, { temp: 0.5 }); horda(st, t); const k3 = lo(sh, 'k03');
-    st.cam = cam([cw(1.52, 2.72, 0.3), cw(1.04, 2.62, 0.26), 54], [cw(1.5, 2.72, 0.28), cw(1.04, 2.62, 0.26), 52], lt / Dd, { dur: Dd, h: 0.03, near: 0.03, rollAmp: 3 });
+    st.cam = CCk('selfie', { h: 0.03, roll: 3, push: 0.03 })(lt / Dd, lt, Dd);
     cabCast(st, t, { kaique3b: { expr: lt < k3 + 3.0 ? 'shock' : 'nervous', R: 'holdUp', propR: 'selfie' }, zefa3: { expr: 'laugh' }, helena3: { expr: 'bored' }, baltazar3: { expr: 'think' } }); cabLights(st, t, { pass: false });
-    st.dof = { focus: 0.55, cinf: 6 }; st.hud.push((g) => liveUI(g, t, { viewers: lerp(560000, 640000, lt / Dd), only: CHAT_MEL, n: 2 + Math.floor(lt * 2.2), hearts: 10 })); },
+    st.hud.push((g) => liveUI(g, t, { viewers: lerp(560000, 640000, lt / Dd), only: CHAT_MEL, n: 2 + Math.floor(lt * 2.2), hearts: 10 })); },
   cruz(st, lt, Dd, t) { const pisca = (lt > 2.3 && lt < 2.55) || (lt > 2.9 && lt < 3.15); serraBase(st, t, { luz: LUZ.serraCruz, luzes: pisca ? 0 : 4, temp: 0.4 });
     st.cam = cam([SE.ponto(SE.uCruz + 0.006, 7.4, 1.0).toArray(), SE.ponto(SE.uCruz - 0.02, 0, 1.8).toArray(), 40], [SE.ponto(SE.uCruz + 0.0055, 7.3, 1.05).toArray(), SE.ponto(SE.uCruz - 0.01, 0, 1.8).toArray(), 38], lt / Dd, { dur: Dd, h: 0.006 });
     fxGlow(st, [SE.cruzP.x - 0.3, SE.cruzP.y + 0.12, SE.cruzP.z + 0.18], 0.35, '#ffb050', 0.6 + 0.2 * Math.sin(t * 9)); st.lights.push({ p: [SE.cruzP.x, SE.cruzP.y + 0.6, SE.cruzP.z], c: '#ffb050', i: 0.8, d: 2.5 });
     st.dof = { focus: 2.2, cinf: 2.5 }; st.fade = 1 - ez(lt / 0.8); },
   pai(st, lt, Dd, t, sh) { serraBase(st, t, { luz: LUZ.serraCruz, temp: 0.4 }); const m12 = lo(sh, 'm12'), m13 = lo(sh, 'm13'), m14 = lo(sh, 'm14'), f14 = le(sh, 'm14');
-    const r = seq(lt, Dd, [[0, CF((u) => [cw(2.5, 2.6, -0.12), cw(2.84, 2.54, -0.17), 40 - u * 10], { h: 0.003, near: 0.02 })], [m12 + 2.2, CF((u) => [cw(2.3 - u * 0.12, 2.62, 0.3 - u * 0.1), cw(1.78, 2.64, -0.58), 40], { h: 0.004, near: 0.03 })],
-      [m13 - 0.4, CF(() => [cw(2.75, 2.62, 0.0), cw(1.78, 2.58, 0.0), 62], { h: 0.004, near: 0.03 })], [m14 - 0.6, CF((u) => [cw(2.62, 2.62, -0.1), cw(1.78, 2.6, -0.15), 50 - u * 4], { h: 0.003, near: 0.03 })]]);
+    const r = seq(lt, Dd, [[0, CCk('fotos', { push: 0.35, zoom: 8, h: 0.003 })], [m12 + 2.2, CCk('mari', { push: 0.16, zoom: 3, h: 0.004 })],
+      [m13 - 0.4, CCk('dentro', { push: 0.05, h: 0.004 })], [m14 - 0.6, CCk('mari', { push: 0.28, zoom: 5, h: 0.003, seed: 5 })]]);
     st.cam = r; const mao = (lt > m13 + 1.4 && lt < f14 + 0.3) || lt > f14 + 1.3; const tira = lt > f14 + 0.3 && lt < f14 + 1.3;
     cabCast(st, t, { mari3: { expr: lt > f14 + 1.4 ? 'sadsmile' : lt > m14 - 0.2 ? 'cry' : 'holdtears', R: tira ? { sa: 70, ea: 40 } : 'hold', L: 'hold', ex: { tears: lt < m12 + 2 ? 0.2 : lt < m14 ? 0.5 : 0.85 } },
       toninho3: { expr: 'sad', R: mao ? { sa: 78, ea: 8 } : 'hang', L: 'hold', propL: 'isopor' }, zefa3: { expr: 'sleepy' }, kaique3b: { expr: 'sleepy', R: 'hang', propR: null }, helena3: { expr: 'sad' }, baltazar3: { expr: 'sad' } });
-    cabLights(st, t, { pass: false, led: 1.4 }); if (r.seg === 0) st.lights.push({ p: cw(2.6, 2.7, -0.2), c: '#ffe2b0', i: 0.7, d: 1.2 }); st.dof = { focus: r.seg === 0 ? 0.35 : r.seg === 2 ? 1.0 : 0.6, cinf: 6 }; },
+    cabLights(st, t, { pass: false, led: 1.4 }); if (r.seg === 0) st.lights.push({ p: cw(2.6, 2.7, -0.2), c: '#ffe2b0', i: 0.7, d: 1.2 }); },
   // ===== 6. POSTO RAINHA DA SERRA =====
   posto(st, lt, Dd, t) { const s0 = sStop(); const s = lt < 1.9 ? s0 - (1.9 - lt) ** 2 * 1.6 / PLEN : lt < 3.9 ? s0 : s0 + (lt - 3.9) ** 2 * 1.4 / PLEN;
     postoBase(st, t, { s, luzes: 4, portao: ez((lt - 2.3) / 1.6) }); st.cam = cam([[-36, 6.5, -27], [2, 2.5, 4], 44], [[-30, 5.2, -24], [2, 2.0, 4], 40], lt / Dd, { dur: Dd, h: 0.02 });
@@ -406,11 +408,11 @@ const SC = {
     st.cam = r; const da = lt > z4 + 0.6; grupoLoja(st, t, { zefa3: { expr: r.seg ? 'determined' : lt > 6 ? 'smugsmile' : 'think', R: da ? { sa: 70, ea: 10 } : 'hold', propR: da ? 'anil' : 'pan' }, toninho3: { expr: r.seg ? 'think' : 'smile', ex: { x: -8.2, z: 39.0 } } });
     fxVapor(st, t, [-9.5, 1.05, 42.6], 8, 0.35, '#ffffff', 0.35, 0.9, 0.8); st.lights.push({ p: [-9.5, 2.4, 41.8], c: '#ffd8a0', i: 1.4, d: 4 }); st.dof = { focus: r.seg ? 3.6 : 2.8, cinf: 2.5 }; },
   anil(st, lt, Dd, t) { postoBase(st, t, { dentro: true, luz: LUZ.conveniencia }); const [mx, mz] = PO.mesas[0];
-    const r = seq(lt, Dd, [[0, C([[-7.72, 1.78, 37.75], [-8.2, 1.62, 39.0], 30], [[-7.76, 1.78, 37.8], [-8.2, 1.62, 39.0], 27], { h: 0.004 })], [1.4, C([[mx + 0.95, 1.25, 30.65], [mx + 0.22, 0.98, 31.45], 32], [[mx + 0.85, 1.22, 30.75], [mx + 0.22, 0.98, 31.45], 28], { h: 0.004 })],
-      [2.8, C([[-6.1, 1.25, 31.5], [-6.85, 0.98, 32.45], 34], [[-6.2, 1.23, 31.6], [-6.85, 0.98, 32.45], 30], { h: 0.004 })], [4.2, C([[-7.72, 1.78, 37.75], [-8.2, 1.64, 39.0], 30], [[-7.78, 1.78, 37.85], [-8.2, 1.64, 39.0], 25], { h: 0.004 })]]);
+    const r = seq(lt, Dd, [[0, C([[-7.1, 1.85, 36.5], [-8.2, 1.55, 39.0], 34], [[-7.2, 1.85, 36.7], [-8.2, 1.55, 39.0], 31], { h: 0.004 })], [1.4, C([[mx + 0.95, 1.25, 30.65], [mx + 0.22, 0.98, 31.45], 32], [[mx + 0.85, 1.22, 30.75], [mx + 0.22, 0.98, 31.45], 28], { h: 0.004 })],
+      [2.8, C([[-6.1, 1.25, 31.5], [-6.85, 0.98, 32.45], 34], [[-6.2, 1.23, 31.6], [-6.85, 0.98, 32.45], 30], { h: 0.004 })], [4.2, C([[-7.4, 1.85, 37.0], [-8.2, 1.62, 39.0], 32], [[-7.5, 1.84, 37.2], [-8.2, 1.62, 39.0], 27], { h: 0.004 })]]);
     st.cam = r; A(st, 'toninho3', -8.2, 39.0, { expr: r.seg === 3 ? (lt > 4.7 ? 'sly' : 'think') : 'think', L: 'holdUp', propL: 'anil', R: 'hang', look: r.seg === 3 ? 1 : 0 });
     const hs2 = A(st, 'helena3', mx, mz + 0.75, { pose: 'sit', expr: 'sleepy', L: 'hang', R: 'hang', headTilt: 22 }, { y: 0.3, ground: 0, roll: -8 }); hs2.sono = true;
-    st.dof = { focus: r.seg === 0 || r.seg === 3 ? 0.7 : 1.0, cinf: 6 }; },
+    st.dof = { focus: dist(r), cinf: 4 }; },
   segredo(st, lt, Dd, t, sh) { postoBase(st, t, { dentro: true, luz: LUZ.conveniencia }); const z5 = lo(sh, 'z05'), k6 = lo(sh, 'k06');
     const r = seq(lt, Dd, [[0, C([[9.6, 1.4, 38.4], [12.4, 1.0, 41.0], 44], [[9.9, 1.38, 38.6], [12.4, 1.0, 41.0], 41], { h: 0.006 })], [z5 - 0.1, C([[11.7, 1.55, 39.6], [12.5, 1.42, 41.0], 36], [[11.75, 1.55, 39.7], [12.5, 1.42, 41.0], 30], { h: 0.004 })],
       [k6 - 0.5, C([[11.9, 1.15, 40.6], [11.0, 1.05, 39.8], 36], [[11.85, 1.15, 40.55], [11.0, 1.05, 39.8], 32], { h: 0.004 })]]);
@@ -419,13 +421,13 @@ const SC = {
     st.dof = { focus: r.seg === 0 ? 3.2 : 1.0, cinf: 4 }; },
   // ===== 7. O PRODUTO =====
   valdo(st, lt, Dd, t, sh) { st.set = 'valdo'; st.light = LUZ.valdo; const v1 = lo(sh, 'v01'), v2 = lo(sh, 'v02'); const zoom = 1 + 2.4 * ez((lt - v1 + 0.6) / 2.2); telasValdo(zoom, t);
-    const r = seq(lt, Dd, [[0, C([[0, 0, 0], [0, 0, -1], 40], [[0, 0, 0], [0, 0, -1], 40])], [1.4, C([[0.4, 1.72, 2.05], [0, 1.5, 0.95], 30], [[0.32, 1.7, 1.95], [0, 1.5, 0.95], 26], { h: 0.004 })],
-      [2.8, C([[0.06, 1.47, 0.3], [0, 1.46, 0.95], 24], [[0.05, 1.47, 0.36], [0, 1.46, 0.95], 22], { h: 0.003, near: 0.02 })], [4.2, C([[0.55, 1.72, 2.3], [0, 1.95, -3.9], 40], [[0.4, 1.8, 1.9], [0, 1.95, -3.9], 34], { h: 0.004 })],
+    const r = seq(lt, Dd, [[0, C([[0, 0, 0], [0, 0, -1], 40], [[0, 0, 0], [0, 0, -1], 40])], [1.4, C([[0.95, 2.45, 3.0], [0, 1.6, -2.0], 42], [[0.8, 2.4, 2.8], [0, 1.65, -2.0], 38], { h: 0.004 })],
+      [2.8, C([[0.08, 1.5, 0.05], [0, 1.52, 0.95], 30], [[0.07, 1.5, 0.12], [0, 1.52, 0.95], 26], { h: 0.003, near: 0.02 })], [4.2, C([[0.55, 1.72, 2.3], [0, 1.95, -3.9], 40], [[0.4, 1.8, 1.9], [0, 1.95, -3.9], 34], { h: 0.004 })],
       [v2 - 0.3, C([[0, 1.48, -1.0], [0, 1.45, 0.9], 34], [[0, 1.47, -0.9], [0, 1.45, 0.9], 31], { h: 0.004 })]]);
     st.cam = r; const costas = r.seg === 1 || r.seg === 3; A(st, 'valdo3', 0, 0.9, { pose: 'sit', expr: 'smugsmile', view: costas ? 'costas' : undefined, R: r.seg === 3 ? 'up' : 'hang', L: 'hang' }, { y: 0.62, ground: 0, mute: costas });
     st.lights.push({ p: [0, 3, 0], c: '#b04aff', i: 3, d: 10 }, { p: [1.9, 1.7, 0.4], c: '#ffffff', i: 2.2, d: 5 }, { p: [0, 1.9, -3.2], c: '#7a9aff', i: 1.4, d: 6 });
-    if (r.seg === 0) st.hud.push((g) => relogio(g, lt / 1.4, t)); if (r.seg === 3 && lt > v1 - 0.8 && lt < v1 + 2.4) st.hud.push((g) => pinca(g, (lt - v1 + 0.8) / 3.0));
-    st.dof = r.seg === 3 ? { focus: 5.8, cinf: 1.5 } : { focus: r.seg === 2 ? 0.6 : 1.4, cinf: 4 }; st.fade = 1 - ez(lt / 0.6); },
+    if (r.seg === 0) st.hud.push((g) => relogio(g, lt / 1.4, t));
+    st.dof = r.seg === 3 ? { focus: 5.8, cinf: 1.5 } : r.seg === 1 ? { focus: 4.6, cinf: 1.5 } : { focus: dist(r), cinf: 4 }; st.fade = 1 - ez(lt / 0.6); },
   fim(st, lt, Dd, t) { postoBase(st, t, { luz: LUZ.posto, luzes: 0 }); st.cam = cam([[46, 4, -22], [6, 2, 22], 44], [[40, 24, -36], [4, 1, 24], 46], lt / Dd, { dur: Dd, h: 0.02 }); st.dof = { focus: 50, cinf: 0.6 };
     st.fade = 0.5 + 0.5 * ez((lt - (Dd - 1.0)) / 1.0); st.fadeTop = true;
     st.hud.push((g) => { const a = cl(lt * 2) * cl((Dd - lt) * 1.5); g.save(); g.globalAlpha = a; T2(g, 'KM 110 / 402  ·  GELO 22:00', 640, 150, 40, '#7ae0ff', 'center', 8); T2(g, 'NO PRÓXIMO EPISÓDIO', 640, 236, 50, '#ffffff', 'center', 10);
@@ -440,6 +442,8 @@ export function frame(f, E) {
   const t = f / FPS; const sh = shotAt(t); const lt = t - sh.t0;
   const st = { t, set: 'dutraN', light: LUZ.dutraN, cam: null, dof: { focus: 6, cinf: 3 }, actors: [], fx: [], lights: [], hud: [], fade: 0 };
   SC[sh.id](st, lt, sh.d, t, sh);
+  const tras = !!(st.cam && st.cam.tras); if (SAU) SAU.encostos(!tras); if (tras) st.actors = st.actors.filter((a) => !(a.cab && (a.c === 'mari3' || a.c === 'toninho3')));
+  if (st.cam && st.cam.foc) st.dof = { focus: st.cam.foc, cinf: st.cam.cinf ?? 4 };
   const fe = falaEm(t);
   st.actors.forEach((a, i) => { if (a.shared) return; const seed = hs(i + a.c.length);
     if (fe && QUEMC[fe.l.quem] && QUEMC[fe.l.quem].includes(a.c) && !a.mute) a.o.talk = fe.v > 0.55 ? 0.8 : fe.v > 0.18 ? 0.3 : 0;
@@ -450,3 +454,4 @@ export function frame(f, E) {
     if (!['titulo', 'fim', 'valdo'].includes(sh.id) && !(sh.id === 'abre' && lt < 2)) badge(g, t); legenda(g, t); };
   return st;
 }
+export const _dbg = () => ({ SE, SAU, PE, PO, VA, GD });
