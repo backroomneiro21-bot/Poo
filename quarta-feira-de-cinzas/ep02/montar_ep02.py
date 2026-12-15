@@ -276,6 +276,12 @@ AMB += loopa(s_grilos(6), N) * (faixa('trevo', 0.35) + faixa('km', 0.4)) + loopa
 e = media(np.abs(VOX), int(0.05 * SR)); duck = media(1.0 - 0.62 * np.clip(e / 0.03, 0, 1), int(0.25 * SR))
 mix = VOX * 1.0 + MB * 0.55 * duck + AMB * 0.6 * (0.55 + 0.45 * duck) + FXB * 0.55
 mix = np.tanh(mix * 1.2) / 1.2
+if os.environ.get('STEMS'):  # STEMS=1 python3 montar_ep02.py -> só grava as 4 camadas separadas (para o making-of)
+    pst = os.path.join(OUT, 'stems'); os.makedirs(pst, exist_ok=True)
+    for nome, x in (('1_vozes', VOX), ('2_musica', MB * 0.55 * duck), ('3_ambiente', AMB * 0.6 * (0.55 + 0.45 * duck)), ('4_efeitos', FXB * 0.55)):
+        with wave.open(os.path.join(pst, nome + '.wav'), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+    print('camadas gravadas em', pst); raise SystemExit
 bruto = os.path.join(OUT, 'audio_bruto.wav')
 with wave.open(bruto, 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())

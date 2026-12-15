@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Pipeline do Ep. 2</title>
+<style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+body{margin:0;width:1920px;height:1080px;background:#14101c;color:#fff;font-family:Nunito;overflow:hidden}
+h1{font-family:Lilita;font-size:64px;margin:34px 60px 0;color:#ffd23f;letter-spacing:1px}
+.sub{margin:4px 60px 0;font-size:26px;color:#ffecc8}
+.grade{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 30px;margin:40px 60px}
+.p{background:#2a2238;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 8px 0 #0008}
+.p img{width:100%;height:225px;object-fit:cover;display:block}
+.p .n{position:absolute;top:10px;left:10px;background:#ffd23f;color:#14101c;font-family:Lilita;font-size:30px;width:50px;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center}
+.p h2{font-family:Lilita;font-size:30px;margin:12px 16px 2px;color:#fff}
+.p p{margin:0 16px 16px;font-size:19px;line-height:1.25;color:#d9d2e6}
+.p code{color:#3fd0ff;font-size:17px}
+.p:nth-child(5n+1) .n{background:#ff4f8b;color:#fff}.p:nth-child(5n+3) .n{background:#3fd0ff}.p:nth-child(5n+4) .n{background:#5adc78}
+.seta{position:absolute;right:-26px;top:80px;font-size:34px;color:#ffd23f;z-index:2}
+.rod{position:absolute;bottom:22px;left:60px;right:60px;font-size:22px;color:#b9b0c8;display:flex;justify-content:space-between}
+</style></head><body>
+<h1>COMO O EP. 2 FOI FEITO</h1>
+<div class="sub">QUARTA-FEIRA DE CINZAS · "Entrega Expressa" · do roteiro ao vídeo (e ao Blender)</div>
+<div class="grade">
+ <div class="p"><img src="extras/pipe_1.jpg"><div class="n">1</div><h2>Roteiro</h2><p>9 cenas, 47 planos, 37 falas e o mapa de clima.<br><code>ROTEIRO_COMPLETO_EP02.md</code></p></div>
+ <div class="p"><img src="extras/pipe_2.jpg"><div class="n">2</div><h2>Vozes</h2><p>Uma voz de IA por personagem, com choro, medo e grito.<br><code>falas_v4.json</code></p></div>
+ <div class="p"><img src="extras/pipe_3.jpg"><div class="n">3</div><h2>Linha do tempo</h2><p>Quando entra cada plano, fala, efeito e música.<br><code>beats.mjs</code></p></div>
+ <div class="p"><img src="extras/pipe_4.jpg"><div class="n">4</div><h2>Cenários 3D</h2><p>5 locações feitas por código: prédios, BRT, quartel, Dutra.<br><code>sets.js · lib3d.js</code></p></div>
+ <div class="p"><img src="extras/pipe_5.jpg"><div class="n">5</div><h2>Personagens</h2><p>Desenhados por código, 97 expressões e poses.<br><code>chars.js · qfc_v2.js</code></p></div>
+ <div class="p"><img src="extras/pipe_6.jpg"><div class="n">6</div><h2>Câmeras</h2><p>Posição, mira, lente e tremida de cada quadro.<br><code>story.js</code></p></div>
+ <div class="p"><img src="extras/pipe_7.jpg"><div class="n">7</div><h2>Motor 3D</h2><p>Luz, sombra, traço de tinta, foco e HUD: 8.900 quadros.<br><code>main.js · render.mjs</code></p></div>
+ <div class="p"><img src="extras/pipe_8.jpg"><div class="n">8</div><h2>Som</h2><p>Vozes + música + ambiente + 209 efeitos, −14 LUFS.<br><code>montar_ep02.py</code></p></div>
+ <div class="p"><img src="extras/pipe_9.jpg"><div class="n">9</div><h2>Vídeo final</h2><p>1280×720, 30 fps, 4:57, no YouTube.<br><code>ffmpeg</code></p></div>
+ <div class="p"><img src="extras/pipe_10.jpg"><div class="n">10</div><h2>Projeto Blender</h2><p>O episódio convertido em .blend: 5 cenas + montagem.<br><code>exportar_blender.mjs · montar_blend.py</code></p></div>
+</div>
+<div class="rod"><span>Brasil Z · @brasilz.serie</span><span>Ep. 1: fundos no Blender · Ep. 2: motor 3D próprio + projeto Blender gerado</span></div>
+<script>Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>document.fonts.ready).then(()=>window.ready=true)</script>
+</body></html>

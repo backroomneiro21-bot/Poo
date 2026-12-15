@@ -1,0 +1,349 @@
+[
+ {
+  "id": "abre",
+  "t0": 0,
+  "t1": 5.4,
+  "falas": []
+ },
+ {
+  "id": "live1",
+  "t0": 5.4,
+  "t1": 10.699,
+  "falas": [
+   "KAÍQUE: Chat... hoje eu não vou fazer graça, tá?"
+  ]
+ },
+ {
+  "id": "ligacao",
+  "t0": 10.699,
+  "t1": 15.299,
+  "falas": []
+ },
+ {
+  "id": "live2",
+  "t0": 15.299,
+  "t1": 23.415,
+  "falas": [
+   "KAÍQUE: Minha mãe foi pro bloco de baiana... turbante azul. Ela disse que voltava pra janta..."
+  ]
+ },
+ {
+  "id": "live3",
+  "t0": 23.415,
+  "t1": 29.782,
+  "falas": [
+   "KAÍQUE: Se alguém vir ela... fala que eu tô em casa. Que eu tranquei a porta, igual ela mandou."
+  ]
+ },
+ {
+  "id": "cidade",
+  "t0": 29.782,
+  "t1": 39.744,
+  "falas": [
+   "NARRADOR: Às seis e quarenta, o Rio tinha dois tipos de gente: quem estava trancado em casa... e quem estava dançando na rua."
+  ]
+ },
+ {
+  "id": "titulo",
+  "t0": 39.744,
+  "t1": 44.944,
+  "falas": []
+ },
+ {
+  "id": "giz",
+  "t0": 44.944,
+  "t1": 52.041000000000004,
+  "falas": [
+   "SGT. BALTAZAR: Evacuação. A gente desce a Avenida Brasil e pega a Dutra no Trevo das Margaridas."
+  ]
+ },
+ {
+  "id": "app",
+  "t0": 52.041000000000004,
+  "t1": 58.793000000000006,
+  "falas": [
+   "TONINHO: Sargento, a pé? São QUATROCENTOS quilômetros! Nem o GPS tem coragem de calcular isso."
+  ]
+ },
+ {
+  "id": "appnao",
+  "t0": 58.793000000000006,
+  "t1": 62.093,
+  "falas": []
+ },
+ {
+  "id": "porta",
+  "t0": 62.093,
+  "t1": 64.893,
+  "falas": []
+ },
+ {
+  "id": "kchega",
+  "t0": 64.893,
+  "t1": 69.063,
+  "falas": [
+   "KAÍQUE: Ô DO AÇAÍ! Vocês tão indo pra São Paulo?! Eu vou junto!"
+  ]
+ },
+ {
+  "id": "discussao",
+  "t0": 69.063,
+  "t1": 98.41,
+  "falas": [
+   "DRA. HELENA: Não. Você tem DOZE anos. Volta pra dentro e tranca a porta.",
+   "KAÍQUE: Minha mãe tá lá fora! Se a cura tá nessa caixa, eu NÃO vou ficar no sofá!",
+   "VÓ ZEFA: Doutora... menino que procura mãe não fica parado. E sozinho eu não deixo.",
+   "DRA. HELENA: Tá bom. Tá BOM. Fica do meu lado... e desliga essa live.",
+   "KAÍQUE: Não dá. Cento e quatro mil pessoas tão procurando ela comigo."
+  ]
+ },
+ {
+  "id": "saida",
+  "t0": 98.41,
+  "t1": 102.00999999999999,
+  "falas": []
+ },
+ {
+  "id": "av41",
+  "t0": 102.00999999999999,
+  "t1": 106.41,
+  "falas": []
+ },
+ {
+  "id": "calor",
+  "t0": 106.41,
+  "t1": 118.645,
+  "falas": [
+   "DRA. HELENA: Quarenta e um graus... Nesse calor, eles não andam. Eles CORREM.",
+   "SGT. BALTAZAR: Então ninguém corre. Ninguém fala. Ninguém. Faz. Barulho."
+  ]
+ },
+ {
+  "id": "plim",
+  "t0": 118.645,
+  "t1": 122.045,
+  "falas": []
+ },
+ {
+  "id": "desculpa",
+  "t0": 122.045,
+  "t1": 126.495,
+  "falas": [
+   "TONINHO: Desculpa! Desculpa! É notificação de pedido!"
+  ]
+ },
+ {
+  "id": "corre",
+  "t0": 126.495,
+  "t1": 128.55100000000002,
+  "falas": [
+   "SGT. BALTAZAR: CORRE! CORRE!"
+  ]
+ },
+ {
+  "id": "fuga",
+  "t0": 128.55100000000002,
+  "t1": 131.751,
+  "falas": []
+ },
+ {
+  "id": "frigideira",
+  "t0": 131.751,
+  "t1": 135.172,
+  "falas": [
+   "VÓ ZEFA: Sai pra lá, COISA RUIM!"
+  ]
+ },
+ {
+  "id": "onibus",
+  "t0": 135.172,
+  "t1": 137.772,
+  "falas": []
+ },
+ {
+  "id": "regra2",
+  "t0": 137.772,
+  "t1": 143.10899999999998,
+  "falas": [
+   "TONINHO: Regra dois! Eles seguem o som mais alto! O CARRO DO OVO!"
+  ]
+ },
+ {
+  "id": "ovo1",
+  "t0": 143.10899999999998,
+  "t1": 146.70899999999997,
+  "falas": []
+ },
+ {
+  "id": "ovo2",
+  "t0": 146.70899999999997,
+  "t1": 155.46099999999998,
+  "falas": [
+   "CARRO DO OVO: Olha o ovo! Olha o ovo! Trinta ovos por DEZ reais! Ovo caipira! É o ovo, freguesa!"
+  ]
+ },
+ {
+  "id": "promo",
+  "t0": 155.46099999999998,
+  "t1": 165.469,
+  "falas": [
+   "VÓ ZEFA: Trinta ovos por dez reais... Isso sim é promoção.",
+   "SGT. BALTAZAR: Isso vai pro relatório."
+  ]
+ },
+ {
+  "id": "quartel",
+  "t0": 165.469,
+  "t1": 169.869,
+  "falas": []
+ },
+ {
+  "id": "luzes",
+  "t0": 169.869,
+  "t1": 173.069,
+  "falas": []
+ },
+ {
+  "id": "capacetes",
+  "t0": 173.069,
+  "t1": 181.32399999999998,
+  "falas": [
+   "SGT. BALTAZAR: Minha guarnição saiu às duas da tarde. Seis bombeiros. Nenhum voltou."
+  ]
+ },
+ {
+  "id": "jussara",
+  "t0": 181.32399999999998,
+  "t1": 185.724,
+  "falas": []
+ },
+ {
+  "id": "turno",
+  "t0": 185.724,
+  "t1": 190.22,
+  "falas": [
+   "SGT. BALTAZAR: Cabo Jussara... Turno encerrado, Cabo."
+  ]
+ },
+ {
+  "id": "tranca",
+  "t0": 190.22,
+  "t1": 194.42,
+  "falas": []
+ },
+ {
+  "id": "volto",
+  "t0": 194.42,
+  "t1": 203.02599999999998,
+  "falas": [
+   "SGT. BALTAZAR: Bombeiro não deixa ninguém pra trás... Então eu volto. Eu volto pra te buscar."
+  ]
+ },
+ {
+  "id": "cinto",
+  "t0": 203.02599999999998,
+  "t1": 213.701,
+  "falas": [
+   "SGT. BALTAZAR: Todo mundo de cinto.",
+   "VÓ ZEFA: Cinto, Sargento? O mundo ACABOU.",
+   "SGT. BALTAZAR: O mundo acabou. O Código de Trânsito... não."
+  ]
+ },
+ {
+  "id": "sirene",
+  "t0": 213.701,
+  "t1": 215.701,
+  "falas": []
+ },
+ {
+  "id": "nao",
+  "t0": 215.701,
+  "t1": 218.58499999999998,
+  "falas": [
+   "TONINHO: NÃO! SIRENE NÃO!"
+  ]
+ },
+ {
+  "id": "habito",
+  "t0": 218.58499999999998,
+  "t1": 221.962,
+  "falas": [
+   "SGT. BALTAZAR: ...Força do hábito."
+  ]
+ },
+ {
+  "id": "trevo",
+  "t0": 221.962,
+  "t1": 227.362,
+  "falas": []
+ },
+ {
+  "id": "mae",
+  "t0": 227.362,
+  "t1": 231.85,
+  "falas": [
+   "KAÍQUE: Mãe...?"
+  ]
+ },
+ {
+  "id": "helena",
+  "t0": 231.85,
+  "t1": 240.932,
+  "falas": [
+   "DRA. HELENA: Kaíque. Olha pra mim. Ela não morreu. Ela tá doente. E doença tem remédio... e o remédio tá aqui."
+  ]
+ },
+ {
+  "id": "promessa",
+  "t0": 240.932,
+  "t1": 255.07999999999998,
+  "falas": [
+   "TONINHO: Eu nunca cancelei uma entrega, Kaíque. Essa vai chegar. E aí a gente volta e busca ela. Combinado?",
+   "KAÍQUE: Combinado... Chat... essa é minha mãe. Guarda o rosto dela."
+  ]
+ },
+ {
+  "id": "silencio",
+  "t0": 255.07999999999998,
+  "t1": 266.015,
+  "falas": [
+   "NARRADOR: Naquela noite, cento e quatro mil pessoas viram uma mãe dançando na beira da Dutra. E ninguém escreveu uma piada."
+  ]
+ },
+ {
+  "id": "km20",
+  "t0": 266.015,
+  "t1": 274.52099999999996,
+  "falas": [
+   "SGT. BALTAZAR: Quilômetro vinte. Engarrafamento de QUARENTA quilômetros. Até no apocalipse."
+  ]
+ },
+ {
+  "id": "buzina",
+  "t0": 274.52099999999996,
+  "t1": 278.92099999999994,
+  "falas": []
+ },
+ {
+  "id": "convite",
+  "t0": 278.92099999999994,
+  "t1": 284.52699999999993,
+  "falas": [
+   "TONINHO: Ih... isso não foi uma buzina. Isso foi um convite."
+  ]
+ },
+ {
+  "id": "saudade",
+  "t0": 284.52699999999993,
+  "t1": 288.32699999999994,
+  "falas": []
+ },
+ {
+  "id": "fim",
+  "t0": 288.32699999999994,
+  "t1": 296.63499999999993,
+  "falas": [
+   "NARRADOR: No próximo episódio... A Rainha da Dutra."
+  ]
+ }
+]

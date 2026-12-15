@@ -138,6 +138,7 @@ const badge = (g, t) => { const s = shotAt(t); const i = SHOTS.indexOf(s); const
 
 // ---------------- cenários (init) ----------------
 let R, AV, Q, D, CAB, EE;
+export const REFS = () => ({ rua: R, avenida: AV, quartel: Q, dutra: D, cabine: CAB }); // usado pelo exportador do Blender (engine3d/exportar_blender.mjs)
 const cabine = (E) => { const { add, box, cyl, toon, glowM, placa } = E.L3; const S = E.set('cabine'); const g = new THREE.Group(); S.add(g); const X = {};
   const verm = toon('#a8282a'), esc = toon('#26262e'), cinza = toon('#5a5d66'), banco = toon('#1c1c22');
   add(g, box(3.4, 0.1, 3.2), toon('#33333b'), 0, 0, 0); add(g, box(3.4, 0.1, 3.2), verm, 0, 2.15, 0); add(g, box(0.1, 2.2, 3.2), verm, -1.05, 1.1, 0); add(g, box(0.05, 0.55, 1.3), toon('#0c0e1c'), -0.99, 1.55, 0, { cast: false });

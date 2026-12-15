@@ -4,3 +4,14 @@ ep02/*.mp4
 ep02/mix/
 ep02/vozes_trim/
 ep02/*.zip
+# projeto Blender do Ep. 2: arquivos gerados pelo exportar_blender.mjs (já vão embutidos no .blend)
+blender_ep02/glb/
+blender_ep02/cartoes/
+blender_ep02/dados_ep02.json
+blender_ep02/audio_ep02.mp3
+blender_ep02/*.blend1
+# making-of: quadros renderizados, gravações da tela do Blender, vídeo e áudio
+makingof/motor
+makingof/blender
+makingof/*.mp4
+makingof/*.wav
