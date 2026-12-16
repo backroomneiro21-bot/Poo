@@ -2,6 +2,7 @@
 // Cada personagem: { obj, escala, quadro:[w,h], origem:[x,y], anims: { nome: { n: nº de quadros, loop, f: (i) => pose } } }
 // pose = { o (overrides do personagem), op (opts do drawFNF), dy (pulo), rot, sq (squash), tint, extra(g) }
 import { CAST } from './chars_fnf.js';
+import { EXP } from './anims_exp.js';
 
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const back = (t, s = 2.2) => { t = Math.min(1, Math.max(0, t)); const u = t - 1; return 1 + (s + 1) * u * u * u + s * u * u; }; // passa do ponto e volta
@@ -106,6 +107,9 @@ export const PLATEIA = [
     hey: (u) => ({ expr: 'grin', L: 'cross', R: arm('cross', 'thumb', u) }), medo: (u) => ({ expr: 'stern', L: arm('cross', 'point', u), R: 'hip' }) }),
   plateia(CAST.jussara3, { nome: 'jussara', base: {}, danca: (l) => ({ expr: 'grin', L: 'hip', R: arm('hip', 'wave', l > 0 ? 0.8 : 0.2) }),
     hey: (u) => ({ expr: 'laugh', L: arm('hip', 'up', u), R: arm('hip', 'thumb', u) }), medo: (u) => ({ expr: 'worried', L: 'hip', R: arm('hip', 'chin', u) }) }),
+  // Toninho na calçada: aparece quando não é ele quem está cantando (músicas da expansão)
+  plateia(CAST.toninho3, { nome: 'toninho', base: { segura: ISO_ALCA }, danca: (l) => ({ expr: 'grin', L: 'hang', R: arm('hang', 'wave', l > 0 ? 0.8 : 0.2) }),
+    hey: (u) => ({ expr: 'laugh', L: 'hang', R: arm('hang', 'thumb', u) }), medo: (u) => ({ expr: 'shock', L: 'hang', R: arm('hang', 'mouth', u) }) }),
   plateia(CAST.helena3, { nome: 'helena', base: {}, danca: (l) => ({ expr: 'bored', L: 'cross', R: arm('cross', 'chin', l < 0 ? 0.3 : 0) }),
     hey: (u) => ({ expr: 'smirk', L: 'cross', R: arm('cross', 'thumb', u) }), medo: (u) => ({ expr: 'worried', L: 'cross', R: arm('cross', 'mouth', u) }) }),
 ];
@@ -126,4 +130,4 @@ const cameo = (obj, nome, op) => emDois({ obj, escala: 1.25, quadro: [720, 720],
   anims: { acena: { n: 16, loop: true, f: (i) => { const w = Math.sin(i / 16 * Math.PI * 2); return { rot: 0.04 * w, op: { ...op, L: arm('hang', 'wave', 0.7 + 0.3 * w), headTilt: 6 * w, blink: i === 12 ? 1 : 0 } }; } } } });
 export const CAMEOS = [cameo(CAST.kaique3 || CAST.kaique2, 'cameo_kaique', { expr: 'laugh', R: 'holdUp', propR: 'selfie' }), cameo(CAST.zefa3, 'cameo_zefa', { expr: 'grin', R: 'holdUp', propR: 'pan' })];
 
-export const TODOS = [BF, GF, TONINHO, ...PLATEIA, ...FOLIA, ...CAMEOS];
+export const TODOS = [BF, GF, TONINHO, ...PLATEIA, ...FOLIA, ...CAMEOS, ...EXP];

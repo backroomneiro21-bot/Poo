@@ -1,0 +1,2289 @@
+{
+	"song": "Previa Dutra",
+	"notes": [
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					3692.308,
+					7,
+					0
+				],
+				[
+					4153.846,
+					6,
+					0
+				],
+				[
+					4615.385,
+					4,
+					317.308
+				],
+				[
+					5307.692,
+					5,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					5538.462,
+					6,
+					0
+				],
+				[
+					6000.0,
+					7,
+					0
+				],
+				[
+					6461.538,
+					4,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					7384.615,
+					0,
+					0
+				],
+				[
+					7846.154,
+					2,
+					0
+				],
+				[
+					8307.692,
+					3,
+					317.308
+				],
+				[
+					9000.0,
+					2,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					9230.769,
+					2,
+					0
+				],
+				[
+					9692.308,
+					3,
+					0
+				],
+				[
+					10153.846,
+					0,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					11076.923,
+					4,
+					0
+				],
+				[
+					11538.462,
+					7,
+					0
+				],
+				[
+					12000.0,
+					6,
+					0
+				],
+				[
+					12461.538,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					12923.077,
+					6,
+					0
+				],
+				[
+					13384.615,
+					4,
+					0
+				],
+				[
+					13846.154,
+					7,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					14769.231,
+					2,
+					0
+				],
+				[
+					15230.769,
+					3,
+					0
+				],
+				[
+					15692.308,
+					1,
+					0
+				],
+				[
+					16153.846,
+					1,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					16615.385,
+					3,
+					0
+				],
+				[
+					17076.923,
+					3,
+					0
+				],
+				[
+					17538.462,
+					2,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					18461.538,
+					4,
+					0
+				],
+				[
+					18923.077,
+					7,
+					0
+				],
+				[
+					19384.615,
+					4,
+					0
+				],
+				[
+					19846.154,
+					7,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					20307.692,
+					5,
+					0
+				],
+				[
+					20769.231,
+					5,
+					0
+				],
+				[
+					21230.769,
+					5,
+					0
+				],
+				[
+					21692.308,
+					7,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					22153.846,
+					0,
+					0
+				],
+				[
+					22615.385,
+					3,
+					0
+				],
+				[
+					23076.923,
+					0,
+					0
+				],
+				[
+					23538.462,
+					3,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					24000.0,
+					0,
+					0
+				],
+				[
+					24461.538,
+					0,
+					0
+				],
+				[
+					24923.077,
+					0,
+					0
+				],
+				[
+					25384.615,
+					3,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					25846.154,
+					4,
+					201.923
+				],
+				[
+					26192.308,
+					5,
+					201.923
+				],
+				[
+					26769.231,
+					6,
+					0
+				],
+				[
+					27230.769,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					27692.308,
+					4,
+					201.923
+				],
+				[
+					28038.462,
+					5,
+					201.923
+				],
+				[
+					28615.385,
+					6,
+					0
+				],
+				[
+					29076.923,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					29538.462,
+					6,
+					201.923
+				],
+				[
+					29884.615,
+					5,
+					201.923
+				],
+				[
+					30461.538,
+					5,
+					0
+				],
+				[
+					30923.077,
+					7,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					31384.615,
+					7,
+					0
+				],
+				[
+					31846.154,
+					5,
+					0
+				],
+				[
+					32307.692,
+					5,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					33230.769,
+					0,
+					201.923
+				],
+				[
+					33576.923,
+					1,
+					201.923
+				],
+				[
+					34153.846,
+					2,
+					0
+				],
+				[
+					34615.385,
+					0,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					35076.923,
+					0,
+					201.923
+				],
+				[
+					35423.077,
+					1,
+					201.923
+				],
+				[
+					36000.0,
+					2,
+					0
+				],
+				[
+					36461.538,
+					0,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					36923.077,
+					2,
+					201.923
+				],
+				[
+					37269.231,
+					1,
+					201.923
+				],
+				[
+					37846.154,
+					1,
+					0
+				],
+				[
+					38307.692,
+					3,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					38769.231,
+					3,
+					0
+				],
+				[
+					39230.769,
+					1,
+					0
+				],
+				[
+					39692.308,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					40615.385,
+					4,
+					0
+				],
+				[
+					41076.923,
+					7,
+					0
+				],
+				[
+					41538.462,
+					6,
+					0
+				],
+				[
+					42000.0,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					42461.538,
+					2,
+					0
+				],
+				[
+					42923.077,
+					0,
+					0
+				],
+				[
+					43384.615,
+					3,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					44307.692,
+					6,
+					0
+				],
+				[
+					44769.231,
+					7,
+					0
+				],
+				[
+					45230.769,
+					5,
+					0
+				],
+				[
+					45692.308,
+					6,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					46153.846,
+					3,
+					0
+				],
+				[
+					46615.385,
+					3,
+					0
+				],
+				[
+					47076.923,
+					2,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					48000.0,
+					7,
+					0
+				],
+				[
+					48461.538,
+					6,
+					0
+				],
+				[
+					48923.077,
+					4,
+					317.308
+				],
+				[
+					49615.385,
+					5,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					49846.154,
+					3,
+					0
+				],
+				[
+					50307.692,
+					2,
+					0
+				],
+				[
+					50769.231,
+					1,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					51692.308,
+					4,
+					0
+				],
+				[
+					52153.846,
+					6,
+					0
+				],
+				[
+					52615.385,
+					7,
+					317.308
+				],
+				[
+					53307.692,
+					6,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					53538.462,
+					2,
+					0
+				],
+				[
+					54000.0,
+					3,
+					0
+				],
+				[
+					54461.538,
+					0,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					55384.615,
+					4,
+					0
+				],
+				[
+					55846.154,
+					4,
+					0
+				],
+				[
+					56307.692,
+					6,
+					0
+				],
+				[
+					56769.231,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					57230.769,
+					4,
+					0
+				],
+				[
+					57692.308,
+					4,
+					0
+				],
+				[
+					58153.846,
+					6,
+					0
+				],
+				[
+					58615.385,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					59076.923,
+					6,
+					0
+				],
+				[
+					59538.462,
+					4,
+					0
+				],
+				[
+					60000.0,
+					5,
+					0
+				],
+				[
+					60461.538,
+					7,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					60923.077,
+					7,
+					0
+				],
+				[
+					61384.615,
+					5,
+					0
+				],
+				[
+					61846.154,
+					5,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					62769.231,
+					0,
+					0
+				],
+				[
+					63230.769,
+					0,
+					0
+				],
+				[
+					63692.308,
+					2,
+					0
+				],
+				[
+					64153.846,
+					0,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					64615.385,
+					0,
+					0
+				],
+				[
+					65076.923,
+					0,
+					0
+				],
+				[
+					65538.462,
+					2,
+					0
+				],
+				[
+					66000.0,
+					0,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					66461.538,
+					2,
+					0
+				],
+				[
+					66923.077,
+					0,
+					0
+				],
+				[
+					67384.615,
+					1,
+					0
+				],
+				[
+					67846.154,
+					3,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					68307.692,
+					3,
+					0
+				],
+				[
+					68769.231,
+					1,
+					0
+				],
+				[
+					69230.769,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					70153.846,
+					5,
+					317.308
+				],
+				[
+					70615.385,
+					5,
+					317.308
+				],
+				[
+					71076.923,
+					5,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					72000.0,
+					2,
+					317.308
+				],
+				[
+					72461.538,
+					2,
+					317.308
+				],
+				[
+					72923.077,
+					2,
+					317.308
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					73846.154,
+					4,
+					0
+				],
+				[
+					74307.692,
+					7,
+					0
+				],
+				[
+					74769.231,
+					6,
+					0
+				],
+				[
+					75230.769,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					75692.308,
+					6,
+					0
+				],
+				[
+					76153.846,
+					4,
+					0
+				],
+				[
+					76615.385,
+					7,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					77538.462,
+					2,
+					0
+				],
+				[
+					78000.0,
+					3,
+					0
+				],
+				[
+					78461.538,
+					1,
+					0
+				],
+				[
+					78923.077,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					79384.615,
+					2,
+					0
+				],
+				[
+					79846.154,
+					3,
+					0
+				],
+				[
+					80307.692,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					81230.769,
+					4,
+					0
+				],
+				[
+					81692.308,
+					7,
+					0
+				],
+				[
+					82153.846,
+					6,
+					0
+				],
+				[
+					82615.385,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					83076.923,
+					6,
+					0
+				],
+				[
+					83538.462,
+					4,
+					0
+				],
+				[
+					84000.0,
+					7,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					84923.077,
+					2,
+					0
+				],
+				[
+					85384.615,
+					3,
+					0
+				],
+				[
+					85846.154,
+					1,
+					0
+				],
+				[
+					86307.692,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					86769.231,
+					2,
+					0
+				],
+				[
+					87230.769,
+					3,
+					0
+				],
+				[
+					87692.308,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					88615.385,
+					4,
+					201.923
+				],
+				[
+					88961.538,
+					5,
+					201.923
+				],
+				[
+					89538.462,
+					6,
+					0
+				],
+				[
+					90000.0,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					90461.538,
+					0,
+					201.923
+				],
+				[
+					90807.692,
+					1,
+					201.923
+				],
+				[
+					91384.615,
+					2,
+					0
+				],
+				[
+					91846.154,
+					0,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					92307.692,
+					6,
+					201.923
+				],
+				[
+					92653.846,
+					5,
+					201.923
+				],
+				[
+					93230.769,
+					5,
+					0
+				],
+				[
+					93692.308,
+					7,
+					317.308
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					94153.846,
+					3,
+					0
+				],
+				[
+					94615.385,
+					1,
+					0
+				],
+				[
+					95076.923,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					96000.0,
+					4,
+					0
+				],
+				[
+					96461.538,
+					4,
+					0
+				],
+				[
+					96923.077,
+					6,
+					0
+				],
+				[
+					97384.615,
+					4,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					97846.154,
+					0,
+					0
+				],
+				[
+					98307.692,
+					0,
+					0
+				],
+				[
+					98769.231,
+					2,
+					0
+				],
+				[
+					99230.769,
+					0,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					99692.308,
+					6,
+					0
+				],
+				[
+					100153.846,
+					4,
+					0
+				],
+				[
+					100615.385,
+					5,
+					0
+				],
+				[
+					101076.923,
+					7,
+					0
+				]
+			],
+			"mustHitSection": false,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [
+				[
+					101538.462,
+					3,
+					0
+				],
+				[
+					102000.0,
+					1,
+					0
+				],
+				[
+					102461.538,
+					1,
+					0
+				]
+			],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		},
+		{
+			"sectionBeats": 4,
+			"sectionNotes": [],
+			"mustHitSection": true,
+			"gfSection": false,
+			"altAnim": false
+		}
+	],
+	"events": [
+		[
+			3687.308,
+			[
+				[
+					"Change Character",
+					"dad",
+					"kaique-qfc"
+				]
+			]
+		],
+		[
+			18461.538,
+			[
+				[
+					"Play Animation",
+					"gg",
+					"dad"
+				]
+			]
+		],
+		[
+			20302.692,
+			[
+				[
+					"Change Character",
+					"dad",
+					"baltazar-qfc"
+				]
+			]
+		],
+		[
+			25846.154,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			26769.231,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			27692.308,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			28615.385,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			29538.462,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			30461.538,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			31384.615,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			32307.692,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			33230.769,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			34153.846,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			35076.923,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			35076.923,
+			[
+				[
+					"Play Animation",
+					"relatorio",
+					"dad"
+				]
+			]
+		],
+		[
+			36000.0,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			36918.077,
+			[
+				[
+					"Change Character",
+					"dad",
+					"mari-qfc"
+				]
+			]
+		],
+		[
+			36923.077,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			37846.154,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			38769.231,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			39692.308,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			40500.0,
+			[
+				[
+					"Hey!",
+					"",
+					"0.8"
+				]
+			]
+		],
+		[
+			51692.308,
+			[
+				[
+					"Play Animation",
+					"buzinaco",
+					"dad"
+				]
+			]
+		],
+		[
+			53533.462,
+			[
+				[
+					"Change Character",
+					"dad",
+					"zefa-qfc"
+				]
+			]
+		],
+		[
+			55384.615,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			56307.692,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			57230.769,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			58153.846,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			59076.923,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			60000.0,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			60923.077,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			61846.154,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			62769.231,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			63692.308,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			64615.385,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			65538.462,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			66461.538,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			67384.615,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			68307.692,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			68307.692,
+			[
+				[
+					"Play Animation",
+					"pa",
+					"dad"
+				]
+			]
+		],
+		[
+			69230.769,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			70148.846,
+			[
+				[
+					"Change Character",
+					"dad",
+					"helena-qfc"
+				]
+			]
+		],
+		[
+			70153.846,
+			[
+				[
+					"Hey!",
+					"GF",
+					"0.8"
+				]
+			]
+		],
+		[
+			70153.846,
+			[
+				[
+					"Set GF Speed",
+					"2",
+					""
+				]
+			]
+		],
+		[
+			71884.615,
+			[
+				[
+					"Hey!",
+					"",
+					"0.8"
+				]
+			]
+		],
+		[
+			73846.154,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			73846.154,
+			[
+				[
+					"Screen Shake",
+					"0.5, 0.01",
+					"0.5, 0.008"
+				]
+			]
+		],
+		[
+			73846.154,
+			[
+				[
+					"Set GF Speed",
+					"1",
+					""
+				]
+			]
+		],
+		[
+			74769.231,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			75692.308,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			76615.385,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			77538.462,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			78461.538,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			79384.615,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			80307.692,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			81230.769,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			82153.846,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			83076.923,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			84000.0,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			84923.077,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			84923.077,
+			[
+				[
+					"Play Animation",
+					"gota",
+					"dad"
+				]
+			]
+		],
+		[
+			85846.154,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			86764.231,
+			[
+				[
+					"Change Character",
+					"dad",
+					"valdo-qfc"
+				]
+			]
+		],
+		[
+			86769.231,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			87692.308,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			88615.385,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			89538.462,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			90461.538,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			91384.615,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			92307.692,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			93230.769,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			94153.846,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			95076.923,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			96000.0,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			96923.077,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			97846.154,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			98769.231,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			99692.308,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			100615.385,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			101538.462,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			101538.462,
+			[
+				[
+					"Play Animation",
+					"spray",
+					"dad"
+				]
+			]
+		],
+		[
+			102461.538,
+			[
+				[
+					"Add Camera Zoom",
+					"0.02",
+					"0.035"
+				]
+			]
+		],
+		[
+			103384.615,
+			[
+				[
+					"Hey!",
+					"",
+					"0.8"
+				]
+			]
+		]
+	],
+	"bpm": 130,
+	"needsVoices": true,
+	"speed": 1.9,
+	"offset": 0,
+	"player1": "bf-qfc",
+	"player2": "toninho-qfc",
+	"gfVersion": "gf-qfc",
+	"stage": "rua-da-folia",
+	"format": "psych_v1",
+	"artist": "Quarta-Feira de Cinzas",
+	"charter": "QFC",
+	"generatedBy": "tools/chart.py"
+}

@@ -8,6 +8,9 @@ const ICONES = [
   ['bf-qfc', 'grin', 'worried', { frac: 0.52 }], ['toninho-qfc', 'grin', 'shock', {}], ['gf-qfc', 'smile', 'worried', { frac: 0.5 }],
   ['zefa', 'grin', 'shock', {}], ['kaique', 'laugh', 'shock', {}], ['rose', 'smile', 'shock', {}],
   ['baltazar', 'grin', 'shock', {}], ['jussara', 'smile', 'shock', {}], ['helena', 'smile', 'shock', {}],
+  // oponentes da expansão "Pela Dutra"
+  ['kaique-qfc', 'laugh', 'shock', {}], ['baltazar-qfc', 'stern', 'shock', {}], ['mari-qfc', 'smugsmile', 'shock', {}],
+  ['zefa-qfc', 'grin', 'shock', {}], ['helena-qfc', 'smirk', 'shock', {}], ['valdo-qfc', 'smugsmile', 'scared', {}],
 ];
 for (const [n, e1, e2, o] of ICONES) { salva(`icon_${n}_0.png`, await p.evaluate(([n, e, o]) => window.icone(n, e, o), [n, e1, o])); salva(`icon_${n}_1.png`, await p.evaluate(([n, e, o]) => window.icone(n, e, o), [n, e2, o])); }
 (await p.evaluate(() => window.logo())).forEach((u, i) => salva(`logo_${String(i).padStart(2, '0')}.png`, u));

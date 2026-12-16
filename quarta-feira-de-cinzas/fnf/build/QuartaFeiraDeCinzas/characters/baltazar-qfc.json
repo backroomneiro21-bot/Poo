@@ -1,0 +1,102 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "baltazar-qfc idle"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "baltazar-qfc singLEFT"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "baltazar-qfc singDOWN"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "baltazar-qfc singUP"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "baltazar-qfc singRIGHT"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "relatorio",
+			"indices": [],
+			"name": "baltazar-qfc relatorio"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "hey",
+			"indices": [],
+			"name": "baltazar-qfc relatorio"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/baltazar-qfc",
+	"position": [
+		-99,
+		-63
+	],
+	"healthicon": "baltazar-qfc",
+	"flip_x": false,
+	"healthbar_colors": [
+		192,
+		57,
+		43
+	],
+	"camera_position": [
+		60,
+		-20
+	],
+	"sing_duration": 4,
+	"scale": 0.9,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

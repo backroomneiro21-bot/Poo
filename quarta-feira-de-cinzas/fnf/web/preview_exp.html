@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0}</style></head><body>
+<canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { EXP } from './anims_exp.js'; import { desenhaPose } from './desenha.js';
+await document.fonts.load('30px Lilita');
+const Q = new URLSearchParams(location.search), ch = EXP.find((c) => c.nome === Q.get('c')), passo = +(Q.get('s') || 2);
+const an = Object.entries(ch.anims), CW = 190, CH = 250, cols = 12;
+const c = document.getElementById('c'); c.width = 120 + cols * CW; c.height = 60 + an.length * CH; const g = c.getContext('2d');
+g.fillStyle = '#fff6e0'; g.fillRect(0, 0, c.width, c.height); g.font = '40px Lilita'; g.fillStyle = '#2a1240'; g.fillText(ch.obj.name + ' — quadros (a cada ' + passo + ')', 20, 44);
+an.forEach(([nome, A], r) => { g.font = '22px Lilita'; g.fillStyle = '#2a1240'; g.fillText(nome.replace('sing', ''), 10, 70 + r * CH + CH / 2);
+  for (let k = 0; k < cols; k++) { const i = k * passo; if (i >= A.n) break; const x = 120 + k * CW, y = 60 + r * CH;
+    g.fillStyle = k % 2 ? '#fff' : '#fbf1dc'; g.fillRect(x, y, CW - 4, CH - 4);
+    g.strokeStyle = '#d33'; g.beginPath(); g.moveTo(x, y + CH - 28); g.lineTo(x + CW - 4, y + CH - 28); g.stroke();
+    desenhaPose(g, ch, A.f(i), x + CW / 2, y + CH - 28, ch.escala * 0.3);
+    g.font = '13px sans-serif'; g.fillStyle = '#555'; g.fillText(i, x + 4, y + 14); } });
+window.pronto = true;
+</script></body></html>

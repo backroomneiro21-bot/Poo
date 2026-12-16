@@ -39,6 +39,7 @@ function onCreate()
 	addLuaSprite('ruaRoxo', false)
 	plateia('helena', -413, 278, 0.85)
 	plateia('zefa', -142, 254, 0.9)
+	plateia('toninho', -22, 254, 0.9)
 	plateia('kaique', 308, 254, 0.9)
 	plateia('rose', 738, 254, 0.9)
 	plateia('baltazar', 1218, 254, 0.9)
@@ -67,6 +68,14 @@ function onCreate()
 	end
 	setPropertyFromClass('substates.GameOverSubstate', 'characterName', 'bf-qfc-dead')
 end
+
+-- quem está cantando sai da calçada (sem clone); o Toninho vai pra calçada quando não é ele no microfone
+local function quemCanta()
+	local d = string.gsub(getProperty('dad.curCharacter'), '%-qfc', '')
+	for _, n in ipairs(plat) do setProperty(n .. '.visible', n ~= d) end
+	for _, n in ipairs({'kaique', 'zefa'}) do setProperty('cameo_' .. n .. '.visible', n ~= d) end
+end
+function onCreatePost() quemCanta() end
 
 local function toca(n, a)
 	playAnim(n, a, true)
@@ -114,4 +123,5 @@ end
 
 function onEvent(nome, v1, v2)
 	if nome == 'Hey!' then for _, n in ipairs(plat) do toca(n, 'hey') end end
+	if nome == 'Change Character' then quemCanta() end
 end

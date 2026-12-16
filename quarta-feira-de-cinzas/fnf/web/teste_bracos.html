@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">
+<canvas id="c" width="1800" height="1000"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawFNF, CAST } from './chars_fnf.js';
+const g = document.getElementById('c').getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,1800,1000);
+const SA=[0,45,90,135,180], EA=[-120,-60,0,60,120];
+SA.forEach((sa,r)=>EA.forEach((ea,c)=>{ g.save(); g.translate(120+c*170, 190+r*195); g.scale(0.25,0.25); drawFNF(g, CAST.mari3, {expr:'neutral', L:{sa,ea}}); g.restore(); g.fillStyle='#000'; g.font='14px sans-serif'; g.fillText(`L sa${sa} ea${ea}`, 70+c*170, 200+r*195); }));
+// pernas
+const LG=[[[-2,-6,-4,0],[2,-6,4,0]],[[-40,-6,-60,10],[40,-6,60,10]],[[-2,-60,-30,-60],[2,-6,4,0]],[[-10,-36,-50,-20],[10,-36,50,-20]],[[30,-6,-10,0],[-30,-6,10,0]]];
+LG.forEach((legs,c)=>{ g.save(); g.translate(1000+c*160, 900); g.scale(0.25,0.25); drawFNF(g, CAST.mari3, {expr:'neutral', legs}); g.restore(); g.fillStyle='#000'; g.fillText(JSON.stringify(legs).slice(0,30), 930+c*160, 920); });
+window.pronto=true;
+</script></body></html>

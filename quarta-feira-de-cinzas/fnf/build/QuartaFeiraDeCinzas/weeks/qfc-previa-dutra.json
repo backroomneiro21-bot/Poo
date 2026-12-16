@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"Previa Dutra",
+			"valdo-qfc",
+			[
+				201,
+				162,
+				58
+			]
+		]
+	],
+	"weekCharacters": [
+		"toninho-qfc",
+		"bf-qfc",
+		"gf-qfc"
+	],
+	"weekBackground": "rua",
+	"weekBefore": "qfc-2hot-pencil",
+	"storyName": "Prévia: os oponentes da Dutra",
+	"weekName": "Prévia Pela Dutra",
+	"freeplayColor": [
+		201,
+		162,
+		58
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": true,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

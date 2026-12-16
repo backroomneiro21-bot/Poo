@@ -58,7 +58,7 @@ for n, src in [('qfc', 'toninho-qfc'), ('bfchromatic', 'bf-qfc'), ('turma', 'zef
 
 # ---------------- cenário: Rua da Folia ----------------
 for n in ['rua_tarde', 'rua_roxo']: shutil.copy(os.path.join(RAIZ, 'cenario', n + '.png'), p('images', 'qfc', n + '.png'))
-for n in ['zefa', 'kaique', 'rose', 'baltazar', 'jussara', 'helena', 'foliao_abada', 'foliao_pirata', 'foliao_marinheiro', 'zumbi_abada', 'zumbi_pirata', 'zumbi_marinheiro', 'cameo_kaique', 'cameo_zefa']:
+for n in ['zefa', 'kaique', 'rose', 'baltazar', 'jussara', 'helena', 'toninho', 'foliao_abada', 'foliao_pirata', 'foliao_marinheiro', 'zumbi_abada', 'zumbi_pirata', 'zumbi_marinheiro', 'cameo_kaique', 'cameo_zefa']:
     copia_sheet(n, ('images', 'qfc', n))
 # mundo: chão (pés) em y=760; o meio-fio da imagem (y≈1185 de 1500) fica logo atrás dos pés
 CHAO = 760; BG = (-1130, CHAO - 1185 - 60)
@@ -68,7 +68,7 @@ js({'directory': '', 'defaultZoom': 0.8, 'stageUI': '', 'isPixelStage': False, '
     'camera_boyfriend': [0, 0], 'camera_opponent': [0, 0], 'camera_girlfriend': [0, 0], 'camera_speed': 1,
     'preload': {'images/qfc/rua_tarde': 1, 'images/qfc/rua_roxo': 1}, '_editorMeta': {'dad': 'toninho-qfc', 'boyfriend': 'bf-qfc', 'gf': 'gf-qfc'}}, 'stages', 'rua-da-folia.json')
 # plateia na calçada (atrás de todo mundo), foliões na frente (viram zumbis na virada), cameos nos cantos
-PLATEIA = [('helena', -260, 0.85), ('zefa', 20, 0.9), ('kaique', 470, 0.9), ('rose', 900, 0.9), ('baltazar', 1380, 0.9), ('jussara', 1620, 0.85)]
+PLATEIA = [('helena', -260, 0.85), ('zefa', 20, 0.9), ('toninho', 140, 0.9), ('kaique', 470, 0.9), ('rose', 900, 0.9), ('baltazar', 1380, 0.9), ('jussara', 1620, 0.85)]
 CALCADA = CHAO - 70
 lua_plat = '\n'.join(f"\tplateia('{n}', {x - 180 * e:.0f}, {CALCADA - 485 * e:.0f}, {e})" for n, x, e in PLATEIA)
 FOLIA = [('abada', -120, 1.3), ('pirata', 1330, 1.3), ('marinheiro', 1560, 1.2)]
@@ -137,6 +137,14 @@ function onCreate()
 	setPropertyFromClass('substates.GameOverSubstate', 'characterName', 'bf-qfc-dead')
 end
 
+-- quem está cantando sai da calçada (sem clone); o Toninho vai pra calçada quando não é ele no microfone
+local function quemCanta()
+	local d = string.gsub(getProperty('dad.curCharacter'), '%-qfc', '')
+	for _, n in ipairs(plat) do setProperty(n .. '.visible', n ~= d) end
+	for _, n in ipairs({{'kaique', 'zefa'}}) do setProperty('cameo_' .. n .. '.visible', n ~= d) end
+end
+function onCreatePost() quemCanta() end
+
 local function toca(n, a)
 	playAnim(n, a, true)
 	especial[n] = a
@@ -183,6 +191,7 @@ end
 
 function onEvent(nome, v1, v2)
 	if nome == 'Hey!' then for _, n in ipairs(plat) do toca(n, 'hey') end end
+	if nome == 'Change Character' then quemCanta() end
 end
 ''', 'stages', 'rua-da-folia.lua')
 
@@ -323,6 +332,34 @@ js({'songs': [['2Hot Pencil', 'pencil', [255, 176, 20]]], 'weekCharacters': ['da
     'weekBefore': 'qfc-2hot', 'storyName': '2Hot - cover da Pencil', 'weekName': '2Hot (Pencil)', 'freeplayColor': [255, 176, 20],
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot-pencil.json')
 txt('qfc\nqfc-2hot\nqfc-2hot-pencil\n', 'weeks', 'weekList.txt')
+
+# ---------------- expansão "Pela Dutra": os 6 oponentes novos (animações 24 fps próprias de cada um) ----------------
+# mesmo tamanho e mesmo ponto do pé do Toninho no palco (origem 410,750 no quadro de 820)
+EXPN = [('kaique-qfc', [108, 79, 214], 'gg'), ('baltazar-qfc', [192, 57, 43], 'relatorio'), ('mari-qfc', [31, 111, 74], 'buzinaco'),
+        ('zefa-qfc', [47, 143, 208], 'pa'), ('helena-qfc', [199, 107, 143], 'gota'), ('valdo-qfc', [201, 162, 58], 'spray')]
+EPOS = [round(300 * 0.9 - 410 * 0.9), round(680 * 0.9 - 750 * 0.9)]
+for n, cor, esp in EXPN:
+    copia_sheet(n, ('images', 'characters', n))
+    js(dict(base(n, n, cor, False, 0.9, [60, -20],
+                 [anim('idle', f'{n} idle')] + [anim('sing' + d, f'{n} sing' + d) for d in DIRS] + [anim(esp, f'{n} {esp}'), anim('hey', f'{n} {esp}')]),
+            position=EPOS), 'characters', n + '.json')
+    im = Image.new('RGBA', (300, 150)); [im.paste(Image.open(os.path.join(EXT, f'icon_{n}_{k}.png')), (150 * k, 0)) for k in (0, 1)]; im.save(p('images', 'icons', f'icon-{n}.png'))
+# faixa de prévia (Freeplay): a Rapidinho no Fácil com os oponentes se revezando a cada 8 compassos; cada um fecha com o golpe especial
+ogg(os.path.join(B, 'musica', 'Inst.wav'), ('songs', 'previa-dutra', 'Inst.ogg'))
+ogg(os.path.join(B, 'musica', 'Voices-Player.wav'), ('songs', 'previa-dutra', 'Voices-Player.ogg'))
+dur_ = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(B, 'musica', 'Inst.wav')], capture_output=True, text=True).stdout)
+ogg('anullsrc=r=44100:cl=stereo', ('songs', 'previa-dutra', 'Voices-Opponent.ogg'), ['-f', 'lavfi', '-t', f'{dur_:.2f}'])  # oponentes ainda sem chromatic: voz muda
+c = json.load(open(p('data', 'rapidinho', 'rapidinho-easy.json'))); c['song'] = 'Previa Dutra'
+ev = [e for e in json.load(open(p('data', 'rapidinho', 'events.json')))['song']['events']]
+for k, (n, cor, esp) in enumerate(EXPN):
+    t0 = (2 + 9 * k) * COMP * 1000; ev.append([round(t0 - 5, 3), [['Change Character', 'dad', n]]])
+    ev.append([round(t0 + 8 * COMP * 1000, 3), [['Play Animation', esp, 'dad']]])
+c['events'] = sorted(ev, key=lambda e: e[0])
+for dif in ['-easy', '', '-hard']: js(c, 'data', 'previa-dutra', f'previa-dutra{dif}.json')
+js({'songs': [['Previa Dutra', 'valdo-qfc', [201, 162, 58]]], 'weekCharacters': ['toninho-qfc', 'bf-qfc', 'gf-qfc'], 'weekBackground': 'rua',
+    'weekBefore': 'qfc-2hot-pencil', 'storyName': 'Prévia: os oponentes da Dutra', 'weekName': 'Prévia Pela Dutra', 'freeplayColor': [201, 162, 58],
+    'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-previa-dutra.json')
+txt('qfc\nqfc-2hot\nqfc-2hot-pencil\nqfc-previa-dutra\n', 'weeks', 'weekList.txt')
 
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas

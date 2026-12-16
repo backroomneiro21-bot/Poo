@@ -388,5 +388,214 @@
     "loop": false
    }
   }
+ },
+ "kaique-qfc": {
+  "w": 3776,
+  "h": 3758,
+  "n": 94,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "gg": {
+    "n": 20,
+    "loop": false
+   }
+  }
+ },
+ "baltazar-qfc": {
+  "w": 3456,
+  "h": 3416,
+  "n": 96,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "relatorio": {
+    "n": 22,
+    "loop": false
+   }
+  }
+ },
+ "mari-qfc": {
+  "w": 3584,
+  "h": 3389,
+  "n": 94,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "buzinaco": {
+    "n": 20,
+    "loop": false
+   }
+  }
+ },
+ "zefa-qfc": {
+  "w": 3840,
+  "h": 3759,
+  "n": 96,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "pa": {
+    "n": 22,
+    "loop": false
+   }
+  }
+ },
+ "helena-qfc": {
+  "w": 3712,
+  "h": 3509,
+  "n": 98,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "gota": {
+    "n": 24,
+    "loop": false
+   }
+  }
+ },
+ "valdo-qfc": {
+  "w": 3904,
+  "h": 3801,
+  "n": 94,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "spray": {
+    "n": 20,
+    "loop": false
+   }
+  }
+ },
+ "toninho": {
+  "w": 1792,
+  "h": 1803,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
  }
 }
