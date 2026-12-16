@@ -143,7 +143,7 @@ const sacos = (t) => { const ta = T_ATQ() + 1.4; PE.sacosPos(Array.from({ length
   const u = cl((t - t0) / 0.55), A0 = [-7.4, 1.6, 8.9], B0 = [-8.75 + (k % 2) * 0.42, 0.08 + Math.floor(k / 2) * 0.15, 11.55]; if (u < 1) return [lerp(A0[0], B0[0], u), lerp(A0[1], B0[1], u) + Math.sin(u * Math.PI) * 0.9, lerp(A0[2], B0[2], u), u * 3, u * 2, 0];
   return [...B0, 0, 0.2 * (k % 3), 0]; })); };
 // os 12 foliões que saem da van atrás do barulho do motor de frio
-const zv = (i, t) => { const T = SH.van.t0 + 2.45 + i * 0.16; const a = i / 12 * 6.28; const door = [-7.9 + ((i % 3) - 1) * 0.45, 6.7];
+const zv = (i, t) => { const T = SH.van.t0 + 2.7 + i * 0.15; const a = i / 12 * 6.28; const door = [-7.9 + ((i % 3) - 1) * 0.45, 6.7];
   const alvoT = t < T_ATQ() + 4.4 ? [TIA[0] + Math.cos(a) * (0.6 + (i % 3) * 0.35), TIA[1] + Math.sin(a) * 0.55] : [-0.6 + Math.cos(a) * 1.4 - (i % 4) * 0.5, 7.2 - Math.abs(Math.sin(a)) * 0.9];
   if (t < T) return { x: -7.5 + ((i % 4) - 1.5) * 0.7, z: 5.4, dentro: true };
   const u = (t - T) * 1.3; const k = cl(u / Math.hypot(alvoT[0] - door[0], alvoT[1] - door[1])); return { x: lerp(door[0], alvoT[0], k), z: lerp(door[1], alvoT[1], k), k }; };
@@ -288,10 +288,10 @@ const SC = {
     A(st, 'toninho3', TON[0], TON[1], { expr: 'effort', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: r.seg ? 'sad' : 'worried', L: 'cross', R: 'cross', look: 1 });
     fxVapor(st, t, [-7.5, 1.3, 9.0], 16, 0.9, '#e8f4ff', 0.45, -0.9, 0.7); st.dof = r.seg ? { focus: 1.9, cinf: 4 } : { focus: 5, cinf: 2.5 }; },
   van(st, lt, Dd, t) { pedBase(st, t, { portas: 1, frio: 0.9, van: ez((lt - 2.3) / 0.5) });
-    const r = seq(lt, Dd, [[0, C([[-7.2, 1.8, 8.4], [-7.8, 1.6, 6.2], 42], [[-7.3, 1.75, 8.1], [-7.8, 1.6, 6.2], 36], { h: 0.008 })], [2.2, C([[-13.8, 0.7, 11.9], [-7.6, 1.2, 6.6], 46], [[-13.2, 0.75, 11.6], [-7.6, 1.2, 6.8], 44], { h: 0.02 })]]);
+    const r = seq(lt, Dd, [[0, C([[-12.2, 1.5, 9.5], [-7.4, 1.25, 6.1], 38], [[-11.7, 1.42, 9.25], [-7.4, 1.25, 6.1], 33], { h: 0.008 })], [3.0, C([[-13.8, 0.7, 11.9], [-7.6, 1.2, 6.6], 46], [[-13.2, 0.75, 11.6], [-7.6, 1.2, 6.8], 44], { h: 0.02 })]]);
     st.cam = r; foliaoVan(st, t); A(st, 'tiao', TIA[0], TIA[1], { expr: 'smile', R: 'hold', propR: 'gelo', L: 'hang', look: 1 }); A(st, 'toninho3', TON[0], TON[1], { expr: 'neutral', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'sad', L: 'cross', R: 'cross' });
     if (r.seg === 0) { const sh2 = Math.sin(t * 60) * 0.004; PE.gelo.position.y = sh2; } else PE.gelo.position.y = 0; fxVapor(st, t, [-7.5, 1.3, 9.0], 12, 0.8, '#e8f4ff', 0.35, -0.9, 0.7);
-    st.dof = r.seg ? { focus: 6, cinf: 2 } : { focus: 2.2, cinf: 4 }; if (r.seg && lt > 2.5) fxExcl(st, [-7.9, 2.6, 6.8], (lt - 2.5) * 0.8, 0.6); },
+    st.dof = r.seg ? { focus: 6, cinf: 2 } : { focus: 5.2, cinf: 2 }; if (lt > 2.6) fxExcl(st, [-7.9, 2.6, 6.8], (lt - 2.6) * 0.8, 0.6); },
   sobe(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, frio: 0.9, van: 1, vidro: 1 }); const r = seq(lt, Dd, [[0, CCk(null, { c: [[3.75, 2.8, -0.7], [2.0, 2.72, -0.8], 34], h: 0.025, roll: 2, push: 0.12 })], [1.7, C([[-10.6, 1.6, 10.8], [-8.2, 1.4, 7.4], 42], [[-10.4, 1.6, 10.6], [-8.2, 1.4, 7.4], 38], { h: 0.02 })]]);
     st.cam = r; foliaoVan(st, t, { dentro: false }); const p = cw(2.12, 1.89, -0.86); A(st, 'mari3', p[0], p[2], { pose: 'sit', expr: 'scream', R: 'point', L: 'up', look: -1 }, { y: p[1] + 0.08, blob: false });
     A(st, 'tiao', TIA[0], TIA[1], { expr: r.seg ? 'shock' : 'neutral', R: 'hold', propR: 'gelo', L: 'hang', look: -1 }); A(st, 'toninho3', TON[0], TON[1], { expr: 'scared', L: 'holdUp', propL: 'gelo', R: 'hang' }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'scared', L: 'hang', R: 'hang' });
@@ -423,7 +423,7 @@ const SC = {
   // ===== 7. O PRODUTO =====
   valdo(st, lt, Dd, t, sh) { st.set = 'valdo'; st.light = LUZ.valdo; const v1 = lo(sh, 'v01'), v2 = lo(sh, 'v02'); const zoom = 1 + 2.4 * ez((lt - v1 + 0.6) / 2.2); telasValdo(zoom, t);
     const r = seq(lt, Dd, [[0, C([[0, 0, 0], [0, 0, -1], 40], [[0, 0, 0], [0, 0, -1], 40])], [1.4, C([[0.95, 2.45, 3.0], [0, 1.6, -2.0], 42], [[0.8, 2.4, 2.8], [0, 1.65, -2.0], 38], { h: 0.004 })],
-      [2.8, C([[0.08, 1.5, 0.05], [0, 1.52, 0.95], 30], [[0.07, 1.5, 0.12], [0, 1.52, 0.95], 26], { h: 0.003, near: 0.02 })], [4.2, C([[0.55, 1.72, 2.3], [0, 1.95, -3.9], 40], [[0.4, 1.8, 1.9], [0, 1.95, -3.9], 34], { h: 0.004 })],
+      [2.8, C([[0.08, 1.52, -0.3], [0, 1.5, 0.95], 30], [[0.07, 1.52, -0.12], [0, 1.5, 0.95], 27], { h: 0.003, near: 0.02 })], [4.2, C([[0.55, 1.72, 2.3], [0, 1.95, -3.9], 40], [[0.4, 1.8, 1.9], [0, 1.95, -3.9], 34], { h: 0.004 })],
       [v2 - 0.3, C([[0, 1.48, -1.0], [0, 1.45, 0.9], 34], [[0, 1.47, -0.9], [0, 1.45, 0.9], 31], { h: 0.004 })]]);
     st.cam = r; const costas = r.seg === 1 || r.seg === 3; A(st, 'valdo3', 0, 0.9, { pose: 'sit', expr: 'smugsmile', view: costas ? 'costas' : undefined, R: r.seg === 3 ? 'up' : 'hang', L: 'hang' }, { y: 0.62, ground: 0, mute: costas });
     st.lights.push({ p: [0, 3, 0], c: '#b04aff', i: 3, d: 10 }, { p: [1.9, 1.7, 0.4], c: '#ffffff', i: 2.2, d: 5 }, { p: [0, 1.9, -3.2], c: '#7a9aff', i: 1.4, d: 6 });
