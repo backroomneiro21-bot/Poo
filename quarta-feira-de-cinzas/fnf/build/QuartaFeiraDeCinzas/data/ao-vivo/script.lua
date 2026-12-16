@@ -111,7 +111,7 @@ end
 
 -- cutscene (Story Mode, só na primeira tentativa): "Ô DO AÇAÍ!" — o Kaíque grita da varanda, o BF acena achando que é fã
 local liberado = false
-local FORCAR_CUTSCENE = true
+local FORCAR_CUTSCENE = false
 local function foco(quem)
 	local dx = (quem == 'dad') and 160 or -160
 	setProperty('isCameraOnForcedPos', true)
@@ -123,12 +123,11 @@ local function legenda(t, cor)
 end
 function onStartCountdown()
 	if (isStoryMode or FORCAR_CUTSCENE) and getPropertyFromClass('states.PlayState', 'deathCounter') == 0 and not liberado then
-		setProperty('inCutscene', true)
 		for _, t in ipairs({'camHUD'}) do setProperty(t .. '.alpha', 0) end
-		makeLuaText('legenda', '', 1200, 40, 648); setTextSize('legenda', 24); setTextBorder('legenda', 3, '000000'); setObjectCamera('legenda', 'other'); addLuaText('legenda')
 		makeLuaSprite('faixaA', '', 0, -80); makeGraphic('faixaA', 1280, 80, '000000'); setObjectCamera('faixaA', 'other'); addLuaSprite('faixaA', true)
 		makeLuaSprite('faixaB', '', 0, 720); makeGraphic('faixaB', 1280, 80, '000000'); setObjectCamera('faixaB', 'other'); addLuaSprite('faixaB', true)
 		doTweenY('fa', 'faixaA', 0, 0.5, 'quadOut'); doTweenY('fb', 'faixaB', 640, 0.5, 'quadOut')
+		makeLuaText('legenda', '', 1200, 40, 648); setTextSize('legenda', 24); setTextBorder('legenda', 3, '000000'); setObjectCamera('legenda', 'other'); addLuaText('legenda')
 		foco('dad')
 		runTimer('c1', 0.8); runTimer('c2', 2.0); runTimer('c3', 4.9); runTimer('c4', 6.6); runTimer('c5', 8.6); runTimer('c6', 10.4); runTimer('c7', 12.2); runTimer('c8', 14.2)
 		return Function_Stop
@@ -148,7 +147,7 @@ function onTimerCompleted(tag, a, b)
 	elseif tag == 'c6' then playSound('qfc/kaique_ummilhao', 1); playAnim('dad', 'gg', true); legenda('KAIQUE: Chat. Um milhao.', 'C59BFF')
 	elseif tag == 'c7' then legenda('KAIQUE: Bora! Batalha AO VIVO, valendo o chat!', 'FFD23F'); playAnim('dad', 'singDOWN', true); playAnim('gf', 'cheer', true)
 	elseif tag == 'c8' then
-		liberado = true; setProperty('inCutscene', false); setProperty('legenda.alpha', 0); doTweenZoom('zvolta', 'camGame', 0.8, 0.5, 'quadInOut')
+		liberado = true; setProperty('legenda.alpha', 0); doTweenZoom('zvolta', 'camGame', 0.8, 0.5, 'quadInOut')
 		doTweenY('fa2', 'faixaA', -80, 0.4, 'quadIn'); doTweenY('fb2', 'faixaB', 720, 0.4, 'quadIn'); doTweenAlpha('hudv', 'camHUD', 1, 0.5, 'linear')
 		setProperty('isCameraOnForcedPos', false); startCountdown()
 	else _ot(tag, a, b) end

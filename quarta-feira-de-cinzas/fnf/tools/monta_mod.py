@@ -588,5 +588,8 @@ Toninho::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic dele::htt
 
 2Hot (cover da Pencil)
 Pencil (BFDI)::pencil::Personagem de jacknjellify (Battle for Dream Island); chromatic de fala feita com falas dela de 2024-2025::https://www.youtube.com/@jacknjellify::FFB014
+
+Ao Vivo (musica 2)
+Kaique (voz)::turma::Chromatic de fala do Kaique: palavras dele dos episodios 2 e 3 ("Chat!", "Calma!", "Um milhao", "O do acai!")::https://github.com/backroomneiro21-bot/Poo::6C4FD6
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)
