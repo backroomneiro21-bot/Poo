@@ -73,6 +73,7 @@ if __name__ == '__main__':
         alvo = n['midi'] + OITAVA; s = escolhe(alvo, n['ato']); n['sil'] = s; n['alvo'] = alvo; usadas.append(s)
         sil = SIL[s]; pre = min(sil.v0, int(80 / FP)) * FP / 1000
         curta = n['dur'] < 0.12
+        if isinstance(sil, Fala): pre = sil.lead / 0.7 if n['dur'] < 0.12 else sil.lead / 0.5   # a parte forte da fala cai em cima da nota
         # a consoante entra um pouquinho antes da batida e a vogal cai em cima da nota (como um cantor faz)
         pre_s = pre * (0.7 if curta else 0.5); dur = n['dur'] + pre_s  # termina junto com a sílaba do Pico
         if isinstance(sil, Fala): y = sil.canta(alvo, dur, k=0.06, rel_ms=min(30, n['dur'] * 250))   # a palavra como foi dita, afinada (no cover, quase reta)

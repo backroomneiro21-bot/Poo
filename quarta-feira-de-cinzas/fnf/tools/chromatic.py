@@ -87,11 +87,18 @@ class Fala:
     """chromatic "de fala": a palavra inteira como foi dita (consoantes, ritmo, timbre), só o tom vai pra nota.
     Fica uma parte (k) do sobe-e-desce natural da fala, pra soar falado e não robótico; trechos sem voz
     (consoantes, respiração) continuam sem voz — nada é colado por cima de pausas."""
-    def __init__(self, x, sr=SR, nome=''):
+    def __init__(self, x, sr=SR, nome='', cabeca_ms=18):
         if sr != SR:
             import scipy.signal as ss; x = ss.resample_poly(x, SR, sr)
         from scipy.signal import medfilt
-        x = np.ascontiguousarray(x, dtype=np.float64); self.nome = nome; self.n = len(x)
+        x = np.asarray(x, dtype=np.float64)
+        # começa em cima da hora: corta o silêncio e a entrada lenta; sobra só `cabeca_ms` antes da parte forte
+        # (sem isso a voz chega 40–110 ms depois da batida e parece atrasada)
+        h = int(0.002 * SR); e = np.array([np.sqrt(np.mean(x[i:i + 2 * h] ** 2)) for i in range(0, len(x) - 2 * h, h)])
+        on = int(np.argmax(e > e.max() * 0.05)) * h; forte = int(np.argmax(e > e.max() * 0.5)) * h
+        ini = max(on, forte - int(cabeca_ms / 1000 * SR)); x = x[ini:].copy(); fi = int(0.003 * SR); x[:fi] *= np.linspace(0, 1, fi)
+        self.lead = (forte - ini) / SR   # quanto tempo depois do começo do som vem a parte forte
+        x = np.ascontiguousarray(x); self.nome = nome; self.n = len(x)
         f0a, _ = pw.harvest(x, SR, f0_floor=70, f0_ceil=1000, frame_period=FP); va = f0a[f0a > 0]
         if len(va) < 8: raise ValueError('fala sem voz: ' + nome)
         med = float(np.median(va))
