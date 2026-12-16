@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"2Hot Pencil",
+			"pencil",
+			[
+				255,
+				176,
+				20
+			]
+		]
+	],
+	"weekCharacters": [
+		"darnell",
+		"toninho-qfc",
+		"nene"
+	],
+	"weekBackground": "phillystreets",
+	"weekBefore": "qfc-2hot",
+	"storyName": "2Hot - cover da Pencil",
+	"weekName": "2Hot (Pencil)",
+	"freeplayColor": [
+		255,
+		176,
+		20
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": true,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

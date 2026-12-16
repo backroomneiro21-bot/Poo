@@ -279,7 +279,50 @@ end
 js({'songs': [['2Hot Toninho', 'toninho-qfc', [242, 168, 29]]], 'weekCharacters': ['darnell', 'toninho-qfc', 'nene'], 'weekBackground': 'phillystreets',
     'weekBefore': 'qfc', 'storyName': '2Hot - cover do Toninho', 'weekName': '2Hot (Toninho)', 'freeplayColor': [242, 168, 29],
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot.json')
-txt('qfc\nqfc-2hot\n', 'weeks', 'weekList.txt')
+
+# ---------------- cover: 2Hot com a Pencil (BFDI) no lugar do Pico ----------------
+# voz: chromatic de fala da Pencil (tools/escala_personagem.py + VOZ=pencil OITAVA=-12 tools/cover_2hot.py)
+# sprites: fontes/pencil_sprites/*.webp (animados, ordem idle/left/down/up/right, ela olhando pra direita)
+from PIL import ImageSequence, ImageOps
+PSP = os.path.join(RAIZ, 'fontes', 'pencil_sprites'); PCOV = os.path.join(B, 'cover_2hot_pencil')
+for n in ['Inst', 'Voices-Player', 'Voices-Opponent']: ogg(os.path.join(PCOV, n + '.wav'), ('songs', '2hot-pencil', n + '.ogg'))
+for dif in ['', '-easy', '-hard']:
+    c = json.load(open(os.path.join(ORIG, 'shared', 'data', '2hot', f'2hot{dif}.json')))
+    c['song']['song'] = '2Hot Pencil'; c['song']['player1'] = 'pencil-player'
+    js(c, 'data', '2hot-pencil', f'2hot-pencil{dif}.json')
+shutil.copy(os.path.join(ORIG, 'shared', 'data', '2hot', 'notetypes.txt'), p('data', '2hot-pencil', 'notetypes.txt'))
+# todos os quadros num quadro comum de 200x300 com a ponta do lápis no mesmo ponto (sem offsets no json),
+# já espelhados pra ela olhar pro Darnell; espelhar troca o lado da pose: a "left" original vira singRIGHT
+import numpy as np
+PW, PH, PAX, PAY = 200, 300, 100, 250
+def ponta(im):
+    a = np.array(im).astype(int); body = (a[..., 3] > 200) & (a[..., 0] > 200) & (a[..., 0] - a[..., 2] > 40)
+    ys, xs = np.where(body); yb = ys.max(); return np.where(body[yb - 6:yb + 1].any(0))[0].mean(), yb
+pq = []
+for arq, nome in [('idle', 'idle'), ('left', 'singRIGHT'), ('down', 'singDOWN'), ('up', 'singUP'), ('right', 'singLEFT')]:
+    fr = [x.convert('RGBA').copy() for x in ImageSequence.Iterator(Image.open(os.path.join(PSP, arq + '.webp')))]
+    px, py = ponta(fr[0])
+    for i, f in enumerate(fr):
+        c = Image.new('RGBA', (PW, PH)); c.alpha_composite(f, (round(PAX - px), int(PAY - py))); pq.append((f'pencil {nome}{i:04d}', ImageOps.mirror(c)))
+pq += [(f'pencil {d}miss{i:04d}', roxo(f)) for d in DIRS for i, f in enumerate(S.anim(pq, f'pencil sing{d}')[:8])]
+S.escreve(p('images', 'characters', 'pencil-player'), pq)
+Image.open(os.path.join(PSP, 'icones.webp')).convert('RGBA').save(p('images', 'icons', 'icon-pencil.png'))
+Image.open(os.path.join(PSP, 'icones.webp')).convert('RGBA').crop((0, 0, 150, 150)).save(p('images', 'credits', 'pencil.png'))
+# 1.7x: 437 px de altura (Pico 461); pés e câmera no mesmo lugar do Toninho/Pico
+PESC, PPOS = 1.7, [65, 310]
+js(dict(base('pencil-player', 'pencil', [255, 176, 20], True, PESC, [205, 12],
+        [anim('idle', 'pencil idle')] + [anim('sing' + d, 'pencil sing' + d) for d in DIRS] + [anim(f'sing{d}miss', f'pencil {d}miss') for d in DIRS]),
+        position=PPOS, _editor_isPlayer=True), 'characters', 'pencil-player.json')
+npm = len(S.anim(pq, 'pencil UPmiss'))
+js(dict(base('pencil-player', 'pencil', [255, 176, 20], True, PESC, [0, 0],
+        [anim('firstDeath', 'pencil UPmiss', fps=12), anim('deathLoop', 'pencil UPmiss', True, ind=[npm - 2, npm - 1] * 4),
+         anim('deathConfirm', 'pencil singUP')]), position=PPOS), 'characters', 'pencil-player-dead.json')
+txt(open(p('data', '2hot-toninho', 'script.lua')).read().replace('toninho-player-dead', 'pencil-player-dead').replace('cover do Toninho', 'cover da Pencil').replace('o Toninho', 'a Pencil'),
+    'data', '2hot-pencil', 'script.lua')
+js({'songs': [['2Hot Pencil', 'pencil', [255, 176, 20]]], 'weekCharacters': ['darnell', 'toninho-qfc', 'nene'], 'weekBackground': 'phillystreets',
+    'weekBefore': 'qfc-2hot', 'storyName': '2Hot - cover da Pencil', 'weekName': '2Hot (Pencil)', 'freeplayColor': [255, 176, 20],
+    'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot-pencil.json')
+txt('qfc\nqfc-2hot\nqfc-2hot-pencil\n', 'weeks', 'weekList.txt')
 
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
@@ -293,5 +336,8 @@ Just Thigo::bfchromatic::Colaborador da Better BF Chromatic::https://gamebanana.
 2Hot (cover do Toninho)
 Kawai Sprite::qfc::Música 2Hot (Friday Night Funkin' WeekEnd 1); instrumental e voz do Darnell originais::https://ninja-muffin24.itch.io/funkin::F2A81D
 Toninho::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic dele::https://github.com/backroomneiro21-bot/Poo::3FAE3A
+
+2Hot (cover da Pencil)
+Pencil (BFDI)::pencil::Personagem de jacknjellify (Battle for Dream Island); chromatic de fala feita com falas dela de 2024-2025::https://www.youtube.com/@jacknjellify::FFB014
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

@@ -9,3 +9,6 @@ Just Thigo::bfchromatic::Colaborador da Better BF Chromatic::https://gamebanana.
 2Hot (cover do Toninho)
 Kawai Sprite::qfc::Música 2Hot (Friday Night Funkin' WeekEnd 1); instrumental e voz do Darnell originais::https://ninja-muffin24.itch.io/funkin::F2A81D
 Toninho::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic dele::https://github.com/backroomneiro21-bot/Poo::3FAE3A
+
+2Hot (cover da Pencil)
+Pencil (BFDI)::pencil::Personagem de jacknjellify (Battle for Dream Island); chromatic de fala feita com falas dela de 2024-2025::https://www.youtube.com/@jacknjellify::FFB014

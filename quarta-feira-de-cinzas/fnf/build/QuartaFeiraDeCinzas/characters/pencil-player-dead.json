@@ -1,0 +1,67 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 12,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "pencil UPmiss"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [
+				6,
+				7,
+				6,
+				7,
+				6,
+				7,
+				6,
+				7
+			],
+			"name": "pencil UPmiss"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "pencil singUP"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/pencil-player",
+	"position": [
+		65,
+		310
+	],
+	"healthicon": "pencil",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		176,
+		20
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1.7,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}
