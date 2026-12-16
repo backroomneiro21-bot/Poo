@@ -239,6 +239,48 @@ js({'titlex': -110, 'titley': -20, 'startx': 90, 'starty': 590, 'gfx': 600, 'gfy
 txt('\n'.join(['quarta-feira de cinzas--e a folia não acabou', 'olha o rapidinho--entrega em cinco minutos', 'bf versus toninho--na rua da folia',
                'açaí no isopor--e zumbi no bloco', 'bip bop--se liga no pedido', 'o bloco passou--e alguém ficou', 'a turma tá na calçada--assistindo tudo']) + '\n', 'data', 'introText.txt')
 
+# ---------------- cover: 2Hot com o Toninho no lugar do Pico (só no Freeplay) ----------------
+# voz nova vem do tools/cover_2hot.py (MIDIs do Pico); instrumental e Darnell são os originais da 2Hot.
+# Cenário, Darnell, Nene e os charts são os da Weekend 1 que já vêm no Psych; só o jogador vira o Toninho.
+COV = os.path.join(B, 'cover_2hot'); ORIG = '/opt/psych/PsychEngine/assets'
+for n in ['Inst', 'Voices-Player', 'Voices-Opponent']: ogg(os.path.join(COV, n + '.wav'), ('songs', '2hot-toninho', n + '.ogg'))
+for dif in ['', '-easy', '-hard']:
+    c = json.load(open(os.path.join(ORIG, 'shared', 'data', '2hot', f'2hot{dif}.json')))
+    c['song']['song'] = '2Hot Toninho'; c['song']['player1'] = 'toninho-player'
+    js(c, 'data', '2hot-toninho', f'2hot-toninho{dif}.json')
+shutil.copy(os.path.join(ORIG, 'shared', 'data', '2hot', 'notetypes.txt'), p('data', '2hot-toninho', 'notetypes.txt'))
+# Toninho jogador: virado pra esquerda (por isso LEFT/RIGHT trocados) + quadros de erro roxos, como os do BF
+# sheet com a etiqueta "AÇAÍ" desenhada invertida (exporta_sprites.mjs toninho-qfc:esp): depois do flip do jogo ela fica legível
+q = S.le(os.path.join(SPR, 'toninho-qfc-esp'))
+def roxo(f):
+    r, g, b, a = f.split(); L = Image.merge('RGB', (r, g, b)).convert('L')
+    return Image.merge('RGBA', (L.point(lambda v: int(v * 0.55 + 45)), L.point(lambda v: int(v * 0.42 + 25)), L.point(lambda v: int(v * 0.75 + 70)), a))
+fr = list(q) + [(f'toninho-player miss{d}{i:04d}', roxo(f)) for d in DIRS for i, f in enumerate(S.anim(q, f'toninho-qfc sing{d}')[:8])]
+S.escreve(p('images', 'characters', 'toninho-player'), fr)
+TROCA = {'LEFT': 'RIGHT', 'RIGHT': 'LEFT', 'UP': 'UP', 'DOWN': 'DOWN'}
+# tamanho e lugar do Pico: pés na mesma linha e mesma altura na tela (Pico 461 px; Toninho 484 px × 0.95)
+js(dict(base('toninho-player', 'toninho-qfc', [242, 168, 29], False, 0.95, [200, 125],
+        [anim('idle', 'toninho-qfc idle')] + [anim('sing' + d, 'toninho-qfc sing' + TROCA[d]) for d in DIRS] +
+        [anim(f'sing{d}miss', 'toninho-player miss' + TROCA[d]) for d in DIRS] + [anim('hey', 'toninho-qfc hey')]), position=[-56, 120], _editor_isPlayer=True),
+   'characters', 'toninho-player.json')
+nm_ = len(S.anim(q, 'toninho-qfc singDOWN')[:8])
+js(dict(base('toninho-player', 'toninho-qfc', [242, 168, 29], False, 0.95, [0, 0],
+        [anim('firstDeath', 'toninho-player missUP', fps=12), anim('deathLoop', 'toninho-player missUP', True, ind=[nm_ - 2, nm_ - 1] * 4),
+         anim('deathConfirm', 'toninho-qfc hey')]), position=[-56, 120]), 'characters', 'toninho-player-dead.json')
+txt("""-- 2Hot (cover do Toninho): o game over usa o Toninho em vez do Pico
+function onCreatePost()
+	setPropertyFromClass('substates.GameOverSubstate', 'characterName', 'toninho-player-dead')
+end
+function onGameOver()
+	setPropertyFromClass('substates.GameOverSubstate', 'characterName', 'toninho-player-dead')
+	return Function_Continue
+end
+""", 'data', '2hot-toninho', 'script.lua')
+js({'songs': [['2Hot Toninho', 'toninho-qfc', [242, 168, 29]]], 'weekCharacters': ['darnell', 'toninho-qfc', 'nene'], 'weekBackground': 'phillystreets',
+    'weekBefore': 'qfc', 'storyName': '2Hot - cover do Toninho', 'weekName': '2Hot (Toninho)', 'freeplayColor': [242, 168, 29],
+    'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot.json')
+txt('qfc\nqfc-2hot\n', 'weeks', 'weekList.txt')
+
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
 Turma da Quarta-Feira de Cinzas::qfc::Personagens, música Rapidinho, charts, sprites, cenário e cutscene do mod::https://github.com/backroomneiro21-bot/Poo::F2A81D
@@ -247,5 +289,9 @@ Toninho (voz)::turma::Chromatic do Toninho feita a partir das vozes da série::h
 Chromatic do BF
 MelodyTheFelony::bfchromatic::"Better BF Chromatic (More Pitches + Longer Notes)" - a voz do BF na Rapidinho (uso livre com crédito)::https://gamebanana.com/members/2161684::31B0D1
 Just Thigo::bfchromatic::Colaborador da Better BF Chromatic::https://gamebanana.com/tools/19489::31B0D1
+
+2Hot (cover do Toninho)
+Kawai Sprite::qfc::Música 2Hot (Friday Night Funkin' WeekEnd 1); instrumental e voz do Darnell originais::https://ninja-muffin24.itch.io/funkin::F2A81D
+Toninho::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic dele::https://github.com/backroomneiro21-bot/Poo::3FAE3A
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

@@ -1113,7 +1113,7 @@ export const PROPS3 = PROPS;
 Object.assign(PROPS, {
   // isopor de açaí: caixa branca, tampa roxa, etiqueta "AÇAÍ" (a cura vai aqui dentro)
   isopor: (g, x, y) => { P(g, sup(x, y - 34, 46, 34, 3, 3)); fillLine(g, "#f6f4ee", 5); P(g, [[x - 48, y - 76], [x + 48, y - 76], [x + 46, y - 60], [x - 46, y - 60]]); fillLine(g, "#5b2a86", 4);
-    P(g, [[x - 30, y - 46], [x + 30, y - 46], [x + 30, y - 22], [x - 30, y - 22]]); fillLine(g, "#5b2a86", 0); g.save(); g.fillStyle = "#f5c63a"; g.font = "bold 17px Lilita, sans-serif"; g.textAlign = "center"; g.fillText("AÇAÍ", x, y - 28); g.restore();
+    P(g, [[x - 30, y - 46], [x + 30, y - 46], [x + 30, y - 22], [x - 30, y - 22]]); fillLine(g, "#5b2a86", 0); g.save(); g.fillStyle = "#f5c63a"; g.font = "bold 17px Lilita, sans-serif"; g.textAlign = "center"; g.translate(x, y - 28); if (globalThis.TEXTO_ESPELHADO) g.scale(-1, 1); g.fillText("AÇAÍ", 0, 0); g.restore();
     for (const dx of [-36, 36]) line(g, [[x + dx, y - 56], [x + dx, y - 8]], 2, "rgba(0,0,0,0.12)"); },
   // vidrinho de anil
   anil: (g, x, y) => { P(g, sup(x, y - 22, 13, 22, 3, 3)); fillLine(g, "#2b4fd8", 3.5); P(g, [[x - 7, y - 52], [x + 7, y - 52], [x + 7, y - 42], [x - 7, y - 42]]); fillLine(g, "#f2f0ea", 3); line(g, [[x - 6, y - 30], [x - 2, y - 12]], 3, "rgba(255,255,255,0.5)"); },

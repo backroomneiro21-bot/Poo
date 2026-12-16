@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"2Hot Toninho",
+			"toninho-qfc",
+			[
+				242,
+				168,
+				29
+			]
+		]
+	],
+	"weekCharacters": [
+		"darnell",
+		"toninho-qfc",
+		"nene"
+	],
+	"weekBackground": "phillystreets",
+	"weekBefore": "qfc",
+	"storyName": "2Hot - cover do Toninho",
+	"weekName": "2Hot (Toninho)",
+	"freeplayColor": [
+		242,
+		168,
+		29
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": true,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

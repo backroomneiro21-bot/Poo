@@ -5,7 +5,8 @@ import { TODOS } from './anims.js';
 import { desenhaPose } from './desenha.js';
 await document.fonts.load('30px Lilita');
 // gera a sprite sheet (formato Sparrow, igual ao do FNF/Psych Engine) de um personagem
-window.exporta = async (nome) => {
+window.exporta = async (nome, espelhado = false) => {
+  globalThis.TEXTO_ESPELHADO = espelhado; // etiquetas com texto saem invertidas (a sheet vai ser virada no jogo)
   const ch = TODOS.find((c) => c.nome === nome); const [W, H] = ch.quadro, frames = [];
   for (const [an, A] of Object.entries(ch.anims)) for (let i = 0; i < A.n; i++) {
     const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');

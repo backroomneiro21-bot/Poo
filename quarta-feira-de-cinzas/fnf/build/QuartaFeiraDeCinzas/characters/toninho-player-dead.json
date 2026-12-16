@@ -1,0 +1,67 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 12,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "toninho-player missUP"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [
+				6,
+				7,
+				6,
+				7,
+				6,
+				7,
+				6,
+				7
+			],
+			"name": "toninho-player missUP"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "toninho-qfc hey"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/toninho-player",
+	"position": [
+		-56,
+		120
+	],
+	"healthicon": "toninho-qfc",
+	"flip_x": false,
+	"healthbar_colors": [
+		242,
+		168,
+		29
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 0.95,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

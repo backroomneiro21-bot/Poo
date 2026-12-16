@@ -1,0 +1,96 @@
+# cover da 2hot com o Toninho no lugar do Pico, a partir dos MIDIs da música (fontes/2hot_midi/):
+#   Pico.mid          -> as notas cantadas (camada tonal): é a melodia exata, nota por nota
+#   Pico_atonals.mid  -> as amostras faladas que tocam junto (a tecla escolhe a amostra/palavra, não a altura)
+# Toninho canta cada nota do Pico.mid com a chromatic dele; a tecla do atonal escolhe a sílaba do Toninho
+# (a mesma palavra do Pico vira sempre a mesma sílaba do Toninho). Darnell e o instrumental ficam os originais.
+import os, sys, json, subprocess, numpy as np, soundfile as sf, mido
+from scipy.signal import butter, sosfilt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Silaba, FP
+AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.path.join(AQ, 'build', 'cover_2hot'); os.makedirs(OUT, exist_ok=True)
+MID = os.path.join(AQ, 'fontes', '2hot_midi')
+SRC = sys.argv[1] if len(sys.argv) > 1 else '/opt/psych/PsychEngine/assets/songs/2hot'
+SR = 44100
+# o MIDI do Pico vai de C#4 a D6 (61–86); duas oitavas abaixo fica C#2–D4, a região da voz do Toninho
+# (ele fala em torno de D#3); a melodia é a mesma, nota por nota, só na oitava dele
+OITAVA = -24
+
+def le(f):
+    x = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(SR), '-f', 'f32le', '-ac', '2', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(x, np.float32).reshape(-1, 2).astype(np.float64)
+
+def notas_midi(f):
+    m = mido.MidiFile(f); tempo = 500000; t_s = 0.0; on = {}; out = []
+    for msg in mido.merge_tracks(m.tracks):
+        t_s += mido.tick2second(msg.time, m.ticks_per_beat, tempo)
+        if msg.type == 'set_tempo': tempo = msg.tempo
+        elif msg.type == 'note_on' and msg.velocity > 0: on.setdefault(msg.note, []).append((t_s, msg.velocity))
+        elif msg.type in ('note_off', 'note_on') and on.get(msg.note):
+            a, v = on[msg.note].pop(0); out.append(dict(t=a, dur=t_s - a, midi=msg.note, vel=v))
+    return sorted(out, key=lambda n: (n['t'], n['midi']))
+
+if __name__ == '__main__':
+    inst = le(os.path.join(SRC, 'Inst.ogg')); pico = le(os.path.join(SRC, 'Voices-Player.ogg')); darn = le(os.path.join(SRC, 'Voices-Opponent.ogg'))
+    N = len(inst); fix = lambda z: np.r_[z, np.zeros((max(0, N - len(z)), 2))][:N]; pico, darn = fix(pico), fix(darn)
+
+    TON = notas_midi(os.path.join(MID, 'Pico.mid')); ATO = notas_midi(os.path.join(MID, 'Pico_atonals.mid'))
+    # cada nota tonal pega a(s) tecla(s) atonal(is) que começam junto com ela
+    for n in TON: n['ato'] = sorted(a['midi'] for a in ATO if abs(a['t'] - n['t']) < 0.01)
+    # amostras faladas sem nota tonal junto (poucas): o Toninho fala a sílaba no tom natural dele
+    so_fala = [a for a in ATO if all(abs(a['t'] - n['t']) > 0.01 for n in TON)]
+    so_fala = [a for i, a in enumerate(so_fala) if i == 0 or abs(a['t'] - so_fala[i - 1]['t']) > 0.01]
+
+    # duração de cada sílaba: o sampler do Pico deixa a amostra soar além do fim da nota no MIDI; o fim real vem do
+    # volume da voz original (quando cai 18 dB abaixo do pico da sílaba), sem passar da próxima nota
+    xp = pico.mean(1); hf = 220; Ef = np.sqrt(np.convolve(xp ** 2, np.ones(882) / 882, 'same')[::hf]); dBp = 20 * np.log10(Ef + 1e-6)
+    inicios = sorted({round(n['t'], 4) for n in TON} | {round(a['t'], 4) for a in so_fala})
+    for n in TON + so_fala:
+        prox = next((t for t in inicios if t > n['t'] + 0.01), n['t'] + 1.0)
+        i0 = int(n['t'] * SR / hf); i1 = int((prox - 0.004) * SR / hf); pk = dBp[i0:min(i1, i0 + 30)].max()
+        j = i0 + 6
+        while j < i1 and dBp[j] > pk - 18: j += 1
+        n['dur_midi'] = n['dur']; n['dur'] = float(np.clip(j * hf / SR - n['t'], n['dur'], prox - n['t'] - 0.004))
+    SIL = {}
+    for s in ['nao', 'dois', 'o', 'vai', 'mais', 'de']:
+        a, sr = sf.read(os.path.join(AQ, 'chromatic', 'fontes', f'toninho_{s}.wav')); SIL[s] = Silaba(a, sr, s)
+    NAT = {s: SIL[s].midi for s in SIL}
+    teclas = sorted({a['midi'] for a in ATO})
+    def escolhe(alvo, ato):
+        # sílabas cujo tom natural fica perto da nota (a voz não estica demais); entre elas, a tecla da amostra do
+        # Pico decide qual: a mesma "palavra" do Pico vira sempre a mesma sílaba do Toninho naquela região
+        perto = sorted(NAT, key=lambda s: abs(NAT[s] - alvo))[:3]
+        k = teclas.index(ato[0]) if ato else 0
+        return sorted(perto)[k % len(perto)]
+
+    V = np.zeros(N); usadas = []
+    def poe(y, t, pre_s):
+        a = int(round((t - pre_s) * SR))
+        if a < 0: y = y[-a:]; a = 0
+        y = y[:N - a]; V[a:a + len(y)] += y
+    for n in TON:
+        alvo = n['midi'] + OITAVA; s = escolhe(alvo, n['ato']); n['sil'] = s; n['alvo'] = alvo; usadas.append(s)
+        sil = SIL[s]; pre = min(sil.v0, int(80 / FP)) * FP / 1000
+        curta = n['dur'] < 0.12
+        # a consoante entra um pouquinho antes da batida e a vogal cai em cima da nota (como um cantor faz)
+        pre_s = pre * (0.7 if curta else 0.5); dur = n['dur'] + pre_s  # termina junto com a sílaba do Pico
+        y = sil.canta(alvo, dur, formante=0, ataque_ms=15 if curta else 35, rel_ms=min(30, n['dur'] * 250))
+        y = y / (np.sqrt(np.mean(y[int(pre_s * SR):] ** 2)) + 1e-6) * 0.15 * (n['vel'] / 100)
+        poe(y, n['t'], pre_s)
+    for a in so_fala:
+        s = sorted(NAT)[teclas.index(a['midi']) % len(NAT)]; sil = SIL[s]; pre = min(sil.v0, int(80 / FP)) * FP / 1000
+        y = sil.canta(round(NAT[s]), a['dur'] + pre * 0.5, formante=0, ataque_ms=15, rel_ms=25)
+        y = y / (np.sqrt(np.mean(y ** 2)) + 1e-6) * 0.12; poe(y, a['t'], pre * 0.5); a['sil'] = s
+
+    # acabamento da voz: tira graves sobrando, compressão leve, um pouco de ambiente
+    V = sosfilt(butter(2, 60, 'hp', fs=SR, output='sos'), V); V = np.tanh(V * 1.5) / 1.5
+    eco = np.zeros_like(V); d = int(0.11 * SR); eco[d:] = V[:-d] * 0.07
+    vt = np.stack([V + eco * 0.8, V + eco], 1); vt = vt / (np.abs(vt).max() + 1e-9) * 0.8
+    sf.write(os.path.join(OUT, 'Voices-Player.wav'), vt.astype(np.float32), SR)
+    sf.write(os.path.join(OUT, 'Voices-Opponent.wav'), darn.astype(np.float32), SR)
+    sf.write(os.path.join(OUT, 'Inst.wav'), inst.astype(np.float32), SR)
+    # na mixagem a voz do Toninho fica no mesmo volume da voz original do Pico
+    rms = lambda z: np.sqrt(np.mean(z[np.abs(z) > 1e-4] ** 2))
+    mix = inst + darn + vt * (rms(pico) / rms(vt))
+    sf.write(os.path.join(OUT, 'cover_2hot_toninho.wav'), (mix / np.abs(mix).max() * 0.95).astype(np.float32), SR)
+    json.dump(dict(oitava=OITAVA, notas=TON, so_fala=so_fala), open(os.path.join(OUT, 'notas_toninho.json'), 'w'), indent=0)
+    from collections import Counter
+    print('ok', len(TON), 'notas cantadas +', len(so_fala), 'faladas; Toninho', min(n['alvo'] for n in TON), '-', max(n['alvo'] for n in TON), Counter(usadas))
