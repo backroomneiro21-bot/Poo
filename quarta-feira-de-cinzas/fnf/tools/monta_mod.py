@@ -333,6 +333,35 @@ js({'songs': [['2Hot Pencil', 'pencil', [255, 176, 20]]], 'weekCharacters': ['da
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot-pencil.json')
 txt('qfc\nqfc-2hot\nqfc-2hot-pencil\n', 'weeks', 'weekList.txt')
 
+# ---------------- cover: 2Hot com o Kaíque no lugar do Pico ----------------
+# voz: chromatic de fala do Kaíque (ALINHA=1 VOZ=kaique OITAVA=-12 tools/cover_2hot.py): notas exatas do Pico.mid, 1 oitava abaixo
+# sprites: as animações 24 fps dele (anims_exp.js), sheet com o "KG" do moletom desenhado invertido (exporta_sprites.mjs kaique-qfc:esp)
+KCOV = os.path.join(B, 'cover_2hot_kaique')
+for n in ['Inst', 'Voices-Player', 'Voices-Opponent']: ogg(os.path.join(KCOV, n + '.wav'), ('songs', '2hot-kaique', n + '.ogg'))
+for dif in ['', '-easy', '-hard']:
+    c = json.load(open(os.path.join(ORIG, 'shared', 'data', '2hot', f'2hot{dif}.json')))
+    c['song']['song'] = '2Hot Kaique'; c['song']['player1'] = 'kaique-player'
+    js(c, 'data', '2hot-kaique', f'2hot-kaique{dif}.json')
+shutil.copy(os.path.join(ORIG, 'shared', 'data', '2hot', 'notetypes.txt'), p('data', '2hot-kaique', 'notetypes.txt'))
+kq = S.le(os.path.join(SPR, 'kaique-qfc-esp'))
+kq = list(kq) + [(f'kaique-player miss{d}{i:04d}', roxo(f)) for d in DIRS for i, f in enumerate(S.anim(kq, f'kaique-qfc sing{d}')[:8])]
+S.escreve(p('images', 'characters', 'kaique-player'), kq)
+# quadro 820x820 com o pé em (410,750); o Toninho jogador tem o pé em (300,680): mesmo ponto no chão da Philly
+KPOS = [round(-56 + 0.95 * (300 - 410)), round(120 + 0.95 * (680 - 750))]
+js(dict(base('kaique-player', 'kaique-qfc', [108, 79, 214], False, 0.95, [200, 125],
+        [anim('idle', 'kaique-qfc idle')] + [anim('sing' + d, 'kaique-qfc sing' + TROCA[d]) for d in DIRS] +
+        [anim(f'sing{d}miss', 'kaique-player miss' + TROCA[d]) for d in DIRS] + [anim('hey', 'kaique-qfc gg')]), position=KPOS, _editor_isPlayer=True),
+   'characters', 'kaique-player.json')
+nmk = len(S.anim(kq, 'kaique-player missUP'))
+js(dict(base('kaique-player', 'kaique-qfc', [108, 79, 214], False, 0.95, [0, 0],
+        [anim('firstDeath', 'kaique-player missUP', fps=12), anim('deathLoop', 'kaique-player missUP', True, ind=[nmk - 2, nmk - 1] * 4),
+         anim('deathConfirm', 'kaique-qfc gg')]), position=KPOS), 'characters', 'kaique-player-dead.json')
+txt(open(p('data', '2hot-toninho', 'script.lua')).read().replace('toninho-player-dead', 'kaique-player-dead').replace('cover do Toninho', 'cover do Kaique').replace('o Toninho', 'o Kaique'),
+    'data', '2hot-kaique', 'script.lua')
+js({'songs': [['2Hot Kaique', 'kaique-qfc', [108, 79, 214]]], 'weekCharacters': ['darnell', 'kaique-qfc', 'nene'], 'weekBackground': 'phillystreets',
+    'weekBefore': 'qfc-2hot-pencil', 'storyName': '2Hot - cover do Kaique', 'weekName': '2Hot (Kaique)', 'freeplayColor': [108, 79, 214],
+    'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot-kaique.json')
+
 # ---------------- expansão "Pela Dutra": os 6 oponentes novos (animações 24 fps próprias de cada um) ----------------
 # mesmo tamanho e mesmo ponto do pé do Toninho no palco (origem 410,750 no quadro de 820)
 EXPN = [('kaique-qfc', [108, 79, 214], 'gg'), ('baltazar-qfc', [192, 57, 43], 'relatorio'), ('mari-qfc', [31, 111, 74], 'buzinaco'),
@@ -357,9 +386,9 @@ for k, (n, cor, esp) in enumerate(EXPN):
 c['events'] = sorted(ev, key=lambda e: e[0])
 for dif in ['-easy', '', '-hard']: js(c, 'data', 'previa-dutra', f'previa-dutra{dif}.json')
 js({'songs': [['Previa Dutra', 'valdo-qfc', [201, 162, 58]]], 'weekCharacters': ['toninho-qfc', 'bf-qfc', 'gf-qfc'], 'weekBackground': 'rua',
-    'weekBefore': 'qfc-2hot-pencil', 'storyName': 'Prévia: os oponentes da Dutra', 'weekName': 'Prévia Pela Dutra', 'freeplayColor': [201, 162, 58],
+    'weekBefore': 'qfc-2hot-kaique', 'storyName': 'Prévia: os oponentes da Dutra', 'weekName': 'Prévia Pela Dutra', 'freeplayColor': [201, 162, 58],
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-previa-dutra.json')
-txt('qfc\nqfc-2hot\nqfc-2hot-pencil\nqfc-previa-dutra\n', 'weeks', 'weekList.txt')
+txt('qfc\nqfc-2hot\nqfc-2hot-pencil\nqfc-2hot-kaique\nqfc-previa-dutra\n', 'weeks', 'weekList.txt')
 
 # ---------------- música 2: "Ao Vivo" (Kaíque) — varanda do Kaíque em Niterói, chat da live ----------------
 AV = os.path.join(B, 'musica_aovivo')
@@ -591,5 +620,8 @@ Pencil (BFDI)::pencil::Personagem de jacknjellify (Battle for Dream Island); chr
 
 Ao Vivo (musica 2)
 Kaique (voz)::turma::Chromatic de fala do Kaique: palavras dele dos episodios 2 e 3 ("Chat!", "Calma!", "Um milhao", "O do acai!")::https://github.com/backroomneiro21-bot/Poo::6C4FD6
+
+2Hot (cover do Kaique)
+Kaique::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic de fala dele, uma oitava abaixo::https://github.com/backroomneiro21-bot/Poo::6C4FD6
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

@@ -15,3 +15,6 @@ Pencil (BFDI)::pencil::Personagem de jacknjellify (Battle for Dream Island); chr
 
 Ao Vivo (musica 2)
 Kaique (voz)::turma::Chromatic de fala do Kaique: palavras dele dos episodios 2 e 3 ("Chat!", "Calma!", "Um milhao", "O do acai!")::https://github.com/backroomneiro21-bot/Poo::6C4FD6
+
+2Hot (cover do Kaique)
+Kaique::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic de fala dele, uma oitava abaixo::https://github.com/backroomneiro21-bot/Poo::6C4FD6

@@ -542,7 +542,7 @@ const hood0 = OUTFIT.hoodie;
 OUTFIT.hoodie = (g, b, o) => { hood0(g, b, o); const c = o.top ?? "#6c4fd6";
   P(g, [[b.cx - 50, b.y0 + 132], [b.cx + 50, b.y0 + 132], [b.cx + 40, b.y0 + 176], [b.cx - 40, b.y0 + 176]]); fillLine(g, mulc(c, 0.86), 3); // bolso canguru
   for (const s of [-1, 1]) { line(g, [[b.cx + s * 14, b.y0 + 10], [b.cx + s * 16, b.y0 + 62]], 3, "#f6efe0"); ell(g, b.cx + s * 16, b.y0 + 66, 4, 4, "#e5c158", 1.5); }
-  ell(g, b.cx, b.y0 + 98, 22, 22, "#e0413a", 3); g.save(); g.fillStyle = "#fff"; g.font = "bold 20px sans-serif"; g.textAlign = "center"; g.fillText("KG", b.cx, b.y0 + 105); g.restore(); };
+  ell(g, b.cx, b.y0 + 98, 22, 22, "#e0413a", 3); g.save(); g.fillStyle = "#fff"; g.font = "bold 20px sans-serif"; g.textAlign = "center"; g.translate(b.cx, b.y0 + 105); if (globalThis.TEXTO_ESPELHADO) g.scale(-1, 1); g.fillText("KG", 0, 0); g.restore(); };
 OUTFIT.baiana = (g, b, o) => { // bata branca de renda + colares de contas (a saia rodada é desenhada por fora)
   g.fillStyle = "#fbf8f1"; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40);
   for (let x = b.x0 - 12; x < b.x1 + 20; x += 20) ell(g, x, b.y0 + 56, 7, 5, null, 2);

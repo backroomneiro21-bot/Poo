@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"2Hot Kaique",
+			"kaique-qfc",
+			[
+				108,
+				79,
+				214
+			]
+		]
+	],
+	"weekCharacters": [
+		"darnell",
+		"kaique-qfc",
+		"nene"
+	],
+	"weekBackground": "phillystreets",
+	"weekBefore": "qfc-2hot-pencil",
+	"storyName": "2Hot - cover do Kaique",
+	"weekName": "2Hot (Kaique)",
+	"freeplayColor": [
+		108,
+		79,
+		214
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": true,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

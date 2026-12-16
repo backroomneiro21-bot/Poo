@@ -597,5 +597,36 @@
     "loop": false
    }
   }
+ },
+ "kaique-qfc-esp": {
+  "w": 3776,
+  "h": 3758,
+  "n": 94,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "gg": {
+    "n": 20,
+    "loop": false
+   }
+  }
  }
 }

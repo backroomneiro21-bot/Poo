@@ -15,6 +15,8 @@ SR = 44100
 # o MIDI do Pico vai de C#4 a D6 (61–86); duas oitavas abaixo fica C#2–D4, a região da voz do Toninho
 # (ele fala em torno de D#3); a melodia é a mesma, nota por nota, só na oitava dele
 OITAVA = int(os.environ.get('OITAVA', -24))
+# ALINHA=1: confere no som pronto onde caiu a parte forte de cada palavra e acerta a posição (usado a partir do Kaíque)
+ALINHA = os.environ.get('ALINHA', '0') == '1'
 
 def le(f):
     x = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(SR), '-f', 'f32le', '-ac', '2', '-'], capture_output=True, check=True).stdout
@@ -78,6 +80,13 @@ if __name__ == '__main__':
         pre_s = pre * (0.7 if curta else 0.5); dur = n['dur'] + pre_s  # termina junto com a sílaba do Pico
         if isinstance(sil, Fala): y = sil.canta(alvo, dur, k=0.06, rel_ms=min(30, n['dur'] * 250))   # a palavra como foi dita, afinada (no cover, quase reta)
         else: y = sil.canta(alvo, dur, formante=0, ataque_ms=15 if curta else 35, rel_ms=min(30, n['dur'] * 250))
+        if isinstance(sil, Fala) and ALINHA and len(y) > (pre_s + 0.08) * SR:
+            # depois da síntese a parte forte pode sair uns ms depois do lead (ou bem depois, quando a sílaba forte é a
+            # segunda, tipo "um miLHÃO"): mede no som pronto onde ela ficou e põe esse ponto exatamente na batida
+            w = y[:int((pre_s + 0.15) * SR)]; e = np.sqrt(np.convolve(w ** 2, np.ones(88) / 88, 'same'))
+            d_ = float(np.clip(np.argmax(e > 0.5 * e.max()) / SR - pre_s, -0.03, 0.03))  # no máximo 30 ms de ajuste
+            pre_s += d_; k_ = int(abs(d_) * SR)
+            if k_: y = y[:len(y) - k_].copy(); y[-min(441, len(y)):] *= np.linspace(1, 0, min(441, len(y)))  # o fim continua junto com o do Pico
         g = 0.15 / (np.sqrt(np.mean(y[int(pre_s * SR):] ** 2)) + 1e-6); g = min(g, 0.6 / (np.abs(y).max() + 1e-9))  # sem estourar em nota curtinha
         y = y * g * (n['vel'] / 100)
         poe(y, n['t'], pre_s)

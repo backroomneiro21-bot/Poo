@@ -119,6 +119,7 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
 5. **Tempo (o mais importante):**
    - Comece cada sample `lead` segundos **antes** da nota, para a parte forte cair exatamente na batida.
    - Meça o atraso da parte forte em relação à nota. Tem que dar perto de 0 ms, igual à voz original (±5 ms).
+   - Se ficar atrasado (a síntese pode empurrar a parte forte uns ms, e em palavras como "um miLHÃO" a sílaba forte é a segunda), meça no som **já sintetizado** de cada nota onde caiu a parte forte (50% do volume máximo nos primeiros ~150 ms) e mova a nota para esse ponto cair na batida. Ajuste no máximo 30 ms e corte o mesmo tanto do fim, para a nota terminar no mesmo lugar. Não faça isso em notas muito curtas (o som é curto demais pra medir). No código: `ALINHA=1` no `cover_2hot.py`.
 6. **Volume:**
    - Ganho de cada nota = `min(0,15 / rms, 0,6 / pico)`. Esse teto evita estouro e clique em nota curta.
    - Na mixagem final: passa-alta em 60 Hz, `tanh` leve, eco bem baixo (0,07) e normalização em 0,8.
