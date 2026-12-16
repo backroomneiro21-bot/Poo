@@ -9,8 +9,8 @@ const ICONES = [
   ['zefa', 'grin', 'shock', {}], ['kaique', 'laugh', 'shock', {}], ['rose', 'smile', 'shock', {}],
   ['baltazar', 'grin', 'shock', {}], ['jussara', 'smile', 'shock', {}], ['helena', 'smile', 'shock', {}],
   // oponentes da expansão "Pela Dutra"
-  ['kaique-qfc', 'laugh', 'shock', {}], ['baltazar-qfc', 'stern', 'shock', {}], ['mari-qfc', 'smugsmile', 'shock', {}],
-  ['zefa-qfc', 'grin', 'shock', {}], ['helena-qfc', 'smirk', 'shock', {}], ['valdo-qfc', 'smugsmile', 'scared', {}],
+  ['kaique-qfc', 'laugh', 'shock', { frac: 0.56, op: { propL: null, propR: null, sobre: [], Lf: false, L: { sa: 10, ea: -6 } } }], ['baltazar-qfc', 'stern', 'shock', { op: { propL: null, propR: null, sobre: [], Lf: false, L: { sa: 10, ea: -6 } } }], ['mari-qfc', 'smugsmile', 'shock', { op: { propL: null, propR: null, sobre: [], Lf: false, L: { sa: 10, ea: -6 } } }],
+  ['zefa-qfc', 'grin', 'shock', { op: { propL: null, propR: null, sobre: [], Lf: false, L: { sa: 10, ea: -6 } } }], ['helena-qfc', 'smirk', 'shock', { op: { propL: null, propR: null, sobre: [], Lf: false, L: { sa: 10, ea: -6 } } }], ['valdo-qfc', 'smugsmile', 'scared', { op: { propL: null, propR: null, sobre: [], Lf: false, L: { sa: 10, ea: -6 } } }],
 ];
 for (const [n, e1, e2, o] of ICONES) { salva(`icon_${n}_0.png`, await p.evaluate(([n, e, o]) => window.icone(n, e, o), [n, e1, o])); salva(`icon_${n}_1.png`, await p.evaluate(([n, e, o]) => window.icone(n, e, o), [n, e2, o])); }
 (await p.evaluate(() => window.logo())).forEach((u, i) => salva(`logo_${String(i).padStart(2, '0')}.png`, u));

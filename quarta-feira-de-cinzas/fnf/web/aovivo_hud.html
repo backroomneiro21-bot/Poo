@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#888}</style></head><body>
+<script type="module">
+// HUD da "Ao Vivo": emojis do spam do chat (desenhados no traço da série) + estrela do Super Chat. window.emojis() -> {nome: dataURL}
+await document.fonts.load('40px Lilita');
+const TR = '#2a1a14', S = 160;
+const nova = () => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.lineJoin = 'round'; g.lineCap = 'round'; return [c, g]; };
+const traco = (g, w = 7) => { g.lineWidth = w; g.strokeStyle = TR; g.stroke(); };
+const rosto = (g, cor) => { g.fillStyle = cor; g.beginPath(); g.arc(80, 82, 64, 0, 7); g.fill(); traco(g, 8); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(58, 50, 18, 10, -0.6, 0, 7); g.fill(); };
+const D = {
+  rir(g) { rosto(g, '#ffd23f');
+    for (const x of [56, 104]) { g.beginPath(); g.moveTo(x - 14, 70); g.quadraticCurveTo(x, 54, x + 14, 70); traco(g, 7); }
+    g.fillStyle = '#7a2a1a'; g.beginPath(); g.moveTo(42, 92); g.quadraticCurveTo(80, 150, 118, 92); g.closePath(); g.fill(); traco(g, 6);
+    g.fillStyle = '#fff'; g.fillRect(52, 92, 56, 10);
+    g.fillStyle = '#5ec8ff'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(80 + s * 62, 86, 12, 22, s * 0.4, 0, 7); g.fill(); traco(g, 4); } },
+  caveira(g) { g.fillStyle = '#f4f1e8'; g.beginPath(); g.arc(80, 70, 56, Math.PI * 0.9, Math.PI * 2.1); g.lineTo(118, 112); g.lineTo(108, 138); g.lineTo(52, 138); g.lineTo(42, 112); g.closePath(); g.fill(); traco(g, 8);
+    g.fillStyle = TR; for (const x of [58, 102]) { g.beginPath(); g.ellipse(x, 80, 15, 18, 0, 0, 7); g.fill(); }
+    g.beginPath(); g.moveTo(80, 98); g.lineTo(72, 114); g.lineTo(88, 114); g.fill();
+    g.lineWidth = 5; g.strokeStyle = TR; for (const x of [64, 80, 96]) { g.beginPath(); g.moveTo(x, 124); g.lineTo(x, 138); g.stroke(); } },
+  fogo(g) { const ch = (s, cor) => { g.save(); g.translate(80, 146); g.scale(s, s); g.fillStyle = cor; g.beginPath(); g.moveTo(0, 0);
+      g.bezierCurveTo(-70, 0, -70, -60, -30, -100); g.bezierCurveTo(-30, -70, -10, -60, -5, -70); g.bezierCurveTo(-10, -100, 10, -130, 20, -140);
+      g.bezierCurveTo(20, -100, 70, -80, 60, -30); g.bezierCurveTo(55, -5, 30, 0, 0, 0); g.fill(); traco(g, 8 / s); g.restore(); };
+    ch(1, '#ff5a1f'); ch(0.6, '#ffb21f'); ch(0.3, '#fff27a'); },
+  coracao(g) { g.fillStyle = '#ff3d6e'; g.beginPath(); g.moveTo(80, 140); g.bezierCurveTo(10, 90, 10, 30, 50, 28); g.bezierCurveTo(68, 26, 78, 40, 80, 50);
+    g.bezierCurveTo(82, 40, 92, 26, 110, 28); g.bezierCurveTo(150, 30, 150, 90, 80, 140); g.fill(); traco(g, 8);
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.ellipse(52, 56, 14, 9, -0.7, 0, 7); g.fill(); },
+  olhos(g) { for (const x of [50, 112]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, 80, 30, 44, 0, 0, 7); g.fill(); traco(g, 7);
+      g.fillStyle = TR; g.beginPath(); g.ellipse(x - 12, 88, 13, 17, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 16, 82, 4, 0, 7); g.fill(); } },
+  zumbi(g) { rosto(g, '#8fd16a'); g.fillStyle = '#fff'; for (const [x, r] of [[56, 15], [104, 11]]) { g.beginPath(); g.arc(x, 72, r, 0, 7); g.fill(); traco(g, 5); }
+    g.fillStyle = '#c0392b'; g.beginPath(); g.arc(56, 72, 4, 0, 7); g.arc(104, 72, 3, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(48, 112); g.lineTo(62, 104); g.lineTo(76, 114); g.lineTo(90, 104); g.lineTo(104, 114); g.lineTo(116, 106); traco(g, 6);
+    g.fillStyle = '#6aa84f'; g.beginPath(); g.arc(112, 46, 8, 0, 7); g.fill(); },
+  estrela(g) { g.fillStyle = '#ffd23f'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 30 : 70; g.lineTo(80 + Math.cos(a) * r, 84 + Math.sin(a) * r); }
+    g.closePath(); g.fill(); traco(g, 8); g.fillStyle = 'rgba(255,255,255,0.6)'; g.beginPath(); g.ellipse(66, 62, 10, 6, -0.6, 0, 7); g.fill(); },
+};
+window.emojis = () => Object.fromEntries(Object.entries(D).map(([n, f]) => { const [c, g] = nova(); f(g); return [n, c.toDataURL()]; }));
+const [c0, g0] = [document.createElement('canvas'), null]; c0.width = S * 7; c0.height = S; const gg = c0.getContext('2d'); document.body.append(c0);
+Object.values(window.emojis()).forEach(async (u, i) => { const im = new Image(); im.src = u; await im.decode(); gg.drawImage(im, i * S, 0); });
+window.pronto = true;
+</script></body></html>

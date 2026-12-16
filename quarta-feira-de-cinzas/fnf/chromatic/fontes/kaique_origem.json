@@ -1,0 +1,50 @@
+{
+ "fala01": {
+  "palavra": "Chat!",
+  "arquivo": "ep03/vozes/k03.mp3",
+  "de": 0.08,
+  "ate": 0.52
+ },
+ "fala02": {
+  "palavra": "Calma!",
+  "arquivo": "ep03/vozes/k03.mp3",
+  "de": 0.88,
+  "ate": 1.43
+ },
+ "fala03": {
+  "palavra": "Não",
+  "arquivo": "ep03/vozes/k03.mp3",
+  "de": 1.57,
+  "ate": 1.9
+ },
+ "fala04": {
+  "palavra": "Um milhão",
+  "arquivo": "ep03/vozes/k04.mp3",
+  "de": 1.24,
+  "ate": 2.2
+ },
+ "fala05": {
+  "palavra": "Chat! (ep3)",
+  "arquivo": "ep03/vozes/k01.mp3",
+  "de": 0.03,
+  "ate": 0.49
+ },
+ "fala06": {
+  "palavra": "Ô do açaí!",
+  "arquivo": "ep02/vozes_v4/k04.mp3",
+  "de": 0.02,
+  "ate": 0.9
+ },
+ "fala07": {
+  "palavra": "junto!",
+  "arquivo": "ep02/vozes_v4/k04.mp3",
+  "de": 3.12,
+  "ate": 3.6
+ },
+ "fala08": {
+  "palavra": "Chat... (ep1)",
+  "arquivo": "ep01/vozes/k03.mp3",
+  "de": 0.03,
+  "ate": 0.75
+ }
+}

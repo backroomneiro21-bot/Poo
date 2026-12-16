@@ -8,6 +8,15 @@
 				168,
 				29
 			]
+		],
+		[
+			"Ao Vivo",
+			"kaique-qfc",
+			[
+				108,
+				79,
+				214
+			]
 		]
 	],
 	"weekCharacters": [
@@ -17,7 +26,7 @@
 	],
 	"weekBackground": "rua",
 	"weekBefore": "tutorial",
-	"storyName": "BF vs Toninho na Rua da Folia",
+	"storyName": "BF vs Toninho e Kaique",
 	"weekName": "Quarta-Feira de Cinzas",
 	"freeplayColor": [
 		242,

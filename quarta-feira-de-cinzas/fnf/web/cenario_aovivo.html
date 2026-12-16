@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#222}</style></head><body>
+<script type="module">
+// Cenário da "Ao Vivo": varanda do Kaíque em Niterói, de frente pra Baía de Guanabara (Rio do outro lado),
+// com o telão da live. ?luz=tarde|noite  — 3300x1500, chão (pés) em y=1245, igual à Rua da Folia
+await document.fonts.load('40px Lilita');
+const Q = new URLSearchParams(location.search), NOITE = Q.get('luz') === 'noite';
+const W = 3300, H = 1500, CHAO = 1245, c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c);
+const g = c.getContext('2d'); const TR = '#2a1a14';
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (y0, y1, cs) => { const gr = g.createLinearGradient(0, y0, 0, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+const contorno = (lw = 6) => { g.lineWidth = lw; g.strokeStyle = TR; g.lineJoin = 'round'; g.stroke(); };
+const HOR = 800;  // horizonte (água)
+
+// céu
+g.fillStyle = lin(0, HOR, NOITE ? ['#120a33', '#2c1a63', '#6a2f8a', '#d4557a'] : ['#3a7bd8', '#7fb4ee', '#ffd3a0', '#ff9e6b']); g.fillRect(0, 0, W, HOR);
+if (NOITE) for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + rnd() * 0.6})`; g.fillRect(rnd() * W, rnd() * HOR * 0.6, 3, 3); }
+else { // sol se pondo atrás do Rio e nuvenzinhas
+  g.fillStyle = 'rgba(255,240,200,0.5)'; g.beginPath(); g.arc(2050, HOR - 40, 160, 0, 7); g.fill(); g.fillStyle = '#fff3c8'; g.beginPath(); g.arc(2050, HOR - 40, 90, 0, 7); g.fill();
+  for (const [x, y, s] of [[300, 180, 1], [1300, 120, 1.3], [2700, 220, 0.9], [3100, 90, 1.1]]) { g.fillStyle = 'rgba(255,255,255,0.85)';
+    for (const [dx, dy, r] of [[0, 0, 60], [70, -25, 70], [150, 0, 55], [80, 15, 60]]) { g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s, 0, 7); g.fill(); } }
+}
+// Rio do outro lado da baía: Pão de Açúcar, Urca, prédios, Corcovado com o Cristo
+const morro = (pts, cor) => { g.beginPath(); g.moveTo(pts[0][0], HOR); for (const [x, y] of pts) g.lineTo(x, y); g.lineTo(pts[pts.length - 1][0], HOR); g.closePath(); g.fillStyle = cor; g.fill(); };
+const CM = NOITE ? '#2a1d4f' : '#5f7fa8', CM2 = NOITE ? '#22183f' : '#4f6f98';
+// Corcovado
+g.beginPath(); g.moveTo(1900, HOR); g.bezierCurveTo(2100, 640, 2250, 470, 2330, 430); g.lineTo(2380, 430); g.bezierCurveTo(2450, 520, 2600, 650, 2900, HOR); g.fillStyle = CM2; g.fill();
+g.fillStyle = NOITE ? '#f4e6ff' : '#eef3ff'; g.fillRect(2349, 372, 12, 58); g.fillRect(2325, 386, 60, 9); g.beginPath(); g.arc(2355, 368, 8, 0, 7); g.fill();  // Cristo
+if (NOITE) { g.fillStyle = 'rgba(255,240,200,0.25)'; g.beginPath(); g.arc(2355, 395, 60, 0, 7); g.fill(); }
+// Pão de Açúcar + Urca (à direita do telão)
+g.save(); g.translate(560, 0);
+g.beginPath(); g.moveTo(480, HOR); g.bezierCurveTo(500, 700, 560, 640, 620, 640); g.bezierCurveTo(690, 640, 720, 720, 760, HOR); g.fillStyle = CM; g.fill();
+g.beginPath(); g.moveTo(700, HOR); g.bezierCurveTo(740, 560, 800, 470, 880, 470); g.bezierCurveTo(960, 470, 1000, 580, 1040, HOR); g.fillStyle = CM; g.fill();
+g.strokeStyle = NOITE ? '#8a7ab8' : '#3a4a6a'; g.lineWidth = 2; g.beginPath(); g.moveTo(620, 640); g.lineTo(880, 470); g.stroke();  // bondinho
+g.restore();
+// prédios do Rio na beira d'água
+for (let x = 1000; x < 3300; x += 26 + rnd() * 30) { const h = 20 + rnd() * (x > 1900 && x < 2900 ? 40 : 90), w = 20 + rnd() * 26;
+  g.fillStyle = NOITE ? '#1d1538' : '#6d86ab'; g.fillRect(x, HOR - h, w, h);
+  if (NOITE) for (let yy = HOR - h + 6; yy < HOR - 4; yy += 9) for (let xx = x + 4; xx < x + w - 4; xx += 8) if (rnd() > 0.45) { g.fillStyle = rnd() > 0.3 ? '#ffd98a' : '#9ad8ff'; g.fillRect(xx, yy, 4, 4); } }
+for (let x = 0; x < 480; x += 30 + rnd() * 20) { const h = 15 + rnd() * 40, w = 24 + rnd() * 20; g.fillStyle = NOITE ? '#1d1538' : '#6d86ab'; g.fillRect(x, HOR - h, w, h); }
+// a baía
+g.fillStyle = lin(HOR, 1060, NOITE ? ['#3a2a6a', '#1a1240'] : ['#ffb98a', '#3f8fcf', '#2a6fae']); g.fillRect(0, HOR, W, 260);
+for (let i = 0; i < 220; i++) { const y = HOR + 6 + rnd() ** 1.6 * 240, x = rnd() * W, w = 10 + rnd() * 50;
+  g.fillStyle = NOITE ? `rgba(255,200,120,${0.15 + rnd() * 0.35})` : `rgba(255,255,255,${0.2 + rnd() * 0.4})`; g.fillRect(x, y, w, 3); }
+if (!NOITE) { g.fillStyle = 'rgba(255,230,160,0.55)'; for (let i = 0; i < 26; i++) g.fillRect(2050 - 60 + rnd() * 120 - i * 2, HOR + 8 + i * 9, 30 + rnd() * 60, 4); }
+// barquinho
+g.fillStyle = '#fff'; g.beginPath(); g.moveTo(1450, 880); g.lineTo(1540, 880); g.lineTo(1525, 900); g.lineTo(1462, 900); g.fill(); g.fillStyle = NOITE ? '#ffcf6a' : '#ff6b5a'; g.fillRect(1490, 840, 6, 40);
+
+// prédio do Kaíque: parede da esquerda e da direita (a varanda é o vão do meio)
+const parede = (x0, x1) => { g.fillStyle = NOITE ? '#5b4a7a' : '#e9d7b8'; g.fillRect(x0, 0, x1 - x0, CHAO); g.beginPath(); g.rect(x0, 0, x1 - x0, CHAO); contorno(8);
+  for (let y = 40; y < CHAO; y += 60) { g.strokeStyle = NOITE ? 'rgba(0,0,0,0.15)' : 'rgba(120,90,60,0.12)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); } };
+parede(0, 300); parede(3000, W);
+// teto da varanda (laje) com varal de luzinhas
+g.fillStyle = NOITE ? '#4a3a68' : '#d8c4a0'; g.fillRect(0, 0, W, 90); g.beginPath(); g.rect(-10, -10, W + 20, 100); contorno(8);
+for (let k = 0; k < 3; k++) { const y0 = 110 + k * 25; g.strokeStyle = TR; g.lineWidth = 3; g.beginPath();
+  for (let x = 300; x <= 3000; x += 10) { const y = y0 + 60 * Math.sin(((x - 300) / 2700) * Math.PI * (k + 2)) ** 2; x === 300 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
+  for (let x = 330; x < 3000; x += 90) { const y = y0 + 60 * Math.sin(((x - 300) / 2700) * Math.PI * (k + 2)) ** 2, cor = ['#ffd23f', '#ff4f9a', '#3ec6ff', '#7ddf64'][(x / 90 + k) % 4 | 0];
+    if (NOITE) { g.fillStyle = cor + '55'; g.beginPath(); g.arc(x, y + 10, 22, 0, 7); g.fill(); }
+    g.fillStyle = cor; g.beginPath(); g.ellipse(x, y + 10, 8, 11, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 10, 8, 11, 0, 0, 7); contorno(3); } }
+
+// TELÃO DA LIVE (pendurado na parede da esquerda, entra na frente da vista)
+const TX = 330, TY = 420, TW = 760, TH = 430;
+g.fillStyle = '#1a1020'; g.beginPath(); g.roundRect(TX - 18, TY - 18, TW + 36, TH + 36, 22); g.fill(); contorno(8);
+g.strokeStyle = TR; g.lineWidth = 6; g.beginPath(); g.moveTo(TX + 120, 90); g.lineTo(TX + 120, TY - 18); g.moveTo(TX + TW - 120, 90); g.lineTo(TX + TW - 120, TY - 18); g.stroke();
+g.save(); g.beginPath(); g.rect(TX, TY, TW, TH); g.clip();
+g.fillStyle = lin(TY, TY + TH, NOITE ? ['#3b1a6e', '#12082a'] : ['#6c4fd6', '#2a1a6e']); g.fillRect(TX, TY, TW, TH);
+// "vídeo": a varanda vista pela câmera do celular (silhueta do BF cantando) e a área do chat
+g.fillStyle = 'rgba(255,255,255,0.08)'; for (let i = 0; i < 14; i++) g.fillRect(TX, TY + i * 32, TW, 2);
+g.fillStyle = '#31b0d1'; g.beginPath(); g.arc(TX + 250, TY + 220, 60, 0, 7); g.fill(); g.fillRect(TX + 205, TY + 270, 90, 130);
+g.fillStyle = '#d2362b'; g.beginPath(); g.ellipse(TX + 250, TY + 168, 66, 26, 0, Math.PI, 0); g.fill();
+g.fillStyle = '#fff'; g.font = '44px Lilita'; g.fillText('bip bop!', TX + 320, TY + 180);
+g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(TX + 480, TY, 280, TH);
+const MSG = [['#ffd23f', 'mano o cara só fala bip'], ['#7ddf64', 'KKKKKKKKKK'], ['#ff4f9a', 'salve kaíque!!'], ['#3ec6ff', 'é zumbi de verdade??'], ['#ffd23f', 'BIP BOP 🔥'], ['#ff8a3a', 'GF é muito forte kkk'], ['#7ddf64', 'primeiro!!!'], ['#3ec6ff', 'canta mais bf']];
+g.font = '22px Lilita'; MSG.forEach(([cor, t], i) => { g.fillStyle = cor; g.fillText('●', TX + 495, TY + 70 + i * 44); g.fillStyle = '#fff'; g.fillText(t.replace('🔥', '!!'), TX + 520, TY + 70 + i * 44); });
+g.restore();
+g.fillStyle = '#e8203a'; g.beginPath(); g.roundRect(TX + 20, TY + 20, 190, 52, 12); g.fill(); g.fillStyle = '#fff'; g.font = '38px Lilita'; g.fillText('AO VIVO', TX + 40, TY + 60);
+g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.roundRect(TX + 225, TY + 20, 255, 52, 12); g.fill(); g.fillStyle = '#fff'; g.font = '32px Lilita'; g.font = '28px Lilita'; g.fillText('104.392 assistindo', TX + 238, TY + 56);
+g.fillStyle = '#fff'; g.font = '30px Lilita'; g.fillText('@kaiquegamer', TX + 24, TY + TH - 24);
+if (NOITE) { g.fillStyle = 'rgba(140,90,255,0.18)'; g.beginPath(); g.roundRect(TX - 60, TY - 60, TW + 120, TH + 120, 60); g.fill(); }
+
+// guarda-corpo da varanda (vidro + corrimão de alumínio) e o chão
+const GY = 1000;
+g.fillStyle = NOITE ? 'rgba(140,170,255,0.12)' : 'rgba(200,235,255,0.28)'; g.fillRect(300, GY, 2700, CHAO - GY);
+for (let x = 300; x <= 3000; x += 270) { g.fillStyle = NOITE ? '#9a9ab8' : '#c9ced8'; g.fillRect(x - 9, GY - 20, 18, CHAO - GY + 20); g.beginPath(); g.rect(x - 9, GY - 20, 18, CHAO - GY + 20); contorno(5); }
+g.fillStyle = NOITE ? '#b8b8d8' : '#e4e8ee'; g.beginPath(); g.roundRect(290, GY - 34, 2720, 26, 13); g.fill(); contorno(6);
+g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 6; for (let x = 360; x < 3000; x += 270) { g.beginPath(); g.moveTo(x + 30, GY + 30); g.lineTo(x + 90, GY + 140); g.stroke(); }
+// piso (lajota) em perspectiva
+g.fillStyle = NOITE ? '#6a4a5a' : '#c9784f'; g.fillRect(0, CHAO - 60, W, H - CHAO + 60);
+g.strokeStyle = NOITE ? 'rgba(0,0,0,0.25)' : 'rgba(90,40,20,0.3)'; g.lineWidth = 4;
+for (let y = CHAO - 60, k = 0; y < H; y += 40 + k * 14, k++) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+for (let x = -2000; x < W + 2000; x += 160) { g.beginPath(); g.moveTo(1650 + (x - 1650) * 0.45, CHAO - 60); g.lineTo(x, H); g.stroke(); }
+g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, CHAO - 60, W, 10);
+g.beginPath(); g.moveTo(0, CHAO - 60); g.lineTo(W, CHAO - 60); contorno(6);
+
+// vasos de planta nos cantos e o ring light do Kaíque
+const vaso = (x, s) => { g.save(); g.translate(x, CHAO - 50); g.scale(s, s);
+  for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.28; g.fillStyle = i % 2 ? '#3f9a4a' : '#5cbf5a'; g.beginPath(); g.ellipse(Math.cos(a) * 90, -150 + Math.sin(a) * 110, 30, 85, a + Math.PI / 2, 0, 7); g.fill(); contorno(4); }
+  g.fillStyle = '#c8553a'; g.beginPath(); g.moveTo(-80, -140); g.lineTo(80, -140); g.lineTo(60, 0); g.lineTo(-60, 0); g.closePath(); g.fill(); contorno(6); g.restore(); };
+vaso(170, 1.3); vaso(3150, 1.3);
+const ring = (x) => { g.strokeStyle = TR; g.lineWidth = 8; g.beginPath(); g.moveTo(x, 520); g.lineTo(x, CHAO - 60); g.moveTo(x, CHAO - 60); g.lineTo(x - 70, CHAO - 40); g.moveTo(x, CHAO - 60); g.lineTo(x + 70, CHAO - 40); g.stroke();
+  if (NOITE) { g.fillStyle = 'rgba(255,250,230,0.25)'; g.beginPath(); g.arc(x, 440, 150, 0, 7); g.fill(); }
+  g.strokeStyle = '#fffbe8'; g.lineWidth = 26; g.beginPath(); g.arc(x, 440, 85, 0, 7); g.stroke(); g.lineWidth = 5; g.strokeStyle = TR; g.beginPath(); g.arc(x, 440, 100, 0, 7); g.stroke(); g.beginPath(); g.arc(x, 440, 70, 0, 7); g.stroke();
+  g.fillStyle = '#222'; g.beginPath(); g.roundRect(x - 22, 400, 44, 80, 8); g.fill(); contorno(4); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(x, 415, 6, 0, 7); g.fill(); };
+ring(2930);
+// filtro de luz geral
+g.fillStyle = NOITE ? 'rgba(80,30,140,0.12)' : 'rgba(255,190,120,0.07)'; g.fillRect(0, 0, W, H);
+window.png = () => c.toDataURL('image/png'); window.pronto = true;
+</script></body></html>

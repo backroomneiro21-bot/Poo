@@ -1,0 +1,3264 @@
+{
+ "song": "Ao Vivo",
+ "notes": [
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     6857.143,
+     6,
+     187.5
+    ],
+    [
+     7178.571,
+     6,
+     187.5
+    ],
+    [
+     7714.286,
+     6,
+     0
+    ],
+    [
+     8142.857,
+     4,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     8571.429,
+     4,
+     187.5
+    ],
+    [
+     8892.857,
+     4,
+     187.5
+    ],
+    [
+     9428.571,
+     7,
+     0
+    ],
+    [
+     9857.143,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     10285.714,
+     1,
+     187.5
+    ],
+    [
+     10607.143,
+     1,
+     187.5
+    ],
+    [
+     11142.857,
+     2,
+     0
+    ],
+    [
+     11571.429,
+     0,
+     294.643
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     12000.0,
+     0,
+     187.5
+    ],
+    [
+     12321.429,
+     0,
+     187.5
+    ],
+    [
+     12857.143,
+     3,
+     0
+    ],
+    [
+     13285.714,
+     1,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     13714.286,
+     4,
+     0
+    ],
+    [
+     14142.857,
+     6,
+     0
+    ],
+    [
+     14571.429,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     15428.571,
+     4,
+     0
+    ],
+    [
+     15857.143,
+     5,
+     0
+    ],
+    [
+     16178.571,
+     7,
+     187.5
+    ],
+    [
+     16714.286,
+     5,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     17142.857,
+     0,
+     0
+    ],
+    [
+     17571.429,
+     2,
+     0
+    ],
+    [
+     18000.0,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     18857.143,
+     0,
+     0
+    ],
+    [
+     19285.714,
+     2,
+     0
+    ],
+    [
+     19607.143,
+     2,
+     187.5
+    ],
+    [
+     20142.857,
+     1,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     20571.429,
+     4,
+     0
+    ],
+    [
+     21000.0,
+     7,
+     0
+    ],
+    [
+     21428.571,
+     4,
+     0
+    ],
+    [
+     21857.143,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     22285.714,
+     0,
+     0
+    ],
+    [
+     22714.286,
+     3,
+     0
+    ],
+    [
+     23142.857,
+     0,
+     0
+    ],
+    [
+     23571.429,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     24000.0,
+     4,
+     0
+    ],
+    [
+     24428.571,
+     4,
+     0
+    ],
+    [
+     24857.143,
+     4,
+     0
+    ],
+    [
+     25285.714,
+     7,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     25714.286,
+     0,
+     0
+    ],
+    [
+     26142.857,
+     0,
+     0
+    ],
+    [
+     26571.429,
+     0,
+     0
+    ],
+    [
+     27000.0,
+     3,
+     294.643
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     27428.571,
+     6,
+     0
+    ],
+    [
+     27857.143,
+     7,
+     0
+    ],
+    [
+     28285.714,
+     4,
+     294.643
+    ],
+    [
+     28714.286,
+     7,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     29142.857,
+     6,
+     0
+    ],
+    [
+     29571.429,
+     7,
+     0
+    ],
+    [
+     30000.0,
+     4,
+     294.643
+    ],
+    [
+     30428.571,
+     7,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     30857.143,
+     7,
+     187.5
+    ],
+    [
+     31178.571,
+     6,
+     187.5
+    ],
+    [
+     31714.286,
+     5,
+     0
+    ],
+    [
+     32142.857,
+     4,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     32571.429,
+     7,
+     0
+    ],
+    [
+     33000.0,
+     5,
+     0
+    ],
+    [
+     33428.571,
+     5,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     34285.714,
+     2,
+     0
+    ],
+    [
+     34714.286,
+     3,
+     0
+    ],
+    [
+     35142.857,
+     0,
+     294.643,
+     "Super Chat"
+    ],
+    [
+     35571.429,
+     3,
+     294.643,
+     "Super Chat"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     36000.0,
+     2,
+     0
+    ],
+    [
+     36428.571,
+     3,
+     0
+    ],
+    [
+     36857.143,
+     0,
+     294.643,
+     "Super Chat"
+    ],
+    [
+     37285.714,
+     3,
+     294.643,
+     "Super Chat"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     37714.286,
+     2,
+     187.5,
+     "Super Chat"
+    ],
+    [
+     38035.714,
+     1,
+     187.5,
+     "Super Chat"
+    ],
+    [
+     38571.429,
+     1,
+     0
+    ],
+    [
+     39000.0,
+     3,
+     294.643,
+     "Super Chat"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     39428.571,
+     3,
+     0
+    ],
+    [
+     39857.143,
+     1,
+     0
+    ],
+    [
+     40285.714,
+     3,
+     294.643,
+     "Super Chat"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     41142.857,
+     5,
+     0
+    ],
+    [
+     41571.429,
+     7,
+     0
+    ],
+    [
+     42000.0,
+     6,
+     0
+    ],
+    [
+     42428.571,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     42857.143,
+     4,
+     0
+    ],
+    [
+     43285.714,
+     7,
+     0
+    ],
+    [
+     43714.286,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     44571.429,
+     1,
+     0
+    ],
+    [
+     45000.0,
+     3,
+     0
+    ],
+    [
+     45428.571,
+     2,
+     0
+    ],
+    [
+     45857.143,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     46285.714,
+     0,
+     0
+    ],
+    [
+     46714.286,
+     3,
+     0
+    ],
+    [
+     47142.857,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     48000.0,
+     4,
+     0
+    ],
+    [
+     48428.571,
+     7,
+     0
+    ],
+    [
+     48857.143,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     49714.286,
+     4,
+     0
+    ],
+    [
+     50142.857,
+     6,
+     0
+    ],
+    [
+     50571.429,
+     5,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     51428.571,
+     0,
+     0
+    ],
+    [
+     51857.143,
+     3,
+     0
+    ],
+    [
+     52285.714,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     53142.857,
+     0,
+     0
+    ],
+    [
+     53571.429,
+     3,
+     0
+    ],
+    [
+     54000.0,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     54857.143,
+     6,
+     0
+    ],
+    [
+     55285.714,
+     7,
+     0
+    ],
+    [
+     55714.286,
+     4,
+     0
+    ],
+    [
+     56142.857,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     56571.429,
+     6,
+     0
+    ],
+    [
+     57000.0,
+     7,
+     0
+    ],
+    [
+     57428.571,
+     4,
+     0
+    ],
+    [
+     57857.143,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     58285.714,
+     7,
+     0
+    ],
+    [
+     58714.286,
+     7,
+     0
+    ],
+    [
+     59142.857,
+     5,
+     0
+    ],
+    [
+     59571.429,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     60000.0,
+     7,
+     0
+    ],
+    [
+     60428.571,
+     5,
+     0
+    ],
+    [
+     60857.143,
+     5,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     61714.286,
+     2,
+     0
+    ],
+    [
+     62142.857,
+     3,
+     0
+    ],
+    [
+     62571.429,
+     0,
+     0
+    ],
+    [
+     63000.0,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     63428.571,
+     2,
+     0
+    ],
+    [
+     63857.143,
+     3,
+     0
+    ],
+    [
+     64285.714,
+     0,
+     0
+    ],
+    [
+     64714.286,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     65142.857,
+     2,
+     0
+    ],
+    [
+     65571.429,
+     0,
+     0
+    ],
+    [
+     66000.0,
+     1,
+     0
+    ],
+    [
+     66428.571,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     66857.143,
+     3,
+     0
+    ],
+    [
+     67285.714,
+     1,
+     0
+    ],
+    [
+     67714.286,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     68571.429,
+     6,
+     294.643
+    ],
+    [
+     69214.286,
+     6,
+     0
+    ],
+    [
+     69428.571,
+     7,
+     294.643
+    ],
+    [
+     69857.143,
+     4,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     70285.714,
+     2,
+     294.643
+    ],
+    [
+     70928.571,
+     1,
+     0
+    ],
+    [
+     71142.857,
+     0,
+     294.643
+    ],
+    [
+     71571.429,
+     3,
+     294.643
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     72000.0,
+     4,
+     294.643
+    ],
+    [
+     72642.857,
+     5,
+     0
+    ],
+    [
+     72857.143,
+     6,
+     294.643
+    ],
+    [
+     73285.714,
+     7,
+     294.643
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     73714.286,
+     3,
+     294.643
+    ],
+    [
+     74357.143,
+     2,
+     0
+    ],
+    [
+     74571.429,
+     0,
+     294.643
+    ],
+    [
+     75000.0,
+     2,
+     294.643
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     75428.571,
+     6,
+     0
+    ],
+    [
+     75857.143,
+     7,
+     0
+    ],
+    [
+     76285.714,
+     4,
+     0
+    ],
+    [
+     76714.286,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     77142.857,
+     6,
+     0
+    ],
+    [
+     77571.429,
+     7,
+     0
+    ],
+    [
+     78000.0,
+     4,
+     0
+    ],
+    [
+     78428.571,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     78857.143,
+     2,
+     0
+    ],
+    [
+     79285.714,
+     0,
+     0
+    ],
+    [
+     79714.286,
+     1,
+     0
+    ],
+    [
+     80142.857,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     80571.429,
+     3,
+     0
+    ],
+    [
+     81000.0,
+     1,
+     0
+    ],
+    [
+     81428.571,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     82285.714,
+     5,
+     0
+    ],
+    [
+     82714.286,
+     7,
+     0
+    ],
+    [
+     83142.857,
+     6,
+     0
+    ],
+    [
+     83571.429,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     84000.0,
+     4,
+     0
+    ],
+    [
+     84428.571,
+     7,
+     0
+    ],
+    [
+     84857.143,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     85714.286,
+     0,
+     0
+    ],
+    [
+     86142.857,
+     3,
+     0
+    ],
+    [
+     86571.429,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     87428.571,
+     0,
+     0
+    ],
+    [
+     87857.143,
+     3,
+     0
+    ],
+    [
+     88285.714,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     89142.857,
+     6,
+     0
+    ],
+    [
+     89571.429,
+     7,
+     0
+    ],
+    [
+     90000.0,
+     4,
+     0
+    ],
+    [
+     90428.571,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     90857.143,
+     6,
+     0
+    ],
+    [
+     91285.714,
+     7,
+     0
+    ],
+    [
+     91714.286,
+     4,
+     0
+    ],
+    [
+     92142.857,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     92571.429,
+     2,
+     0
+    ],
+    [
+     93000.0,
+     0,
+     0
+    ],
+    [
+     93428.571,
+     1,
+     0
+    ],
+    [
+     93857.143,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     94285.714,
+     3,
+     0
+    ],
+    [
+     94714.286,
+     1,
+     0
+    ],
+    [
+     95142.857,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     96000.0,
+     6,
+     0
+    ],
+    [
+     96428.571,
+     7,
+     0
+    ],
+    [
+     96857.143,
+     4,
+     0
+    ],
+    [
+     97285.714,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     97714.286,
+     2,
+     0
+    ],
+    [
+     98142.857,
+     3,
+     0
+    ],
+    [
+     98571.429,
+     0,
+     0
+    ],
+    [
+     99000.0,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     99428.571,
+     7,
+     0
+    ],
+    [
+     99857.143,
+     7,
+     0
+    ],
+    [
+     100285.714,
+     5,
+     0
+    ],
+    [
+     100714.286,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     101142.857,
+     3,
+     0
+    ],
+    [
+     101571.429,
+     1,
+     0
+    ],
+    [
+     102000.0,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     102857.143,
+     6,
+     0
+    ],
+    [
+     103285.714,
+     7,
+     0
+    ],
+    [
+     103714.286,
+     4,
+     0
+    ],
+    [
+     104142.857,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     104571.429,
+     2,
+     0
+    ],
+    [
+     105000.0,
+     3,
+     0
+    ],
+    [
+     105428.571,
+     0,
+     0
+    ],
+    [
+     105857.143,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     106285.714,
+     7,
+     0
+    ],
+    [
+     106714.286,
+     7,
+     0
+    ],
+    [
+     107142.857,
+     5,
+     0
+    ],
+    [
+     107571.429,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     108000.0,
+     3,
+     0
+    ],
+    [
+     108428.571,
+     1,
+     0
+    ],
+    [
+     108857.143,
+     3,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  }
+ ],
+ "events": [
+  [
+   0,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   643,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   1714,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   2357,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   3429,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   3857,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   4286,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   4714,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   5143,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   5571,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   6000,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   6429,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   8464,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   10179,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   15321,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   17036,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   22179,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   25607,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   27428.571,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   27428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   28285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   29036,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   29142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   30000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   30750,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   30857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   31714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   32464,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   32571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   33428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   34179,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   34285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   35142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   36000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   36857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   37714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   38571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   39428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   40285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   41035.714,
+   [
+    [
+     "Hey!",
+     "",
+     "0.8"
+    ]
+   ]
+  ],
+  [
+   42750,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   44464,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   49607,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   51321,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   54857.143,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   54857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   55714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   56464,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   56571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   57428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   58179,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   58285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   59142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   59893,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   60000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   60857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   61607,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   61714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   62571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   63428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   64285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   65142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   66000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   66857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   67714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   68464.286,
+   [
+    [
+     "Hey!",
+     "",
+     "0.8"
+    ]
+   ]
+  ],
+  [
+   68571,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   68571.429,
+   [
+    [
+     "Set GF Speed",
+     "2",
+     ""
+    ]
+   ]
+  ],
+  [
+   68786,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   69000,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   69214,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   69429,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   69643,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   69857,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   70071,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   70285.714,
+   [
+    [
+     "Spam Emoji",
+     "1.8",
+     ""
+    ]
+   ]
+  ],
+  [
+   70286,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   70500,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   70714,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   70929,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   71143,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   71357,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   71571,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   71786,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   72000,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   72214,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   72429,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   72643,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   72857,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   73071,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   73286,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   73500,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   73714,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   73714.286,
+   [
+    [
+     "Spam Emoji",
+     "1.8",
+     ""
+    ]
+   ]
+  ],
+  [
+   73929,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   74143,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   74357,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   74571,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   74786,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   75000,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   75214,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   75428.571,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   75428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   75428.571,
+   [
+    [
+     "Screen Shake",
+     "0.4, 0.008",
+     "0.4, 0.006"
+    ]
+   ]
+  ],
+  [
+   75428.571,
+   [
+    [
+     "Set GF Speed",
+     "1",
+     ""
+    ]
+   ]
+  ],
+  [
+   76285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   77036,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   77142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   78000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   78750,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   78857.143,
+   [
+    [
+     "Spam Emoji",
+     "1.2",
+     ""
+    ]
+   ]
+  ],
+  [
+   78857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   79714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   80571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   81428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   82285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   83142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   83893,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   84000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   84857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   85607,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   85714.286,
+   [
+    [
+     "Spam Emoji",
+     "1.4",
+     ""
+    ]
+   ]
+  ],
+  [
+   85714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   86571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   87428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   88285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   89142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   90000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   90750,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   90857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   91714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   92464,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   92571.429,
+   [
+    [
+     "Spam Emoji",
+     "1.6",
+     ""
+    ]
+   ]
+  ],
+  [
+   92571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   93428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   94285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   95142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   96000.0,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   96000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   96857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   97607,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   97714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   98571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   99428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   100285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   101036,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   101142.857,
+   [
+    [
+     "Spam Emoji",
+     "1.2",
+     ""
+    ]
+   ]
+  ],
+  [
+   101142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   102000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   102857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   103714.286,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   104464,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   104571.429,
+   [
+    [
+     "Spam Emoji",
+     "1.4",
+     ""
+    ]
+   ]
+  ],
+  [
+   104571.429,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   105428.571,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   106285.714,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   107142.857,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   107893,
+   [
+    [
+     "Chat",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   108000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   108857.143,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.035"
+    ]
+   ]
+  ],
+  [
+   109607.143,
+   [
+    [
+     "Hey!",
+     "",
+     "0.8"
+    ]
+   ]
+  ]
+ ],
+ "bpm": 140,
+ "needsVoices": true,
+ "speed": 2.0,
+ "offset": 0,
+ "player1": "bf-qfc",
+ "player2": "kaique-qfc",
+ "gfVersion": "gf-qfc",
+ "stage": "varanda-kaique",
+ "format": "psych_v1",
+ "artist": "Quarta-Feira de Cinzas",
+ "charter": "QFC",
+ "generatedBy": "tools/chart_aovivo.py"
+}
