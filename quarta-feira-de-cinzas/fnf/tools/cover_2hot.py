@@ -6,13 +6,15 @@
 import os, sys, json, subprocess, numpy as np, soundfile as sf, mido
 from scipy.signal import butter, sosfilt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Silaba, FP
-AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.path.join(AQ, 'build', 'cover_2hot'); os.makedirs(OUT, exist_ok=True)
+# outra voz: VOZ=pencil OITAVA=-12 python3 tools/cover_2hot.py  (usa chromatic/fontes/<voz>_*.wav, sai em build/cover_2hot_<voz>/)
+VOZ = os.environ.get('VOZ', 'toninho')
+AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.path.join(AQ, 'build', 'cover_2hot' + ('' if VOZ == 'toninho' else '_' + VOZ)); os.makedirs(OUT, exist_ok=True)
 MID = os.path.join(AQ, 'fontes', '2hot_midi')
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/opt/psych/PsychEngine/assets/songs/2hot'
 SR = 44100
 # o MIDI do Pico vai de C#4 a D6 (61–86); duas oitavas abaixo fica C#2–D4, a região da voz do Toninho
 # (ele fala em torno de D#3); a melodia é a mesma, nota por nota, só na oitava dele
-OITAVA = -24
+OITAVA = int(os.environ.get('OITAVA', -24))
 
 def le(f):
     x = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(SR), '-f', 'f32le', '-ac', '2', '-'], capture_output=True, check=True).stdout
@@ -50,8 +52,9 @@ if __name__ == '__main__':
         while j < i1 and dBp[j] > pk - 18: j += 1
         n['dur_midi'] = n['dur']; n['dur'] = float(np.clip(j * hf / SR - n['t'], n['dur'], prox - n['t'] - 0.004))
     SIL = {}
-    for s in ['nao', 'dois', 'o', 'vai', 'mais', 'de']:
-        a, sr = sf.read(os.path.join(AQ, 'chromatic', 'fontes', f'toninho_{s}.wav')); SIL[s] = Silaba(a, sr, s)
+    import glob
+    for f in sorted(glob.glob(os.path.join(AQ, 'chromatic', 'fontes', f'{VOZ}_*.wav'))):
+        s = os.path.basename(f)[len(VOZ) + 1:-4]; a, sr = sf.read(f); SIL[s] = Silaba(a, sr, s)
     NAT = {s: SIL[s].midi for s in SIL}
     teclas = sorted({a['midi'] for a in ATO})
     def escolhe(alvo, ato):
@@ -90,7 +93,7 @@ if __name__ == '__main__':
     # na mixagem a voz do Toninho fica no mesmo volume da voz original do Pico
     rms = lambda z: np.sqrt(np.mean(z[np.abs(z) > 1e-4] ** 2))
     mix = inst + darn + vt * (rms(pico) / rms(vt))
-    sf.write(os.path.join(OUT, 'cover_2hot_toninho.wav'), (mix / np.abs(mix).max() * 0.95).astype(np.float32), SR)
-    json.dump(dict(oitava=OITAVA, notas=TON, so_fala=so_fala), open(os.path.join(OUT, 'notas_toninho.json'), 'w'), indent=0)
+    sf.write(os.path.join(OUT, f'cover_2hot_{VOZ}.wav'), (mix / np.abs(mix).max() * 0.95).astype(np.float32), SR)
+    json.dump(dict(oitava=OITAVA, notas=TON, so_fala=so_fala), open(os.path.join(OUT, f'notas_{VOZ}.json'), 'w'), indent=0)
     from collections import Counter
     print('ok', len(TON), 'notas cantadas +', len(so_fala), 'faladas; Toninho', min(n['alvo'] for n in TON), '-', max(n['alvo'] for n in TON), Counter(usadas))
