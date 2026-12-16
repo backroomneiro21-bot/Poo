@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:N;src:url(/engine3d/Nunito.ttf)}
+body{margin:0;background:#15111c;color:#f3ead8;font-family:N,sans-serif;width:1920px}
+h1{font-family:L;font-size:54px;margin:28px 40px 0;color:#ffcf4a;letter-spacing:1px}h1 span{color:#ff6b9a}
+.sub{margin:4px 40px 18px;font-size:22px;opacity:.85}
+svg{display:block;margin:0 40px}.leg{display:flex;gap:28px;margin:14px 40px;font-size:20px}.leg i{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:8px;vertical-align:-3px}
+.cx{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 40px 30px}.c{background:#221b2d;border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.35}.c b{font-family:L;font-weight:normal;font-size:24px;color:#ffcf4a;display:block;margin-bottom:4px}
+</style></head><body><h1>EP. 3 — A RAINHA DA DUTRA · <span>MIXAGEM</span></h1>
+<div class="sub">5:43 · 54 falas (ElevenLabs v4) · 8 trilhas sintetizadas · 24 efeitos novos gravados no ElevenLabs + 30 sintetizados · master −14 LUFS estéreo</div>
+<div class="leg" id="leg"></div><svg id="s" width="1840" height="640"></svg>
+<div class="cx">
+<div class="c"><b>Trilhas</b>tensão · ação (samba de guerra) · triste (piano) · marchinha · <u>estrada</u> (violão de aço, novo) · <u>viola caipira</u> em terças (nova, cena da cruz) · <u>eletro roxo</u> do Coach Valdo (novo) · batucada</div>
+<div class="c"><b>Efeitos ElevenLabs</b>avalanche de melancias · mordida · freio a ar · porta do baú frigorífico · cancela arrebentando · cabine a diesel · motor na serra · splat de melancia · horda · saco de gelo · tapa no vidro · vapor do radiador · porta da van · zumbi rosnando · tampa lateral · gerador · chapa · PX · ronco · copos · espátula · pisca-alerta · relógio · pneus no cascalho</div>
+<div class="c"><b>Rádio PX</b>A voz do Tião passa pelo filtro de rádio quando a câmera está na cabine da Saudade, e volta limpa quando vemos o rosto dele. No adeus ("Agora é tua. Vai."), a voz vira rádio no corte para a Mari.</div>
+<div class="c"><b>Ambientes</b>Dutra (zumbis ao longe + vento) · cabine (diesel gravado) · pedágio (unidade frigorífica, vento, grilos) · serra (motor forçando, vento, horda) · posto (gerador, chapa, freezer) · Valdo (zumbido elétrico + relógio)</div>
+</div>
+<script>
+fetch('/ep03/amostras/mixdados.json').then(r=>r.json()).then(D=>{
+const W=1840,T=D.tl.T,X=t=>112+(W-122)*t/T,s=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
+const el=(n,a,p=s)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const CEN={dutra:['abre','buzina','empurra','mari','isopor'],titulo:['titulo'],cabine:['cabine1','live','jaula','radio','termo','gelo'],pedagio:['pedagio','tiao1','gelo2','van','sobe','ataque','radio2','helena','adeus','fone','cancela','k02'],serra:['serra1','ferve','suco','horda','segura','avalanche','k03','cruz','pai'],posto:['posto','brinde','milhao','tv','farinha','anil','segredo'],valdo:['valdo','fim']};
+const CC={dutra:'#3a4a7a',titulo:'#7a3a5a',cabine:'#5a4a2a',pedagio:'#2a5a5a',serra:'#4a3a6a',posto:'#6a4a2a',valdo:'#5a2a6a'};
+const NOME={dutra:'1 · A BUZINA',titulo:'',cabine:'3 · A CABINE',pedagio:'4 · O GELO DO TIÃO (pedágio km 44)',serra:'5 · A SERRA',posto:'6 · POSTO RAINHA',valdo:'7 · VALDO'};
+const sc={};for(const k in CEN)for(const i of CEN[k])sc[i]=k;
+const MC={tensao:'#c0504d',acao:'#ff8a3d',triste:'#5b8def',marchinha:'#ffd24a',estrada:'#7bc96f',viola:'#c9a26f',eletro:'#b06bff',bat:'#ff6b9a',nada:'#444'};
+for(const k in CEN){const a=D.tl.s.find(s=>s.id===CEN[k][0]),b=D.tl.s.find(s=>s.id===CEN[k][CEN[k].length-1]);el('rect',{x:X(a.t0),y:0,width:X(b.t1)-X(a.t0),height:34,fill:CC[k],rx:6});if(NOME[k])el('text',{x:X(a.t0)+8,y:23,fill:'#fff','font-size':17,'font-family':'L'}).textContent=NOME[k];}
+D.tl.s.forEach((sh,i)=>{el('rect',{x:X(sh.t0),y:40,width:Math.max(1,X(sh.t1)-X(sh.t0)-1.5),height:26,fill:MC[sh.mus]||'#333',rx:3,opacity:.9});
+ const t=el('text',{x:X(sh.t0)+2,y:58,fill:'#15111c','font-size':11,'font-weight':800});t.textContent=sh.id.slice(0,Math.max(2,Math.floor((X(sh.t1)-X(sh.t0))/7)));});
+el('text',{x:0,y:58,fill:'#ccc','font-size':15}).textContent='música';
+const R=[['1_vozes','vozes','#ffcf4a'],['2_musica','música','#5b8def'],['3_ambiente','ambiente','#7bc96f'],['4_efeitos','efeitos','#ff6b6b']];
+R.forEach(([k,n,c],j)=>{const y0=90+j*130,h=58,v=D.cam[k],B=v.length;let p=`M${X(0)},${y0+h}`;v.forEach((a,i)=>p+=`L${X(T*i/B)},${y0+h-a*h}`);v.slice().reverse().forEach((a,i)=>p+=`L${X(T*(B-1-i)/B)},${y0+h+a*h}`);
+ el('path',{d:p+'Z',fill:c,opacity:.9});el('text',{x:0,y:y0+h+6,fill:c,'font-size':18,'font-family':'L'}).textContent=n;});
+for(let m=0;m<=5;m++){el('line',{x1:X(m*60),x2:X(m*60),y1:80,y2:620,stroke:'#fff',opacity:.12});el('text',{x:X(m*60)+3,y:636,fill:'#aaa','font-size':14}).textContent=m+':00';}
+const leg=document.getElementById('leg');for(const k in MC)if(k!=='nada')leg.innerHTML+=`<span><i style="background:${MC[k]}"></i>${k}</span>`;
+window.ready=true;});
+</script></body></html>
