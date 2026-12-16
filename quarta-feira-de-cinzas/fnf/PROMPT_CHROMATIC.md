@@ -108,7 +108,7 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
    - Se a vogal gravada vai ficando fraca no fim, suba o volume devagar no miolo (no máximo +6 dB), para a nota segurada não sumir.
    - Confira se a vogal é reconhecível comparando o timbre de cada nota com as 5 vogais gravadas: todas as notas têm que bater com a vogal certa.
    - No modo fala, se a pessoa fala com o tom caindo muito no fim da palavra, use `k=0,06` (`K=0.06` no `escala_personagem.py`).
-8. No cover, o modo vogais funciona igual ao passo 5. A vogal escolhida pode seguir o atonal, ou uma ordem que soe bem: por exemplo, "a" e "o" nas notas longas e "e" e "i" nas notas rápidas.
+8. No cover, o modo vogais funciona igual ao passo 5 (`MODO=vogais` no `cover_2hot.py`), mas com a vogal **reta** (`k=0`): a nota curta usa só o começo da vogal, que costuma subir ou descer sozinho e desafina uns 12 cents. A vogal escolhida pode seguir o atonal, ou uma ordem que soe bem: por exemplo, "a" e "o" nas notas longas e "e" e "i" nas notas rápidas.
 
 > Se eu **não** falar de vogais, use o modo fala (palavras inteiras). Se eu pedir as duas coisas, faça os dois modos.
 
