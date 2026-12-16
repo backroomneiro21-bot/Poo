@@ -6,7 +6,7 @@ import * as L3 from './lib3d.js';
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
 import { mergeGeometries } from './lib/utils/BufferGeometryUtils.js';
 
-const W = 1280, H = 720; const Q = new URLSearchParams(location.search);
+const Q = new URLSearchParams(location.search); const W = +(Q.get('w') || 1280), H = +(Q.get('h') || 720);
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);

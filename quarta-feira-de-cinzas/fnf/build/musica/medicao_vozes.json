@@ -1,0 +1,20 @@
+{
+ "Voices-Player": {
+  "notas": 227,
+  "erro_mediano": 0.4303943965860526,
+  "erro_p95": 2.630273765935317,
+  "osc_mediana": 1.1780938841264028,
+  "osc_p95": 13.221687037723951,
+  "sem_voz": 0.0,
+  "notas_ruins": 6
+ },
+ "Voices-Opponent": {
+  "notas": 231,
+  "erro_mediano": 0.2226241799089621,
+  "erro_p95": 2.010966058704298,
+  "osc_mediana": 1.9393960202340121,
+  "osc_p95": 20.207117928782147,
+  "sem_voz": 0.0,
+  "notas_ruins": 9
+ }
+}

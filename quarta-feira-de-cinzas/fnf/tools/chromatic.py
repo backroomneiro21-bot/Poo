@@ -14,51 +14,54 @@ class Silaba:
     def __init__(self, x, sr=SR, nome='', ataque_ms=None):
         if sr != SR:
             import scipy.signal as ss; x = ss.resample_poly(x, SR, sr)
-        x = np.ascontiguousarray(x, dtype=np.float64)
-        f0, t = pw.harvest(x, SR, f0_floor=70, f0_ceil=1000, frame_period=FP)
-        self.sp = pw.cheaptrick(x, f0, t, SR); self.ap = pw.d4c(x, f0, t, SR); self.f0 = f0; self.nome = nome
-        v = np.where(f0 > 0)[0]
-        if len(v) < 8: raise ValueError('sílaba sem voz: ' + nome)
-        self.v0, self.v1 = int(v[0]), int(v[-1])
-        # parte estável da vogal: onde o envelope muda pouco (para esticar notas longas)
-        L = np.log(self.sp[self.v0:self.v1 + 1] + 1e-12); d = np.r_[0, np.sqrt(((L[1:] - L[:-1]) ** 2).mean(1))]
-        n = len(L); a = int(n * 0.25); b = max(a + 4, int(n * 0.8))
+        x = np.ascontiguousarray(x, dtype=np.float64); self.nome = nome
+        # 1ª passada só para achar o tom típico; 2ª passada com a faixa travada perto dele (sem erro de oitava)
+        f0a, _ = pw.harvest(x, SR, f0_floor=70, f0_ceil=1000, frame_period=FP); va = f0a[f0a > 0]
+        if len(va) < 8: raise ValueError('sílaba sem voz: ' + nome)
+        med = float(np.median(va))
+        f0, t = pw.harvest(x, SR, f0_floor=max(60, med / 1.7), f0_ceil=med * 1.7, frame_period=FP)
+        f0 = pw.stonemask(x, f0, t, SR)
+        v = np.where(f0 > 0)[0]; self.v0, self.v1 = int(v[0]), int(v[-1])
+        # preenche buracos sem voz no meio da vogal (para o envelope sair limpo)
+        fi = f0.copy(); idx = np.arange(len(fi)); ok = fi > 0
+        fi[self.v0:self.v1 + 1] = np.interp(idx[self.v0:self.v1 + 1], idx[ok], fi[ok])
+        self.sp = pw.cheaptrick(x, fi, t, SR); self.ap = pw.d4c(x, fi, t, SR); self.f0 = fi
+        n = self.v1 - self.v0 + 1; a = int(n * 0.3); b = max(a + 3, int(n * 0.75))
         self.est0, self.est1 = self.v0 + a, self.v0 + b
-        # loudness de referência (média do trecho com voz)
-        e = (self.sp[self.v0:self.v1 + 1].sum(1)); self.ref = float(np.median(e))
-        self.midi = float(69 + 12 * np.log2(np.median(f0[v]) / 440))
+        # timbre estável da vogal: envelope médio (em log) do trecho estável + aperiodicidade limitada (menos chiado)
+        Ls = np.log(self.sp[self.est0:self.est1] + 1e-16)
+        self.vog_sp = np.exp(Ls.mean(0)); fr = np.linspace(0, SR / 2, self.sp.shape[1])
+        apm = np.median(self.ap[self.est0:self.est1], 0); teto = np.where(fr < 4500, 0.08, np.where(fr < 8000, 0.35, 0.8))
+        self.vog_ap = np.minimum(apm, teto)
+        self.midi = float(69 + 12 * np.log2(med / 440))
 
-    def canta(self, midi, dur, formante=None, scoop=0.6, vib=18, rel_ms=60, fim_fade=True):
-        """devolve áudio da sílaba cantada na nota `midi` com duração total `dur` (s)."""
-        nq = max(int(dur * 1000 / FP), 12)
-        pre = list(range(0, self.v0))                       # consoante/respiração antes da vogal
-        ata = list(range(self.v0, self.est0))                # ataque da vogal
-        rel = list(range(self.est1, self.v1 + 1))            # final natural da vogal
-        rel = rel[:max(4, int(rel_ms / FP))]
-        corpo_n = max(2, nq - len(pre) - len(ata) - len(rel))
-        est = np.arange(self.est0, self.est1)
-        # corpo: estica o trecho estável da vogal em linha reta (funciona com ditongos: não, dois)
-        corpo = np.round(np.linspace(self.est0, self.est1 - 1, corpo_n)).astype(int)
-        idx = np.r_[pre, ata, corpo, rel].astype(int)
-        sp = self.sp[idx].copy(); ap = self.ap[idx].copy(); f0o = self.f0[idx]
-        nt = len(idx); tt = np.arange(nt) * FP / 1000
-        alvo = hz(midi)
-        # ataque com subidinha (scoop) de `scoop` semitons em 40 ms, vibrato depois de 250 ms
-        semis = -scoop * np.clip(1 - (tt - len(pre) * FP / 1000) / 0.04, 0, 1)
-        vibr = (vib / 100) * np.sin(2 * np.pi * 5.6 * tt) * np.clip((tt - 0.25) / 0.15, 0, 1)
-        f0 = alvo * 2 ** ((semis + vibr) / 12)
-        f0[f0o <= 0] = 0  # mantém as partes sem voz (consoantes) sem voz
-        f0[len(pre):len(pre) + len(ata) + corpo_n] = np.where(f0[len(pre):len(pre) + len(ata) + corpo_n] > 0, f0[len(pre):len(pre) + len(ata) + corpo_n], alvo)
-        # formantes: acompanham um pouco a mudança de tom (soa mais natural em saltos grandes)
-        if formante is None: formante = np.clip((midi - self.midi) * 0.18, -2.5, 2.5)
+    def canta(self, midi, dur, formante=None, scoop=0, vib=0, rel_ms=50, fim_fade=True, ataque_ms=45):
+        """sílaba cantada na nota `midi` (tom reto) com duração total `dur` (s)."""
+        nq = max(int(dur * 1000 / FP), 10)
+        pre = list(range(0, self.v0))[-int(80 / FP):]          # consoante antes da vogal (no máx. 80 ms)
+        na = min(int(ataque_ms / FP), max(1, self.est0 - self.v0))
+        ata = list(np.linspace(self.v0, self.est0 - 1, na).astype(int))
+        corpo_n = max(2, nq - len(pre) - len(ata))
+        idx = np.r_[pre, ata, np.full(corpo_n, self.est0)].astype(int)
+        sp = self.sp[idx].copy(); ap = self.ap[idx].copy(); nt = len(idx)
+        # passa suavemente do ataque natural para o timbre estável da vogal
+        k = np.zeros(nt); s0 = len(pre); k[s0:] = np.clip((np.arange(nt - s0)) / max(1, na), 0, 1)
+        Lsp = np.log(sp + 1e-16) * (1 - k[:, None]) + np.log(self.vog_sp + 1e-16)[None] * k[:, None]; sp = np.exp(Lsp)
+        ap = ap * (1 - k[:, None]) + self.vog_ap[None] * k[:, None]
+        ap[s0:] = np.minimum(ap[s0:], np.maximum(self.vog_ap, 0.08)[None] * 1.5)
+        alvo = hz(midi); f0 = np.full(nt, alvo); f0[:s0] = np.where(self.f0[idx[:s0]] > 0, alvo, 0)
+        tt = np.arange(nt) * FP / 1000
+        if scoop: f0[s0:] *= 2 ** (-scoop * np.clip(1 - (tt[s0:] - tt[s0]) / 0.03, 0, 1) / 12)
+        if vib: f0[s0:] *= 2 ** ((vib / 100) * np.sin(2 * np.pi * 5.5 * tt[s0:]) * np.clip((tt[s0:] - 0.35) / 0.2, 0, 1) / 12)
+        if formante is None: formante = np.clip((midi - self.midi) * 0.15, -2, 2)
         if abs(formante) > 0.05:
-            k = 2 ** (formante / 12); nb = sp.shape[1]; src = np.clip(np.arange(nb) / k, 0, nb - 1)
+            kf = 2 ** (formante / 12); nb = sp.shape[1]; src = np.clip(np.arange(nb) / kf, 0, nb - 1)
             sp = np.array([np.interp(src, np.arange(nb), r) for r in sp])
         y = pw.synthesize(np.ascontiguousarray(f0), np.ascontiguousarray(sp), np.ascontiguousarray(ap), SR, FP)
-        n = int(dur * SR)
-        y = y[:n] if len(y) >= n else np.r_[y, np.zeros(n - len(y))]
+        n = int(dur * SR); y = y[:n] if len(y) >= n else np.r_[y, np.zeros(n - len(y))]
         if fim_fade:
-            f = min(len(y), int(0.03 * SR)); y[-f:] *= np.linspace(1, 0, f)
+            f = min(len(y), int(rel_ms / 1000 * SR)); y[-f:] *= np.linspace(1, 0, f) ** 1.5
+        a = min(len(y), int(0.004 * SR)); y[:a] *= np.linspace(0, 1, a)
         return y
 
 def normaliza(y, pico=0.89):
@@ -71,6 +74,7 @@ def gera_escala(silabas, notas, pasta, prefixo, dur=0.55, gap=0.12):
     for s in silabas:
         os.makedirs(f"{pasta}/{s.nome}", exist_ok=True); linha = []
         for m in notas:
+            if m > getattr(s, 'max_midi', 999): continue
             y = normaliza(s.canta(m, dur)) * 0.8
             sf.write(f"{pasta}/{s.nome}/{prefixo}_{s.nome}_{nome_nota(m).replace('#', 's')}.wav", y, SR)
             linha += [y, np.zeros(int(gap * SR))]
