@@ -389,10 +389,10 @@ const SC = {
     for (let i = 0; i < 4; i++) { const x = [-8.2, -7.0, 7.4, 8.6][i]; actor(st, CAMS[i * 2], x, 3.1, { expr: lt > 2.0 ? 'smile' : 'stern', R: i === 1 && lt > 2.0 ? 'wave' : 'hold', L: 'hang' }, { shared: true, mute: true }); fxGlow(st, [x + 0.3, 1.5, 2.8], 0.4, '#fff6d0', 0.8); }
     st.lights.push({ p: [ow(SAU.cav, 9, 1.4, 0)[0], 1.4, ow(SAU.cav, 9, 1.4, 0)[2]], c: '#fff2cc', i: 6, d: 24 }); st.dof = { focus: 34, cinf: 0.8 }; st.hud.push((g) => local(g, lt - 0.4, 'POSTO RAINHA DA SERRA · KM 110', '23h50 · gerador ligado')); },
   brinde(st, lt, Dd, t, sh) { postoBase(st, t, { dentro: true, luz: LUZ.conveniencia }); const c1 = lo(sh, 'c01');
-    const r = seq(lt, Dd, [[0, C([[0.8, 1.9, 30.4], [-0.5, 1.6, 38.3], 40], [[0.5, 1.78, 32.0], [-0.5, 1.62, 38.3], 34], { h: 0.006 })], [c1 - 0.7, C([[-0.7, 1.8, 39.6], [0.6, 1.55, 33.2], 48], [[-0.7, 1.82, 39.5], [0.6, 1.6, 33.2], 46], { h: 0.006 })],
+    const r = seq(lt, Dd, [[0, C([[-1.8, 2.4, 30.6], [-0.5, 1.5, 38.3], 40], [[-1.6, 2.4, 31.4], [-0.5, 1.5, 38.3], 36], { h: 0.006 })], [c1 - 0.7, C([[-0.7, 1.8, 39.6], [0.6, 1.55, 33.2], 48], [[-0.7, 1.82, 39.5], [0.6, 1.6, 33.2], 46], { h: 0.006 })],
       [le(sh, 'c01') + 0.3, C([[0.2, 1.7, 36.6], [-0.6, 1.62, 38.4], 34], [[0.15, 1.7, 36.75], [-0.6, 1.62, 38.4], 30], { h: 0.004 })]]);
     st.cam = r; caminhoneiros(st, t, { costas: r.seg === 0, copo: sh.t0 + c1 - 0.4, perto: r.seg === 1 }); grupoLoja(st, t, { mari3: { expr: r.seg === 2 ? 'sadsmile' : 'holdtears', ex: { tears: 0.45 } } });
-    st.dof = r.seg === 1 ? { focus: 3.4, cinf: 2 } : { focus: r.seg ? 2.0 : 6.5, cinf: 2.5 }; },
+    st.dof = r.seg === 1 ? { focus: 3.4, cinf: 2 } : { focus: r.seg ? 2.0 : 7.2, cinf: 2.5 }; },
   milhao(st, lt, Dd, t) { postoBase(st, t, { dentro: true, luz: LUZ.conveniencia }); st.cam = cam([[-2.5, 1.42, 37.5], [-3.0, 1.32, 38.7], 40], [[-2.55, 1.42, 37.6], [-3.0, 1.32, 38.7], 34], lt / Dd, { dur: Dd, h: 0.006 });
     grupoLoja(st, t, { kaique3b: { expr: lt > 1.3 ? 'beam' : 'shock', R: 'holdUp', propR: 'celular' } }); caminhoneiros(st, t, {}); st.lights.push({ p: [-2.8, 1.4, 38.3], c: '#9fd8ff', i: 1.6, d: 1.6 });
     const v = lt < 1.2 ? lerp(998700, 999990, lt / 1.2) : 1e6; st.dof = { focus: 1.25, cinf: 5 };
@@ -405,11 +405,11 @@ const SC = {
     st.cam = r; grupoLoja(st, t, { helena3: { expr: r.seg === 1 ? 'worried' : 'think', look: -1 }, toninho3: { expr: r.seg === 2 ? 'shock' : 'nervous', look: -1 }, kaique3b: { expr: 'grin', R: 'holdUp', propR: 'celular' }, mari3: { expr: 'neutral' } }); caminhoneiros(st, t, {});
     st.lights.push({ p: [-15.0, 2.7, 34.5], c: '#9fd8ff', i: 1.2, d: 4 }); st.dof = r.seg ? { focus: 2.2, cinf: 3 } : { focus: 4.5, cinf: 1.5 }; },
   farinha(st, lt, Dd, t, sh) { const z4 = lo(sh, 'z04'); postoBase(st, t, { dentro: true, luz: LUZ.conveniencia, vira: ((lt * 0.35) % 1) * 1.4 });
-    const r = seq(lt, Dd, [[0, C([[-9.3, 1.75, 38.7], [-9.5, 1.32, 41.9], 44], [[-9.35, 1.72, 39.0], [-9.5, 1.32, 41.9], 40], { h: 0.006 })], [z4 - 0.2, C([[-7.5, 1.85, 38.1], [-9.5, 1.5, 41.7], 40], [[-7.6, 1.85, 38.2], [-9.5, 1.5, 41.7], 37], { h: 0.005 })]]);
+    const r = seq(lt, Dd, [[0, C([[-9.3, 1.74, 38.8], [-9.5, 1.36, 41.9], 42], [[-9.4, 1.64, 39.9], [-9.5, 1.42, 41.9], 35], { h: 0.006 })], [z4 - 0.2, C([[-7.5, 1.85, 38.1], [-9.5, 1.5, 41.7], 40], [[-7.6, 1.85, 38.2], [-9.5, 1.5, 41.7], 37], { h: 0.005 })]]);
     st.cam = r; const da = lt > z4 + 0.6; grupoLoja(st, t, { zefa3: { expr: r.seg ? 'determined' : lt > 6 ? 'smugsmile' : 'think', R: da ? { sa: 70, ea: 10 } : 'hold', propR: da ? 'anil' : 'pan' }, toninho3: { expr: r.seg ? 'think' : 'smile', ex: { x: -8.2, z: 39.0 } } });
-    fxVapor(st, t, [-9.5, 1.05, 42.6], 8, 0.35, '#ffffff', 0.35, 0.9, 0.8); st.lights.push({ p: [-9.5, 2.4, 41.8], c: '#ffd8a0', i: 1.4, d: 4 }); st.dof = { focus: r.seg ? 3.6 : 2.8, cinf: 2.5 }; },
+    fxVapor(st, t, [-9.5, 1.05, 42.6], 8, 0.35, '#ffffff', 0.35, 0.9, 0.8); st.lights.push({ p: [-9.5, 2.4, 41.8], c: '#ffd8a0', i: 1.4, d: 4 }); st.dof = { focus: r.seg ? 3.6 : lerp(3.1, 2.0, cl(lt / z4)), cinf: 2.5 }; },
   anil(st, lt, Dd, t) { postoBase(st, t, { dentro: true, luz: LUZ.conveniencia }); const [mx, mz] = PO.mesas[0];
-    const r = seq(lt, Dd, [[0, C([[-7.1, 1.85, 36.5], [-8.2, 1.55, 39.0], 34], [[-7.2, 1.85, 36.7], [-8.2, 1.55, 39.0], 31], { h: 0.004 })], [1.4, C([[mx + 0.95, 1.25, 30.65], [mx + 0.22, 0.98, 31.45], 32], [[mx + 0.85, 1.22, 30.75], [mx + 0.22, 0.98, 31.45], 28], { h: 0.004 })],
+    const r = seq(lt, Dd, [[0, C([[-7.1, 1.85, 36.5], [-8.2, 1.55, 39.0], 34], [[-7.2, 1.85, 36.7], [-8.2, 1.55, 39.0], 31], { h: 0.004 })], [1.4, C([[mx + 1.0, 1.5, mz - 2.0], [mx + 0.1, 1.0, mz - 0.4], 38], [[mx + 0.95, 1.45, mz - 1.8], [mx + 0.1, 1.0, mz - 0.4], 34], { h: 0.004 })],
       [2.8, C([[-6.1, 1.25, 31.5], [-6.85, 0.98, 32.45], 34], [[-6.2, 1.23, 31.6], [-6.85, 0.98, 32.45], 30], { h: 0.004 })], [4.2, C([[-7.4, 1.85, 37.0], [-8.2, 1.62, 39.0], 32], [[-7.5, 1.84, 37.2], [-8.2, 1.62, 39.0], 27], { h: 0.004 })]]);
     st.cam = r; A(st, 'toninho3', -8.2, 39.0, { expr: r.seg === 3 ? (lt > 4.7 ? 'sly' : 'think') : 'think', L: 'holdUp', propL: 'anil', R: 'hang', look: r.seg === 3 ? 1 : 0 });
     const hs2 = A(st, 'helena3', mx, mz + 0.75, { pose: 'sit', expr: 'sleepy', L: 'hang', R: 'hang', headTilt: 22 }, { y: 0.3, ground: 0, roll: -8 }); hs2.sono = true;
