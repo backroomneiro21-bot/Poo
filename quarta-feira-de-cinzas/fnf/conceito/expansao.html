@@ -1,0 +1,271 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,sans-serif;color:#24122f;background:#fbf3e4;overflow:hidden}
+.top{height:92px;display:flex;align-items:center;gap:18px;padding:0 34px;color:#fff}.top h1{font:60px Lilita;margin:0;text-shadow:4px 4px 0 #2a1240}.top .tag{font:24px Lilita;background:#2a1240;padding:6px 16px;border-radius:14px}
+.top .mod{margin-left:auto;font:22px Lilita;opacity:.95;text-align:right}
+canvas{display:block}.cx{background:#fff;border:4px solid #2a1240;border-radius:20px;position:relative;overflow:hidden}
+.rot{font:16px Lilita;color:#2a1240;text-align:center;margin-top:2px}
+h2{font:24px Lilita;margin:6px 0 1px;color:#2a1240}p{margin:1px 0 6px}
+.card{background:#fff;border:4px solid #2a1240;border-radius:18px;position:absolute;overflow:hidden}
+.pill{display:inline-block;font:14px Lilita;border:3px solid #2a1240;border-radius:9px;padding:0 7px;margin:3px 3px 0 0;background:#ffe3a3}
+table{border-collapse:collapse;width:100%}td,th{border:3px solid #2a1240;padding:4px 7px}th{font:17px Lilita;font-weight:400;background:#2a1240;color:#fff}
+</style></head><body><div id="W"></div>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawFNF, CAST, headCenterY3 } from '../web/chars_fnf.js';
+import { pinta } from './poses.js';
+import { pintaFundo } from './arte.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('20px Nunito');
+const Q = new URLSearchParams(location.search), PG = Q.get('p') || 'mapa', W = document.getElementById('W');
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
+// desenha um personagem com os pés em (x,y)
+const fig = (o, p, w, h, k, fundo = null) => { const c = cv(w, h), g = c.getContext('2d'); if (fundo) { g.fillStyle = fundo; g.fillRect(0, 0, w, h); }
+  pinta(g, drawFNF, o, p, w / 2 + (p.dx || 0), h - 12, k, p.flip); return c; };
+const cabeca = (o, p, r, fundo = '#fff') => { const c = cv(2 * r, 2 * r), g = c.getContext('2d'); g.fillStyle = fundo; g.fillRect(0, 0, 2 * r, 2 * r);
+  const k = r / 150, hy = headCenterY3(o); g.translate(r, r - hy * k + 8 * k); g.scale(k, k); drawFNF(g, o, p); return c; };
+const quadro = (pai, c, rot, css = '') => { const d = el(`<div style="${css}"><div class="cx"></div><div class="rot">${rot}</div></div>`); d.firstElementChild.appendChild(c); pai.appendChild(d); return d; };
+
+// ------------------------- dados dos personagens -------------------------
+const MIC = (lado = 1, tipo) => ({ lado, ...(tipo ? { tipo } : {}) });
+const MACHUCADO = {
+  toninho: { curativo: ['testa'], ralado: ['bracoE'], sujo: 0.8 },
+  kaique: { ralado: ['bracoE'], sujo: 0.6, lodo: 0 },
+  baltazar: { curativo: ['bracoE'], curado: true, rasgado: ['ombroD'], sujo: 1, fuligem: 0.6 },
+  zefa: { curativo: ['bochecha'], farinha: 0.7, sujo: 0.5 },
+  mari: { sangue: [{ onde: 'testa' }], ralado: ['bracoD'], sujo: 1 },
+  helena: { ralado: ['bracoD', 'rosto'], rasgado: ['barriga'], sujo: 0.9 },
+  valdo: { suor: 1 },
+};
+const P = {
+  kaique: { o: CAST.kaique3, cor: '#6c4fd6', nome: 'KAÍQUE', tag: 'música 2 · Ao Vivo', k: 0.62,
+    idle: { expr: 'grin', mic: MIC(1), L: 'holdUp', propL: 'selfie' },
+    poses: [['LEFT', { expr: 'determined', talk: 1, mic: MIC(1), L: 'point', propL: 'selfie', lean: -0.14 }], ['DOWN', { expr: 'effort', talk: 1, mic: MIC(1), L: 'hang', sq: 0.16 }],
+      ['UP', { expr: 'laugh', talk: 1, mic: MIC(1), L: 'up', sq: -0.08, dy: -10 }], ['RIGHT', { expr: 'beam', talk: 1, mic: MIC(-1), R: 'point', lean: 0.14 }], ['GG!', { expr: 'wink', L: 'thumb', R: 'holdUp', propR: 'selfie' }]],
+    exprs: ['grin', 'laugh', 'shock', 'wink', 'nervous'],
+    info: [['Nome', 'Kaíque Ferreira, o "KaíqueGamer"'], ['Idade', '12 anos'], ['Papel no mod', 'oponente da música 2, <b>Ao Vivo</b> (chiptune + funk, 140 BPM, Mi menor). Cenário: a varanda dele em Niterói, com a live na tela.'],
+      ['Visual', 'moletom roxo com estampa vermelha, cabelo de gamer, sempre com o celular de selfie numa mão e o microfone na outra.'],
+      ['Personalidade', 'agitado, engraçado, fala com o "chat" o tempo todo. Por baixo da graça, procura a mãe que sumiu no bloco.'],
+      ['História', 'viu o BF cantando no meio do bloco e quer ele na live: "Chat, o cara só fala bip!". A audiência explode.'],
+      ['Mecânica', '<b>Chat da live</b>: mensagens sobem do lado, spam de emoji tapa as setas, notas <b>Super Chat</b> (★) dão vida.'],
+      ['Animações', 'pulinho com o celular, filma pra esquerda, agacha esquivando, pula com os braços pra cima, aponta pro chat; especial "GG".'],
+      ['Chromatic (fala)', '"Chat!", "olha", "mano", "Brasil", "calma", "segredo", das 19 falas dele (voz V4).'],
+      ['Relações', 'a Vó Zefa adotou ele · admira o Toninho · "irmão mais novo" da Mari · o BF vira o assunto da live.']] },
+  baltazar: { o: CAST.baltazar3, cor: '#c0392b', nome: 'SGT. BALTAZAR', tag: 'música 3 · Protocolo', k: 0.56,
+    idle: { expr: 'stern', mic: MIC(1), L: 'staff', propL: 'axe' },
+    poses: [['LEFT', { expr: 'stern', talk: 1, mic: MIC(1), L: 'point', lean: -0.06 }], ['DOWN', { expr: 'effort', talk: 1, mic: MIC(1), L: 'hang', sq: 0.1 }],
+      ['UP', { expr: 'angry', talk: 1, mic: MIC(1), L: 'up', sq: -0.05 }], ['RIGHT', { expr: 'determined', talk: 1, mic: MIC(-1), R: 'point', propR: 'axe', lean: 0.06 }], ['RELATÓRIO', { expr: 'bored', L: 'hold', propL: 'clipboard', R: 'chin' }]],
+    exprs: ['stern', 'angry', 'bored', 'sad', 'determined'],
+    info: [['Nome', 'Sargento Baltazar Nunes, bombeiro do CBMERJ'], ['Idade', '47 anos'], ['Papel no mod', 'oponente da música 3, <b>Protocolo</b> (marcha militar + funk, 145 BPM, Dó menor). Cenário: Av. Brasil travada, com o carro do ovo.'],
+      ['Visual', 'farda de bombeiro com faixas refletivas, capacete, bigode, machado sempre por perto.'],
+      ['Personalidade', 'segue protocolo até no fim do mundo; seco, sério, e no fundo o mais sentimental do grupo.'],
+      ['História', '"Ninguém. Faz. Barulho." O BF faz. O canto dele puxa a horda inteira da avenida, e o Baltazar desafia ele pra provar que dá pra cantar "dentro do protocolo".'],
+      ['Mecânica', '<b>Apito + sirene</b>: notas de apito que não podem ser erradas, tela piscando vermelho e azul, eventos "TODO MUNDO DE CINTO!".'],
+      ['Animações', 'movimentos retos e travados: sentido, para o trânsito com o braço, continência, apito pro alto, aponta com o machado; especial "isso vai pro relatório".'],
+      ['Chromatic (fala)', '"protocolo", "corre!", "cinto", "ninguém", "relatório", "bombeiro" (voz V2, região grave).'],
+      ['Relações', 'protocolo contra golpe com o Valdo · promessa à Cabo Jussara · aprende a confiar no Toninho.']] },
+  mari: { o: CAST.mari3, cor: '#1f6f4a', nome: 'MARI', tag: 'música 4 · Saudade', k: 0.56,
+    idle: { expr: 'smugsmile', mic: MIC(1), L: 'holdUp', propL: 'px' },
+    poses: [['LEFT', { expr: 'determined', talk: 1, mic: MIC(1), L: 'up', lean: -0.12 }], ['DOWN', { expr: 'effort', talk: 1, mic: MIC(1), L: 'hold', sq: 0.13 }],
+      ['UP', { expr: 'laugh', talk: 1, mic: MIC(1), L: 'up', propL: 'px', sq: -0.07 }], ['RIGHT', { expr: 'grin', talk: 1, mic: MIC(-1), R: 'thumb', lean: 0.12 }], ['BUZINAÇO', { expr: 'scream', L: 'up', R: 'up', sq: 0.05 }]],
+    exprs: ['smugsmile', 'laugh', 'determined', 'sad', 'grin'],
+    info: [['Nome', 'Mari, a "Rainha da Dutra"'], ['Idade', '31 anos'], ['Papel no mod', 'oponente da música 4, <b>Saudade</b> (forró eletrônico + rock de estrada, 150 BPM, Sol menor). Cenário: em cima do bitrem "Saudade" subindo a Serra das Araras.'],
+      ['Visual', 'camisa xadrez, boné verde, rabo de cavalo, rádio PX na mão.'],
+      ['Personalidade', 'firme, divertida, fala no rádio como se fosse a dona da estrada. Batizou o caminhão por causa do pai.'],
+      ['História', 'o BF sobe em cima do bitrem pra cantar. Ela topa a batalha pelo rádio: "Câmbio, Dutra. Aqui é a Rainha."'],
+      ['Mecânica', '<b>Curvas da Serra + Buzina</b>: a tela inclina nas curvas; a nota de buzina vira a horda pro outro lado; se errar, um zumbi sobe no caminhão.'],
+      ['Animações', 'gestos largos de estrada: puxa a buzina, gira o volante, rádio no alto "Câmbio!", joinha; especial buzinaço (o corpo todo treme).'],
+      ['Chromatic (fala)', '"Câmbio", "Dutra", "Rainha", "Saudade", "segura", "escuta" (voz V4, voz de rádio).'],
+      ['Relações', 'afilhada do Tião · mãe da Bia (Guarulhos) · protege o Kaíque · desconfia do Valdo desde o primeiro anúncio.']] },
+  zefa: { o: CAST.zefa3, cor: '#2f8fd0', nome: 'VÓ ZEFA', tag: 'música 5 · Frigideira', k: 0.6,
+    idle: { expr: 'smile', mic: MIC(1), L: 'holdUp', propL: 'pan' },
+    poses: [['LEFT', { expr: 'determined', talk: 1, mic: MIC(1), L: 'point', propL: 'pan', lean: -0.15 }], ['DOWN', { expr: 'effort', talk: 1, mic: MIC(1), L: 'hang', propL: 'pan', sq: 0.15 }],
+      ['UP', { expr: 'laugh', talk: 1, mic: MIC(1), L: 'up', propL: 'pan', sq: -0.06 }], ['RIGHT', { expr: 'stern', talk: 1, mic: MIC(-1), R: 'point', lean: 0.1 }], ['PÁ!', { expr: 'angry', L: 'up', propL: 'pan', R: 'up', lean: -0.2 }]],
+    exprs: ['smile', 'laugh', 'stern', 'gentle', 'angry'],
+    info: [['Nome', 'Josefa Bezerra, a Vó Zefa'], ['Idade', '71 anos'], ['Papel no mod', 'oponente da música 5, <b>Frigideira</b> (xote/forró acelerado + eletrônico, 155 BPM, Lá menor). Cenário: caminhão frigorífico de porta aberta.'],
+      ['Visual', 'baixinha, vestido de chita, lenço azul na cabeça, frigideira de ferro de 4 kg.'],
+      ['Personalidade', 'calorosa, adota todo mundo, tem um ditado pra cada golpe. Lenta… até a hora da frigideirada.'],
+      ['História', 'no frio do caminhão ela decreta: "quem canta, não congela". A batalha com o BF esquenta o baú.'],
+      ['Mecânica', '<b>Frio + PÁ!</b>: cada erro congela as bordas da tela; as notas PÁ! (frigideira) quebram o gelo e derrubam um zumbi.'],
+      ['Animações', 'frigideira no ombro, golpe pra esquerda, pisada de zabumba, frigideira de troféu, dedo de vó; especial "PÁ!" com estrelinhas.'],
+      ['Chromatic (fala)', '"meu filho", "vó", "chão", "coisa ruim!", "melancia", "segredo" (voz V5, calorosa).'],
+      ['Relações', 'avó de todo mundo · protege o Kaíque · implica com o Baltazar (o anil pra lavar a farda) · vítima do remédio falso do Valdo.']] },
+  helena: { o: CAST.helena3, cor: '#c76b8f', nome: 'DRA. HELENA', tag: 'música 6 · Uma Gota', k: 0.56,
+    idle: { expr: 'stern', mic: MIC(1), L: 'holdUp', propL: 'tuboGotas' },
+    poses: [['LEFT', { expr: 'think', talk: 1, mic: MIC(1), L: 'point', propL: 'tuboGotas', lean: -0.07 }], ['DOWN', { expr: 'stern', talk: 1, mic: MIC(1), L: 'chin', sq: 0.08 }],
+      ['UP', { expr: 'determined', talk: 1, mic: MIC(1), L: 'up', propL: 'spray', sq: -0.05 }], ['RIGHT', { expr: 'smirk', talk: 1, mic: MIC(-1), R: 'point', propR: 'clipboard', lean: 0.07 }], ['UMA GOTA', { expr: 'gentle', L: 'holdUp', propL: 'tuboGotas', R: 'cross' }]],
+    exprs: ['stern', 'think', 'smirk', 'gentle', 'determined'],
+    info: [['Nome', 'Dra. Helena Siqueira, da Fiocruz'], ['Idade', '54 anos'], ['Papel no mod', 'oponente da música 6, <b>Uma Gota</b> (eletrônico de laboratório + coral e órgão, 160 BPM, Fá menor). Cenário: Passarela da Fé, em Aparecida, com névoa e arco-íris.'],
+      ['Visual', 'jaleco, óculos redondos, coque grisalho, tubo de gotas da cura.'],
+      ['Personalidade', 'seca, precisa, curta. Avisou antes e ninguém ouviu; agora fala "do jeito simples".'],
+      ['História', 'precisa espalhar a névoa da cura e usa o canto do BF pra juntar a horda no lugar certo. "Uma gota por litro."'],
+      ['Mecânica', '<b>Gotas + névoa</b>: a névoa cobre parte das setas; as notas Gota curam e afastam a névoa.'],
+      ['Animações', 'contidas, quase sem sobra: mostra o tubo na luz, ajeita os óculos, borrifa a névoa, aponta a prancheta; especial "uma gota" em câmera lenta.'],
+      ['Chromatic (fala)', '"Kaíque", "olha", "gelo", "remédio", "oito", "cura" (voz V5, seca).'],
+      ['Relações', 'a cliente que virou missão do Toninho · "mãe" brava do Kaíque · inimiga declarada do Valdo (a mentira contra a verdade).']] },
+  valdo: { o: CAST.valdo3, cor: '#c9a23a', nome: 'COACH VALDO', tag: 'música 7 · Zona VIP (final)', k: 0.56,
+    idle: { expr: 'smugsmile', mic: MIC(1, 'micCoach'), L: 'hip' },
+    poses: [['LEFT', { expr: 'grin', talk: 1, mic: MIC(1, 'micCoach'), L: 'wave', lean: -0.12 }], ['DOWN', { expr: 'sly', talk: 1, mic: MIC(1, 'micCoach'), L: 'holdUp', propL: 'maquininha', sq: 0.12 }],
+      ['UP', { expr: 'laugh', talk: 1, mic: MIC(1, 'micCoach'), L: 'up', sq: -0.07 }], ['RIGHT', { expr: 'smirk', talk: 1, mic: MIC(-1, 'micCoach'), R: 'point', lean: 0.13 }], ['ZUMBI ZERO', { expr: 'sly', L: 'point', propL: 'spray', R: 'hip' }]],
+    exprs: ['smugsmile', 'sly', 'laugh', 'angry', 'shock'],
+    info: [['Nome', 'Valdomiro Peixoto, o "Coach Valdo"'], ['Idade', '45 anos'], ['Papel no mod', '<b>chefão final</b>: música 7, <b>Zona VIP</b> (phonk + funk mandelão + jingle de comercial, 175 BPM, Si menor → Dó menor). A mais difícil do mod.'],
+      ['Visual', 'terno de coach, cabelo lambido, cavanhaque, microfone de cabeça, spray "ZUMBI ZERO" e maquininha de cartão.'],
+      ['Personalidade', 'vendedor de TV: exagerado, escorregadio, sorriso falso. Pra ele, a cura é "o produto mais caro do mundo".'],
+      ['História', 'quer o BF como jingle oficial da cura falsa e vende ingresso VIP pro show. O BF recusa em bips. Ele liga o som do shopping e a horda vem.'],
+      ['Mecânica', '<b>Pix Falso</b> (notas douradas que NÃO pode acertar, "−R$ 9.999"), <b>Spray ZUMBI ZERO</b> (nuvens verdes nas setas) e <b>Som do Shopping</b> (dreno de vida, porta trincando, troca de tom).'],
+      ['Animações', 'apresentador de TV: "oferta!" de braços abertos, maquininha, pose de capa de livro, aponta "VOCÊ!"; especial spray, e risada falsa quando o jogador erra.'],
+      ['Chromatic (fala)', '"isopor", "açaí", "achei", "produto" + palavras da amostra da voz V2, numa região mais aguda e brilhante que a do Baltazar.'],
+      ['Relações', 'persegue o isopor · golpista contra o protocolo do Baltazar · a mentira contra a verdade da Helena · no fim, mordido pelos próprios clientes.']] },
+};
+const ORDEM = ['kaique', 'baltazar', 'mari', 'zefa', 'helena', 'valdo'];
+
+const topo = (cor, titulo, tag, dir) => W.appendChild(el(`<div class="top" style="background:${cor}"><h1>${titulo}</h1>${tag ? `<span class="tag">${tag}</span>` : ''}<span class="mod">${dir || 'FNF · Quarta-Feira de Cinzas · expansão "Pela Dutra"'}</span></div>`));
+
+if (PG.startsWith('ficha_')) {
+  const id = PG.slice(6), F = P[id]; document.body.style.cssText += 'width:1600px;height:900px';
+  topo(F.cor, F.nome, F.tag, 'ficha de personagem · conceito');
+  const corpo = el('<div style="display:flex;height:808px"><div id="esq" style="width:830px;padding:12px 16px;position:relative"></div><div id="dir" style="flex:1;padding:8px 30px 10px 8px;font-size:16.5px;line-height:1.28"></div></div>'); W.appendChild(corpo);
+  const esq = corpo.querySelector('#esq'), dir = corpo.querySelector('#dir');
+  const linha1 = el('<div style="display:flex;gap:10px"></div>'); esq.appendChild(linha1);
+  quadro(linha1, fig(F.o, F.idle, 270, 392, F.k * 0.98), 'POSE PARADA');
+  const col = el('<div style="display:flex;flex-direction:column;gap:6px"></div>'); linha1.appendChild(col);
+  const ex = el('<div style="display:flex;gap:8px;flex-wrap:wrap;width:520px"></div>'); col.appendChild(ex);
+  F.exprs.forEach((e) => quadro(ex, cabeca(F.o, { expr: e }, 44), e.toUpperCase()));
+  const mach = el('<div style="display:flex;gap:8px;align-items:flex-start"></div>'); col.appendChild(mach);
+  quadro(mach, fig(F.o, { ...F.idle, expr: id === 'valdo' ? 'angry' : 'sad', dano: MACHUCADO[id] }, 150, 196, F.k * 0.47), id === 'valdo' ? 'NO FIM: SUADO' : 'NA FINAL: MACHUCADO');
+  const nota = el(`<div style="font-size:14.5px;line-height:1.25;width:340px;padding-top:4px"><h2 style="font-size:20px">Movimento</h2><p>${F.info.find((x) => x[0] === 'Animações')[1]}</p></div>`); mach.appendChild(nota);
+  const linha2 = el('<div style="display:flex;gap:8px;margin-top:8px"></div>'); esq.appendChild(linha2);
+  F.poses.forEach(([r, p]) => quadro(linha2, fig(F.o, p, 148, 206, F.k * 0.47), r));
+  F.info.filter((x) => x[0] !== 'Animações').forEach(([t, v]) => dir.insertAdjacentHTML('beforeend', `<h2>${t}</h2><p>${v}</p>`));
+}
+
+if (PG === 'bf') {
+  document.body.style.cssText += 'width:1600px;height:900px'; const B = CAST.bf;
+  topo('#31b0d1', 'BOYFRIEND (BF)', 'atualizado: sempre sorrindo', 'ficha de personagem · expansão');
+  const corpo = el('<div style="display:flex;height:808px"><div id="esq" style="width:830px;padding:12px 16px"></div><div id="dir" style="flex:1;padding:8px 30px 10px 8px;font-size:16.5px;line-height:1.28"></div></div>'); W.appendChild(corpo);
+  const esq = corpo.querySelector('#esq'), dir = corpo.querySelector('#dir');
+  const l1 = el('<div style="display:flex;gap:10px"></div>'); esq.appendChild(l1);
+  quadro(l1, fig(B, { expr: 'grin', mic: MIC(1), L: 'hip' }, 270, 392, 0.68), 'POSE PARADA (SORRINDO)');
+  const col = el('<div style="display:flex;flex-direction:column;gap:6px"></div>'); l1.appendChild(col);
+  const ex = el('<div style="display:flex;gap:8px;flex-wrap:wrap;width:520px"></div>'); col.appendChild(ex);
+  ['grin', 'beam', 'smirk', 'laugh', 'wink'].forEach((e) => quadro(ex, cabeca(B, { expr: e }, 46), e.toUpperCase()));
+  col.appendChild(el(`<div style="font-size:15px;line-height:1.26;width:520px"><h2 style="font-size:20px">Saíram</h2><p><s>WORRIED</s> e <s>SHOCK</s>: o BF não se preocupa e não se assusta com nada. Nem com zumbi, nem com o Valdo, nem com a tela pegando fogo.</p>
+    <h2 style="font-size:20px">Erro novo</h2><p>Continua roxo (pro jogador perceber), mas agora é um <b>"ops!" sorrindo</b>: dá de ombros e segue no ritmo.</p></div>`));
+  const l2 = el('<div style="display:flex;gap:8px;margin-top:8px"></div>'); esq.appendChild(l2);
+  [['LEFT', { expr: 'determined', talk: 1, mic: MIC(1), L: 'point', lean: -0.09 }], ['DOWN', { expr: 'beam', talk: 1, mic: MIC(1), L: 'hang', sq: 0.13 }], ['UP', { expr: 'beam', talk: 1, mic: MIC(1), L: 'up', sq: -0.06 }],
+   ['RIGHT', { expr: 'smirk', talk: 1, mic: MIC(1), L: 'cross', lean: 0.09 }], ['ERRO: "OPS!"', { expr: 'grin', mic: MIC(1), L: 'wave', tint: true, lean: 0.05 }]].forEach(([r, p]) => quadro(l2, fig(B, p, 148, 206, 0.39), r));
+  [['O que muda', 'só o jeito: <b>sempre sorrindo, ligando pra nada, só quer cantar</b>. As poses de FNF (impacto e retorno) continuam as mesmas.'],
+   ['Na história', 'ele acha que o apocalipse é a maior turnê de Carnaval da vida dele. Como os zumbis seguem o som mais alto, a turma descobre que ele é a <b>isca mais feliz do Brasil</b>.'],
+   ['Nas cutscenes', 'zumbi mordendo o ar do lado e ele fazendo beatbox · acha que o spray do Valdo é um microfone · dá joinha pro caminhão fervendo · dança no chão com a Vó.'],
+   ['Dano', 'é o <b>único que nunca se machuca</b>, nem na final. Só ganha glitter e confete.'],
+   ['Voz', 'continua a dele: <b>Better BF Chromatic</b> (bips), de MelodyTheFelony e Just Thigo. Muda o jeito de cantar: afinação exata, sílabas mais alegres (bap, bop, bee), timbre de sorriso (formantes +3–5%, sem mudar a nota), notas curtas quicadas, vibrato leve nas longas e ad-libs "skee-bop!" nas pausas.'],
+   ['Pesquisa', 'falar sorrindo sobe os formantes e soa "mais feliz" pra quem ouve (Tartter 1980; Torre 2013, também na fala espontânea).']]
+    .forEach(([t, v]) => dir.insertAdjacentHTML('beforeend', `<h2>${t}</h2><p>${v}</p>`));
+}
+
+if (PG === 'mapa') {
+  document.body.style.cssText += 'width:1920px;height:1080px;background:#ffe3a3';
+  topo('#2a1240', 'PELA DUTRA', '7 músicas · 3 semanas', 'expansão do mod · conceito');
+  const SONG = [['RAPIDINHO', 'toninho', CAST.toninho3, '#d2362b', '130', 'Rua da Folia', 'virada roxa', 'já existe', { expr: 'grin', mic: MIC(1), L: 'hip', segura: { lado: -1, tipo: 'isoporAlca', esc: 0.6, dy: -20 } }, 1],
+    ['AO VIVO', 'kaique', CAST.kaique3, '#6c4fd6', '140', 'varanda em Niterói', 'chat da live', '', P.kaique.idle, 1],
+    ['PROTOCOLO', 'baltazar', CAST.baltazar3, '#c0392b', '145', 'Av. Brasil travada', 'apito + sirene', '', P.baltazar.idle, 1],
+    ['SAUDADE', 'mari', CAST.mari3, '#1f6f4a', '150', 'bitrem na Serra das Araras', 'curvas + buzina', '', P.mari.idle, 2],
+    ['FRIGIDEIRA', 'zefa', CAST.zefa3, '#2f8fd0', '155', 'caminhão frigorífico', 'frio + PÁ!', '', P.zefa.idle, 2],
+    ['UMA GOTA', 'helena', CAST.helena3, '#c76b8f', '160', 'Passarela da Fé, Aparecida', 'gotas + névoa', '', P.helena.idle, 2],
+    ['ZONA VIP', 'valdo', CAST.valdo3, '#c9a23a', '175', 'Shopping Zona Segura VIP', 'Pix Falso + spray + som do shopping', 'FINAL', P.valdo.idle, 3]];
+  const SEM = { 1: ['SEMANA 1 · RIO', '#e0242a'], 2: ['SEMANA 2 · DUTRA', '#1f6f4a'], 3: ['FINAL · ZONA VIP', '#2a1240'] };
+  const NOME = { toninho: 'Toninho', kaique: 'Kaíque', baltazar: 'Sgt. Baltazar', mari: 'Mari', zefa: 'Vó Zefa', helena: 'Dra. Helena', valdo: 'Coach Valdo' };
+  SONG.forEach(([t, id, o, cor, bpm, cen, mec, selo, pose, s], i) => {
+    const x = 26 + i * 268, c = el(`<div class="card" style="left:${x}px;top:150px;width:256px;height:560px;${s === 3 ? 'border-color:#c9a23a;border-width:6px;background:#2a1240;color:#fff' : ''}"></div>`); W.appendChild(c);
+    c.appendChild(el(`<div style="background:${SEM[s][1]};color:#fff;font:15px Lilita;text-align:center;padding:3px">${SEM[s][0]}</div>`));
+    const f = fig(o, pose, 248, 300, 0.4, s === 3 ? '#3d2060' : cor + '33'); f.style.margin = '0 auto'; c.appendChild(f);
+    c.appendChild(el(`<div style="padding:6px 10px"><div style="font:15px Lilita;opacity:.7">MÚSICA ${i + 1}${selo ? ` · <span style="color:${s === 3 ? '#ffd54a' : '#2f8a5a'}">${selo}</span>` : ''}</div>
+      <div style="font:34px Lilita;line-height:1;color:${s === 3 ? '#ffd54a' : cor}">${t}</div><div style="font:21px Lilita">vs ${NOME[id]}</div>
+      <div style="font-size:15px;line-height:1.25;margin-top:4px"><b>${bpm} BPM</b> · ${cen}<br><b>Mecânica:</b> ${mec}</div></div>`));
+  });
+  // curva de dificuldade
+  const g0 = el('<div class="card" style="left:26px;top:730px;width:1100px;height:330px"></div>'); W.appendChild(g0);
+  g0.appendChild(el('<div style="font:24px Lilita;padding:8px 16px 0">Curva de dificuldade (Hard, notas por segundo)</div>'));
+  const c = cv(1090, 280), g = c.getContext('2d'); g0.appendChild(c);
+  const NPS = [3.6, 4.0, 4.4, 4.7, 5.0, 5.2, 6.5], X = (i) => 80 + i * 160, Y = (v) => 250 - (v - 3) * 58;
+  g.strokeStyle = '#ddd'; g.lineWidth = 1; for (let v = 3; v <= 7; v++) { g.beginPath(); g.moveTo(60, Y(v)); g.lineTo(1070, Y(v)); g.stroke(); g.fillStyle = '#777'; g.font = '15px Nunito'; g.fillText(v, 34, Y(v) + 5); }
+  g.strokeStyle = '#2a1240'; g.lineWidth = 5; g.beginPath(); NPS.forEach((v, i) => (i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)))); g.stroke();
+  NPS.forEach((v, i) => { g.fillStyle = SONG[i][3]; g.beginPath(); g.arc(X(i), Y(v), i === 6 ? 14 : 10, 0, 7); g.fill(); g.strokeStyle = '#2a1240'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = '#2a1240'; g.font = '17px Lilita'; g.textAlign = 'center'; g.fillText(SONG[i][0], X(i), 272); g.fillText(v.toFixed(1), X(i), Y(v) - 20); });
+  // regras
+  W.appendChild(el(`<div class="card" style="left:1146px;top:730px;width:748px;height:330px;padding:10px 18px;font-size:17px;line-height:1.3">
+    <div style="font:24px Lilita">Regras da expansão</div>
+    <p>• <b>1 oponente por música</b>, cada um com <b>animações próprias</b> e chromatic de <b>palavras</b> (modo fala, igual à Pencil).</p>
+    <p>• O <b>BF sempre sorrindo</b>, ligando pra nada, só quer cantar. Voz: a chromatic dele (bips), cantada mais alegre e afinada.</p>
+    <p>• Os zumbis seguem o som mais alto: o BF é a <b>isca mais feliz do Brasil</b>.</p>
+    <p>• A turma assiste no fundo e vai se machucando pela estrada. Na <b>final</b> está toda machucada (o Kaíque só com arranhões).</p>
+    <p>• Cutscene antes de cada música · Easy / Normal / Hard · a final é a mais difícil (175 BPM, ~6,5 notas/s).</p></div>`));
+}
+
+if (PG === 'turma') {
+  document.body.style.cssText += 'width:1920px;height:1080px';
+  topo('#7a2030', 'A TURMA NO FUNDO', 'do Rio até a Zona VIP', 'expansão do mod · estados da plateia');
+  const T = [['Toninho', CAST.toninho3, 'toninho', { expr: 'grin', L: 'holdUp', propL: 'isopor' }, { expr: 'sad', L: 'holdUp', propL: 'isopor' }, 'curativo na testa, braço ralado'],
+    ['Kaíque', CAST.kaique3, 'kaique', { expr: 'grin', L: 'holdUp', propL: 'selfie' }, { expr: 'nervous', L: 'holdUp', propL: 'selfie' }, 'só arranhões e lama (regra da série)'],
+    ['Sgt. Baltazar', CAST.baltazar3, 'baltazar', { expr: 'smile', R: 'thumb' }, { expr: 'sad', R: 'hang' }, 'curativo da mordida curada, farda rasgada'],
+    ['Vó Zefa', CAST.zefa3, 'zefa', { expr: 'smile', L: 'holdUp', propL: 'pan' }, { expr: 'sadsmile', L: 'holdUp', propL: 'pan' }, 'curativo na bochecha, farinha, cansada'],
+    ['Mari', CAST.mari3, 'mari', { expr: 'laugh', R: 'wave' }, { expr: 'determined', R: 'hang' }, 'corte na testa, braço ralado'],
+    ['Dra. Helena', CAST.helena3, 'helena', { expr: 'smirk', L: 'cross', R: 'cross' }, { expr: 'worried', L: 'cross', R: 'cross' }, 'ralada, jaleco rasgado e sujo']];
+  const EST = [['SEMANA 1 · RIO', (id) => ({ suor: 0.6 })], ['SEMANA 2 · DUTRA', (id) => ({ sujo: 0.7, fuligem: 0.3, ...(id === 'zefa' ? { farinha: 0.5 } : {}) })], ['FINAL · ZONA VIP', (id) => MACHUCADO[id]]];
+  EST.forEach(([r], j) => W.appendChild(el(`<div style="position:absolute;left:24px;top:${130 + j * 310}px;width:60px;height:290px;background:${['#e0242a', '#1f6f4a', '#2a1240'][j]};border-radius:14px;color:#fff;font:22px Lilita;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:8px 14px">${r}</div>`)));
+  T.forEach(([n, o, id, pa, pb, d], i) => EST.forEach(([r, fd], j) => {
+    const fin = j === 2, c = fig(o, { ...(fin ? pb : pa), dano: fd(id) }, 280, 290, 0.38, fin ? '#efe1e6' : j ? '#e9efe3' : '#fff5e0');
+    const q = el(`<div class="card" style="left:${96 + i * 302}px;top:${130 + j * 310}px;width:290px;height:${fin ? 330 : 296}px"></div>`); q.appendChild(c);
+    if (j === 0) q.insertAdjacentHTML('afterbegin', `<div style="position:absolute;left:10px;top:4px;font:20px Lilita">${n}</div>`);
+    if (fin) q.insertAdjacentHTML('beforeend', `<div style="font-size:13px;line-height:1.15;padding:2px 8px;font-weight:800">${d}</div>`);
+    W.appendChild(q); }));
+}
+
+if (PG === 'historia') {
+  document.body.style.cssText += 'width:1920px;height:1080px;background:#fbf3e4';
+  topo('linear-gradient(90deg,#2a1240,#e0242a)', 'DESENVOLVIMENTO DA HISTÓRIA', 'Pela Dutra', 'mapa da viagem · cutscenes · cenários');
+  W.appendChild(el(`<div class="card" style="left:24px;top:116px;width:620px;height:300px;padding:10px 18px;font-size:17px;line-height:1.3"><div style="font:26px Lilita">Resumo</div>
+    <p>Depois da Rapidinho, o BF e a GF pegam carona com a turma da série pela Via Dutra, levando o isopor com a cura até o Butantan. O mundo está acabando, mas o BF acha que é a maior turnê de Carnaval da vida dele e só quer cantar.</p>
+    <p>Como os zumbis seguem o som mais alto, o canto do BF é problema e arma ao mesmo tempo. Em cada parada alguém da turma desafia ele. No fim, o Coach Valdo quer transformar o BF no jingle da cura falsa, e a batalha final acontece na Zona Segura VIP, com a turma machucada assistindo e a horda batendo na porta.</p></div>`));
+  // mapa da Dutra
+  const m = el('<div class="card" style="left:664px;top:116px;width:1232px;height:300px"></div>'); W.appendChild(m);
+  const c = cv(1224, 292), g = c.getContext('2d'); m.appendChild(c);
+  g.fillStyle = '#e8f1dd'; g.fillRect(0, 0, 1224, 292); g.fillStyle = '#9fd0e8'; g.beginPath(); g.moveTo(0, 292); g.lineTo(0, 210); g.quadraticCurveTo(90, 200, 140, 292); g.fill();
+  const pts = [[90, 215], [220, 170], [360, 205], [500, 120], [660, 165], [820, 110], [990, 150], [1120, 95]];
+  g.strokeStyle = '#555'; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke();
+  g.strokeStyle = '#f2d64a'; g.lineWidth = 3; g.setLineDash([14, 12]); g.stroke(); g.setLineDash([]);
+  const PAR = [['Rua da Folia (Rio) · km 0', 'Rapidinho · Toninho', '#d2362b'], ['Varanda, Niterói', 'Ao Vivo · Kaíque', '#6c4fd6'], ['Av. Brasil · km 0–20', 'Protocolo · Baltazar', '#c0392b'], ['Serra das Araras · km 70', 'Saudade · Mari', '#1f6f4a'],
+    ['Resende · km 140', 'Frigideira · Vó Zefa', '#2f8fd0'], ['Aparecida · km 240', 'Uma Gota · Helena', '#c76b8f'], ['Shopping Zona VIP', 'ZONA VIP · Valdo', '#c9a23a'], ['Butantan (SP) · km 402', 'final: "Entrega concluída"', '#2a1240']];
+  PAR.forEach(([l, s, cor], i) => { const [x, y] = pts[i]; g.fillStyle = cor; g.beginPath(); g.arc(x, y, i === 6 ? 17 : 13, 0, 7); g.fill(); g.strokeStyle = '#2a1240'; g.lineWidth = 4; g.stroke();
+    g.fillStyle = '#fff'; g.font = '16px Lilita'; g.textAlign = 'center'; g.fillText(i < 7 ? i + 1 : '★', x, y + 6);
+    const up = [false, true, false, true, false, true, false, true][i], ty = up ? y - 52 : y + 40; g.textAlign = i === 7 ? 'right' : 'center'; const xx = i === 7 ? 1210 : x; g.fillStyle = '#2a1240'; g.font = '17px Lilita'; g.fillText(s, xx, ty); g.font = '14px Nunito'; g.fillText(l, xx, ty + 18); });
+  g.font = '22px Lilita'; g.textAlign = 'left'; g.fillStyle = '#2a1240'; g.fillText('Via Dutra: Rio → São Paulo (402 km)', 16, 30);
+  // cutscenes
+  const CUT = [['1 · Rapidinho', 'já existe: o pedido do açaí, o BF responde em bips, a GF sobe na caixa.'],
+    ['2 · Ao Vivo', 'Kaíque grita da varanda "Ô do açaí!"; o BF acena achando que é fã; a live passa de 100 mil.'],
+    ['3 · Protocolo', 'o BF canta no engarrafamento, cem zumbis viram a cabeça. Baltazar: "Isso vai pro relatório."'],
+    ['4 · Saudade', 'a Saudade sobe a serra fervendo; a Vó dá melancia pro radiador; o BF sobe no teto do bitrem.'],
+    ['5 · Frigideira', 'frio no baú: "quem canta, não congela". "Quem dança com a vó, dança no chão." O BF dança no chão, feliz.'],
+    ['6 · Uma Gota', 'a névoa da cura forma um arco-íris na Passarela da Fé; o BF acha que é efeito do show.'],
+    ['7 · Zona VIP', 'Valdo de roupão vende ingresso e oferece contrato de jingle; o BF recusa em bips e dá joinha pra horda.'],
+    ['FINAL (45 s)', 'a porta cede, a horda segue o BF (regra 2) e passa por cima do Valdo · "Entrega concluída ⭐⭐⭐⭐⭐" · créditos.']];
+  W.appendChild(el(`<div class="card" style="left:24px;top:436px;width:1060px;height:624px;padding:10px 18px"><div style="font:26px Lilita">Cutscenes (20 a 30 s antes de cada música)</div>
+    <table style="font-size:16px;margin-top:6px">${CUT.map(([a, b]) => `<tr><td style="font:18px Lilita;white-space:nowrap;width:150px">${a}</td><td>${b}</td></tr>`).join('')}</table>
+    <p style="font-size:15px;margin-top:8px">Falas com as <b>vozes que já existem na série</b> + balões de texto + bips do BF. Fala nova no ElevenLabs só se o usuário aprovar (gasta créditos).</p>
+    <div style="font:26px Lilita;margin-top:14px">Linha do tempo (hora da série · gelo que resta no isopor)</div>
+    <table style="font-size:15px;margin-top:6px;text-align:center"><tr>${[['Sáb 16h20', '30h', 'Rapidinho'], ['Sáb 17h', '29h', 'Ao Vivo'], ['Sáb 19h40', '27h', 'Protocolo'], ['Dom 00h', '22h', 'Saudade'], ['Dom 05h', '17h', 'Frigideira'], ['Dom 11h', '11h', 'Uma Gota'], ['Dom 18h', '4h', 'Zona VIP'], ['Qua 10h', '—', 'final']]
+      .map(([h, gl, m]) => `<td><b style="font:17px Lilita">${h}</b><br>gelo ${gl}<br><span style="font:15px Lilita;color:#7a2030">${m}</span></td>`).join('')}</tr></table>
+    <p style="font-size:14.5px;margin-top:6px">No mod, o Valdo monta uma <b>nova Zona Segura VIP</b> na entrada de São Paulo (Dom 18h) pra pegar o isopor antes do Butantan. A turma chega lá depois de toda a estrada, por isso está machucada.</p></div>`));
+  // cenários
+  const cen = el('<div class="card" style="left:1104px;top:436px;width:792px;height:624px;padding:10px 18px"><div style="font:26px Lilita">Cenários</div></div>'); W.appendChild(cen);
+  const CEN = [['Varanda em Niterói', 'pôr do sol, prédios, a live na tela (chat e contador de pessoas)', 'rua'], ['Av. Brasil travada', 'engarrafamento, carro do ovo, sirene vermelha e azul', 'rua'],
+    ['Serra das Araras', 'de cima do bitrem: curvas, mata, horda na pista', 'rua'], ['Caminhão frigorífico', 'porta aberta, gelo, carne pendurada, luz azul', 'rua'],
+    ['Passarela da Fé', 'névoa da cura, arco-íris, basílica ao fundo', 'rua'], ['Zona Segura VIP', 'neon dourado, clientes VIP, porta de vidro trincando, turma machucada', 'rua']];
+  const grid = el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"></div>'); cen.appendChild(grid);
+  const PAL = [['#ff9d5c', '#6c4fd6'], ['#8a97a8', '#c0392b'], ['#7fbf6a', '#1f6f4a'], ['#bfe6ff', '#2f8fd0'], ['#f2e6ff', '#c76b8f'], ['#2a1240', '#c9a23a']];
+  CEN.forEach(([t, d], i) => { const k = cv(360, 130), q = k.getContext('2d'), [a, b] = PAL[i]; const gr = q.createLinearGradient(0, 0, 0, 130); gr.addColorStop(0, a); gr.addColorStop(1, b); q.fillStyle = gr; q.fillRect(0, 0, 360, 130);
+    q.fillStyle = 'rgba(0,0,0,0.25)'; for (let j = 0; j < 7; j++) q.fillRect(j * 55, 70 - (j * 37 % 40), 46, 90); q.fillStyle = '#fff'; q.font = '22px Lilita'; q.fillText(t, 10, 120);
+    const d2 = el(`<div style="font-size:14px;line-height:1.2"></div>`); k.style.borderRadius = '10px'; k.style.border = '3px solid #2a1240'; d2.appendChild(k); d2.insertAdjacentHTML('beforeend', `<div>${d}</div>`); grid.appendChild(d2); });
+}
+window.pronto = true;
+</script></body></html>
