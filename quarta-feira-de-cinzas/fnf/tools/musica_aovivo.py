@@ -257,16 +257,19 @@ def bf_canta(m, dur):
     x = bf_feliz(m); n = int(dur * SR); y = x[:n].copy() if len(x) >= n else np.r_[x, np.zeros(n - len(x))]
     a = int(0.004 * SR); y[:a] *= np.linspace(0, 1, a); r = min(n, int(0.03 * SR)); y[-r:] *= np.linspace(1, 0, r) ** 1.5
     return y
+# voz do BF: natural e estável (tools/voz_bf.py); slides/bends só nos refrões e no final, no máximo um por compasso
+import voz_bf; voz_bf.marca_bends(NOTAS, 'B', lambda b: secao(b) in ('refrao', 'refrao2', 'drop', 'final'))
 VP = np.zeros(N); VO = np.zeros(N)
 for i, nt in enumerate(NOTAS):
     q = nt['quem']; nt['t'] = round(nt['step'] * STEP * 1000, 3); nt['dur'] = round(nt['len'] * STEP * 1000, 3)
     if q == 'B':
-        dur = nt['len'] * STEP * (0.78 if nt['len'] <= 2 else 0.95)   # staccato: o BF "quica" nas notas curtas
-        y = bf_canta(nt['midi'], dur); a = t0(nt['step']) - int(0.010 * SR)
+        curta = nt['len'] <= 2 and not nt.get('bend')
+        dur = nt['len'] * STEP * (0.8 if curta else 0.97)   # staccato só nas curtas sem bend
+        y = voz_bf.canta(nt['midi'], dur, nt.get('bend'), nt.get('prox')); a = t0(nt['step']) - int(0.010 * SR)
     else:
         k = palavra(nt, i); F = KQ[k]; nt['sil'] = PAL[f'fala{k:02d}']['palavra']
         dur = nt['len'] * STEP * (0.92 if nt['len'] == 1 else 0.96)
-        y = F.canta(nt['midi'], dur + F.lead, k=0.06); a = t0(nt['step']) - int(F.lead * SR)   # parte forte em cima da batida
+        y = F.canta(nt['midi'], dur + F.lead, k=0.06); a = t0(nt['step']) - int(F.forte(y) * SR)   # parte forte em cima da batida
     y = y / (np.sqrt(np.mean(y[:int(min(len(y), 0.15 * SR))] ** 2)) + 1e-6) * 0.16
     dst = VP if q == 'B' else VO; a = max(a, 0); y = y[:N - a]; dst[a:a + len(y)] += y
 def voz_final(v, pan):

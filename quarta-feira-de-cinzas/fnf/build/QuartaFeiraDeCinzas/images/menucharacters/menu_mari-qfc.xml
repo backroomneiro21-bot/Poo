@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod -->
+<TextureAtlas imagePath="menu_mari-qfc.png">
+	<SubTexture name="M mari idle0000" x="0" y="0" width="130" height="330" frameX="0" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0001" x="132" y="0" width="131" height="330" frameX="0" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0002" x="265" y="0" width="131" height="330" frameX="-2" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0003" x="398" y="0" width="130" height="330" frameX="-10" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0004" x="530" y="0" width="126" height="330" frameX="-25" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0005" x="658" y="0" width="127" height="330" frameX="-31" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0006" x="0" y="332" width="129" height="330" frameX="-30" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0007" x="131" y="332" width="129" height="330" frameX="-30" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0008" x="262" y="332" width="129" height="330" frameX="-30" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0009" x="393" y="332" width="126" height="330" frameX="-31" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0010" x="521" y="332" width="127" height="330" frameX="-20" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0011" x="650" y="332" width="130" height="330" frameX="-7" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0012" x="0" y="664" width="131" height="330" frameX="-2" frameY="0" frameWidth="159" frameHeight="330"/>
+	<SubTexture name="M mari idle0013" x="133" y="664" width="131" height="330" frameX="-2" frameY="0" frameWidth="159" frameHeight="330"/>
+</TextureAtlas>

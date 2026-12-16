@@ -6,7 +6,7 @@
 #    "Calma", "QUARENTA", "Todo mundo", "cidadão"), voz grave; cada nota começa `lead` antes pra parte forte cair na batida
 #  - falas inteiras dele entram na faixa do oponente nas pausas: "Ninguém. Faz. Barulho." (intro),
 #    "Todo mundo de cinto." (a parada do meio) e "Isso vai pro relatório." (fim)
-#  - BF: a mesma voz "feliz" do Ao Vivo (tom travado, formantes +4%, staccato, vibrato leve)
+#  - BF: voz natural (tools/voz_bf.py), estável, com slides só em alguns momentos
 #  - APITO: nas notas do BF marcadas como apito toca o apito de bombeiro (no jogo, nota vermelha e branca que não pode errar)
 #  - SIRENE: trechos com sirene de caminhão de bombeiro (no jogo a tela pisca vermelho e azul no tempo)
 import sys, os, json, subprocess, numpy as np, soundfile as sf, pyworld as pw
@@ -342,12 +342,15 @@ def bf_canta(m, dur):
     x = bf_feliz(m); n = int(dur * SR); y = x[:n].copy() if len(x) >= n else np.r_[x, np.zeros(n - len(x))]
     a = int(0.004 * SR); y[:a] *= np.linspace(0, 1, a); r = min(n, int(0.03 * SR)); y[-r:] *= np.linspace(1, 0, r) ** 1.5
     return y
+# voz do BF: natural e estável (tools/voz_bf.py); slides/bends só nos refrões e no final, no máximo um por compasso
+import voz_bf; voz_bf.marca_bends(NOTAS, 'B', lambda b: secao(b) in ('refrao', 'refrao2', 'drop', 'final'))
 VP = np.zeros(N); VO = np.zeros(N)
 for i, nt in enumerate(NOTAS):
     q = nt['quem']; nt['t'] = round(nt['step'] * STEP * 1000, 3); nt['dur'] = round(nt['len'] * STEP * 1000, 3)
     if q == 'B':
-        dur = nt['len'] * STEP * (0.78 if nt['len'] <= 2 else 0.95)   # staccato: o BF "quica" nas notas curtas
-        y = bf_canta(nt['midi'], dur); a = t0(nt['step']) - int(0.010 * SR)
+        curta = nt['len'] <= 2 and not nt.get('bend')
+        dur = nt['len'] * STEP * (0.8 if curta else 0.97)   # staccato só nas curtas sem bend
+        y = voz_bf.canta(nt['midi'], dur, nt.get('bend'), nt.get('prox')); a = t0(nt['step']) - int(0.010 * SR)
     else:
         k = palavra(nt, i); F = BZ[k]; nt['sil'] = PAL[f'fala{k:02d}']['palavra']
         dur = nt['len'] * STEP * (0.92 if nt['len'] == 1 else 0.96)

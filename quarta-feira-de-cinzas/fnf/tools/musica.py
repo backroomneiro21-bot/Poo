@@ -4,6 +4,7 @@
 import sys, os, json, numpy as np, soundfile as sf
 from scipy import signal as ss
 sys.path.insert(0, os.path.dirname(__file__)); from chromatic import Silaba, hz
+import voz_bf
 
 SR = 44100; BPM = 130; STEP = 60 / BPM / 4; BAR = STEP * 16
 OUT = os.path.join(os.path.dirname(__file__), '..', 'build', 'musica'); os.makedirs(OUT, exist_ok=True)
@@ -286,13 +287,15 @@ def escolhe(q, nt, i, prev):
     if nt['len'] >= 3: return ('dois' if m < 52 else 'o') if i % 3 else ('o' if m < 59 else 'nao')
     if prev and prev['midi'] == m and prev['len'] == 1: return ('dois' if prev.get('sil') == 'vai' else 'vai') if m < 54 else ('mais' if prev.get('sil') == 'de' else 'de')
     return (['vai', 'dois'] if m < 52 else ['de', 'vai', 'mais'] if m < 58 else ['de', 'mais', 'o'])[i % (2 if m < 52 else 3)]
+# slides/bends do BF só nos refrões e no final (no máximo um por compasso), como nos mods modernos
+voz_bf.marca_bends(NOTAS, 'B', lambda b: secao(b) in ('refrao', 'refrao2', 'final'))
 VP = np.zeros(N); VO = np.zeros(N)
 prev = {'B': None, 'T': None}
 for i, nt in enumerate(NOTAS):
     q = nt['quem']; nt['sil'] = escolhe(q, nt, i, prev[q]); prev[q] = nt
     dur = nt['len'] * STEP * (0.92 if nt['len'] == 1 else 0.96)
     # Toninho canta uma oitava abaixo da melodia, na faixa da voz dele (fala em ~160 Hz), com o timbre natural (sem mexer nos formantes)
-    y = bf_canta(nt['midi'], dur) if q == 'B' else TN[nt['sil']].canta(nt['midi'], dur, formante=0)  # tom reto
+    y = voz_bf.canta(nt['midi'], dur, nt.get('bend'), nt.get('prox')) if q == 'B' else TN[nt['sil']].canta(nt['midi'], dur, formante=0)  # tom reto
     y = y / (np.sqrt(np.mean(y[: int(min(len(y), 0.15 * SR))] ** 2)) + 1e-6) * 0.16
     a = t0(nt['step']) - int(0.012 * SR)  # entra um tiquinho antes (consoante)
     dst = VP if q == 'B' else VO; a = max(a, 0); y = y[: N - a]; dst[a:a + len(y)] += y

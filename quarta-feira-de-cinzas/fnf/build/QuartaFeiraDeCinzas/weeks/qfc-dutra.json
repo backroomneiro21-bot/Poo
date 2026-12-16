@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"Saudade",
+			"mari-qfc",
+			[
+				31,
+				111,
+				74
+			]
+		]
+	],
+	"weekCharacters": [
+		"mari-qfc",
+		"bf-qfc",
+		"gf-qfc"
+	],
+	"weekBackground": "serra",
+	"weekBefore": "qfc",
+	"storyName": "BF vs Mari - em cima do bitrem",
+	"weekName": "Semana 2: Dutra",
+	"freeplayColor": [
+		31,
+		111,
+		74
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": false,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

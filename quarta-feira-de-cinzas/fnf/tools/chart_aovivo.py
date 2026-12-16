@@ -46,7 +46,7 @@ def secoes(lista):
         for n in lista:
             if n['bar'] != b: continue
             lane = n['d'] if n['quem'] == 'B' else n['d'] + 4
-            sus = round((n['len'] - 1) * STEP - STEP * 0.25, 3) if n['len'] >= 3 else 0
+            sus = round((n['len'] - 1) * STEP - STEP * 0.25, 3) if n['len'] >= 3 or (n.get('bend') and n['len'] >= 2) else 0
             sn.append([round(n['t'], 3), lane, sus] + (['Super Chat'] if superchat(n) else []))
         S.append({'sectionBeats': 4, 'sectionNotes': sn, 'mustHitSection': q == 'B', 'gfSection': False, 'altAnim': False})
     return S

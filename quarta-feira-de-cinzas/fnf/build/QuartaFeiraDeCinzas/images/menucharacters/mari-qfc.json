@@ -1,0 +1,12 @@
+{
+	"image": "menu_mari-qfc",
+	"scale": 1,
+	"position": [
+		-80,
+		-24
+	],
+	"idle_anim": "M mari idle",
+	"confirm_anim": "M mari idle",
+	"flipX": false,
+	"antialiasing": true
+}

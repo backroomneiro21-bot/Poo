@@ -1,0 +1,86 @@
+{
+ "fala01": {
+  "palavra": "Câmbio",
+  "arquivo": "ep03/vozes/m01.mp3",
+  "de": 0,
+  "ate": 0.512
+ },
+ "fala02": {
+  "palavra": "Dutra",
+  "arquivo": "ep03/vozes/m01.mp3",
+  "de": 0.627,
+  "ate": 1.057
+ },
+ "fala03": {
+  "palavra": "Rainha",
+  "arquivo": "ep03/vozes/m01.mp3",
+  "de": 1.742,
+  "ate": 2.235
+ },
+ "fala04": {
+  "palavra": "Segura",
+  "arquivo": "ep03/vozes/m11.mp3",
+  "de": 0.072,
+  "ate": 0.832
+ },
+ "fala05": {
+  "palavra": "Brasil",
+  "arquivo": "ep03/vozes/m11.mp3",
+  "de": 0.832,
+  "ate": 1.627
+ },
+ "fala06": {
+  "palavra": "escuta",
+  "arquivo": "ep03/vozes/m04.mp3",
+  "de": 0.377,
+  "ate": 0.982
+ },
+ "fala07": {
+  "palavra": "padrinho",
+  "arquivo": "ep03/vozes/m04.mp3",
+  "de": 0.982,
+  "ate": 1.73
+ },
+ "fala08": {
+  "palavra": "Saudade",
+  "arquivo": "ep03/vozes/m09.mp3",
+  "de": 1.955,
+  "ate": 2.487
+ },
+ "fala09": {
+  "palavra": "Serra",
+  "arquivo": "ep03/vozes/m09.mp3",
+  "de": 3.597,
+  "ate": 4.015
+ },
+ "fala10": {
+  "palavra": "Sobe",
+  "arquivo": "ep03/vozes/m02.mp3",
+  "de": 0,
+  "ate": 0.677
+ },
+ "fala11": {
+  "palavra": "açaí",
+  "arquivo": "ep03/vozes/m01.mp3",
+  "de": 5.317,
+  "ate": 5.847
+ },
+ "fala12": {
+  "palavra": "curva",
+  "arquivo": "ep03/vozes/m13.mp3",
+  "de": 3.45,
+  "ate": 4.03
+ },
+ "fala13": {
+  "palavra": "nunca",
+  "arquivo": "ep03/vozes/m09.mp3",
+  "de": 2.45,
+  "ate": 2.935
+ },
+ "fala14": {
+  "palavra": "fervendo",
+  "arquivo": "ep03/vozes/m09.mp3",
+  "de": 0.585,
+  "ate": 1.447
+ }
+}

@@ -126,24 +126,58 @@ class Fala:
         self.v = v; self.m = m; self.midi = float(np.median(miolo))
         idx = np.where(v)[0]; self.v0, self.v1 = int(idx[0]), int(idx[-1])
 
-    def canta(self, midi, dur=None, k=0.12, rel_ms=30):
-        """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio."""
-        nt = len(self.v); idx = np.arange(nt)
+    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1):
+        """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio.
+        v2 (2026): a vogal esticada é interpolada quadro a quadro (sem "degrau"/zumbido de quadro repetido),
+        vibrato leve só no fim das notas longas, formantes acompanham um pouco (10%) quando o tom vai longe
+        da fala, e dá pra entortar a nota como o BF (bend = 'sobe' | 'cai' | 'desliza' | 'onda' | 'vem' | 'sobecai')."""
+        nt = len(self.v); pos = np.arange(nt, dtype=float)
         if dur is not None:
             alvo = max(int(dur * 1000 / FP), 4)
-            if alvo > nt:   # segura a vogal: repete devagar o trecho estável (40–75% da parte com voz)
+            if alvo > nt:   # segura a vogal: anda devagar (e suave) pelo trecho estável (40–75% da parte com voz)
                 a = self.v0 + int((self.v1 - self.v0) * 0.4); b = max(a + 2, self.v0 + int((self.v1 - self.v0) * 0.75))
-                extra = alvo - nt; meio = np.linspace(a, b, b - a + extra).astype(int)
-                idx = np.r_[np.arange(0, a), meio, np.arange(b, nt)]
-            else: idx = idx[:alvo]
-        v = self.v[idx]; dev = np.clip(np.nan_to_num(self.m[idx] - self.midi), -2.5, 2.5)
-        f0 = np.where(v, hz(midi) * 2 ** (k * dev / 12), 0.0)
-        y = pw.synthesize(np.ascontiguousarray(f0), np.ascontiguousarray(self.sp[idx]), np.ascontiguousarray(self.ap[idx]), SR, FP)
+                extra = alvo - nt; meio = np.linspace(a, b, b - a + extra)
+                pos = np.r_[np.arange(0, a), meio, np.arange(b, nt)].astype(float)
+            else: pos = pos[:alvo]
+        i0 = np.clip(np.floor(pos).astype(int), 0, nt - 1); i1 = np.minimum(i0 + 1, nt - 1); w = (pos - i0)[:, None]
+        Ls = np.log(self.sp + 1e-16); sp = np.exp(Ls[i0] * (1 - w) + Ls[i1] * w); ap = self.ap[i0] * (1 - w) + self.ap[i1] * w
+        if dur is not None and len(pos) > nt:   # na vogal segurada, alisa o timbre no tempo (25 ms): some o "chiado" que treme
+            from scipy.ndimage import uniform_filter1d
+            seg = slice(a, a + len(meio)); Lh = np.log(sp[seg] + 1e-16)
+            sp[seg] = np.exp(uniform_filter1d(Lh, 5, axis=0, mode='nearest')); ap[seg] = uniform_filter1d(ap[seg], 7, axis=0, mode='nearest')
+        v = self.v[np.rint(pos).astype(int).clip(0, nt - 1)]
+        mi = np.nan_to_num(self.m[i0] - self.midi) * (1 - w[:, 0]) + np.nan_to_num(self.m[i1] - self.midi) * w[:, 0]
+        dev = np.clip(mi, -2.5, 2.5); nq = len(pos); tt = np.arange(nq) * FP / 1000
+        c = k * dev * 100   # cents
+        if bend:
+            from voz_bf import curva
+            iv = np.where(v)[0]; c2 = np.zeros(nq)
+            if len(iv) > 4:   # o bend acontece na parte com voz
+                a, b = iv[0], iv[-1] + 1; n_ = int((b - a) * FP / 1000 * SR)
+                cc = curva(bend, n_, 100.0 * ((prox if prox is not None else midi) - midi))
+                c2[a:b] = np.interp(np.arange(b - a) * FP / 1000 * SR, np.arange(n_), cc)
+                if bend in ('desliza', 'vem') and prox is not None and abs(prox - midi) > 7: c2[:] = 0
+            c = c + c2
+        if vib and dur is not None and dur > 0.45 and bend not in ('onda', 'cai', 'sobecai'):
+            c = c + vib * np.sin(2 * np.pi * 5.2 * tt) * np.clip((tt - 0.35) / 0.2, 0, 1)
+        f0 = np.where(v, hz(midi) * 2 ** (c / 1200), 0.0)
+        fs = float(np.clip((midi - self.midi) * formante, -1.2, 1.2)) if formante else 0
+        if abs(fs) > 0.05:
+            kf = 2 ** (fs / 12); nb = sp.shape[1]; src = np.clip(np.arange(nb) / kf, 0, nb - 1)
+            sp = np.array([np.interp(src, np.arange(nb), r) for r in sp])
+        y = pw.synthesize(np.ascontiguousarray(f0), np.ascontiguousarray(sp), np.ascontiguousarray(ap), SR, FP)
         if dur is not None:
             n = int(dur * SR); y = y[:n] if len(y) >= n else np.r_[y, np.zeros(n - len(y))]
-        f = min(len(y), int(rel_ms / 1000 * SR)); y[-f:] *= np.linspace(1, 0, f) ** 1.5
+        f = min(len(y), int((rel_ms if bend not in ('cai', 'sobecai') else 60) / 1000 * SR)); y[-f:] *= np.linspace(1, 0, f) ** 1.5
         a = min(len(y), int(0.003 * SR)); y[:a] *= np.linspace(0, 1, a)
         return y
+
+    def forte(self, y, pre=None):
+        """onde caiu a parte forte no som pronto (s): o lead medido de novo, corrigido no máx. 30 ms (ALINHA)"""
+        pre = self.lead if pre is None else pre
+        if len(y) <= (pre + 0.08) * SR: return pre
+        w = y[:int((pre + 0.15) * SR)]; e = np.sqrt(np.convolve(w ** 2, np.ones(88) / 88, 'same'))
+        return pre + float(np.clip(np.argmax(e > 0.5 * e.max()) / SR - pre, -0.03, 0.03))
 
 
 def gera_escala_fala(falas, notas, pasta, prefixo, gap=0.15, **kw):

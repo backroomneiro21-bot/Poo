@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#222}</style></head><body>
+<script type="module">
+// Cenário da "Saudade": em cima do bitrem "Saudade" da Mari, subindo a Serra das Araras (Dutra) no fim da tarde.
+// Feito em CAMADAS que rolam no jogo (parallax): o caminhão fica parado e a serra passa por trás.
+// ?camada=ceu|montanhas|mata|beira|beira2|caminhao|luzes|frente|tudo  &luz=tarde|noite  &x=deslocamento (pra prévia)
+// 3300x1500, pés em y=1245 (igual aos outros palcos). As camadas que rolam emendam nas bordas (x=0 e x=3300).
+await document.fonts.load('40px Lilita');
+const Q = new URLSearchParams(location.search), CAM = Q.get('camada') || 'tudo', NT = Q.get('luz') === 'noite', DX = +(Q.get('x') || 0);
+const W = 3300, H = 1500, CHAO = 1245, c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c);
+const g = c.getContext('2d'); const TR = '#2a1a14';
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (y0, y1, cs) => { const gr = g.createLinearGradient(0, y0, 0, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+const contorno = (lw = 6, cor = TR) => { g.lineWidth = lw; g.strokeStyle = cor; g.lineJoin = 'round'; g.stroke(); };
+const rr = (x, y, w, h, r, cor, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); if (lw) contorno(lw); };
+const txt = (s, x, y, px, cor, al = 'center', borda = 0, bc = TR) => { g.font = `${px}px Lilita`; g.textAlign = al; g.textBaseline = 'middle';
+  if (borda) { g.lineWidth = borda; g.strokeStyle = bc; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = cor; g.fillText(s, x, y); };
+// emenda: desenha f(x) também uma volta antes/depois (pra camada emendar)
+const emenda = (x, f) => { for (const o of [-W, 0, W]) { g.save(); g.translate(o, 0); f(x); g.restore(); } };
+// linha de cumeeira periódica (soma de senos com período W)
+const cume = (base, ams, fase) => (x) => base + ams.reduce((s, [a, k], i) => s + a * Math.sin(2 * Math.PI * k * x / W + fase + i * 1.7), 0);
+const morro = (f, cor, borda = 0) => { g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 6) g.lineTo(x, f(x)); g.lineTo(W, H); g.closePath(); g.fillStyle = cor; g.fill(); if (borda) contorno(borda); };
+const pinta = (k) => CAM === k || CAM === 'tudo';
+
+// ---------- CÉU (parado) ----------
+function ceu() {
+  g.fillStyle = lin(0, 1000, NT ? ['#0b0f2e', '#1d2357', '#4a3070', '#a8506a', '#e98a5a'] : ['#3b5fae', '#6f8fd0', '#f2a77a', '#ffcf8f', '#ffe7b0']); g.fillRect(0, 0, W, H);
+  if (NT) { for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,240,${0.3 + rnd() * 0.6})`; g.beginPath(); g.arc(rnd() * W, rnd() * 650, 1 + rnd() * 2.5, 0, 7); g.fill(); }
+    g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(2350, 260, 70, 0, 7); g.fill(); g.fillStyle = '#1d2357'; g.beginPath(); g.arc(2385, 240, 62, 0, 7); g.fill(); }
+  else { // sol baixo atrás da serra, com brilho
+    const gr = g.createRadialGradient(2050, 820, 20, 2050, 820, 700); gr.addColorStop(0, 'rgba(255,250,210,1)'); gr.addColorStop(0.15, 'rgba(255,225,150,0.9)'); gr.addColorStop(1, 'rgba(255,200,120,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = '#fff6d0'; g.beginPath(); g.arc(2050, 820, 110, 0, 7); g.fill(); }
+  // nuvens compridas iluminadas por baixo
+  for (const [x, y, s] of [[300, 260, 1.3], [1250, 170, 1], [2650, 330, 1.2], [1750, 470, 0.8], [3050, 150, 0.9], [700, 520, 0.7]]) {
+    for (let i = 0; i < 7; i++) { const cx = x + (i - 3) * 90 * s, cy = y + Math.abs(i - 3) * 8 * s, r = (70 - Math.abs(i - 3) * 12) * s;
+      g.fillStyle = NT ? 'rgba(80,60,120,0.55)' : 'rgba(255,214,190,0.85)'; g.beginPath(); g.ellipse(cx, cy, r * 1.6, r * 0.6, 0, 0, 7); g.fill();
+      g.fillStyle = NT ? 'rgba(200,110,140,0.35)' : 'rgba(255,160,120,0.6)'; g.beginPath(); g.ellipse(cx, cy + r * 0.3, r * 1.4, r * 0.25, 0, 0, 7); g.fill(); } }
+  // urubus planando longe
+  if (!NT) for (const [x, y] of [[1500, 380], [1580, 340], [2900, 420]]) { g.strokeStyle = '#3a2a3a'; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 26, y); g.quadraticCurveTo(x - 12, y - 12, x, y); g.quadraticCurveTo(x + 12, y - 12, x + 26, y); g.stroke(); }
+}
+// ---------- MONTANHAS (rola devagar): as cumeeiras da Serra do Mar, azuladas pela distância ----------
+function montanhas() {
+  const cs = NT ? ['#2a2b5e', '#232552', '#1c1d44'] : ['#9aa7c9', '#7f93b8', '#6a82a6'];
+  morro(cume(640, [[70, 2], [40, 5], [22, 11]], 0.3), cs[0]);
+  morro(cume(720, [[60, 3], [35, 7], [18, 13]], 1.1), cs[1]);
+  morro(cume(820, [[50, 2], [30, 6], [14, 17]], 2.3), cs[2]);
+  // névoa no vale
+  g.fillStyle = lin(760, 1050, NT ? ['rgba(120,100,170,0)', 'rgba(120,100,170,0.5)'] : ['rgba(255,230,210,0)', 'rgba(255,230,210,0.65)']); g.fillRect(0, 760, W, 400);
+}
+// ---------- MATA (rola médio): morros de Mata Atlântica, ipês e quaresmeiras, embaúbas e o viaduto da pista de descida ----------
+function arvore(x, y, s, cor, tipo) { // copa redonda (ou embaúba = guarda-chuva prateado)
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (tipo === 'embauba') { g.strokeStyle = '#d8d8c8'; g.lineWidth = 7; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -120); g.stroke();
+    for (let i = -3; i <= 3; i++) { g.save(); g.translate(0, -120); g.rotate(i * 0.38); g.fillStyle = NT ? '#5a6a80' : '#aeb9a8'; g.beginPath(); g.ellipse(0, -34, 14, 38, 0, 0, 7); g.fill(); g.restore(); } }
+  else { for (const [dx, dy, r] of [[0, -40, 46], [-34, -22, 34], [34, -24, 36], [-14, -66, 30], [18, -62, 30]]) { g.fillStyle = cor; g.beginPath(); g.arc(dx, dy, r, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.arc(-10, -70, 20, 0, 7); g.fill(); }
+  g.restore(); }
+function mata() {
+  const f1 = cume(860, [[90, 2], [45, 5], [20, 9]], 0.8), f2 = cume(980, [[70, 3], [40, 6], [16, 14]], 2.1);
+  const V = NT ? ['#1f3a3a', '#183232', '#142a2a'] : ['#3f7a4a', '#2f6a3c', '#245a32'];
+  morro(f1, V[0]);
+  // viaduto da pista de descida (concreto, pilares altos) com dois caminhõezinhos
+  const VX = 700, VW = 1500, VY = 860;
+  for (let x = VX + 60; x < VX + VW; x += 190) { g.fillStyle = NT ? '#4a4f66' : '#c9c4b8'; g.fillRect(x, VY, 34, 420); g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(x + 22, VY, 12, 420); }
+  rr(VX, VY - 34, VW, 34, 4, NT ? '#5a6078' : '#d8d2c4', 5); g.fillStyle = NT ? '#3a3f55' : '#a39d90'; g.fillRect(VX, VY - 42, VW, 8);
+  for (const [x, cor] of [[VX + 380, '#d94a3a'], [VX + 1050, '#3a7bd9']]) { rr(x, VY - 78, 110, 42, 6, NT ? '#555' : '#eee', 4); rr(x + 110, VY - 72, 40, 36, 6, cor, 4); if (NT) { g.fillStyle = 'rgba(255,230,150,0.8)'; g.beginPath(); g.arc(x + 150, VY - 50, 8, 0, 7); g.fill(); } }
+  morro(f2, V[1]);
+  // copas de árvore cobrindo os morros (mata fechada) + floridas
+  const flores = NT ? ['#6a5a30', '#4a3a6a'] : ['#f2c40c', '#9a5ac8'];
+  for (let i = 0; i < 420; i++) { const x = rnd() * W, f = i < 200 ? f1 : f2, y = f(x) + 30 + rnd() * 380; if (y > 1300) continue;
+    const tipo = rnd() > 0.92 ? 'embauba' : 'copa', flor = rnd() > 0.93, sz = 0.55 + rnd() * 0.5 + (y - 900) / 900;
+    const cor = flor ? flores[i % 2] : `hsl(${125 + rnd() * 25},${NT ? 25 : 45}%,${NT ? 14 + rnd() * 6 : 24 + rnd() * 14}%)`;
+    emenda(x, (xx) => arvore(xx, y, sz, cor, tipo)); }
+  // névoa entre os morros
+  g.fillStyle = lin(980, 1250, NT ? ['rgba(90,90,150,0)', 'rgba(90,90,150,0.35)'] : ['rgba(255,235,215,0)', 'rgba(255,235,215,0.35)']); g.fillRect(0, 980, W, 300);
+}
+// ---------- BEIRA (rola rápido): o barranco da estrada, placas, postes e a horda em cima do barranco ----------
+const OLHOS = [];
+function zumbi(x, y, s, olhaDir, ri) {
+  g.save(); g.translate(x, y); g.scale(olhaDir ? s : -s, s);
+  const pele = NT ? '#4c5a52' : '#8fa08a', roupa = ['#b8282b', '#3f5f8f', '#e8d44a', '#2fa86a', '#f3f0e6', '#6a4ad9'][ri % 6];
+  g.strokeStyle = TR; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(-12, -60); g.lineTo(-18, 0); g.moveTo(12, -60); g.lineTo(18, 0); g.stroke();
+  rr(-28, -150, 56, 96, 18, NT ? '#3a3a4a' : roupa, 6);
+  g.strokeStyle = TR; g.lineWidth = 9; g.beginPath(); g.moveTo(22, -132); g.lineTo(78, -126); g.moveTo(-22, -132); g.lineTo(40, -116); g.stroke();
+  g.fillStyle = pele; g.beginPath(); g.ellipse(4, -192, 34, 38, 0, 0, 7); g.fill(); contorno(6);
+  g.fillStyle = '#c43aff'; g.beginPath(); g.arc(16, -198, 6, 0, 7); g.arc(-2, -198, 6, 0, 7); g.fill();
+  g.strokeStyle = TR; g.lineWidth = 4; g.beginPath(); g.moveTo(-6, -172); g.lineTo(22, -176); g.stroke();
+  OLHOS.push(g.getTransform().transformPoint(new DOMPoint(7, -198))); g.restore(); }
+function placa_seta(x, y, dir) { rr(x - 50, y - 70, 100, 70, 8, '#f2c40c', 5); g.fillStyle = TR; g.beginPath();
+  for (let k = -1; k <= 1; k++) { const cx = x + k * 26; g.moveTo(cx - 12 * dir, y - 56); g.lineTo(cx + 12 * dir, y - 35); g.lineTo(cx - 12 * dir, y - 14); } g.lineWidth = 9; g.strokeStyle = TR; g.stroke();
+  g.fillStyle = '#9a9a9a'; g.fillRect(x - 5, y, 10, 160); }
+function beira(virados) {
+  seed = 99;
+  // barranco (talude) cortado na rocha, com capim por cima
+  const top = cume(1085, [[26, 3], [16, 8], [8, 19]], 0.5);
+  g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 6) g.lineTo(x, top(x)); g.lineTo(W, H); g.closePath();
+  g.fillStyle = lin(1060, 1260, NT ? ['#1d3a2a', '#24212c'] : ['#4f8f3a', '#6e5646']); g.fill(); contorno(6);
+  for (let i = 0; i < 160; i++) { const x = rnd() * W, y = top(x) + 30 + rnd() * 220; g.fillStyle = NT ? 'rgba(0,0,0,0.25)' : 'rgba(60,40,30,0.25)';
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + rnd() * 50, y + 10 + rnd() * 20); g.lineTo(x + 10, y + 30); g.closePath(); g.fill(); }
+  g.beginPath(); for (let x = 0; x <= W; x += 6) g.lineTo(x, top(x) + 12); g.lineTo(W, top(W) - 30); g.lineTo(0, top(0) - 30); g.closePath(); g.fillStyle = NT ? '#1d3a2a' : '#4f8f3a'; g.fill();
+  for (let i = 0; i < 700; i++) { const x = rnd() * W, y = top(x) + 8; g.strokeStyle = NT ? '#2a5040' : ['#6aaf4a', '#3f7f2a', '#8ac35a'][i % 3]; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 16, y - 14 - rnd() * 22); g.stroke(); }
+  // árvores grandes na beira (passam rápido)
+  for (const x of [250, 1420, 2480, 3080]) emenda(x, (xx) => { g.fillStyle = '#5a3a28'; g.fillRect(xx - 14, top(x) - 200, 28, 210);
+    arvore(xx, top(x) - 160, 2.3, NT ? '#173226' : '#2f7a3a', 'copa'); });
+  emenda(1950, (xx) => arvore(xx, top(1950) + 10, 1.7, '', 'embauba'));
+  // placas da serra
+  emenda(560, (xx) => { g.fillStyle = '#9a9a9a'; g.fillRect(xx - 120, top(560) - 330, 14, 330); g.fillRect(xx + 110, top(560) - 330, 14, 330);
+    rr(xx - 190, top(560) - 480, 380, 170, 14, '#1f7a46'); g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.roundRect(xx - 178, top(560) - 468, 356, 146, 10); g.stroke();
+    txt('SERRA DAS', xx, top(560) - 430, 50, '#fff'); txt('ARARAS', xx, top(560) - 370, 64, '#fff'); });
+  emenda(1180, (xx) => { g.fillStyle = '#9a9a9a'; g.fillRect(xx - 6, top(1180) - 260, 12, 260); rr(xx - 120, top(1180) - 380, 240, 130, 10, '#f4f1e6');
+    txt('USE O', xx, top(1180) - 345, 34, TR); txt('FREIO-MOTOR', xx, top(1180) - 295, 38, '#c0392b'); });
+  emenda(2200, (xx) => { for (let k = 0; k < 3; k++) placa_seta(xx + k * 130, top(2200 + k * 130) - 140, -1); });
+  emenda(2860, (xx) => { g.fillStyle = '#9a9a9a'; g.fillRect(xx - 6, top(2860) - 220, 12, 220); g.beginPath(); g.arc(xx, top(2860) - 280, 64, 0, 7); g.fillStyle = '#fff'; g.fill();
+    g.lineWidth = 14; g.strokeStyle = '#d0281e'; g.stroke(); txt('40', xx, top(2860) - 278, 62, TR); rr(xx - 44, top(2860) - 190, 88, 46, 6, '#fff', 4); txt('km 228', xx, top(2860) - 167, 24, TR); });
+  // a horda em cima do barranco, olhando pro caminhão (no beira2 elas viram a cabeça pro outro lado: a buzina!)
+  for (let i = 0; i < 22; i++) { const x = 60 + rnd() * (W - 120), s = 0.62 + rnd() * 0.16, vira = rnd() > 0.85, dy = 22 + rnd() * 8, ri = Math.floor(rnd() * 6);
+    emenda(x, (xx) => zumbi(xx, top(x) + dy, s, virados ? vira : !vira, ri)); }
+}
+// ---------- CAMINHÃO (parado): o bitrem "Saudade" — cavalo à esquerda, dois baús; todo mundo em cima dos baús ----------
+function caminhao() {
+  const TOPO = 1172, LADO = 1262;
+  // cavalo mecânico (cabine) à esquerda, mais baixo, com defletor, cornetas e escapamentos
+  g.save(); g.translate(0, 0);
+  rr(130, 1300, 760, 260, 30, '#1f6f4a'); rr(200, 1240, 640, 90, 40, '#1f6f4a');               // cabine (verde da Mari)
+  g.beginPath(); g.moveTo(480, 1240); g.quadraticCurveTo(700, 1170, 930, TOPO + 20); g.lineTo(930, 1300); g.lineTo(480, 1300); g.closePath(); g.fillStyle = '#2f8a5a'; g.fill(); contorno(6);  // defletor
+  rr(230, 1330, 330, 120, 16, NT ? '#334' : '#bfe3f2', 6); txt('RAINHA DA DUTRA', 560, 1490, 46, '#ffd23a', 'center', 8);
+  for (const x of [270, 330]) { rr(x, 1196, 70, 22, 8, '#d9d9d9', 4); g.beginPath(); g.moveTo(x + 70, 1196); g.lineTo(x + 110, 1186); g.lineTo(x + 110, 1228); g.lineTo(x + 70, 1218); g.closePath(); g.fillStyle = '#eeeeee'; g.fill(); contorno(4); } // cornetas da buzina
+  for (const x of [880, 915]) { rr(x, 960, 26, 360, 8, '#c9c9c9', 5); rr(x - 4, 950, 34, 22, 4, '#8a8a8a', 4); }   // escapamentos
+  rr(200, 1222, 260, 26, 10, '#f2c40c', 5); for (let k = 0; k < 6; k++) { g.fillStyle = NT ? '#fff2a0' : '#fffbe0'; g.beginPath(); g.arc(225 + k * 42, 1235, 7, 0, 7); g.fill(); }  // barra de luz
+  g.restore();
+  // engate entre a cabine e o 1º baú
+  const bau = (x0, x1, nome, sub) => {
+    // teto (dá pra ver um pouco de cima)
+    g.beginPath(); g.moveTo(x0 + 20, TOPO); g.lineTo(x1 - 20, TOPO); g.lineTo(x1, LADO); g.lineTo(x0, LADO); g.closePath(); g.fillStyle = NT ? '#8a8fa8' : '#e9e6dc'; g.fill(); contorno(6);
+    for (let x = x0 + 60; x < x1 - 30; x += 70) { g.strokeStyle = NT ? '#6a6f88' : '#cfc9b8'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, TOPO + 4); g.lineTo(x + 14, LADO - 4); g.stroke(); }
+    g.fillStyle = NT ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.35)'; g.fillRect(x0 + 24, TOPO + 6, x1 - x0 - 48, 10);
+    // lateral do baú
+    g.beginPath(); g.rect(x0, LADO, x1 - x0, 400); g.fillStyle = NT ? '#9a9fb4' : '#f4f1e6'; g.fill(); contorno(6);
+    for (let x = x0 + 40; x < x1; x += 80) { g.fillStyle = NT ? 'rgba(0,0,0,0.08)' : 'rgba(120,100,80,0.10)'; g.fillRect(x, LADO + 6, 6, 400); }
+    // faixas de caminhão brasileiro (vermelho, amarelo, verde) e o nome pintado
+    for (const [y, cor] of [[LADO + 22, '#c0392b'], [LADO + 40, '#f2c40c'], [LADO + 58, '#2f8a5a']]) { g.fillStyle = cor; g.fillRect(x0 + 6, y, x1 - x0 - 12, 14); }
+    txt(nome, (x0 + x1) / 2, LADO + 150, nome.length > 8 ? 110 : 150, '#c0392b', 'center', 16, '#fff7d8');
+    g.save(); g.font = `${nome.length > 8 ? 110 : 150}px Lilita`; g.lineWidth = 6; g.strokeStyle = TR; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText(nome, (x0 + x1) / 2, LADO + 150); g.restore();
+    if (sub) txt(sub, (x0 + x1) / 2, LADO + 225, 36, '#1f6f4a', 'center', 6, '#fff7d8');
+    // luzes de gabarito (fileira de LEDs na lateral: de noite brilham)
+    for (let x = x0 + 30; x < x1 - 10; x += 95) rr(x, LADO + 82, 26, 12, 4, '#f29a3a', 3);
+  };
+  bau(990, 1600, 'RAINHA', 'TRANSPORTES MARI · GUARULHOS-SP');
+  // engate (pino rei) entre os baús
+  g.fillStyle = '#3a3a3a'; g.fillRect(1600, LADO + 60, 50, 30); g.beginPath(); g.rect(1600, LADO + 60, 50, 30); contorno(4);
+  bau(1650, 2780, 'SAUDADE', '“Saudade é o amor que fica.”');
+  // traseira com lanternas e para-barro
+  rr(2780, LADO - 10, 40, 380, 8, '#3a3a3a', 5); for (let k = 0; k < 4; k++) rr(2786, LADO + 30 + k * 40, 28, 26, 6, NT ? '#ff3a3a' : '#c0392b', 3);
+  rr(2700, LADO + 270, 130, 120, 8, '#222', 5); txt('SÓ DEUS', 2765, LADO + 330, 30, '#ffd23a');
+}
+// ---------- LUZES (noite, por cima do caminhão; o jogo soma com brilho) ----------
+function luzes() {
+  const brilho = (x, y, r, cor) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, cor); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  for (const [x0, x1] of [[990, 1600], [1650, 2780]]) for (let x = x0 + 43; x < x1; x += 95) brilho(x, 1338, 44, 'rgba(255,170,60,0.95)');
+  for (let k = 0; k < 6; k++) brilho(225 + k * 42, 1235, 40, 'rgba(255,240,170,0.9)');
+  for (let k = 0; k < 4; k++) brilho(2800, 1293 + k * 40, 60, 'rgba(255,60,50,0.9)');
+  brilho(150, 1420, 260, 'rgba(255,240,190,0.6)');   // farol
+}
+// ---------- FRENTE (rola muito rápido, por cima de tudo): galhos de árvore passando por cima da cabeça ----------
+function frente() {
+  seed = 5;
+  for (const x0 of [400, 2100]) emenda(x0, (xx) => { for (let i = 0; i < 16; i++) { const x = xx + (rnd() - 0.5) * 420, y = -20 + rnd() * 160, r = 50 + rnd() * 70;
+    g.fillStyle = NT ? `rgba(10,25,20,0.95)` : `hsl(${120 + rnd() * 30},40%,${14 + rnd() * 10}%)`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    g.strokeStyle = NT ? '#0c120e' : '#3a2a1e'; g.lineWidth = 22; g.beginPath(); g.moveTo(xx - 260, -30); g.quadraticCurveTo(xx, 120, xx + 240, 40); g.stroke(); });
+}
+// ---------- monta a camada pedida ----------
+if (pinta('ceu')) ceu();
+g.save(); g.translate(-DX * 0.08 % W, 0); if (pinta('montanhas')) { montanhas(); g.translate(W, 0); montanhas(); } g.restore();
+g.save(); g.translate(-DX * 0.3 % W, 0); if (pinta('mata')) { seed = 31; mata(); if (CAM === 'tudo') { g.translate(W, 0); seed = 31; mata(); } } g.restore();
+g.save(); g.translate(-DX % W, 0); if (CAM === 'beira' || CAM === 'beira2' || CAM === 'tudo') { beira(CAM === 'beira2'); if (CAM === 'tudo') { g.translate(W, 0); beira(false); } } g.restore();
+if (pinta('caminhao')) caminhao();
+if (CAM === 'luzes' || (CAM === 'tudo' && NT)) { if (CAM === 'tudo') g.globalCompositeOperation = 'lighter'; luzes(); g.globalCompositeOperation = 'source-over'; }
+if (CAM === 'frente') frente();
+if (CAM === 'tudo' && NT) { g.fillStyle = 'rgba(20,20,70,0.12)'; g.fillRect(0, 0, W, H); }
+window.OLHOS = OLHOS; window.png = () => c.toDataURL('image/png'); window.pronto = true;
+</script></body></html>
