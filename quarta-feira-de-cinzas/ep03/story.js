@@ -276,12 +276,12 @@ const SC = {
     const pm = [sx + 1.78, 1.89, PE.zSau - 0.58]; A(st, 'mari3', pm[0], pm[2], { pose: 'sit', expr: 'determined', R: 'hold', L: 'hold' }, { y: pm[1], blob: false }); A(st, 'tiao', gx + 0.55, PE.zGelo - 0.5, { pose: 'sit', expr: 'smile', R: 'hold', L: 'hold' }, { y: 1.79, blob: false });
     if (lt < 2.8) fxDust(st, t, sx - 1, PE.zSau + 1.2, 7, 4, 1.2); st.hud.push((g) => local(g, lt - 0.4, 'PEDÁGIO · KM 44', '22h30 · cancelas fechadas')); },
   tiao1(st, lt, Dd, t, sh) { const pk = ez((lt - 0.2) / 0.9); pedBase(st, t, { portas: pk, frio: 0.9 * pk }); const a = lo(sh, 'ti03'), b = lo(sh, 't04'), c = lo(sh, 'ti04');
-    const r = seq(lt, Dd, [[0, C([[-13.2, 1.8, 12.4], [-7.8, 1.5, 9.3], 40], [[-12.4, 1.75, 12.0], [-7.8, 1.55, 9.2], 37], { h: 0.012 })], [a + 2.2, C([[-9.9, 1.75, 10.5], [-8.2, 1.7, 8.6], 40], [[-9.8, 1.75, 10.4], [-8.2, 1.72, 8.6], 37], { h: 0.008 })],
+    const r = seq(lt, Dd, [[0, C([[-13.5, 1.8, 8.0], [-7.8, 1.5, 9.5], 40], [[-12.7, 1.75, 8.3], [-7.8, 1.55, 9.4], 37], { h: 0.012 })], [a + 2.2, C([[-9.9, 1.75, 10.5], [-8.2, 1.7, 8.6], 40], [[-9.8, 1.75, 10.4], [-8.2, 1.72, 8.6], 37], { h: 0.008 })],
       [b - 0.1, C([[-7.5, 1.7, 9.5], [-9.0, 1.55, 11.0], 40], [[-7.5, 1.7, 9.5], [-9.0, 1.55, 11.0], 37], { h: 0.008 })], [c - 0.1, C([[-9.7, 1.8, 10.1], [-8.2, 1.75, 8.5], 36], [[-9.6, 1.8, 10.0], [-8.2, 1.75, 8.5], 31], { h: 0.008 })]]);
     st.cam = r; const thumb = lt > c + 3.3; A(st, 'tiao', TIA[0], TIA[1], { expr: r.seg === 3 ? (thumb ? 'grin' : 'smugsmile') : lt < a ? 'neutral' : 'grin', R: thumb ? 'thumb' : r.seg === 1 ? 'wave' : 'hang', L: 'hang', look: 1 });
     A(st, 'toninho3', TON[0], TON[1], { expr: r.seg === 2 ? 'nervous' : 'worried', L: 'hold', propL: 'isopor', R: 'hang', look: -1 }); A(st, 'helena3', HEL[0], HEL[1], { expr: 'worried', L: 'cross', R: 'cross', look: -1 });
     fxVapor(st, t, [-7.5, 1.3, 9.0], 18, 0.9 * pk + 0.1, '#e8f4ff', 0.55 * pk, -0.9, 0.7); fxVapor(st, t, [-8.3, 0.4, 9.2], 10, 1.2 * pk, '#e8f4ff', 0.35 * pk, 0.2, 0.4);
-    st.dof = r.seg === 0 ? { focus: 5.5, cinf: 2.5 } : { focus: 1.9, cinf: 4 }; },
+    st.dof = r.seg === 0 ? { focus: 5.8, cinf: 2.5 } : { focus: 1.9, cinf: 4 }; },
   gelo2(st, lt, Dd, t, sh) { pedBase(st, t, { portas: 1, frio: 0.9 }); const tt = lo(sh, 'ti05');
     const r = seq(lt, Dd, [[0, C([[-12.6, 2.0, 7.4], [-8.7, 1.35, 10.3], 44], [[-12.2, 1.95, 7.7], [-8.7, 1.35, 10.3], 41], { h: 0.012 })], [tt - 0.1, C([[-9.9, 1.75, 10.4], [-8.2, 1.75, 8.5], 38], [[-9.8, 1.75, 10.3], [-8.2, 1.76, 8.5], 34], { h: 0.008 })]]);
     st.cam = r; const joga = lt < tt - 0.3 && ((t - SACO_T(5)) % 1.0 + 1) % 1.0 < 0.45; A(st, 'tiao', TIA[0], TIA[1], { expr: r.seg ? 'gentle' : 'effort', R: joga ? { sa: 150, ea: 20 } : 'hold', propR: joga ? null : 'gelo', L: 'hang', look: 1 });
