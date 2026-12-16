@@ -119,9 +119,18 @@ export const drawFNF = (g, o, opts = {}) => { const after = opts.after, m = opts
   for (const s of opts.sobre ?? []) if (geo.mao && geo.mao[s] && geo.cot[s]) { const sh = [s * (geo.b.x1 - 8), geo.b.y0 + 52], k = geo.cot[s], h = geo.mao[s];
     limbStroke(g, qc(sh, k, h, 10), 24, 21.6, LIMB); ell(g, h[0], h[1], 16, 16, LIMB, 3.5); const nm = (s < 0 ? opts.L : opts.R)?.name;
     if (nm === 'open') for (let q = -1; q <= 1; q++) line(g, [[h[0], h[1]], [h[0] + s * 10 + q * 8, h[1] - 18 + Math.abs(q) * 4]], 6, LIMB); }
+  // objeto na mão livre (Toninho: isopor de açaí, celular do app): opts.segura = { lado, tipo, rot, esc, dx, dy }
+  const sg = opts.segura; if (sg && geo.mao) { const s = sg.lado ?? -1, h = geo.mao[s]; if (h) { g.save(); g.translate(h[0] + (sg.dx ?? 0), h[1] + (sg.dy ?? 0)); g.rotate(sg.rot ?? 0); g.scale(sg.esc ?? 1.1, sg.esc ?? 1.1); PROPS[sg.tipo](g, 0, 0); g.restore();
+    ell(g, h[0], h[1], 17, 17, LIMB, 3.5); if (sg.dedos !== false) line(g, [[h[0] - s * 12, h[1] - 6], [h[0] - s * 2, h[1] - 12]], 6, FC); } }
   if (m && geo.mao) { const s = m.lado ?? 1, h = geo.mao[s]; if (h) { g.save(); g.translate(h[0], h[1]); g.scale(1.25 * s, 1.25); g.rotate(m.rot ?? -0.35); PROPS[m.tipo ?? 'microfone'](g, 0, -26); g.restore();
     ell(g, h[0], h[1], 17, 17, LIMB, 3.5); line(g, [[h[0] - s * 13, h[1] - 6], [h[0] - s * 4, h[1] - 10]], 6, FC); } }
   return geo; };
+// isopor de açaí pendurado pela alça (mão em cima, caixa embaixo)
+PROPS.isoporAlca = (g, x, y) => { line(g, [[x - 30, y + 40], [x - 6, y + 2]], 7, "#5b2a86"); line(g, [[x + 30, y + 40], [x + 6, y + 2]], 7, "#5b2a86"); PROPS.isopor(g, x, y + 116); };
+// celular com o app Rapidinho aberto (pedido chegando)
+PROPS.celularApp = (g, x, y) => { P(g, sup(x, y - 40, 24, 42, 6, 6)); fillLine(g, "#22232b", 4); P(g, sup(x, y - 42, 18, 33, 4, 4)); fillLine(g, "#ffffff", 0);
+  P(g, [[x - 18, y - 75], [x + 18, y - 75], [x + 18, y - 60], [x - 18, y - 60]]); fillLine(g, "#d2362b", 0); ell(g, x, y - 40, 9, 9, "#f2a81d", 0); line(g, [[x - 3, y - 46], [x + 3, y - 40], [x - 3, y - 34]], 2.5, "#fff3c4");
+  for (const k of [0, 1]) line(g, [[x - 12, y - 24 + k * 7], [x + 12, y - 24 + k * 7]], 2.5, "#b8b8c4"); };
 export { PROPS, FACES };
 // pilha de caixas de som do trio (onde a GF senta): caixa grande no meio + duas menores. (x, y) = centro do chão. pulse 0..1 = batida
 export const pilhaCaixas = (g, x, y, pulse = 0) => { const k = 1 + pulse * 0.03;

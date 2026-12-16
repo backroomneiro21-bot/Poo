@@ -61,19 +61,28 @@ export const GF = { obj: CAST.gf, escala: 0.62, quadro: [980, 780], origem: [490
   } };
 
 // ---------------- TONINHO (oponente) ----------------
-const singTN = (dir) => (i) => { const k = IMPACTO(i), j = TREME(i), talk = D2(i) < 5 ? 1 : 0.6;
+// poses próprias, mais simples que as do BF: o microfone fica na mão direita e a mão esquerda mexe nas coisas de entregador
+// LEFT  = estica o isopor de açaí pro lado ("açaí passando!")
+// DOWN  = abaixa e abraça o isopor no peito (protegendo a entrega)
+// UP    = levanta o isopor acima da cabeça, como troféu
+// RIGHT = mostra o celular com o pedido do app Rapidinho
+const ISO_ALCA = { lado: -1, tipo: 'isoporAlca', esc: 1.25 };
+const singTN = (dir) => (i) => { const d = D2(i), k = IMPACTO(i), j = TREME(i), talk = d < 4 ? 1 : 0.55, e = [1, 0.45, 0.15, 0, 0, 0, 0, 0][d];
   return {
-    LEFT: { rot: -0.08 * k + j * 0.002, dx: -9 * k + j, op: { expr: 'determined', talk, mic: { lado: 1, arm: MIC_BOCA }, L: arm('hang', 'point', k), headTilt: -5 * k } },
-    DOWN: { sq: 0.11 * k, dx: j, op: { expr: 'effort', talk, mic: { lado: 1, arm: MIC_BAIXO }, L: 'hip', headTilt: 5, legs: [[-26, -6, -46, 26], [26, -6, 46, 26]] } },
-    UP: { sq: -0.05 * k, dy: -8 * k, dx: j, op: { expr: 'laugh', talk, mic: { lado: 1, arm: MIC_BOCA }, L: arm('hang', 'thumb', k), headTilt: -4 } },
-    RIGHT: { rot: 0.08 * k + j * 0.002, dx: 9 * k + j, op: { expr: 'smirk', talk, mic: { lado: 1, arm: MIC_FORA, rot: 0.55 }, L: 'cross', headTilt: 5 * k } },
+    LEFT: { dx: -5 * k, rot: -0.03 * k, op: { expr: 'beam', talk, mic: { lado: 1, arm: MIC_BOCA }, L: { sa: 92 + 6 * e, ea: -26 - 6 * e }, segura: { lado: -1, tipo: 'isopor', esc: 1.5, rot: -0.04 * e, dx: 6, dedos: false }, headTilt: -4 } },
+    DOWN: { sq: 0.07 * k, dy: 2 * e, op: { expr: 'effort', talk, mic: { lado: 1, arm: MIC_BAIXO }, L: { a: 'hold', b: 'hold', t: 0, front: true }, segura: { lado: -1, tipo: 'isopor', esc: 1.4, dx: 62, dy: 52 + 4 * e, dedos: false }, headTilt: 4 + 2 * e, legs: [[-24, -4, -40, 18], [24, -4, 40, 18]] } },
+    UP: { dy: -5 * k, sq: -0.03 * k, op: { expr: 'laugh', talk, mic: { lado: 1, arm: MIC_BOCA }, L: { sa: 160 - 4 * e, ea: 8, name: 'open' }, sobre: [-1], segura: { lado: -1, tipo: 'isopor', esc: 1.5, rot: 0.05 * e, dy: -4, dedos: false }, headTilt: -3 } },
+    RIGHT: { dx: 5 * k, rot: 0.025 * k, op: { expr: 'smirk', talk, mic: { lado: 1, arm: MIC_FORA, rot: 0.5 }, L: { sa: 28 + 4 * e, ea: -150, front: true }, segura: { lado: -1, tipo: 'celularApp', esc: 1.5, rot: 0.18 - 0.06 * e }, headTilt: 3 } },
   }[dir]; };
 export const TONINHO = { obj: CAST.toninho3, escala: 0.72, quadro: [600, 700], origem: [300, 680], nome: 'toninho-qfc', cor: [242, 168, 29],
   anims: {
-    idle: { n: 14, f: (i) => { const d = D2(i), b = [0.06, 0.03, 0.005, -0.008, 0, 0, 0][d]; return { sq: b, op: { expr: 'grin', mic: { lado: 1, arm: MIC_BOCA }, L: 'hang', headTilt: [3, 2, 1, 0, 0, 0, 0][d] } }; } },
+    // idle: isopor pendurado pela alça, balança de leve com a batida
+    idle: { n: 14, f: (i) => { const d = D2(i), b = [0.05, 0.025, 0.005, -0.006, 0, 0, 0][d], w = [0.1, 0.06, 0.02, -0.02, -0.03, -0.02, 0][d];
+      return { sq: b, op: { expr: 'grin', mic: { lado: 1, arm: MIC_BOCA }, L: { sa: 12, ea: -6 }, segura: { ...ISO_ALCA, rot: w }, headTilt: [3, 2, 1, 0, 0, 0, 0][d] } }; } },
     singLEFT: { n: 15, f: singTN('LEFT') }, singDOWN: { n: 15, f: singTN('DOWN') }, singUP: { n: 15, f: singTN('UP') }, singRIGHT: { n: 15, f: singTN('RIGHT') },
-    hey: { n: 20, f: (i) => { const d = D2(i), up = [0.5, 1, 0.6, 0, 0, 0, 0, 0, 0, 0][d]; return { dy: -20 * up, sq: d === 3 ? 0.06 : 0,
-      op: { expr: 'wink', mic: { lado: 1, arm: MIC_BOCA }, L: 'thumb' } }; } },
+    // hey: "entregue!" — mostra o celular e pisca
+    hey: { n: 20, f: (i) => { const d = D2(i), up = [0.5, 1, 0.6, 0, 0, 0, 0, 0, 0, 0][d]; return { dy: -14 * up, sq: d === 3 ? 0.05 : 0,
+      op: { expr: 'wink', mic: { lado: 1, arm: MIC_BOCA }, L: { sa: 140, ea: 20 }, sobre: [-1], segura: { lado: -1, tipo: 'celularApp', esc: 1.4 } } }; } },
   } };
 
 const emDois = (ch) => { for (const A of Object.values(ch.anims)) { const f = A.f; A.f = (i) => f(D2(i) * 2); } return ch; };

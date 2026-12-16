@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0}</style></head><body>
+<canvas id="c" width="1800" height="760"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { TONINHO } from './anims.js'; import { desenhaPose } from './desenha.js';
+await document.fonts.load('30px Lilita');
+const g = document.getElementById('c').getContext('2d');
+const gr = g.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, '#ffd27a'); gr.addColorStop(1, '#ffefc4'); g.fillStyle = gr; g.fillRect(0, 0, 1800, 760);
+g.font = '52px Lilita'; g.fillStyle = '#2b1f1c'; g.fillText('Toninho — poses novas (isopor de açaí e celular do app)', 30, 64);
+const q = new URLSearchParams(location.search).get('q') ?? 2;
+['idle', 'singLEFT', 'singDOWN', 'singUP', 'singRIGHT', 'hey'].forEach((a, i) => { const x = 150 + i * 300;
+  g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillRect(x - 145, 90, 290, 640);
+  desenhaPose(g, TONINHO, TONINHO.anims[a].f(+q), x, 690, 0.62);
+  g.font = '34px Lilita'; g.fillStyle = '#2b1f1c'; g.textAlign = 'center'; g.fillText(a.replace('sing', ''), x, 740); g.textAlign = 'left'; });
+window.pronto = true;
+</script></body></html>
