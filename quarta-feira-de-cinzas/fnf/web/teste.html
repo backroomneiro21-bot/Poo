@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}</style></head><body style="margin:0;background:#556">
+<canvas id="c" width="2000" height="900"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawFNF, CAST, pilhaCaixas } from './chars_fnf.js';
+await document.fonts.load('30px Lilita');
+const g = document.getElementById('c').getContext('2d');
+const B = CAST.bf, G = CAST.gf, T = CAST.toninho3;
+const LEGS = { legs: [[-46, -6, -58, 10], [46, -6, 58, 10]] };
+const casos = [
+ [B, { expr:'grin', mic:{lado:1}, L:'hip', ...LEGS }, 'bf idle', 0],
+ [B, { expr:'smirk', talk:1, mic:{lado:1}, L:'point', ...LEGS }, 'bf left', 0],
+ [B, { expr:'beam', view:'tres', mic:{lado:1}, L:'up', ...LEGS }, 'bf 3/4 (virado)', 1],
+ [{...B, strap:1}, { expr:'laugh', mic:{lado:1}, L:'up', R:'up', ...LEGS }, 'bf hey', 0],
+ [T, { expr:'smirk', mic:{lado:1}, L:'point' }, 'toninho', 0],
+];
+casos.forEach(([o, op, nome, flip], i) => { const x0 = 10 + i * 398, y0 = 10;
+  g.fillStyle = '#f7f3ea'; g.fillRect(x0, y0, 390, 435); g.save(); g.beginPath(); g.rect(x0, y0, 390, 435); g.clip();
+  g.translate(x0 + 195, y0 + 415); g.scale(0.5, 0.5); if (flip) g.scale(-1, 1); drawFNF(g, o, op); g.restore();
+  g.fillStyle = '#000'; g.font = 'bold 18px sans-serif'; g.fillText(nome, x0 + 6, y0 + 22); });
+[[0, 'grin', 0], [1, 'smugsmile', 0], [-1, 'wink', 0.8], [0, 'laugh', 0]].forEach(([sw, ex, v], i) => { const x0 = 10 + i * 498, y0 = 455;
+  g.fillStyle = '#f7f3ea'; g.fillRect(x0, y0, 490, 435); g.save(); g.beginPath(); g.rect(x0, y0, 490, 435); g.clip();
+  g.translate(x0 + 245, y0 + 425); g.scale(0.42, 0.42); const seat = pilhaCaixas(g, 0, 0, i % 2);
+  g.translate(0, seat + 10); drawFNF(g, { ...G, swing: sw, vento: v }, { expr: ex, pose: 'sit', L: i == 3 ? 'up' : { sa: 30, ea: 60 }, R: i == 3 ? 'wave' : { sa: 30, ea: 60 } }); g.restore(); });
+window.pronto = true;
+</script></body></html>

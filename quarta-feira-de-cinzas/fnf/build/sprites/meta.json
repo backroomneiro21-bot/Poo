@@ -1,0 +1,111 @@
+{
+ "bf-qfc": {
+  "w": 4480,
+  "h": 3961,
+  "n": 142,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "singLEFTmiss": {
+    "n": 12,
+    "loop": false
+   },
+   "singDOWNmiss": {
+    "n": 12,
+    "loop": false
+   },
+   "singUPmiss": {
+    "n": 12,
+    "loop": false
+   },
+   "singRIGHTmiss": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 20,
+    "loop": false
+   }
+  }
+ },
+ "gf-qfc": {
+  "w": 5504,
+  "h": 4941,
+  "n": 86,
+  "anims": {
+   "danceLeft": {
+    "n": 15,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 15,
+    "loop": false
+   },
+   "cheer": {
+    "n": 20,
+    "loop": false
+   },
+   "sad": {
+    "n": 12,
+    "loop": true
+   },
+   "hairBlow": {
+    "n": 12,
+    "loop": true
+   },
+   "hairFall": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "toninho-qfc": {
+  "w": 3584,
+  "h": 3514,
+  "n": 94,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "hey": {
+    "n": 20,
+    "loop": false
+   }
+  }
+ }
+}

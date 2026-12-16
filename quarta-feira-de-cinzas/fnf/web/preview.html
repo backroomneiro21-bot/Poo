@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawFNF, CAST, pilhaCaixas } from './chars_fnf.js';
+await document.fonts.load('30px Lilita');
+const g = document.getElementById('c').getContext('2d');
+const gr = g.createLinearGradient(0, 0, 0, 900); gr.addColorStop(0, '#ffd27a'); gr.addColorStop(1, '#ffefc4'); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900);
+g.font = '64px Lilita'; g.fillStyle = '#2b1f1c'; g.fillText('BF e GF no traço da série — prévia', 40, 80);
+const LEGS = { legs: [[-46, -6, -58, 10], [46, -6, 58, 10]] };
+g.save(); g.translate(1230, 860); g.scale(0.95, 0.95); drawFNF(g, CAST.bf, { expr: 'grin', mic: { lado: 1 }, L: 'hip', ...LEGS }); g.restore();
+g.save(); g.translate(560, 860); g.scale(0.72, 0.72); const seat = pilhaCaixas(g, 0, 0, 0); g.translate(0, seat + 10); drawFNF(g, { ...CAST.gf, swing: 0.4 }, { expr: 'smugsmile', pose: 'sit', L: { sa: 30, ea: 60 }, R: { sa: 30, ea: 60 } }); g.restore();
+window.pronto = true;
+</script></body></html>

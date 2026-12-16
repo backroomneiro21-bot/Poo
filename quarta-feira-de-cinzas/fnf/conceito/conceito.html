@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden;background:#ffe3a3}
+.wrap{position:relative;width:1920px;height:1080px}
+h1{font-family:Lilita;font-weight:400;font-size:66px;margin:0;line-height:1}
+.top{position:absolute;left:40px;top:22px;display:flex;align-items:center;gap:18px}
+.selo{font-family:Lilita;font-size:24px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg);white-space:nowrap}
+.tag{font-family:Lilita;font-size:21px;letter-spacing:1px;opacity:.72}
+.sub{position:absolute;left:40px;top:92px;font-size:21px;font-weight:800}
+.serie{position:absolute;right:40px;top:22px;font-family:Lilita;font-size:22px;text-align:right;line-height:1.05}
+.serie b{display:block;font-size:36px;font-weight:400}
+.card{position:absolute;background:rgba(255,255,255,.62);border:5px solid #2b1f1c;border-radius:24px;overflow:hidden}
+.lab{font-family:Lilita;font-size:21px;position:absolute;left:16px;top:8px;z-index:2}
+.dark{background:#2b1f1c;color:#fff}
+.txt{font-size:19px;line-height:1.28;padding:44px 20px 14px}
+.txt b{font-family:Lilita;font-weight:400;letter-spacing:.3px}
+canvas{display:block}
+.musica{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;background:#fff;border:4px solid #2b1f1c;border-radius:18px;padding:10px 14px;margin:0 0 12px}
+.num{font-family:Lilita;font-size:44px;text-align:center;color:#fff;background:#2b1f1c;border-radius:14px;line-height:62px}
+.mt{font-family:Lilita;font-size:30px;line-height:1}
+.md{font-size:16.5px;line-height:1.25;margin-top:3px}
+.pill{display:inline-block;font-family:Lilita;font-size:15px;border:3px solid #2b1f1c;border-radius:10px;padding:0 8px;margin:4px 4px 0 0;background:#ffe3a3}
+.agora{background:#2f8a5a;color:#fff}
+.box{background:#fff;border:4px solid #2b1f1c;border-radius:16px;overflow:hidden;position:absolute}
+.box .l{position:absolute;left:0;right:0;bottom:0;text-align:center;font-family:Lilita;font-size:18px;background:#fff;border-top:3px solid #2b1f1c}
+table{border-collapse:collapse;width:100%;font-size:17px} td,th{border:3px solid #2b1f1c;padding:5px 8px;text-align:center} th{font-family:Lilita;font-weight:400;background:#2b1f1c;color:#fff;font-size:18px}
+</style></head><body><div class="wrap" id="W"></div>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawFNF, CAST, headCenterY3 } from '../web/chars_fnf.js';
+import { POSES, pinta } from './poses.js';
+import { seta, COR_SETA_QFC, pintaFundo, caixaDeSom, interfaceJogo, INK } from './arte.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('30px Nunito');
+const B = +(new URLSearchParams(location.search).get('b') || 1), W = document.getElementById('W');
+const T = CAST.toninho3, V = CAST.valdo3, D = CAST.duda;
+const cab = (titulo, selo, tag, sub, cor = '#ffe3a3') => { document.body.style.background = cor;
+  W.insertAdjacentHTML('beforeend', `<div class="top"><h1>${titulo}</h1>${selo ? `<span class="selo" style="${selo[1] || ''}">${selo[0]}</span>` : ''}<span class="tag">${tag}</span></div><div class="sub">${sub}</div>
+  <div class="serie">MOD DE FRIDAY NIGHT FUNKIN'<b>QUARTA-FEIRA DE CINZAS</b>Semana do Bloco · conceito v1</div>`); };
+const card = (id, x, y, w, h, lab, html = '', cls = '') => { W.insertAdjacentHTML('beforeend', `<div class="card ${cls}" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${lab ? `<div class="lab">${lab}</div>` : ''}${html}</div>`); return document.getElementById(id); };
+const tela = (el, w, h, x = 0, y = 0) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.style.position = 'absolute'; c.style.left = x + 'px'; c.style.top = y + 'px'; el.appendChild(c); return c.getContext('2d'); };
+
+// plateia: elenco da série + foliões zumbis dançando (regra 4: "ainda dançam o último refrão")
+const PLATEIA = [
+  [CAST.zefa3, { expr: 'grin', R: 'holdUp', propR: 'pan' }, 'Vó Zefa'], [CAST.kaique3 || CAST.kaique2, { expr: 'grin', R: 'holdUp', propR: 'selfie' }, 'Kaíque'],
+  [CAST.helena3, { expr: 'smirk', R: 'cross', L: 'cross' }, 'Dra. Helena'], [CAST.baltazar3, { expr: 'smile', R: 'thumb' }, 'Sgt. Baltazar'],
+  [CAST.mari3, { expr: 'laugh', R: 'wave' }, 'Mari'], [CAST.jairzao, { expr: 'grin', R: 'thumb', L: 'wave' }, 'Jairzão'],
+];
+const ZUMBIS = ['z_abada', 'z_pirata', 'z_marinheiro', 'z_turista', 'z_abada2', 'z_crianca'];
+const zumbi = (g, i, x, y, k, f = 0) => { const o = CAST[ZUMBIS[i % ZUMBIS.length]]; const up = (i + f) % 2;
+  g.save(); g.translate(x, y); g.scale(k, k); g.rotate(up ? 0.08 : -0.08); drawFNF(g, o, { expr: 'zumbiDanca', L: up ? 'up' : 'wave', R: up ? 'wave' : 'up', dance: up * 0.5 }); g.restore(); };
+
+const cenaJogo = (g, w, h, tipo = 'rua', opt = {}) => {
+  pintaFundo(g, w, h, tipo); const k = h / 1080;
+  // zumbis atrás da grade
+  for (let i = 0; i < 11; i++) zumbi(g, i, w * (0.04 + i * 0.093), h * 0.735, 0.25 * k * (i % 2 ? 0.95 : 1.05), 0);
+  g.fillStyle = '#9aa0ab'; g.strokeStyle = INK; g.lineWidth = 4 * k; for (let x = 0; x < w; x += 26 * k) { g.fillRect(x, h * 0.64, 7 * k, h * 0.1); g.strokeRect(x, h * 0.64, 7 * k, h * 0.1); } g.fillRect(0, h * 0.64, w, 9 * k); g.strokeRect(-4, h * 0.64, w + 8, 9 * k);
+  // elenco na calçada
+  if (opt.plateia !== false) PLATEIA.forEach(([o, op], i) => { const x = i < 3 ? w * (0.05 + i * 0.1) : w * (0.66 + (i - 3) * 0.1); g.save(); g.translate(x, h * 0.8); g.scale(0.33 * k, 0.33 * k); drawFNF(g, o, op); g.restore(); });
+  // caixa de som + Duda
+  caixaDeSom(g, w * 0.5, h * 0.6, 380 * k, 240 * k); pinta(g, drawFNF, D, POSES.duda.danceLeft, w * 0.5, h * 0.6 + 8 * k, 0.55 * k);
+  pinta(g, drawFNF, V, POSES.valdo[opt.pv || 'left'], w * 0.21, h * 0.98, 0.74 * k);
+  pinta(g, drawFNF, T, POSES.toninho[opt.pt || 'idle'], w * 0.79, h * 0.98, 0.74 * k);
+};
+const icone = (g, o, x, y, r, expr, tint) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const hy = headCenterY3(o), k = r / 150;
+  g.translate(x, y - hy * k + 10 * k); g.scale(k, k); if (tint) g.filter = 'grayscale(0.3) brightness(0.85)'; drawFNF(g, o, { expr }); g.restore(); };
+
+if (B === 1) {
+  cab('Semana do Bloco', ['CONCEITO DO MOD', ''], 'FRIDAY NIGHT FUNKIN\' · ESTILO DA SÉRIE', 'Toninho é o Boyfriend, a Duda é a Girlfriend, o Coach Valdo é o oponente — e o elenco da série inteira tá na plateia.');
+  const c = card('jogo', 40, 134, 1180, 700, ''); const g = tela(c, 1170, 690); g.save(); g.scale(1170 / 1920, 690 / 1080);
+  cenaJogo(g, 1920, 1080, 'rua', { pt: 'up', pv: 'left' }); interfaceJogo(g, 1920, 1080, 1.35, 2);
+  const hb = { bx: 480, by: 1080 - 148.5, bw: 960 }; icone(g, V, hb.bx + hb.bw * 0.42 - 52, hb.by + 12, 50, 'smirk'); icone(g, T, hb.bx + hb.bw * 0.42 + 52, hb.by + 12, 50, 'grin');
+  g.restore(); c.insertAdjacentHTML('beforeend', `<div class="lab dark" style="padding:2px 12px;border-radius:10px">COMO VAI SER A TELA · música 1 "Pedido Aceito"</div>`);
+  card('lista', 1240, 134, 640, 700, 'A SEMANA: 3 MÚSICAS', `<div style="padding:44px 16px 0">
+   <div class="musica"><div class="num">1</div><div><div class="mt">Pedido Aceito</div><div class="md">Valdo oferece a "cura" ZUMBI ZERO e o Toninho responde no microfone. Rua do Bloco (Rio), pôr do sol, 44 °C. Funk carioca + marchinha.</div><span class="pill">118 BPM</span><span class="pill">fácil de pegar</span><span class="pill">~1:50</span><span class="pill agora">FAZEMOS PRIMEIRO</span></div></div>
+   <div class="musica"><div class="num">2</div><div><div class="mt">Zumbi Zero</div><div class="md">No palco da Zona Segura VIP o coach vende a entrada por R$ 9.999. Duelo mais rápido, com o "jingle" do Valdo virando refrão.</div><span class="pill">145 BPM</span><span class="pill">médio</span><span class="pill">~2:10</span></div></div>
+   <div class="musica"><div class="num">3</div><div><div class="mt">Garoa</div><div class="md">Final na Av. Paulista: trio elétrico, a horda inteira e a cura caindo como garoa. Mecânica nova: notas-gota da cura.</div><span class="pill">172 BPM</span><span class="pill">difícil</span><span class="pill">~2:30</span></div></div>
+   <div style="font-size:17px;line-height:1.3;margin-top:4px"><b style="font-family:Lilita;font-weight:400">Modo História:</b> as 3 músicas em sequência, com cenas curtas de diálogo (caixa de texto com o rosto do personagem) antes de cada uma. <b style="font-family:Lilita;font-weight:400">Freeplay:</b> cada música sozinha, em Fácil, Normal e Difícil.</div></div>`);
+  card('quem', 40, 852, 1840, 200, '', `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:100%">
+   ${[['BOYFRIEND = TONINHO', '#f2a81d', 'O jogador. Canta nas setas da direita com o microfone do trio, mochila do Rapidinho nas costas. Boné vermelho e o jeito piadista de sempre.'],
+      ['GIRLFRIEND = DUDA', '#e0242a', 'Personagem nova, namorada do Toninho e passista do Bloco do Bigode. Senta na caixa de som do trio e dança no ritmo.'],
+      ['OPONENTE = COACH VALDO', '#5b2a86', 'O vilão da série canta nas setas da esquerda com o microfone dourado. Cada música é uma "palestra" dele.'],
+      ['PLATEIA = O ELENCO', '#2f8a5a', 'Vó Zefa, Kaíque ao vivo, Helena, Baltazar, Mari e Jairzão torcem; atrás da grade, os foliões zumbis dançam (regra 4).']]
+     .map(([t, c, d]) => `<div style="padding:16px 22px;border-right:4px solid #2b1f1c"><div style="font-family:Lilita;font-size:25px;color:${c};-webkit-text-stroke:1px #2b1f1c">${t}</div><div style="font-size:18px;line-height:1.28;margin-top:4px">${d}</div></div>`).join('')}</div>`);
+}
+window.pronto = true;
+</script></body></html>
