@@ -1,0 +1,56 @@
+{
+ "fala01": {
+  "palavra": "O protocolo",
+  "arquivo": "ep01/vozes/b02.mp3",
+  "de": 0.04,
+  "ate": 0.78
+ },
+ "fala02": {
+  "palavra": "relatório",
+  "arquivo": "ep02/vozes_v4/b04.mp3",
+  "de": 1.48,
+  "ate": 2.45
+ },
+ "fala03": {
+  "palavra": "cinto",
+  "arquivo": "ep02/vozes_v4/b08.mp3",
+  "de": 1.52,
+  "ate": 2.3
+ },
+ "fala04": {
+  "palavra": "Ninguém.",
+  "arquivo": "ep02/vozes_v4/b02.mp3",
+  "de": 2.96,
+  "ate": 3.88
+ },
+ "fala05": {
+  "palavra": "CORRE!",
+  "arquivo": "ep02/vozes_v4/b03.mp3",
+  "de": 0.9,
+  "ate": 1.95
+ },
+ "fala06": {
+  "palavra": "Calma",
+  "arquivo": "ep01/vozes/b01.mp3",
+  "de": 0.1,
+  "ate": 0.6
+ },
+ "fala07": {
+  "palavra": "QUARENTA",
+  "arquivo": "ep02/vozes_v4/b11.mp3",
+  "de": 3.2,
+  "ate": 3.8
+ },
+ "fala08": {
+  "palavra": "Todo mundo",
+  "arquivo": "ep02/vozes_v4/b08.mp3",
+  "de": 0.84,
+  "ate": 1.4
+ },
+ "fala09": {
+  "palavra": "cidadão",
+  "arquivo": "ep01/vozes/b01.mp3",
+  "de": 0.5,
+  "ate": 1.05
+ }
+}

@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#222}</style></head><body>
+<script type="module">
+// Cenário da "Protocolo": Avenida Brasil travada (episódio 2). Engarrafamento parado, a placa do Trevo das Margaridas,
+// o carro do ovo, o ABT-12 do Baltazar sem diesel e a horda parada entre os carros.
+// ?luz=tarde|alerta  — 3300x1500, chão (pés) em y=1245, igual à Rua da Folia
+await document.fonts.load('40px Lilita');
+const Q = new URLSearchParams(location.search), AL = Q.get('luz') === 'alerta';
+const W = 3300, H = 1500, CHAO = 1245, c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c);
+const g = c.getContext('2d'); const TR = '#2a1a14';
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (y0, y1, cs) => { const gr = g.createLinearGradient(0, y0, 0, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+const contorno = (lw = 6) => { g.lineWidth = lw; g.strokeStyle = TR; g.lineJoin = 'round'; g.stroke(); };
+const rr = (x, y, w, h, r, cor, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); if (lw) contorno(lw); };
+const txt = (s, x, y, px, cor, al = 'center', borda = 0) => { g.font = `${px}px Lilita`; g.textAlign = al; g.textBaseline = 'middle';
+  if (borda) { g.lineWidth = borda; g.strokeStyle = TR; g.strokeText(s, x, y); } g.fillStyle = cor; g.fillText(s, x, y); };
+const HOR = 930;
+
+// céu de fim de tarde com fumaça (alerta: vermelho)
+g.fillStyle = lin(0, HOR, AL ? ['#1c0a1e', '#4a1130', '#9a2a2a', '#ff6a3a'] : ['#4a6fb8', '#8fa9d8', '#ffc58a', '#ff8f5a']); g.fillRect(0, 0, W, HOR);
+g.fillStyle = AL ? 'rgba(255,120,60,0.5)' : 'rgba(255,236,190,0.7)'; g.beginPath(); g.arc(2500, HOR - 150, 120, 0, 7); g.fill();
+for (const [x, s] of [[600, 1.2], [2950, 0.9], [1750, 0.7]]) {  // colunas de fumaça subindo da cidade
+  for (let i = 0; i < 14; i++) { const y = HOR - 60 - i * 55 * s, r = (40 + i * 9) * s; g.fillStyle = AL ? `rgba(40,10,20,${0.5 - i * 0.025})` : `rgba(70,60,75,${0.45 - i * 0.025})`;
+    g.beginPath(); g.arc(x + Math.sin(i * 0.7) * 30 * s + i * 14 * s, y, r, 0, 7); g.fill(); } }
+// morros com casinhas (favela) dos dois lados
+const morro = (x0, x1, topo, cor) => { g.beginPath(); g.moveTo(x0, HOR); g.bezierCurveTo(x0 + (x1 - x0) * 0.2, topo, x0 + (x1 - x0) * 0.6, topo - 30, x1, HOR); g.fillStyle = cor; g.fill();
+  for (let i = 0; i < 90; i++) { const x = x0 + 40 + rnd() * (x1 - x0 - 80), t = (x - x0) / (x1 - x0), yt = HOR - (HOR - topo) * Math.sin(Math.PI * t) * 0.85;
+    const y = yt + rnd() * (HOR - yt - 20); const w = 16 + rnd() * 18, h = 12 + rnd() * 14;
+    g.fillStyle = AL ? ['#5a2a3a', '#6a3040', '#4a2230'][i % 3] : ['#e8b48a', '#d98c6a', '#f1d4a8', '#c9a0c0', '#9fc1d9'][i % 5]; g.fillRect(x, y, w, h);
+    if (AL && rnd() > 0.6) { g.fillStyle = '#ffd27a'; g.fillRect(x + 4, y + 4, 4, 4); } } };
+morro(-100, 1100, 560, AL ? '#3a1828' : '#7a8f9e'); morro(2300, 3500, 600, AL ? '#3a1828' : '#7a8f9e');
+// prédios baixos no horizonte
+for (let x = 900; x < 2500; x += 30 + rnd() * 40) { const h = 30 + rnd() * 70, w = 30 + rnd() * 40; g.fillStyle = AL ? '#2a1222' : '#8696a8'; g.fillRect(x, HOR - h, w, h); }
+
+// pórtico com a placa verde (Trevo das Margaridas) cruzando a avenida
+g.fillStyle = '#8a8f96'; g.fillRect(820, 330, 40, HOR - 330); g.fillRect(2580, 330, 40, HOR - 330); g.fillRect(820, 330, 1800, 34);
+g.strokeStyle = TR; g.lineWidth = 6; g.strokeRect(820, 330, 1800, 34); g.strokeRect(820, 330, 40, HOR - 330); g.strokeRect(2580, 330, 40, HOR - 330);
+for (let x = 860; x < 2580; x += 60) { g.strokeStyle = '#6a6f76'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, 334); g.lineTo(x + 30, 360); g.stroke(); }
+const placa = (x, w, l1, l2, seta) => { rr(x, 365, w, 190, 14, '#1f7a46'); g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.roundRect(x + 12, 377, w - 24, 166, 10); g.stroke();
+  txt(l1, x + w / 2, 430, 52, '#fff'); txt(l2, x + w / 2, 495, 40, '#fff'); if (seta) txt(seta, x + w - 60, 430, 60, '#fff'); };
+placa(1010, 640, 'AV. BRASIL', 'PISTA CENTRAL', ''); placa(1730, 700, 'TREVO DAS MARGARIDAS', 'DUTRA  ·  SÃO PAULO', '');
+// faixa de pano da prefeitura pendurada (piada da série: o protocolo continua)
+rr(1080, 580, 520, 70, 6, '#fff7d8', 5); txt('USE O CINTO. É LEI.', 1340, 616, 40, '#c0392b');
+
+// pistas ao fundo: carros parados em fila (três fileiras, de longe pra perto)
+const carro = (x, y, s, cor, tipo = 0) => { g.save(); g.translate(x, y); g.scale(s, s);
+  if (tipo === 1) { rr(-150, -150, 300, 150, 18, cor); for (let i = 0; i < 5; i++) rr(-135 + i * 56, -130, 44, 45, 6, AL ? '#5a3040' : '#bfe3f2', 4); rr(-150, -40, 300, 14, 0, '#fff', 0); }   // ônibus
+  else { rr(-100, -70, 200, 55, 16, cor); g.beginPath(); g.moveTo(-60, -70); g.lineTo(-38, -115); g.lineTo(45, -115); g.lineTo(70, -70); g.closePath(); g.fillStyle = cor; g.fill(); contorno(5);
+    g.beginPath(); g.moveTo(-48, -72); g.lineTo(-32, -105); g.lineTo(5, -105); g.lineTo(5, -72); g.closePath(); g.fillStyle = AL ? '#5a3040' : '#bfe3f2'; g.fill(); contorno(4);
+    g.beginPath(); g.moveTo(15, -72); g.lineTo(15, -105); g.lineTo(40, -105); g.lineTo(56, -72); g.closePath(); g.fill(); contorno(4);
+    g.fillStyle = AL ? '#ff4040' : '#c0392b'; g.fillRect(85, -60, 14, 12); }
+  for (const wx of tipo === 1 ? [-95, 95] : [-58, 58]) { g.beginPath(); g.arc(wx, -10, 22, 0, 7); g.fillStyle = '#2b2b2b'; g.fill(); contorno(4); g.beginPath(); g.arc(wx, -10, 9, 0, 7); g.fillStyle = '#999'; g.fill(); }
+  g.restore(); };
+const CORES = ['#e8d44a', '#d94a3a', '#3a7bd9', '#f2f2f2', '#2fa86a', '#8a8a8a', '#f29a3a', '#6a4ad9'];
+const zumbi = (x, y, s, vira) => { g.save(); g.translate(x, y); g.scale(vira ? -s : s, s); g.fillStyle = AL ? '#5a4a66' : '#8a7f9e';  // silhueta da horda (cabeça virada pro BF)
+  g.beginPath(); g.ellipse(0, -150, 26, 30, 0, 0, 7); g.fill(); contorno(4); rr(-22, -122, 44, 70, 10, g.fillStyle, 4);
+  g.strokeStyle = TR; g.lineWidth = 7; g.beginPath(); g.moveTo(-10, -52); g.lineTo(-14, 0); g.moveTo(10, -52); g.lineTo(16, 0); g.moveTo(18, -110); g.lineTo(60, -100); g.moveTo(-18, -110); g.lineTo(30, -96); g.stroke();
+  g.fillStyle = AL ? '#ff3a3a' : '#c43aff'; g.beginPath(); g.arc(12, -155, 5, 0, 7); g.arc(-4, -155, 5, 0, 7); g.fill();
+  OLHOS.push(g.getTransform().transformPoint(new DOMPoint(4, -155))); g.restore(); };
+const OLHOS = [];
+for (const [y, s, n] of [[HOR + 10, 0.45, 22], [HOR + 45, 0.6, 16]]) {
+  for (let i = 0; i < n; i++) { const x = 40 + i * (W / n) + rnd() * 40; if (rnd() > 0.82) carro(x, y, s, CORES[i % 8], 1); else carro(x, y, s, CORES[(i * 3) % 8]); } }
+for (let i = 0; i < 26; i++) zumbi(200 + rnd() * 2900, HOR + 60 + rnd() * 30, 0.42 + rnd() * 0.12, rnd() > 0.5);
+// mureta de concreto (divisória) separando as pistas
+g.fillStyle = AL ? '#5a4a52' : '#b9b4ab'; g.beginPath(); g.moveTo(0, 1010); g.lineTo(W, 1010); g.lineTo(W, 1060); g.lineTo(0, 1060); g.fill(); contorno(5);
+for (let x = 0; x < W; x += 260) { g.fillStyle = AL ? '#4a3a42' : '#a29d94'; g.fillRect(x, 1012, 8, 46); }
+for (let x = 30; x < W; x += 520) { g.fillStyle = '#e8c33a'; g.fillRect(x, 1022, 120, 10); g.fillStyle = TR; for (let k = 0; k < 120; k += 30) g.fillRect(x + k, 1022, 14, 10); }
+// a pista da frente: asfalto com faixas
+g.fillStyle = lin(1060, H, AL ? ['#2a2028', '#3a2a32'] : ['#55565a', '#6a6a6e']); g.fillRect(0, 1060, W, H - 1060);
+for (let x = -40; x < W; x += 300) { g.fillStyle = '#f2f2e8'; g.beginPath(); g.moveTo(x, 1395); g.lineTo(x + 170, 1395); g.lineTo(x + 160, 1420); g.lineTo(x - 10, 1420); g.fill(); }
+g.fillStyle = '#e8c33a'; g.fillRect(0, 1090, W, 10); g.fillRect(0, 1106, W, 10);
+for (let i = 0; i < 70; i++) { g.fillStyle = 'rgba(30,20,20,0.18)'; g.beginPath(); g.ellipse(rnd() * W, 1130 + rnd() * 360, 20 + rnd() * 60, 5 + rnd() * 8, 0, 0, 7); g.fill(); }  // manchas
+
+// o ABT-12 do Baltazar (sem diesel), atrás dele, à esquerda
+{ g.save(); g.translate(330, CHAO - 40);
+  rr(0, -330, 720, 260, 18, '#c8231e'); rr(720, -300, 230, 230, 22, '#c8231e'); rr(760, -280, 150, 100, 10, AL ? '#5a3040' : '#bfe3f2', 5);
+  rr(0, -345, 700, 20, 6, '#d9d9d9', 5); for (let x = 20; x < 680; x += 40) { g.fillStyle = '#9a9a9a'; g.fillRect(x, -343, 6, 16); }
+  g.fillStyle = '#f2f2f2'; g.fillRect(0, -150, 950, 26); txt('CORPO DE BOMBEIROS', 360, -230, 66, '#fff', 'center', 8); txt('ABT-12', 360, -170, 44, '#ffd23a', 'center', 6);
+  for (let i = 0; i < 7; i++) rr(30 + i * 95, -110, 80, 40, 6, '#a81c18', 4);
+  for (const wx of [140, 560, 830]) { g.beginPath(); g.arc(wx, -50, 58, 0, 7); g.fillStyle = '#222'; g.fill(); contorno(6); g.beginPath(); g.arc(wx, -50, 24, 0, 7); g.fillStyle = '#aaa'; g.fill(); contorno(4); }
+  // giroflex: aceso no alerta
+  for (const [x, cor] of [[770, '#ff2a2a'], [880, '#2a6aff']]) { rr(x, -330, 60, 26, 8, AL ? cor : '#7a2a2a', 4);
+    if (AL) { g.fillStyle = cor === '#ff2a2a' ? 'rgba(255,40,40,0.25)' : 'rgba(40,100,255,0.25)'; g.beginPath(); g.arc(x + 30, -318, 130, 0, 7); g.fill(); } }
+  // placa no para-brisa: SEM DIESEL
+  rr(780, -265, 110, 46, 6, '#fff7d8', 4); txt('SEM DIESEL', 835, -242, 20, '#c0392b');
+  g.restore(); }
+// o carro do ovo, à direita (atrás do BF): perua branca com o alto-falante no teto
+{ g.save(); g.translate(2560, CHAO - 30); g.scale(1.05, 1.05);
+  rr(0, -260, 520, 200, 30, '#f4f1e6'); rr(330, -250, 170, 90, 14, AL ? '#5a3040' : '#bfe3f2', 5); rr(30, -250, 120, 80, 10, AL ? '#5a3040' : '#bfe3f2', 5);
+  rr(-10, -92, 540, 34, 10, '#d9d4c4', 5);
+  g.fillStyle = '#9a9a9a'; g.fillRect(250, -300, 14, 44); g.beginPath(); g.moveTo(200, -330); g.lineTo(320, -350); g.lineTo(320, -280); g.lineTo(200, -300); g.closePath(); g.fillStyle = '#d9d9d9'; g.fill(); contorno(5);  // corneta
+  rr(150, -180, 180, 84, 8, '#ffd23a', 5); txt('OVO', 240, -152, 40, '#c0392b'); txt('30 por 10', 240, -114, 26, TR);
+  for (const wx of [100, 430]) { g.beginPath(); g.arc(wx, -50, 48, 0, 7); g.fillStyle = '#222'; g.fill(); contorno(6); g.beginPath(); g.arc(wx, -50, 20, 0, 7); g.fillStyle = '#aaa'; g.fill(); contorno(4); }
+  // bandejas de ovo no teto
+  for (let i = 0; i < 4; i++) { rr(20 + i * 42, -292, 38, 30, 4, '#e8c99a', 3); }
+  g.restore(); }
+// cones de trânsito na frente (protocolo)
+const cone = (x, s) => { g.save(); g.translate(x, CHAO + 70); g.scale(s, s); g.beginPath(); g.moveTo(-40, 0); g.lineTo(-12, -120); g.lineTo(12, -120); g.lineTo(40, 0); g.closePath(); g.fillStyle = '#f2702a'; g.fill(); contorno(5);
+  g.fillStyle = '#fff'; g.fillRect(-26, -70, 52, 16); g.fillRect(-18, -100, 36, 12); rr(-55, -8, 110, 16, 4, '#f2702a', 4); g.restore(); };
+cone(120, 1.1); cone(3180, 1.1); cone(2440, 0.8);
+// filtro de luz geral
+g.fillStyle = AL ? 'rgba(160,20,40,0.14)' : 'rgba(255,170,110,0.07)'; g.fillRect(0, 0, W, H);
+// ?camada=olhos: só os olhos da horda brilhando (fundo transparente) — na cutscene "a horda vira a cabeça"
+if (Q.get('camada') === 'olhos') { g.clearRect(0, 0, W, H);
+  const atras = (p) => (p.x > 320 && p.x < 1290 && p.y > 860) || (p.x > 2550 && p.x < 3120 && p.y > 890);  // atrás do ABT-12 e do carro do ovo
+  for (const p of OLHOS.filter((q) => !atras(q))) { const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, 34); gr.addColorStop(0, 'rgba(230,120,255,0.9)'); gr.addColorStop(1, 'rgba(160,40,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, 34, 0, 7); g.fill(); g.fillStyle = '#fff4ff'; g.beginPath(); g.arc(p.x + 6, p.y, 5, 0, 7); g.arc(p.x - 6, p.y, 5, 0, 7); g.fill(); } }
+window.png = () => c.toDataURL('image/png'); window.pronto = true;
+</script></body></html>

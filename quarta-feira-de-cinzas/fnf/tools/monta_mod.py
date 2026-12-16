@@ -602,6 +602,154 @@ js({'songs': [['Rapidinho', 'toninho-qfc', [242, 168, 29]], ['Ao Vivo', 'kaique-
     'weekBefore': 'tutorial', 'storyName': 'BF vs Toninho e Kaique', 'weekName': 'Quarta-Feira de Cinzas', 'freeplayColor': [242, 168, 29],
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': False, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc.json')
 
+# ---------------- música 3: "Protocolo" (Sgt. Baltazar) — Avenida Brasil travada, apito e sirene ----------------
+PR = os.path.join(B, 'musica_protocolo')
+for n in ['Inst', 'Voices-Player', 'Voices-Opponent']: ogg(os.path.join(PR, n + '.wav'), ('songs', 'protocolo', n + '.ogg'))
+subprocess.run([sys.executable, os.path.join(AQUI, 'chart_protocolo.py'), os.path.dirname(p('data', 'protocolo', 'x'))], check=True)
+for luz in ['tarde', 'alerta', 'olhos']: shutil.copy(os.path.join(RAIZ, 'cenario', f'protocolo_{luz}.png'), p('images', 'qfc', f'protocolo_{luz}.png'))
+# sons: apito (erro na nota de apito), e a cutscene com as vozes e os sons da série
+def som_pr(nome, x):
+    w = os.path.join(PR, nome + '.wav'); sf.write(w, x.astype(np.float32), 44100); ogg(w, ('sounds', 'qfc', nome + '.ogg'))
+t_ = np.arange(int(0.5 * 44100)) / 44100; f_ = 2900 + 160 * np.sign(np.sin(2 * np.pi * 27 * t_))
+som_pr('apito', np.sin(2 * np.pi * np.cumsum(f_) / 44100) * (0.75 + 0.25 * np.sin(2 * np.pi * 27 * t_)) * np.minimum(1, (0.5 - t_) * 20) * 0.45)
+def corta(src, de, ate, dst):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(de), '-to', str(ate), '-i', os.path.join(RAIZ, '..', src), '-ac', '1', '-c:a', 'libvorbis', '-q:a', '6', p('sounds', 'qfc', dst + '.ogg')], check=True)
+corta('ep01/vozes/b02.mp3', 0, 2.12, 'baltazar_protocolo')        # "...O protocolo não cobre isso."
+corta('ep02/vozes_v4/b04.mp3', 0.7, 2.5, 'baltazar_relatorio')    # (suspira) "Isso vai pro relatório."
+corta('sfx/zumbis_gemendo.mp3', 0, 4.0, 'zumbis_gemendo'); corta('ep02/sfx/ovos.mp3', 0, 5.0, 'carro_ovo')
+_pv = sf.read(os.path.join(PR, 'Voices-Player.wav'))[0].mean(1)
+_pn = [n for n in json.load(open(os.path.join(PR, 'notas.json')))['notas'] if n['quem'] == 'B']
+_pb = np.concatenate([_pv[int(n['t'] / 1000 * 44100):int((n['t'] + n['dur']) / 1000 * 44100)] for n in _pn[:3]]); som_pr('bf_bipbopbap', _pb / (np.abs(_pb).max() + 1e-9) * 0.8)
+
+# cenário: mesmo chão e mesmas posições da Rua da Folia; no drop vira "alerta" (giroflex aceso)
+js({'directory': '', 'defaultZoom': 0.8, 'stageUI': '', 'isPixelStage': False, 'boyfriend': pos['bf'], 'girlfriend': pos['gf'], 'opponent': pos['dad'], 'hide_girlfriend': False,
+    'camera_boyfriend': [0, 0], 'camera_opponent': [0, 0], 'camera_girlfriend': [0, 0], 'camera_speed': 1,
+    'preload': {'images/qfc/protocolo_tarde': 1, 'images/qfc/protocolo_alerta': 1, 'images/qfc/protocolo_olhos': 1},
+    '_editorMeta': {'dad': 'baltazar-qfc', 'boyfriend': 'bf-qfc', 'gf': 'gf-qfc'}}, 'stages', 'avenida-brasil.json')
+DROP_P = 46 * 4
+lua_p = lua_v.replace("'qfc/aovivo_tarde'", "'qfc/protocolo_tarde'").replace("'qfc/aovivo_noite'", "'qfc/protocolo_alerta'")
+lua_p = lua_p.replace('-- Varanda do Kaíque (Ao Vivo): a vista da Baía, o telão da live e a turma reagindo; no drop vira noite',
+                      '-- Avenida Brasil (Protocolo): engarrafamento, carro do ovo, ABT-12 e a horda; no drop o giroflex acende.\n-- A Cabo Jussara não aparece aqui: no episódio 2 ela não voltou ("Turno encerrado, Cabo.")')
+lua_p = lua_p.replace(f'if curBeat == {DROP} then', f'if curBeat == {DROP_P} then').replace(f'if curBeat == {DROP - 16} then', f'if curBeat == {DROP_P - 16} then')
+lua_p = lua_p.replace("ipairs({64, 128, 224})", "ipairs({64, 136, 232})")
+lua_p = lua_p.replace("for _, n in ipairs(plat) do setProperty(n .. '.visible', n ~= d) end", "for _, n in ipairs(plat) do setProperty(n .. '.visible', n ~= d and n ~= 'jussara') end")
+assert lua_p.count('protocolo_tarde') == 1 and f'{DROP_P}' in lua_p and "n ~= 'jussara'" in lua_p
+txt(lua_p, 'stages', 'avenida-brasil.lua')
+
+# nota Apito (vermelha e branca): se errar, perde muita vida (é o protocolo)
+txt('''-- Apito: nota do protocolo do Sgt. Baltazar. Errar tira muita vida (mais no Hard).
+function onCreate()
+	local perda = ({0.2, 0.3, 0.4})[difficulty + 1] or 0.3
+	for i = 0, getProperty('unspawnNotes.length') - 1 do
+		if getPropertyFromGroup('unspawnNotes', i, 'noteType') == 'Apito' then
+			setPropertyFromGroup('unspawnNotes', i, 'rgbShader.r', getColorFromHex('E8302A'))
+			setPropertyFromGroup('unspawnNotes', i, 'rgbShader.g', getColorFromHex('FFFFFF'))
+			setPropertyFromGroup('unspawnNotes', i, 'rgbShader.b', getColorFromHex('6A0A08'))
+			setPropertyFromGroup('unspawnNotes', i, 'noteSplashData.r', getColorFromHex('E8302A'))
+			setPropertyFromGroup('unspawnNotes', i, 'noteSplashData.g', getColorFromHex('FFFFFF'))
+			setPropertyFromGroup('unspawnNotes', i, 'noteSplashData.b', getColorFromHex('6A0A08'))
+			setPropertyFromGroup('unspawnNotes', i, 'missHealth', perda)
+		end
+	end
+end
+''', 'custom_notetypes', 'Apito.lua')
+
+txt(r'''-- "Protocolo": o Sgt. Baltazar contra o barulho do BF na Avenida Brasil travada.
+-- Sirene: a tela pisca vermelho e azul no tempo. Aviso: texto grande + zoom ("TODO MUNDO DE CINTO!").
+-- Nota de Apito errada: apito, flash vermelho, "FORA DO PROTOCOLO!" e o Baltazar anota no relatório.
+local sireneAte = 0
+local nAviso = 0
+function onCreatePost()
+	makeLuaSprite('girofEsq', '', 0, 0); makeGraphic('girofEsq', 90, 720, 'ff2020'); setObjectCamera('girofEsq', 'other'); setProperty('girofEsq.alpha', 0); addLuaSprite('girofEsq', true)
+	makeLuaSprite('girofDir', '', 1190, 0); makeGraphic('girofDir', 90, 720, '2060ff'); setObjectCamera('girofDir', 'other'); setProperty('girofDir.alpha', 0); addLuaSprite('girofDir', true)
+	makeLuaSprite('girofTela', '', 0, 0); makeGraphic('girofTela', 1280, 720, 'ff2020'); setObjectCamera('girofTela', 'other'); setProperty('girofTela.alpha', 0); addLuaSprite('girofTela', true)
+	makeLuaText('foraTxt', 'FORA DO PROTOCOLO!', 900, 190, 300); setTextSize('foraTxt', 44); setTextColor('foraTxt', 'FF3A2A'); setTextBorder('foraTxt', 4, '000000')
+	setObjectCamera('foraTxt', 'other'); setProperty('foraTxt.alpha', 0); addLuaText('foraTxt')
+end
+function onEvent(nome, v1, v2)
+	if nome == 'Sirene' then
+		sireneAte = getSongPosition() + (tonumber(v1) or 4) * 1000
+	elseif nome == 'Aviso' then
+		nAviso = nAviso + 1; local tag = 'aviso' .. nAviso
+		makeLuaText(tag, v1, 1100, 90, 170); setTextSize(tag, 58); setTextColor(tag, 'FFD23A'); setTextBorder(tag, 5, '2a1a14')
+		setObjectCamera(tag, 'other'); addLuaText(tag); setProperty(tag .. '.scale.x', 0.3); setProperty(tag .. '.scale.y', 0.3)
+		doTweenX(tag .. 'sx', tag .. '.scale', 1, 0.25, 'backOut'); doTweenY(tag .. 'sy', tag .. '.scale', 1, 0.25, 'backOut')
+		triggerEvent('Add Camera Zoom', '0.08', '0.05'); cameraShake('game', 0.004, 0.3)
+		runTimer(tag, tonumber(v2) or 2)
+	end
+end
+function onBeatHit()
+	if getSongPosition() < sireneAte then
+		local vermelho = curBeat % 2 == 0
+		setProperty('girofEsq.alpha', vermelho and 0.55 or 0.12); setProperty('girofDir.alpha', vermelho and 0.12 or 0.55)
+		setProperty('girofTela.color', getColorFromHex(vermelho and 'ff2020' or '2060ff')); setProperty('girofTela.alpha', 0.16)
+		doTweenAlpha('gt', 'girofTela', 0, crochet / 1000 * 0.9, 'quadOut')
+		doTweenAlpha('ge', 'girofEsq', 0, crochet / 1000 * 0.9, 'quadIn'); doTweenAlpha('gd', 'girofDir', 0, crochet / 1000 * 0.9, 'quadIn')
+	end
+end
+function noteMiss(id, dir, tipo, sustain)
+	if tipo == 'Apito' then
+		playSound('qfc/apito', 0.9); cameraFlash('other', 'ff2a2a', 0.35, true)
+		setProperty('foraTxt.alpha', 1); doTweenAlpha('foraSai', 'foraTxt', 0, 0.9, 'quadIn')
+		playAnim('dad', 'relatorio', true); setProperty('dad.specialAnim', true)
+	end
+end
+
+-- cutscene (Story Mode, só na primeira tentativa): o BF canta no meio do engarrafamento, a horda inteira vira a cabeça
+-- e o Baltazar suspira: "Isso vai pro relatório."
+local liberado = false
+local FORCAR_CUTSCENE = __FORCAR__
+local function foco(quem, zoom)
+	local dx = (quem == 'dad') and 160 or ((quem == 'boyfriend') and -160 or 0)
+	setProperty('isCameraOnForcedPos', true)
+	setProperty('camFollow.x', getMidpointX(quem) + dx); setProperty('camFollow.y', getMidpointY(quem) - 40)
+	doTweenZoom('zfoco', 'camGame', zoom or 1.05, 0.6, 'quadOut')
+end
+local function legenda(t, cor)
+	setTextString('legenda', t); setTextColor('legenda', cor); setProperty('legenda.alpha', 1)
+end
+function onStartCountdown()
+	if (isStoryMode or FORCAR_CUTSCENE) and getPropertyFromClass('states.PlayState', 'deathCounter') == 0 and not liberado then
+		setProperty('camHUD.alpha', 0)
+		makeLuaSprite('olhos', 'qfc/protocolo_olhos', __BGX__, __BGY__); setProperty('olhos.alpha', 0); addLuaSprite('olhos', false)
+		setObjectOrder('olhos', getObjectOrder('ruaRoxo') + 1)
+		makeLuaSprite('faixaA', '', 0, -80); makeGraphic('faixaA', 1280, 80, '000000'); setObjectCamera('faixaA', 'other'); addLuaSprite('faixaA', true)
+		makeLuaSprite('faixaB', '', 0, 720); makeGraphic('faixaB', 1280, 80, '000000'); setObjectCamera('faixaB', 'other'); addLuaSprite('faixaB', true)
+		doTweenY('fa', 'faixaA', 0, 0.5, 'quadOut'); doTweenY('fb', 'faixaB', 640, 0.5, 'quadOut')
+		makeLuaText('legenda', '', 1200, 40, 648); setTextSize('legenda', 24); setTextBorder('legenda', 3, '000000'); setObjectCamera('legenda', 'other'); addLuaText('legenda')
+		playSound('qfc/carro_ovo', 0.35)
+		foco('boyfriend')
+		runTimer('c1', 0.8); runTimer('c2', 3.0); runTimer('c3', 5.6); runTimer('c4', 8.2); runTimer('c5', 9.8); runTimer('c6', 12.4); runTimer('c7', 14.6)
+		return Function_Stop
+	end
+	return Function_Continue
+end
+function onTimerCompleted(tag)
+	if tag:sub(1, 5) == 'aviso' and #tag > 5 then doTweenAlpha(tag .. 'sai', tag, 0, 0.3, 'quadIn')
+	elseif tag == 'c1' then legenda('BF: (cantando no meio da Avenida Brasil travada) bip bop bap!', '31B0D1'); playAnim('boyfriend', 'singUP', true); playSound('qfc/bf_bipbopbap', 1)
+	elseif tag == 'c2' then foco('gf', 0.62); legenda('(a horda inteira vira a cabeca pro BF)', 'C43AFF'); playSound('qfc/zumbis_gemendo', 0.8)
+		doTweenAlpha('olhosv', 'olhos', 1, 0.8, 'quadIn'); cameraShake('game', 0.004, 1.2); playAnim('gf', 'sad', true)
+	elseif tag == 'c3' then foco('dad'); legenda('SGT. BALTAZAR: ...O protocolo nao cobre isso.', 'E8302A'); playSound('qfc/baltazar_protocolo', 1); playAnim('dad', 'singLEFT', true)
+	elseif tag == 'c4' then foco('boyfriend'); legenda('BF: bip! (acena, sorrindo, sem ligar pra nada)', '31B0D1'); playAnim('boyfriend', 'hey', true); playSound('qfc/bf_bipbopbap', 0.8)
+	elseif tag == 'c5' then foco('dad'); legenda('SGT. BALTAZAR: (suspira) Isso vai pro relatorio.', 'E8302A'); playSound('qfc/baltazar_relatorio', 1); playAnim('dad', 'relatorio', true)
+	elseif tag == 'c6' then legenda('SGT. BALTAZAR: Entao vai ser no apito. Errou o apito, ta fora do protocolo.', 'FFD23A'); playSound('qfc/apito', 0.8); playAnim('dad', 'singUP', true)
+		playAnim('gf', 'cheer', true); doTweenAlpha('olhoss', 'olhos', 0, 1.2, 'quadOut')
+	elseif tag == 'c7' then
+		liberado = true; setProperty('legenda.alpha', 0); doTweenZoom('zvolta', 'camGame', 0.8, 0.5, 'quadInOut')
+		doTweenY('fa2', 'faixaA', -80, 0.4, 'quadIn'); doTweenY('fb2', 'faixaB', 720, 0.4, 'quadIn'); doTweenAlpha('hudv', 'camHUD', 1, 0.5, 'linear')
+		setProperty('isCameraOnForcedPos', false); startCountdown()
+	end
+end
+function onTweenCompleted(tag)
+	if tag:sub(1, 5) == 'aviso' and tag:sub(-3) == 'sai' then removeLuaText(tag:sub(1, -4), true) end
+end
+'''.replace('__FORCAR__', 'true' if os.environ.get('QFC_TESTE_CUTSCENE') else 'false').replace('__BGX__', str(BG[0])).replace('__BGY__', str(BG[1])), 'data', 'protocolo', 'script.lua')
+# a semana 1 ("Rio") fecha com a "Protocolo": Rapidinho -> Ao Vivo -> Protocolo
+js({'songs': [['Rapidinho', 'toninho-qfc', [242, 168, 29]], ['Ao Vivo', 'kaique-qfc', [108, 79, 214]], ['Protocolo', 'baltazar-qfc', [192, 57, 43]]],
+    'weekCharacters': ['toninho-qfc', 'bf-qfc', 'gf-qfc'], 'weekBackground': 'rua',
+    'weekBefore': 'tutorial', 'storyName': 'BF vs Toninho, Kaique e Baltazar', 'weekName': 'Quarta-Feira de Cinzas', 'freeplayColor': [242, 168, 29],
+    'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': False, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc.json')
+
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
 Turma da Quarta-Feira de Cinzas::qfc::Personagens, música Rapidinho, charts, sprites, cenário e cutscene do mod::https://github.com/backroomneiro21-bot/Poo::F2A81D
@@ -620,6 +768,9 @@ Pencil (BFDI)::pencil::Personagem de jacknjellify (Battle for Dream Island); chr
 
 Ao Vivo (musica 2)
 Kaique (voz)::turma::Chromatic de fala do Kaique: palavras dele dos episodios 2 e 3 ("Chat!", "Calma!", "Um milhao", "O do acai!")::https://github.com/backroomneiro21-bot/Poo::6C4FD6
+
+Protocolo (musica 3)
+Sgt. Baltazar (voz)::turma::Chromatic de fala do Baltazar: palavras dele dos episodios 1 a 3 ("O protocolo", "relatorio", "cinto", "CORRE!") e as falas inteiras nas pausas::https://github.com/backroomneiro21-bot/Poo::C0392B
 
 2Hot (cover do Kaique)
 Kaique::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic de fala dele, uma oitava abaixo::https://github.com/backroomneiro21-bot/Poo::6C4FD6
