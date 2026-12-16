@@ -13,7 +13,9 @@ for f in sorted(glob.glob(os.path.join(ch, 'fontes', f'{nome}_*.wav'))):
     rot = os.path.basename(f)[len(nome) + 1:-4]; x, sr = sf.read(f)
     s = (Fala if rot.startswith('fala') else Silaba)(x, sr, rot); sil.append(s)
     print(f'  sílaba {s.nome}: tom natural {nome_nota(round(s.midi))} ({s.midi:.1f})')
-if all(isinstance(s, Fala) for s in sil): gera_escala_fala(sil, list(range(lo, hi + 1)), PASTA, nome)
+# K=0.06 pra quem fala com o tom caindo muito no fim da palavra (guarda menos do sobe-e-desce, fica mais afinado)
+kw = {'k': float(os.environ['K'])} if os.environ.get('K') else {}
+if all(isinstance(s, Fala) for s in sil): gera_escala_fala(sil, list(range(lo, hi + 1)), PASTA, nome, **kw)
 else: gera_escala(sil, list(range(lo, hi + 1)), PASTA, nome, formante=0)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(PASTA, f'{nome}_chromatic_completa.wav'), '-b:a', '192k', os.path.join(ch, f'{nome}_chromatic_scale.mp3')], check=True)
 z = os.path.join(ch, f'{nome}_chromatic_wavs.zip'); os.path.exists(z) and os.remove(z)

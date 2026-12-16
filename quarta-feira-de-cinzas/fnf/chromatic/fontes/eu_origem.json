@@ -1,0 +1,92 @@
+{
+ "fala01": {
+  "palavra": "Bora",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 0.41,
+  "ate": 0.83
+ },
+ "fala02": {
+  "palavra": "Vai",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 1.27,
+  "ate": 1.65
+ },
+ "fala03": {
+  "palavra": "Mano",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 1.89,
+  "ate": 2.58
+ },
+ "fala04": {
+  "palavra": "Cara",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 9.97,
+  "ate": 10.29
+ },
+ "fala05": {
+  "palavra": "Meu Deus",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 4.07,
+  "ate": 4.52
+ },
+ "fala06": {
+  "palavra": "Não",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 6.51,
+  "ate": 6.88
+ },
+ "fala07": {
+  "palavra": "Meu",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 5.05,
+  "ate": 5.45
+ },
+ "fala08": {
+  "palavra": "Olha",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 11.09,
+  "ate": 11.37
+ },
+ "fala09": {
+  "palavra": "Sim",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 8.54,
+  "ate": 8.87
+ },
+ "fala10": {
+  "palavra": "Filho",
+  "arquivo": "16 de dez. 20.224.m4a",
+  "de": 13.29,
+  "ate": 13.59
+ },
+ "vogal_a": {
+  "vogal": "a",
+  "arquivo": "16 de dez. 20.222.m4a",
+  "de": 0.45,
+  "ate": 1.54
+ },
+ "vogal_e": {
+  "vogal": "e",
+  "arquivo": "16 de dez. 20.222.m4a",
+  "de": 1.89,
+  "ate": 2.92
+ },
+ "vogal_i": {
+  "vogal": "i",
+  "arquivo": "16 de dez. 20.222.m4a",
+  "de": 3.36,
+  "ate": 4.26
+ },
+ "vogal_o": {
+  "vogal": "o",
+  "arquivo": "16 de dez. 20.222.m4a",
+  "de": 4.87,
+  "ate": 5.58
+ },
+ "vogal_u": {
+  "vogal": "u",
+  "arquivo": "16 de dez. 20.222.m4a",
+  "de": 6.26,
+  "ate": 7.41
+ }
+}

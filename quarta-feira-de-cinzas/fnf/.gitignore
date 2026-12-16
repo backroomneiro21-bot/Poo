@@ -7,3 +7,5 @@ build/*.zip
 build/cover_2hot/*.wav
 chromatic/pencil/
 build/cover_2hot_*/*.wav
+chromatic/eu/
+chromatic/eu_vogais/
