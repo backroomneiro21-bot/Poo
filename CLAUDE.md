@@ -31,3 +31,11 @@ Quando o trabalho for uma história (ou jogo, quadrinho, animação etc. com per
 - **Atualizações do personagem**: quando um personagem mudar ou for desenvolvido, envie a character sheet atualizada mostrando como ele está agora.
 - **Desenvolvimento da história**: envie também o que está sendo feito, como resumo/enredo, mapa de capítulos, cenários/lugares e linha do tempo, conforme for avançando.
 - No final, envie a história completa e todas as character sheets finais (seguindo a regra dos arquivos do resultado final).
+
+## Chromatic scales (FNF)
+
+Sempre que for fazer chromatic scale ou cover com voz de personagem, siga o método de `quarta-feira-de-cinzas/fnf/PROMPT_CHROMATIC.md` (código em `quarta-feira-de-cinzas/fnf/tools/chromatic.py`, classe `Fala`):
+
+- **Padrão = modo fala**: cada nota é uma palavra inteira do personagem, só o tom vai pra nota; cortar a entrada lenta (18 ms antes da parte forte) e adiantar o sample no cover pra parte forte cair na batida.
+- **Quando o usuário pedir chromatic com "a, e, i, o, u" (só vogais, sem palavras), faça o modo vogais** descrito no prompt: vogal recortada de um trecho contínuo de voz (sem colar pedaços), mesma análise anti-chiado/anti-picote, miolo esticado devagar, uma pasta por vogal. Se pedir os dois, faça os dois.
+- Cover: notas exatas do MIDI quando existir; conferir afinação (≤10 cents) e tempo (parte forte ~0 ms da nota).

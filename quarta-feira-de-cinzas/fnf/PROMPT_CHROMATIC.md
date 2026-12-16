@@ -77,6 +77,36 @@ Faça isto para cada palavra:
   - Acima de ~880 Hz o `harvest` erra. Confira essas notas pelo pico do espectro.
   - Confira que não tem clique: nenhum salto grande entre amostras.
 
+## Modo vogais (quando eu pedir chromatic com "a, e, i, o, u")
+
+Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça isso: uma pasta por vogal, cada nota sendo o personagem cantando só aquela vogal. Use a **mesma análise dos passos 2 e 3**, com estas mudanças:
+
+1. **De onde tirar cada vogal:**
+   - Ache, nas falas limpas do personagem, palavras em que a vogal (a, e, i, o, u) aparece **longa e clara**, como em "nããão", "siiim", "ooi", "tuuudo".
+   - Recorte **só a vogal**, de dentro de **um único trecho contínuo** de voz. **Nunca cole pedaços com buraco no meio.**
+   - Pegue de 2 a 3 versões de cada vogal e escolha a mais limpa e estável.
+2. **Corte:**
+   - Tire a consoante de antes e a de depois.
+   - Deixe 10–20 ms de entrada suave (fade-in de 3–5 ms) e faça o corte num ponto de volume baixo.
+   - Guarde o `lead` igual no passo 2, pra vogal também cair na batida.
+3. **Análise:** faça a mesma do passo 2 (`harvest` em 2 passadas + `stonemask`, buracos falsos tapados, `d4c` com `threshold=0.0`, teto de aperiodicidade, contorno limpo).
+   - A vogal tem que ficar **100% com voz**, sem nenhum quadro sem voz no meio.
+4. **Síntese:**
+   - Na nota longa, estique o miolo estável (40–75%) repetindo os quadros devagar, igual no passo 3. **Não** faça loop com corte seco.
+   - Mantenha um pouco do sobe-e-desce natural (`k` de 0,08 a 0,12), pra não soar robótico.
+   - Pode pôr um vibrato bem leve só depois de ~0,4 s (±15 cents, uns 5,5 Hz), se ficar parado demais.
+5. **Arquivos:**
+   - Nomes: `<personagem>_a_<Nota>.wav`, `<personagem>_e_<Nota>.wav`, e assim por diante, numa pasta por vogal.
+   - Faça uma escala de C3 a C6 por vogal, mais o MP3 completo e o ZIP.
+6. **Verificação:**
+   - Tom: mediana ≤ 10 cents.
+   - Sem chiado: o espectrograma tem que mostrar harmônicos limpos.
+   - Sem clique e sem "engasgo" (queda de volume no meio).
+   - Ouça cada vogal: tem que dar pra reconhecer qual é (a, e, i, o ou u) em todas as notas.
+7. No cover, o modo vogais funciona igual ao passo 5. A vogal escolhida pode seguir o atonal, ou uma ordem que soe bem: por exemplo, "a" e "o" nas notas longas e "e" e "i" nas notas rápidas.
+
+> Se eu **não** falar de vogais, use o modo fala (palavras inteiras). Se eu pedir as duas coisas, faça os dois modos.
+
 ## Passo 5: cover (quando eu pedir)
 
 1. **Use as notas EXATAS da música.** Se eu mandar os MIDIs (ex.: `Pico.mid` com as notas e `Pico_atonals.mid` com as falas sem tom), use **eles**, e não uma estimativa tirada do áudio, que erra.
