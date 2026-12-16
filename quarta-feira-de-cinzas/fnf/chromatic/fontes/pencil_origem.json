@@ -1,22 +1,52 @@
 {
- "a": {
-  "origem_s": 2493.86,
-  "dur": 0.74
+ "fala01": {
+  "origem_s": 2144.81,
+  "dur": 0.4,
+  "tom_fala": 60.1
  },
- "e": {
-  "origem_s": 3935.43,
-  "dur": 0.51
+ "fala02": {
+  "origem_s": 2145.85,
+  "dur": 0.56,
+  "tom_fala": 59.6
  },
- "i": {
-  "origem_s": 3319.81,
-  "dur": 0.6
+ "fala03": {
+  "origem_s": 2146.64,
+  "dur": 0.42,
+  "tom_fala": 58.8
  },
- "o": {
-  "origem_s": 4248.04,
-  "dur": 0.5
+ "fala04": {
+  "origem_s": 2573.35,
+  "dur": 0.48,
+  "tom_fala": 60.1
  },
- "eh": {
-  "origem_s": 2124.57,
-  "dur": 0.55
+ "fala05": {
+  "origem_s": 2339.84,
+  "dur": 0.28,
+  "tom_fala": 61.4
+ },
+ "fala06": {
+  "origem_s": 4255.01,
+  "dur": 0.58,
+  "tom_fala": 63.0
+ },
+ "fala07": {
+  "origem_s": 2579.62,
+  "dur": 0.37,
+  "tom_fala": 62.7
+ },
+ "fala08": {
+  "origem_s": 2810.41,
+  "dur": 0.68,
+  "tom_fala": 63.1
+ },
+ "fala09": {
+  "origem_s": 3143.95,
+  "dur": 0.59,
+  "tom_fala": 65.0
+ },
+ "fala10": {
+  "origem_s": 4258.24,
+  "dur": 0.49,
+  "tom_fala": 64.3
  }
 }

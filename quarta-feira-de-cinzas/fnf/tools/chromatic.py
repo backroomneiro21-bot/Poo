@@ -81,3 +81,74 @@ def gera_escala(silabas, notas, pasta, prefixo, dur=0.55, gap=0.12, **kw):
         esc = np.concatenate(linha); sf.write(f"{pasta}/{prefixo}_escala_{s.nome}.wav", esc, SR)
         tudo += [esc, np.zeros(int(0.6 * SR))]
     sf.write(f"{pasta}/{prefixo}_chromatic_completa.wav", np.concatenate(tudo), SR)
+
+
+class Fala:
+    """chromatic "de fala": a palavra inteira como foi dita (consoantes, ritmo, timbre), só o tom vai pra nota.
+    Fica uma parte (k) do sobe-e-desce natural da fala, pra soar falado e não robótico; trechos sem voz
+    (consoantes, respiração) continuam sem voz — nada é colado por cima de pausas."""
+    def __init__(self, x, sr=SR, nome=''):
+        if sr != SR:
+            import scipy.signal as ss; x = ss.resample_poly(x, SR, sr)
+        from scipy.signal import medfilt
+        x = np.ascontiguousarray(x, dtype=np.float64); self.nome = nome; self.n = len(x)
+        f0a, _ = pw.harvest(x, SR, f0_floor=70, f0_ceil=1000, frame_period=FP); va = f0a[f0a > 0]
+        if len(va) < 8: raise ValueError('fala sem voz: ' + nome)
+        med = float(np.median(va))
+        f0, t = pw.harvest(x, SR, f0_floor=max(60, med / 2), f0_ceil=med * 2, frame_period=FP); f0 = pw.stonemask(x, f0, t, SR)
+        # buracos curtos sem voz no meio da palavra (até 60 ms, com volume alto) são erro de leitura: completa o tom
+        hop = int(SR * FP / 1000); en = np.array([np.sqrt(np.mean(x[i * hop:i * hop + 2 * hop] ** 2)) for i in range(len(f0))])
+        alto = en > en.max() * 0.12; i = 0
+        while i < len(f0):
+            if f0[i] == 0:
+                j = i
+                while j < len(f0) and f0[j] == 0: j += 1
+                if i > 0 and j < len(f0) and j - i <= int(60 / FP) and alto[i:j].all(): f0[i:j] = np.geomspace(f0[i - 1], f0[j], j - i + 2)[1:-1]
+                i = j
+            else: i += 1
+        self.sp = pw.cheaptrick(x, f0, t, SR); ap = pw.d4c(x, f0, t, SR, threshold=0.0)
+        # aperiodicidade limitada onde tem voz (sem isso a voz vira chiado quando a análise "desiste" da fala)
+        fr = np.linspace(0, SR / 2, ap.shape[1]); teto = np.where(fr < 3500, 0.12, np.where(fr < 7000, 0.45, 0.9))
+        v = f0 > 0; ap[v] = np.minimum(ap[v], teto[None]); self.ap = ap
+        m = np.full(len(f0), np.nan); m[v] = 69 + 12 * np.log2(f0[v] / 440)
+        # contorno limpo: tira saltos de oitava/erros (mais de 5 st longe da mediana local) e alisa
+        mv = m[v]; mv = medfilt(mv, 5) if len(mv) >= 5 else mv; mm = float(np.median(mv))
+        mv = np.where(np.abs(mv - mm) > 5, mm, mv); m[v] = mv
+        # referência = miolo da parte com voz (20–80%): é ele que cai em cima da nota
+        iv = np.where(v)[0]; miolo = m[iv[int(len(iv) * 0.2):max(int(len(iv) * 0.2) + 1, int(len(iv) * 0.8))]]
+        self.v = v; self.m = m; self.midi = float(np.median(miolo))
+        idx = np.where(v)[0]; self.v0, self.v1 = int(idx[0]), int(idx[-1])
+
+    def canta(self, midi, dur=None, k=0.12, rel_ms=30):
+        """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio."""
+        nt = len(self.v); idx = np.arange(nt)
+        if dur is not None:
+            alvo = max(int(dur * 1000 / FP), 4)
+            if alvo > nt:   # segura a vogal: repete devagar o trecho estável (40–75% da parte com voz)
+                a = self.v0 + int((self.v1 - self.v0) * 0.4); b = max(a + 2, self.v0 + int((self.v1 - self.v0) * 0.75))
+                extra = alvo - nt; meio = np.linspace(a, b, b - a + extra).astype(int)
+                idx = np.r_[np.arange(0, a), meio, np.arange(b, nt)]
+            else: idx = idx[:alvo]
+        v = self.v[idx]; dev = np.clip(np.nan_to_num(self.m[idx] - self.midi), -2.5, 2.5)
+        f0 = np.where(v, hz(midi) * 2 ** (k * dev / 12), 0.0)
+        y = pw.synthesize(np.ascontiguousarray(f0), np.ascontiguousarray(self.sp[idx]), np.ascontiguousarray(self.ap[idx]), SR, FP)
+        if dur is not None:
+            n = int(dur * SR); y = y[:n] if len(y) >= n else np.r_[y, np.zeros(n - len(y))]
+        f = min(len(y), int(rel_ms / 1000 * SR)); y[-f:] *= np.linspace(1, 0, f) ** 1.5
+        a = min(len(y), int(0.003 * SR)); y[:a] *= np.linspace(0, 1, a)
+        return y
+
+
+def gera_escala_fala(falas, notas, pasta, prefixo, gap=0.15, **kw):
+    """como gera_escala, mas com falas inteiras (duração natural de cada uma)."""
+    import os
+    os.makedirs(pasta, exist_ok=True); tudo = []
+    for s in falas:
+        os.makedirs(f"{pasta}/{s.nome}", exist_ok=True); linha = []
+        for m in notas:
+            y = normaliza(s.canta(m, **kw)) * 0.8
+            sf.write(f"{pasta}/{s.nome}/{prefixo}_{s.nome}_{nome_nota(m).replace('#', 's')}.wav", y, SR)
+            linha += [y, np.zeros(int(gap * SR))]
+        esc = np.concatenate(linha); sf.write(f"{pasta}/{prefixo}_escala_{s.nome}.wav", esc, SR)
+        tudo += [esc, np.zeros(int(0.6 * SR))]
+    sf.write(f"{pasta}/{prefixo}_chromatic_completa.wav", np.concatenate(tudo), SR)

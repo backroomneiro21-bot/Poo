@@ -5,7 +5,7 @@
 # (a mesma palavra do Pico vira sempre a mesma sílaba do Toninho). Darnell e o instrumental ficam os originais.
 import os, sys, json, subprocess, numpy as np, soundfile as sf, mido
 from scipy.signal import butter, sosfilt
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Silaba, FP
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Silaba, Fala, FP
 # outra voz: VOZ=pencil OITAVA=-12 python3 tools/cover_2hot.py  (usa chromatic/fontes/<voz>_*.wav, sai em build/cover_2hot_<voz>/)
 VOZ = os.environ.get('VOZ', 'toninho')
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.path.join(AQ, 'build', 'cover_2hot' + ('' if VOZ == 'toninho' else '_' + VOZ)); os.makedirs(OUT, exist_ok=True)
@@ -54,7 +54,7 @@ if __name__ == '__main__':
     SIL = {}
     import glob
     for f in sorted(glob.glob(os.path.join(AQ, 'chromatic', 'fontes', f'{VOZ}_*.wav'))):
-        s = os.path.basename(f)[len(VOZ) + 1:-4]; a, sr = sf.read(f); SIL[s] = Silaba(a, sr, s)
+        s = os.path.basename(f)[len(VOZ) + 1:-4]; a, sr = sf.read(f); SIL[s] = (Fala if s.startswith('fala') else Silaba)(a, sr, s)
     NAT = {s: SIL[s].midi for s in SIL}
     teclas = sorted({a['midi'] for a in ATO})
     def escolhe(alvo, ato):
@@ -75,13 +75,15 @@ if __name__ == '__main__':
         curta = n['dur'] < 0.12
         # a consoante entra um pouquinho antes da batida e a vogal cai em cima da nota (como um cantor faz)
         pre_s = pre * (0.7 if curta else 0.5); dur = n['dur'] + pre_s  # termina junto com a sílaba do Pico
-        y = sil.canta(alvo, dur, formante=0, ataque_ms=15 if curta else 35, rel_ms=min(30, n['dur'] * 250))
-        y = y / (np.sqrt(np.mean(y[int(pre_s * SR):] ** 2)) + 1e-6) * 0.15 * (n['vel'] / 100)
+        if isinstance(sil, Fala): y = sil.canta(alvo, dur, k=0.06, rel_ms=min(30, n['dur'] * 250))   # a palavra como foi dita, afinada (no cover, quase reta)
+        else: y = sil.canta(alvo, dur, formante=0, ataque_ms=15 if curta else 35, rel_ms=min(30, n['dur'] * 250))
+        g = 0.15 / (np.sqrt(np.mean(y[int(pre_s * SR):] ** 2)) + 1e-6); g = min(g, 0.6 / (np.abs(y).max() + 1e-9))  # sem estourar em nota curtinha
+        y = y * g * (n['vel'] / 100)
         poe(y, n['t'], pre_s)
     for a in so_fala:
         s = sorted(NAT)[teclas.index(a['midi']) % len(NAT)]; sil = SIL[s]; pre = min(sil.v0, int(80 / FP)) * FP / 1000
-        y = sil.canta(round(NAT[s]), a['dur'] + pre * 0.5, formante=0, ataque_ms=15, rel_ms=25)
-        y = y / (np.sqrt(np.mean(y ** 2)) + 1e-6) * 0.12; poe(y, a['t'], pre * 0.5); a['sil'] = s
+        y = sil.canta(round(NAT[s]), a['dur'] + pre * 0.5, rel_ms=25) if isinstance(sil, Fala) else sil.canta(round(NAT[s]), a['dur'] + pre * 0.5, formante=0, ataque_ms=15, rel_ms=25)
+        y = y * min(0.12 / (np.sqrt(np.mean(y ** 2)) + 1e-6), 0.5 / (np.abs(y).max() + 1e-9)); poe(y, a['t'], pre * 0.5); a['sil'] = s
 
     # acabamento da voz: tira graves sobrando, compressão leve, um pouco de ambiente
     V = sosfilt(butter(2, 60, 'hp', fs=SR, output='sos'), V); V = np.tanh(V * 1.5) / 1.5
@@ -96,4 +98,4 @@ if __name__ == '__main__':
     sf.write(os.path.join(OUT, f'cover_2hot_{VOZ}.wav'), (mix / np.abs(mix).max() * 0.95).astype(np.float32), SR)
     json.dump(dict(oitava=OITAVA, notas=TON, so_fala=so_fala), open(os.path.join(OUT, f'notas_{VOZ}.json'), 'w'), indent=0)
     from collections import Counter
-    print('ok', len(TON), 'notas cantadas +', len(so_fala), 'faladas; Toninho', min(n['alvo'] for n in TON), '-', max(n['alvo'] for n in TON), Counter(usadas))
+    print('ok', len(TON), 'notas cantadas +', len(so_fala), 'faladas;', VOZ, min(n['alvo'] for n in TON), '-', max(n['alvo'] for n in TON), Counter(usadas))
