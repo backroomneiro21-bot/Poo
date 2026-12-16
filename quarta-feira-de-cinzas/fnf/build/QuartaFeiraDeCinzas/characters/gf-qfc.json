@@ -1,0 +1,91 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "danceLeft",
+			"indices": [],
+			"name": "gf-qfc danceLeft"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "danceRight",
+			"indices": [],
+			"name": "gf-qfc danceRight"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "cheer",
+			"indices": [],
+			"name": "gf-qfc cheer"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "sad",
+			"indices": [],
+			"name": "gf-qfc sad"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "hairBlow",
+			"indices": [],
+			"name": "gf-qfc hairBlow"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "hairFall",
+			"indices": [],
+			"name": "gf-qfc hairFall"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/gf-qfc",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "gf-qfc",
+	"flip_x": false,
+	"healthbar_colors": [
+		168,
+		53,
+		42
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 0.85,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

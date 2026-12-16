@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#333}</style></head><body>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+// extras do mod: ícones da barra de vida, logo da tela de título, "aperte enter", título da semana
+import { TODOS, PLATEIA } from './anims.js';
+import { desenhaPose } from './desenha.js';
+await document.fonts.load('30px Lilita');
+const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const bbox = (c) => { const { width: W, height: H } = c, d = c.getContext('2d').getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return { x0, y0, x1, y1, d, W }; };
+
+// ícone 150x150: cabeça do personagem (pose parada, com a expressão pedida)
+window.icone = (nome, expr, opts = {}) => {
+  const ch0 = TODOS.find((c) => c.nome === nome); const ch = { ...ch0, caixas: false };
+  const A = Object.values(ch.anims)[0]; const p = A.f(0); const pose = { ...p, dx: 0, dy: 0, rot: 0, sq: 0, op: { ...(p.op || {}), expr, talk: 0, mic: undefined, segura: undefined, ...(opts.op || {}) } };
+  const k = 3, c = tela(1800, 2600), g = c.getContext('2d'); desenhaPose(g, ch, pose, 900, 2500, ch.escala * k);
+  const b = bbox(c); const altura = b.y1 - b.y0; const S = altura * (opts.frac ?? 0.36);
+  let sx = 0, n = 0; for (let y = b.y0; y < b.y0 + S * 0.8; y++) for (let x = b.x0; x <= b.x1; x++) if (b.d[(y * b.W + x) * 4 + 3] > 8) { sx += x; n++; }
+  const cx = sx / n + (opts.dx ?? 0) * S, y0 = b.y0 - S * (opts.topo ?? 0.04);
+  const o = tela(150, 150), og = o.getContext('2d'); og.imageSmoothingQuality = 'high'; og.drawImage(c, cx - S / 2, y0, S, S, 3, 3, 144, 144);
+  return o.toDataURL();
+};
+
+// texto com contorno grosso e sombra, no estilo dos logos do FNF
+const textoFNF = (g, txt, x, y, px, cor, contorno = '#2a1240', larg = 0.16, sombra = 0.09, rot = 0) => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `${px}px Lilita`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.fillStyle = contorno; g.strokeStyle = contorno; g.lineWidth = px * larg * 2; g.strokeText(txt, px * sombra * 0.5, px * sombra); g.fillText(txt, px * sombra * 0.5, px * sombra);
+  g.strokeText(txt, 0, 0);
+  const gr = g.createLinearGradient(0, -px * 0.45, 0, px * 0.45); gr.addColorStop(0, cor[0]); gr.addColorStop(1, cor[1]); g.fillStyle = gr; g.fillText(txt, 0, 0);
+  g.globalAlpha = 0.35; g.fillStyle = '#fff'; g.save(); g.beginPath(); g.rect(-2000, -px * 0.5, 4000, px * 0.36); g.clip(); g.fillText(txt, 0, 0); g.restore();
+  g.restore();
+};
+const CONF = Array.from({ length: 34 }, (_, i) => ({ x: (Math.sin(i * 91.7) * 0.5 + 0.5), y: (Math.sin(i * 47.3 + 1) * 0.5 + 0.5), r: i * 1.7, c: ['#ffd23f', '#ff4f9a', '#3ec6ff', '#7ddf64', '#ff6b35', '#b26bff'][i % 6] }));
+const desenhaLogo = (g, W, H, s) => {
+  g.save(); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-W / 2, -H / 2);
+  for (const q of CONF) { g.save(); g.translate(60 + q.x * (W - 120), 40 + q.y * (H - 80)); g.rotate(q.r); g.fillStyle = q.c; g.strokeStyle = '#2a1240'; g.lineWidth = 3; g.beginPath(); g.rect(-11, -6, 22, 12); g.fill(); g.stroke(); g.restore(); }
+  // faixa "FRIDAY NIGHT FUNKIN'"
+  g.save(); g.translate(W / 2, 92); g.rotate(-0.05); g.fillStyle = '#2a1240'; g.beginPath(); g.roundRect(-300, -40, 600, 82, 20); g.fill();
+  g.fillStyle = '#e8318a'; g.beginPath(); g.roundRect(-290, -46, 580, 78, 18); g.fill(); g.restore();
+  textoFNF(g, "FRIDAY NIGHT FUNKIN'", W / 2, 86, 52, ['#ffffff', '#ffd6ec'], '#2a1240', 0.1, 0.06, -0.05);
+  textoFNF(g, 'QUARTA-FEIRA', W / 2, 232, 126, ['#ffe86a', '#ffb31a'], '#2a1240', 0.15, 0.08, -0.03);
+  textoFNF(g, 'DE CINZAS', W / 2 + 10, 380, 168, ['#ff8a4a', '#e8361c'], '#2a1240', 0.15, 0.08, 0.02);
+  // selo "BRASIL Z" com respingo verde
+  g.save(); g.translate(W / 2 + 250, 520); g.rotate(-0.08); g.fillStyle = '#2a1240'; g.beginPath(); g.roundRect(-150, -52, 300, 108, 26); g.fill();
+  g.fillStyle = '#3fae3a'; g.beginPath(); g.roundRect(-142, -58, 284, 100, 22); g.fill();
+  for (const [x, l] of [[-90, 30], [-30, 18], [40, 38], [100, 22]]) { g.beginPath(); g.roundRect(x - 9, 30, 18, l, 9); g.fill(); }
+  g.restore(); textoFNF(g, 'BRASIL Z', W / 2 + 250, 510, 82, ['#d8ff8a', '#7ddf64'], '#2a1240', 0.12, 0.06, -0.08);
+  textoFNF(g, 'vs TONINHO', W / 2 - 170, 528, 64, ['#ffffff', '#cfe9ff'], '#2a1240', 0.13, 0.06, 0.03);
+  g.restore();
+};
+window.logo = () => { const W = 1000, H = 640, out = []; for (let i = 0; i < 15; i++) { const c = tela(W, H); const t = i / 14; desenhaLogo(c.getContext('2d'), W, H, 0.93 + 0.07 * Math.pow(1 - t, 2.2) * (i < 2 ? 1 : 1)); out.push(c.toDataURL()); } return out; };
+
+// "APERTE ENTER PRA COMEÇAR" (branco: o Psych pinta por cima com as cores do título)
+window.enter = () => { const W = 1100, H = 120, r = { idle: [], press: [], freeze: [] };
+  const fr = (txt, cor, s, bril) => { const c = tela(W, H), g = c.getContext('2d'); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-W / 2, -H / 2); textoFNF(g, txt, W / 2, H / 2, 72, cor, '#1a0b2a', 0.12, 0.06); if (bril) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(255,255,255,${bril})`; g.fillRect(0, 0, W, H); } return c.toDataURL(); };
+  for (let i = 0; i < 24; i++) r.idle.push(fr('APERTE ENTER PRA COMEÇAR', ['#ffffff', '#dddddd'], 1 + 0.015 * Math.sin(i / 24 * Math.PI * 2), 0));
+  for (let i = 0; i < 8; i++) r.press.push(fr('APERTE ENTER PRA COMEÇAR', ['#ffffff', '#ffffff'], 1.04, i % 2 ? 0.9 : 0.25));
+  r.freeze.push(fr('APERTE ENTER PRA COMEÇAR', ['#ffffff', '#ffffff'], 1.04, 0.9)); return r; };
+
+// título da semana no Story Mode
+window.semana = (txt) => { const c = tela(440, 130), g = c.getContext('2d'); const [l1, l2] = txt.split('|'); textoFNF(g, l1, 220, 36, 50, ['#ffffff', '#ffe9a8'], '#2a1240', 0.12, 0.06); textoFNF(g, l2, 220, 92, 50, ['#ffffff', '#ffe9a8'], '#2a1240', 0.12, 0.06); return c.toDataURL(); };
+window.pronto = true;
+</script></body></html>

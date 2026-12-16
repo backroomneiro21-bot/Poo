@@ -1,0 +1,12 @@
+{
+	"image": "menu_toninho-qfc",
+	"scale": 1,
+	"position": [
+		-88,
+		-24
+	],
+	"idle_anim": "M toninho idle",
+	"confirm_anim": "M toninho idle",
+	"flipX": false,
+	"antialiasing": true
+}

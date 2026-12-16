@@ -1,0 +1,67 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 12,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "bf-qfc missDOWN"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "deathLoop",
+			"indices": [
+				10,
+				11,
+				10,
+				11,
+				10,
+				11,
+				10,
+				11
+			],
+			"name": "bf-qfc missDOWN"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "deathConfirm",
+			"indices": [],
+			"name": "bf-qfc hey"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/bf-qfc",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "bf-qfc",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 0.92,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

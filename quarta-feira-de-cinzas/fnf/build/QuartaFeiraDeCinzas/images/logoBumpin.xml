@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod -->
+<TextureAtlas imagePath="logoBumpin.png">
+	<SubTexture name="logo bumpin0000" x="0" y="0" width="910" height="590" frameX="-47" frameY="-25" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0001" x="912" y="0" width="900" height="583" frameX="-52" frameY="-29" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0002" x="1814" y="0" width="892" height="578" frameX="-56" frameY="-31" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0003" x="0" y="592" width="884" height="572" frameX="-60" frameY="-34" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0004" x="886" y="592" width="876" height="568" frameX="-64" frameY="-36" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0005" x="1764" y="592" width="870" height="564" frameX="-67" frameY="-38" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0006" x="0" y="1166" width="864" height="560" frameX="-70" frameY="-40" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0007" x="866" y="1166" width="860" height="557" frameX="-72" frameY="-42" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0008" x="1728" y="1166" width="856" height="554" frameX="-74" frameY="-43" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0009" x="0" y="1728" width="853" height="552" frameX="-75" frameY="-44" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0010" x="855" y="1728" width="850" height="551" frameX="-77" frameY="-45" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0011" x="1707" y="1728" width="848" height="550" frameX="-78" frameY="-45" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0012" x="0" y="2282" width="847" height="549" frameX="-78" frameY="-46" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0013" x="849" y="2282" width="846" height="548" frameX="-79" frameY="-46" frameWidth="1000" frameHeight="640"/>
+	<SubTexture name="logo bumpin0014" x="1697" y="2282" width="846" height="548" frameX="-79" frameY="-46" frameWidth="1000" frameHeight="640"/>
+</TextureAtlas>

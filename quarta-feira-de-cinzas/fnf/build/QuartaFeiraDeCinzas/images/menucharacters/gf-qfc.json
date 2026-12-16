@@ -1,0 +1,12 @@
+{
+	"image": "menu_gf-qfc",
+	"scale": 1,
+	"position": [
+		-14,
+		-54
+	],
+	"idle_anim": "M gf dance",
+	"confirm_anim": "M gf dance",
+	"flipX": false,
+	"antialiasing": true
+}

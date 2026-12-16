@@ -1,0 +1,41 @@
+{
+	"directory": "",
+	"defaultZoom": 0.8,
+	"stageUI": "",
+	"isPixelStage": false,
+	"boyfriend": [
+		796,
+		156
+	],
+	"girlfriend": [
+		264,
+		69
+	],
+	"opponent": [
+		-20,
+		148
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		0,
+		0
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"camera_speed": 1,
+	"preload": {
+		"images/qfc/rua_tarde": 1,
+		"images/qfc/rua_roxo": 1
+	},
+	"_editorMeta": {
+		"dad": "toninho-qfc",
+		"boyfriend": "bf-qfc",
+		"gf": "gf-qfc"
+	}
+}

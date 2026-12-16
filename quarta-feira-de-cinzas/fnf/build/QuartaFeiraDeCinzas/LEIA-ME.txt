@@ -1,0 +1,25 @@
+QUARTA-FEIRA DE CINZAS — mod de Friday Night Funkin' para Psych Engine 1.0
+BF vs TONINHO na Rua da Folia · música: Rapidinho (130 BPM)
+
+COMO INSTALAR
+1. Copie a pasta "QuartaFeiraDeCinzas" para dentro de PsychEngine/mods/
+2. Abra o jogo. Em "Mods", deixe o mod ativado e no topo da lista
+   (ele troca a tela de título, a música do menu e o texto de abertura).
+3. Story Mode: semana "Quarta-Feira de Cinzas" (com a cutscene de 30 s).
+   Freeplay: "Rapidinho". Dificuldades: Easy, Normal e Hard (charts diferentes).
+
+O QUE TEM
+- Personagens: bf-qfc (BF baixinho no estilo da série), gf-qfc (GF em cima das
+  caixas do Bloco do Último Dia), toninho-qfc (oponente, animações com o isopor
+  de açaí e o celular), bf-qfc-dead (game over).
+- Cenário "rua-da-folia": rua de tarde, que fica roxa na virada (compasso 40);
+  a turma da série dança na calçada, comemora e se assusta quando você erra;
+  foliões na frente viram zumbis; Kaíque e Zefa acenam nos refrões.
+- Tela de título, "Aperte Enter", GF dançando a 130 BPM, ícones, créditos.
+
+CRÉDITOS
+- Mod, personagens, música, charts, sprites, cenário e cutscene: Quarta-Feira de Cinzas
+- Voz do Toninho: chromatic feita das falas dele na série
+- Voz do BF: "Better BF Chromatic (More Pitches + Longer Notes)" de MelodyTheFelony
+  (gamebanana.com/members/2161684), com Just Thigo — uso livre com crédito
+- Psych Engine: ShadowMario e equipe · Friday Night Funkin': The Funkin' Crew

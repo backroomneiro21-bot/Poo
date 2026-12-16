@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"Rapidinho",
+			"toninho-qfc",
+			[
+				242,
+				168,
+				29
+			]
+		]
+	],
+	"weekCharacters": [
+		"toninho-qfc",
+		"bf-qfc",
+		"gf-qfc"
+	],
+	"weekBackground": "rua",
+	"weekBefore": "tutorial",
+	"storyName": "BF vs Toninho na Rua da Folia",
+	"weekName": "Quarta-Feira de Cinzas",
+	"freeplayColor": [
+		242,
+		168,
+		29
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": false,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

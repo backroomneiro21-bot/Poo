@@ -1,0 +1,251 @@
+# monta a pasta do mod para o Psych Engine 1.0: build/QuartaFeiraDeCinzas/  (copie para PsychEngine/mods/)
+import os, sys, json, shutil, subprocess, glob
+from PIL import Image, ImageFilter, ImageEnhance
+sys.path.insert(0, os.path.dirname(__file__)); import sparrow as S
+
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(AQUI, '..'); B = os.path.join(RAIZ, 'build')
+MOD = os.path.join(B, 'QuartaFeiraDeCinzas'); SPR = os.path.join(B, 'sprites'); EXT = os.path.join(B, 'extras')
+NOTAS = json.load(open(os.path.join(B, 'musica', 'notas.json'))); BPM = NOTAS['bpm']; COMP = 4 * 60 / BPM
+shutil.rmtree(MOD, ignore_errors=True)
+def p(*a):
+    f = os.path.join(MOD, *a); os.makedirs(os.path.dirname(f), exist_ok=True); return f
+def js(obj, *a): json.dump(obj, open(p(*a), 'w'), indent='\t', ensure_ascii=False)
+def txt(s, *a): open(p(*a), 'w').write(s)
+def ogg(src, dst, extra=()):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *extra, '-i', src, '-c:a', 'libvorbis', '-q:a', '6', '-ar', '44100', p(*dst)], check=True)
+
+# ---------------- pack ----------------
+js({'name': 'Quarta-Feira de Cinzas', 'description': 'BF e GF chegam na Rua da Folia e encaram o Toninho do Rapidinho. Uma música (Rapidinho), 3 dificuldades, cutscene e cenário com a turma da série reagindo.',
+    'restart': False, 'runsGlobally': True, 'color': [242, 168, 29], 'discordRPC': '863222024192262205', 'iconFramerate': 10}, 'pack.json')
+Image.open(os.path.join(EXT, 'icon_toninho-qfc_0.png')).save(p('pack.png'))
+
+# ---------------- música + charts ----------------
+for n in ['Inst', 'Voices-Player', 'Voices-Opponent']: ogg(os.path.join(B, 'musica', n + '.wav'), ('songs', 'rapidinho', n + '.ogg'))
+subprocess.run([sys.executable, os.path.join(AQUI, 'chart.py'), os.path.dirname(p('data', 'rapidinho', 'x'))], check=True, stdout=subprocess.DEVNULL)
+# música do menu: o refrão (compassos 14–22) em loop, 130 BPM pra GF do título dançar no tempo
+ogg(os.path.join(B, 'musica', 'Inst.wav'), ('music', 'freakyMenu.ogg'), ['-ss', f'{14 * COMP:.4f}', '-t', f'{8 * COMP:.4f}'])
+
+# ---------------- personagens ----------------
+def anim(nome, prefixo, loop=False, fps=24, ind=()):
+    return {'offsets': [0, 0], 'loop': loop, 'fps': fps, 'anim': nome, 'indices': list(ind), 'name': prefixo}
+def copia_sheet(nome, dst, troca=()):
+    shutil.copy(os.path.join(SPR, nome + '.png'), p(*dst) + '.png'); x = open(os.path.join(SPR, nome + '.xml')).read()
+    for a, b in troca: x = x.replace(a, b)
+    open(p(*dst) + '.xml', 'w').write(x)
+DIRS = ['LEFT', 'DOWN', 'UP', 'RIGHT']
+# o prefixo "singLEFT" também pegaria "singLEFTmiss" no Flixel: os quadros de erro viram "missLEFT"
+copia_sheet('bf-qfc', ('images', 'characters', 'bf-qfc'), [(f'bf-qfc sing{d}miss', f'bf-qfc miss{d}') for d in DIRS])
+copia_sheet('toninho-qfc', ('images', 'characters', 'toninho-qfc'))
+copia_sheet('gf-qfc', ('images', 'characters', 'gf-qfc'))
+ESC = {'bf-qfc': 0.92, 'toninho-qfc': 0.9, 'gf-qfc': 0.85}
+base = lambda img, icon, cor, flip, esc, cam, anims: {'animations': anims, 'no_antialiasing': False, 'image': 'characters/' + img, 'position': [0, 0], 'healthicon': icon,
+    'flip_x': flip, 'healthbar_colors': cor, 'camera_position': cam, 'sing_duration': 4, 'scale': esc, 'vocals_file': '', '_editor_isPlayer': False}
+js(base('bf-qfc', 'bf-qfc', [49, 176, 209], True, ESC['bf-qfc'], [-60, 20],
+        [anim('idle', 'bf-qfc idle')] + [anim('sing' + d, 'bf-qfc sing' + d) for d in DIRS] + [anim(f'sing{d}miss', 'bf-qfc miss' + d) for d in DIRS] + [anim('hey', 'bf-qfc hey')]), 'characters', 'bf-qfc.json')
+js(base('toninho-qfc', 'toninho-qfc', [242, 168, 29], False, ESC['toninho-qfc'], [60, 20],
+        [anim('idle', 'toninho-qfc idle')] + [anim('sing' + d, 'toninho-qfc sing' + d) for d in DIRS] + [anim('hey', 'toninho-qfc hey')]), 'characters', 'toninho-qfc.json')
+js(base('gf-qfc', 'gf-qfc', [168, 53, 42], False, ESC['gf-qfc'], [0, 0],
+        [anim('danceLeft', 'gf-qfc danceLeft'), anim('danceRight', 'gf-qfc danceRight'), anim('cheer', 'gf-qfc cheer'), anim('sad', 'gf-qfc sad', True),
+         anim('hairBlow', 'gf-qfc hairBlow', True), anim('hairFall', 'gf-qfc hairFall')]), 'characters', 'gf-qfc.json')
+# game over: o BF do mod (erro pra baixo = cai; parado = loop; hey = confirma)
+js(base('bf-qfc', 'bf-qfc', [49, 176, 209], True, ESC['bf-qfc'], [0, 0],
+        [anim('firstDeath', 'bf-qfc missDOWN', fps=12), anim('deathLoop', 'bf-qfc missDOWN', True, fps=24, ind=[10, 11, 10, 11, 10, 11, 10, 11]), anim('deathConfirm', 'bf-qfc hey')]), 'characters', 'bf-qfc-dead.json')
+
+# ícones da barra de vida (300x150: normal | perdendo) e dos créditos
+for n in ['bf-qfc', 'toninho-qfc', 'gf-qfc']:
+    im = Image.new('RGBA', (300, 150)); [im.paste(Image.open(os.path.join(EXT, f'icon_{n}_{k}.png')), (150 * k, 0)) for k in (0, 1)]; im.save(p('images', 'icons', f'icon-{n}.png'))
+for n, src in [('qfc', 'toninho-qfc'), ('bfchromatic', 'bf-qfc'), ('turma', 'zefa')]: Image.open(os.path.join(EXT, f'icon_{src}_0.png')).save(p('images', 'credits', n + '.png'))
+
+# ---------------- cenário: Rua da Folia ----------------
+for n in ['rua_tarde', 'rua_roxo']: shutil.copy(os.path.join(RAIZ, 'cenario', n + '.png'), p('images', 'qfc', n + '.png'))
+for n in ['zefa', 'kaique', 'rose', 'baltazar', 'jussara', 'helena', 'foliao_abada', 'foliao_pirata', 'foliao_marinheiro', 'zumbi_abada', 'zumbi_pirata', 'zumbi_marinheiro', 'cameo_kaique', 'cameo_zefa']:
+    copia_sheet(n, ('images', 'qfc', n))
+# mundo: chão (pés) em y=760; o meio-fio da imagem (y≈1185 de 1500) fica logo atrás dos pés
+CHAO = 760; BG = (-1130, CHAO - 1185 - 60)
+POS = {'bf': (1090, CHAO, 'bf-qfc', (320, 656)), 'dad': (250, CHAO, 'toninho-qfc', (300, 680)), 'gf': (680, CHAO - 45, 'gf-qfc', (490, 760))}
+pos = {k: [round(x - o[0] * ESC[c]), round(y - o[1] * ESC[c])] for k, (x, y, c, o) in POS.items()}
+js({'directory': '', 'defaultZoom': 0.8, 'stageUI': '', 'isPixelStage': False, 'boyfriend': pos['bf'], 'girlfriend': pos['gf'], 'opponent': pos['dad'], 'hide_girlfriend': False,
+    'camera_boyfriend': [0, 0], 'camera_opponent': [0, 0], 'camera_girlfriend': [0, 0], 'camera_speed': 1,
+    'preload': {'images/qfc/rua_tarde': 1, 'images/qfc/rua_roxo': 1}, '_editorMeta': {'dad': 'toninho-qfc', 'boyfriend': 'bf-qfc', 'gf': 'gf-qfc'}}, 'stages', 'rua-da-folia.json')
+# plateia na calçada (atrás de todo mundo), foliões na frente (viram zumbis na virada), cameos nos cantos
+PLATEIA = [('helena', -260, 0.85), ('zefa', 20, 0.9), ('kaique', 470, 0.9), ('rose', 900, 0.9), ('baltazar', 1380, 0.9), ('jussara', 1620, 0.85)]
+CALCADA = CHAO - 70
+lua_plat = '\n'.join(f"\tplateia('{n}', {x - 180 * e:.0f}, {CALCADA - 485 * e:.0f}, {e})" for n, x, e in PLATEIA)
+FOLIA = [('abada', -120, 1.3), ('pirata', 1330, 1.3), ('marinheiro', 1560, 1.2)]
+lua_folia = '\n'.join(f"\tfoliao('{n}', {x - 210 * e:.0f}, {CHAO + 470 - 545 * e:.0f}, {e})" for n, x, e in FOLIA)
+VIRADA = 40 * 4; REFROES = [14 * 4, 30 * 4, 48 * 4]
+txt(f'''-- Rua da Folia (Quarta-Feira de Cinzas): cenário, plateia reagindo, foliões e cameos
+local plat = {{}}
+local fol = {{}}
+local especial = {{}}
+local acertos = 0
+
+function plateia(n, x, y, e)
+	makeAnimatedLuaSprite(n, 'qfc/' .. n, x, y)
+	addAnimationByPrefix(n, 'danceLeft', n .. ' danceLeft', 24, false)
+	addAnimationByPrefix(n, 'danceRight', n .. ' danceRight', 24, false)
+	addAnimationByPrefix(n, 'hey', n .. ' hey', 24, false)
+	addAnimationByPrefix(n, 'medo', n .. ' medo', 24, false)
+	scaleObject(n, e, e)
+	setScrollFactor(n, 0.97, 0.97)
+	addLuaSprite(n, false)
+	playAnim(n, 'danceLeft', true)
+	table.insert(plat, n)
+end
+
+function foliao(n, x, y, e)
+	for _, v in ipairs({{'foliao_', 'zumbi_'}}) do
+		local t = v .. n
+		makeAnimatedLuaSprite(t, 'qfc/' .. t, x, y)
+		addAnimationByPrefix(t, 'danceLeft', t .. ' danceLeft', 24, false)
+		addAnimationByPrefix(t, 'danceRight', t .. ' danceRight', 24, false)
+		scaleObject(t, e, e)
+		setScrollFactor(t, 1.25, 1.25)
+		addLuaSprite(t, true)
+		setProperty(t .. '.visible', v == 'foliao_')
+		table.insert(fol, t)
+	end
+end
+
+function onCreate()
+	makeLuaSprite('ruaTarde', 'qfc/rua_tarde', {BG[0]}, {BG[1]})
+	addLuaSprite('ruaTarde', false)
+	makeLuaSprite('ruaRoxo', 'qfc/rua_roxo', {BG[0]}, {BG[1]})
+	setProperty('ruaRoxo.alpha', 0)
+	addLuaSprite('ruaRoxo', false)
+{lua_plat}
+{lua_folia}
+	for _, n in ipairs({{'cameo_kaique', 'cameo_zefa'}}) do
+		makeAnimatedLuaSprite(n, 'qfc/' .. n, 0, 0)
+		addAnimationByPrefix(n, 'acena', n .. ' acena', 24, true)
+		setObjectCamera(n, 'hud')
+		scaleObject(n, 0.55, 0.55)
+		setProperty(n .. '.y', 760)
+		addLuaSprite(n, true)
+	end
+	setProperty('cameo_kaique.x', -60)
+	setProperty('cameo_zefa.x', 1280 - 396 + 60)
+	setProperty('cameo_zefa.flipX', true)
+	if not lowQuality then
+		makeLuaSprite('vinheta', '', 0, 0)
+		makeGraphic('vinheta', 1280, 720, '3a0b5c')
+		setObjectCamera('vinheta', 'hud')
+		setProperty('vinheta.alpha', 0)
+		setBlendMode('vinheta', 'multiply')
+		addLuaSprite('vinheta', false)
+	end
+	setPropertyFromClass('substates.GameOverSubstate', 'characterName', 'bf-qfc-dead')
+end
+
+local function toca(n, a)
+	playAnim(n, a, true)
+	especial[n] = a
+end
+
+function onBeatHit()
+	local lado = (curBeat % 2 == 0) and 'danceLeft' or 'danceRight'
+	for _, n in ipairs(plat) do
+		if especial[n] == nil or getProperty(n .. '.animation.curAnim.finished') then
+			especial[n] = nil
+			playAnim(n, lado, true)
+		end
+	end
+	for _, n in ipairs(fol) do playAnim(n, lado, true) end
+	-- a virada: a rua fica roxa e os foliões viram zumbis
+	if curBeat == {VIRADA} then
+		cancelTween('escurece')
+		cameraFlash('game', 'FFFFFF', 0.7, true)
+		setProperty('ruaRoxo.alpha', 1)
+		setProperty('vinheta.alpha', 0.25)
+		for _, n in ipairs(fol) do setProperty(n .. '.visible', string.find(n, 'zumbi_') ~= nil) end
+		for _, n in ipairs(plat) do toca(n, 'medo') end
+	end
+	if curBeat == {VIRADA - 8} then doTweenAlpha('escurece', 'ruaRoxo', 0.35, {7 * 60 / BPM:.3f}, 'sineInOut') end
+	-- cameos: a turma aparece no canto e acena durante os refrões
+	for i, b in ipairs({{{', '.join(map(str, REFROES))}}}) do
+		local n = (i % 2 == 1) and 'cameo_kaique' or 'cameo_zefa'
+		if curBeat == b then doTweenY('sobe' .. n, n, 720 - 330, 0.45, 'backOut') end
+		if curBeat == b + 14 then doTweenY('desce' .. n, n, 760, 0.45, 'backIn') end
+	end
+end
+
+function goodNoteHit(id, dir, tipo, sustain)
+	if sustain then return end
+	acertos = acertos + 1
+	if acertos % 40 == 0 then for _, n in ipairs(plat) do toca(n, 'hey') end end
+end
+
+function noteMiss(id, dir, tipo, sustain)
+	acertos = 0
+	local n = plat[getRandomInt(1, #plat)]
+	toca(n, 'medo')
+end
+
+function onEvent(nome, v1, v2)
+	if nome == 'Hey!' then for _, n in ipairs(plat) do toca(n, 'hey') end end
+end
+''', 'stages', 'rua-da-folia.lua')
+
+# ---------------- cutscene (só no Story Mode, uma vez) ----------------
+shutil.copy(os.path.join(B, 'cutscene', 'rapidinho-cutscene.mp4'), p('videos', 'rapidinho-cutscene.mp4'))
+txt('''-- cutscene: BF e GF chegando na Rua da Folia (30 s), antes da contagem
+local liberado = false
+function onStartCountdown()
+	if isStoryMode and not seenCutscene and not liberado then
+		liberado = true
+		startVideo('rapidinho-cutscene')
+		return Function_Stop
+	end
+	return Function_Continue
+end
+''', 'data', 'rapidinho', 'script.lua')
+
+# ---------------- semana, story mode e freeplay ----------------
+js({'songs': [['Rapidinho', 'toninho-qfc', [242, 168, 29]]], 'weekCharacters': ['toninho-qfc', 'bf-qfc', 'gf-qfc'], 'weekBackground': 'rua',
+    'weekBefore': 'tutorial', 'storyName': 'BF vs Toninho na Rua da Folia', 'weekName': 'Quarta-Feira de Cinzas', 'freeplayColor': [242, 168, 29],
+    'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': False, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc.json')
+txt('qfc\n', 'weeks', 'weekList.txt')
+shutil.copy(os.path.join(EXT, 'semana.png'), p('images', 'storymenu', 'qfc.png'))
+bg = Image.open(os.path.join(RAIZ, 'cenario', 'rua_tarde.png')).convert('RGB'); bg = bg.crop((200, 300, 3100, 300 + 2900 * 400 // 1280)).resize((1280, 400), Image.LANCZOS); bg.save(p('images', 'menubackgrounds', 'menu_rua.png'))
+# personagens do menu: só idle (e hey do BF), menores e recortados
+def menu(nome, alvo_alt, slot, anims, flip=False):
+    q = S.le(os.path.join(SPR, nome)); fr = []
+    for novo, pre in anims: fr += [(f'{novo}{i:04d}', f) for i, f in enumerate(sum([S.anim(q, f'{nome} {a}') for a in pre], []))]
+    caixa = None
+    for _, f in fr:
+        b = f.getbbox(); caixa = b if caixa is None else (min(caixa[0], b[0]), min(caixa[1], b[1]), max(caixa[2], b[2]), max(caixa[3], b[3]))
+    k = alvo_alt / (caixa[3] - caixa[1]); fr = [(n, S.escala(f.crop(caixa), k)) for n, f in fr]; w, h = fr[0][1].size
+    S.escreve(p('images', 'menucharacters', 'menu_' + nome), fr)
+    sx = 1280 * 0.25 * (1 + slot) - 150; cx = 1280 * 0.25 * (1 + slot) + 10
+    js({'image': 'menu_' + nome, 'scale': 1, 'position': [round(sx + w / 2 - cx), round(70 - (56 + 386 - 18 - h))], 'idle_anim': anims[0][0], 'confirm_anim': anims[-1][0], 'flipX': flip, 'antialiasing': True},
+       'images', 'menucharacters', nome + '.json')
+menu('toninho-qfc', 330, 0, [('M toninho idle', ['idle'])])
+menu('bf-qfc', 280, 1, [('M bf idle', ['idle']), ('M bf hey', ['hey'])])
+menu('gf-qfc', 300, 2, [('M gf dance', ['danceLeft', 'danceRight'])])
+
+# ---------------- tela de título ----------------
+S.escreve(p('images', 'logoBumpin'), [(f'logo bumpin{i:04d}', Image.open(f)) for i, f in enumerate(sorted(glob.glob(os.path.join(EXT, 'logo_*.png'))))])
+en = []
+for k, pre in [('idle', 'ENTER IDLE'), ('press', 'ENTER PRESSED'), ('freeze', 'ENTER FREEZE')]:
+    en += [(f'{pre}{i:04d}', Image.open(f)) for i, f in enumerate(sorted(glob.glob(os.path.join(EXT, f'enter_{k}_*.png'))))]
+S.escreve(p('images', 'titleEnter'), en)
+q = S.le(os.path.join(SPR, 'gf-qfc')); gfd = S.anim(q, 'gf-qfc danceLeft') + S.anim(q, 'gf-qfc danceRight')
+S.escreve(p('images', 'gfDanceTitle'), [(f'gfDance{i:04d}', S.escala(f, 0.78)) for i, f in enumerate(gfd)])
+nl, nr = len(S.anim(q, 'gf-qfc danceLeft')), len(gfd)
+tb = Image.open(os.path.join(RAIZ, 'cenario', 'rua_roxo.png')).convert('RGB').crop((300, 250, 300 + 2400, 250 + 1350)).resize((1280, 720), Image.LANCZOS)
+tb = ImageEnhance.Brightness(tb.filter(ImageFilter.GaussianBlur(3))).enhance(0.55); tb.save(p('images', 'titleBG.png'))
+js({'titlex': -110, 'titley': -20, 'startx': 90, 'starty': 590, 'gfx': 600, 'gfy': 90, 'backgroundSprite': 'titleBG', 'bpm': BPM, 'animation': 'gfDance',
+    'dance_left': list(range(0, nl)), 'dance_right': list(range(nl, nr)), 'idle': False}, 'images', 'gfDanceTitle.json')
+txt('\n'.join(['quarta-feira de cinzas--e a folia não acabou', 'olha o rapidinho--entrega em cinco minutos', 'bf versus toninho--na rua da folia',
+               'açaí no isopor--e zumbi no bloco', 'bip bop--se liga no pedido', 'o bloco passou--e alguém ficou', 'a turma tá na calçada--assistindo tudo']) + '\n', 'data', 'introText.txt')
+
+# ---------------- créditos ----------------
+txt('''Quarta-Feira de Cinzas
+Turma da Quarta-Feira de Cinzas::qfc::Personagens, música Rapidinho, charts, sprites, cenário e cutscene do mod::https://github.com/backroomneiro21-bot/Poo::F2A81D
+Toninho (voz)::turma::Chromatic do Toninho feita a partir das vozes da série::https://github.com/backroomneiro21-bot/Poo::3FAE3A
+
+Chromatic do BF
+MelodyTheFelony::bfchromatic::"Better BF Chromatic (More Pitches + Longer Notes)" - a voz do BF na Rapidinho (uso livre com crédito)::https://gamebanana.com/members/2161684::31B0D1
+Just Thigo::bfchromatic::Colaborador da Better BF Chromatic::https://gamebanana.com/tools/19489::31B0D1
+''', 'data', 'credits.txt')
+print('mod montado em', MOD)

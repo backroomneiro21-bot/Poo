@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod: zumbi_pirata (24 fps) -->
+<TextureAtlas imagePath="zumbi_pirata.png">
+	<SubTexture name="zumbi_pirata danceLeft0000" x="302" y="947" width="157" height="430" frameX="-133" frameY="-122" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0001" x="461" y="947" width="157" height="430" frameX="-133" frameY="-122" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0002" x="596" y="0" width="147" height="468" frameX="-126" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0003" x="745" y="0" width="147" height="468" frameX="-126" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0004" x="0" y="0" width="147" height="476" frameX="-119" frameY="-77" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0005" x="149" y="0" width="147" height="476" frameX="-119" frameY="-77" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0006" x="441" y="478" width="151" height="466" frameX="-116" frameY="-87" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0007" x="594" y="478" width="151" height="466" frameX="-116" frameY="-87" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0008" x="1053" y="478" width="149" height="465" frameX="-121" frameY="-88" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0009" x="1204" y="478" width="149" height="465" frameX="-121" frameY="-88" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0010" x="1192" y="0" width="145" height="467" frameX="-131" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceLeft0011" x="0" y="478" width="145" height="467" frameX="-131" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0000" x="620" y="947" width="157" height="430" frameX="-130" frameY="-122" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0001" x="779" y="947" width="157" height="430" frameX="-130" frameY="-122" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0002" x="894" y="0" width="147" height="468" frameX="-147" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0003" x="1043" y="0" width="147" height="468" frameX="-147" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0004" x="298" y="0" width="147" height="476" frameX="-154" frameY="-77" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0005" x="447" y="0" width="147" height="476" frameX="-154" frameY="-77" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0006" x="747" y="478" width="151" height="466" frameX="-153" frameY="-87" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0007" x="900" y="478" width="151" height="466" frameX="-153" frameY="-87" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0008" x="0" y="947" width="149" height="465" frameX="-150" frameY="-88" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0009" x="151" y="947" width="149" height="465" frameX="-150" frameY="-88" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0010" x="147" y="478" width="145" height="467" frameX="-144" frameY="-85" frameWidth="420" frameHeight="560"/>
+	<SubTexture name="zumbi_pirata danceRight0011" x="294" y="478" width="145" height="467" frameX="-144" frameY="-85" frameWidth="420" frameHeight="560"/>
+</TextureAtlas>

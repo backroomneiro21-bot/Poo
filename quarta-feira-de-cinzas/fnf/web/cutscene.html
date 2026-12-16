@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#000}</style></head><body><canvas id=c width=1280 height=720></canvas>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+// cutscene do Story Mode (30 s, 24 fps): BF e GF chegam na Rua da Folia e o Toninho aceita o desafio
+import { BF, GF, TONINHO, PLATEIA } from './anims.js';
+import { desenhaPose } from './desenha.js';
+import { pilhaCaixas } from './chars_fnf.js';
+await document.fonts.load('30px Lilita');
+const T = await (await fetch('/fnf/build/cutscene/tempo.json')).json();
+const bg = new Image(); bg.src = '/fnf/cenario/rua_tarde.png'; await bg.decode();
+const cv = document.getElementById('c'), g = cv.getContext('2d'), FPS = 24, BEAT = 60 / 130;
+const CHAO = 1245, CALCADA = 1175;
+const ESC = { bf: 0.92, ton: 0.9, gf: 0.85, plat: 0.88 };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (u) => u * u * (3 - 2 * u), lerp = (a, b, u) => a + (b - a) * u;
+const fr = (A, i) => A.f(clamp(Math.floor(i), 0, A.n - 1)), loop = (A, i) => A.f(Math.floor(i) % A.n);
+const boca = (q, t) => T.boca[q][clamp(Math.round(t * FPS), 0, T.boca[q].length - 1)];
+const comOp = (p, o) => ({ ...p, op: { ...(p.op || {}), ...o } });
+
+// câmera: [início, fim, de, para] com {x, y, w} (largura visível, em pixels do fundo); trechos sem "para" são cortes secos
+const CAM = [[0, 3.6, { x: 1480, y: 880, w: 1450 }, { x: 1520, y: 880, w: 1400 }], [3.6, 9.8, { x: 1520, y: 880, w: 1400 }, { x: 1830, y: 860, w: 1950 }],
+  [9.8, 11.6, { x: 1830, y: 860, w: 1950 }, { x: 1830, y: 860, w: 1900 }], [11.6, 14.5, { x: 1440, y: 960, w: 980 }, { x: 1440, y: 960, w: 940 }],
+  [14.5, 17.6, { x: 2170, y: 990, w: 980 }, { x: 2170, y: 990, w: 930 }], [17.6, 22.8, { x: 1430, y: 960, w: 1050 }, { x: 1430, y: 950, w: 900 }],
+  [22.8, 25, { x: 1800, y: 860, w: 1950 }, { x: 1800, y: 870, w: 1900 }], [25, 30, { x: 1800, y: 870, w: 1900 }, { x: 1800, y: 900, w: 1650 }]];
+const camera = (t) => { const s = CAM.find(([a, b]) => t >= a && t < b) || CAM[CAM.length - 1]; const u = ease(clamp((t - s[0]) / (s[1] - s[0]), 0, 1));
+  return { x: lerp(s[2].x, s[3].x, u), y: lerp(s[2].y, s[3].y, u), w: lerp(s[2].w, s[3].w, u) }; };
+
+// personagem desenhado no mundo (pixels do fundo); espelho = olhando pra esquerda
+const poe = (ch, p, x, y, k, espelho = false) => { g.save(); g.translate(x, y); if (espelho) g.scale(-1, 1); desenhaPose(g, ch, p, 0, 0, ch.escala * k); g.restore(); };
+const andar = (ch, t, ritmo, expr) => { const base = Object.values(ch.anims)[0].f(0); return comOp({ ...base, dx: 0, dy: 0, rot: 0, sq: 0 }, { view: 'tres', walk: (t * ritmo) % 1, dir: 1, expr, talk: 0 }); };
+const posAnda = (t, t0, t1, x0, x1) => lerp(x0, x1, clamp((t - t0) / (t1 - t0), 0, 1));
+
+const PLAT = [['helena', 870, 0.85], ['zefa', 1150, 0.9], ['kaique', 1600, 0.9], ['rose', 2030, 0.9], ['baltazar', 2510, 0.9], ['jussara', 2750, 0.85]].map(([n, x, e]) => ({ ch: PLATEIA.find((c) => c.nome === n), x, e }));
+const seat = (() => { const c = document.createElement('canvas').getContext('2d'); return pilhaCaixas(c, 0, 0, 0); })();
+
+const textoFNF = (txt, x, y, px, cor, contorno = '#2a1240', larg = 0.14, rot = 0) => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `${px}px Lilita`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.fillStyle = contorno; g.strokeStyle = contorno; g.lineWidth = px * larg * 2; g.strokeText(txt, px * 0.04, px * 0.07); g.fillText(txt, px * 0.04, px * 0.07); g.strokeText(txt, 0, 0);
+  const gr = g.createLinearGradient(0, -px * 0.45, 0, px * 0.45); gr.addColorStop(0, cor[0]); gr.addColorStop(1, cor[1]); g.fillStyle = gr; g.fillText(txt, 0, 0); g.restore(); };
+
+window.quadro = (i) => {
+  const t = i / FPS; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1280, 720);
+  const c = camera(t), k = 1280 / c.w; g.setTransform(k, 0, 0, k, 640 - c.x * k, 360 - c.y * k);
+  g.drawImage(bg, 0, 0);
+  const batida = t / BEAT, festa = t >= 22.8 && t < 25;
+  // plateia na calçada: dança no tempo da música; comemora quando a GF sobe na caixa
+  for (const { ch, x, e } of PLAT) { const A = festa ? ch.anims.hey : ch.anims[Math.floor(batida) % 2 ? 'danceRight' : 'danceLeft'];
+    const ii = festa ? (t - 22.8) * FPS : (batida % 1) * A.n * 1.1; poe(ch, fr(A, ii), x, CALCADA, e * ESC.plat); }
+  // caixas de som do bloco (a GF sobe nelas)
+  g.save(); g.translate(1810, CHAO); g.scale(GF.escala * ESC.gf, GF.escala * ESC.gf); pilhaCaixas(g, 0, 0, t > 25 ? Math.max(0, 1 - (batida % 1) * 3) : 0); g.restore();
+  // ---------- Toninho ----------
+  let pT; const fT = t * FPS;
+  if (t < 1.0) pT = loop(TONINHO.anims.idle, fT);
+  else if (t < 4.2) pT = comOp(fr(TONINHO.anims.singRIGHT, (t - 1.0) * FPS), { expr: t < 1.7 ? 'shock' : 'beam', talk: boca('T', t), mic: undefined });
+  else if (t < 11.6) pT = loop(TONINHO.anims.idle, fT);
+  else if (t < 14.5) pT = comOp(fr(TONINHO.anims.singDOWN, 10), { expr: 'nervous', talk: boca('T', t) });
+  else if (t < 17.6) pT = comOp(loop(TONINHO.anims.idle, fT), { expr: 'worried' });
+  else if (t < 22.8) pT = comOp(loop(TONINHO.anims.idle, fT), { expr: t < 20.4 ? 'nervous' : 'smirk', talk: boca('T', t) });
+  else if (t < 25) pT = comOp(loop(TONINHO.anims.idle, fT), { expr: 'grin' });
+  else pT = fr(TONINHO.anims.singUP, (t - 25) * FPS);
+  poe(TONINHO, pT, 1380, CHAO, ESC.ton);
+  // ---------- GF: chega andando, depois pula na caixa ----------
+  if (t < 9.8) poe({ ...GF, caixas: false }, andar(GF, t, 1.5, 'smile'), posAnda(t, 3.9, 9.8, 3350, 2000), CHAO, ESC.gf, true);
+  else if (t < 22.8) poe({ ...GF, caixas: false }, comOp(GF.anims.danceLeft.f(0), { expr: t > 17.6 && t < 22.8 ? 'smile' : 'smile' }), 2000, CHAO, ESC.gf);
+  else if (t < 23.8) { const u = (t - 22.8) / 1.0, x = lerp(2000, 1810, u), y = lerp(CHAO, CHAO + (seat + 10) * GF.escala * ESC.gf, u) - Math.sin(u * Math.PI) * 220;
+    poe({ ...GF, caixas: false }, comOp(GF.anims.cheer.f(clamp(Math.floor(u * 8), 0, 19)), {}), x, y, ESC.gf); }
+  else { const A = GF.anims[Math.floor(batida) % 2 ? 'danceRight' : 'danceLeft']; poe(GF, fr(A, (batida % 1) * A.n), 1810, CHAO, ESC.gf); }
+  // ---------- BF ----------
+  let pB, xB = 2220, esp = false;
+  if (t < 9.6) { pB = andar(BF, t, 1.7, 'grin'); xB = posAnda(t, 3.6, 9.6, 3150, 2220); esp = true; }
+  else if (t < 10.6) pB = loop(BF.anims.idle, (t - 9.6) * FPS);
+  else if (t < 11.6) pB = fr(BF.anims.hey, (t - 10.6) * FPS);
+  else if (t < 14.7) pB = loop(BF.anims.idle, t * FPS);
+  else if (t < 17.4) { const NOTAS = [[14.7, 'singLEFT'], [14.91, 'singDOWN'], [15.12, 'singUP'], [15.68, 'singRIGHT'], [15.9, 'singDOWN'], [16.12, 'singUP']];
+    const n = [...NOTAS].reverse().find(([a]) => t >= a); pB = comOp(fr(BF.anims[n[1]], (t - n[0]) * FPS), { talk: boca('B', t) }); }
+  else if (t < 25) pB = loop(BF.anims.idle, t * FPS);
+  else pB = fr(BF.anims.singLEFT, (t - 25) * FPS);
+  poe(BF, pB, xB, CHAO, ESC.bf, esp);
+  // ---------- tela: faixas de cinema, legendas, título ----------
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const faixa = 62 * clamp(Math.min(t / 0.6, (27.6 - t) / 0.4), 0, 1); g.fillStyle = '#000'; g.fillRect(0, 0, 1280, faixa); g.fillRect(0, 720 - faixa, 1280, faixa);
+  for (const [a, b, quem, txt] of T.legendas) if (t >= a && t < b) {
+    g.font = '30px Lilita'; const cor = quem === 'BF' ? '#5fd2f0' : '#f2a81d', nome = quem + ': ', w1 = g.measureText(nome).width, w2 = g.measureText(txt).width, x0 = 640 - (w1 + w2) / 2;
+    g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#000'; g.strokeText(nome, x0, 668); g.strokeText(txt, x0 + w1, 668);
+    g.fillStyle = cor; g.fillText(nome, x0, 668); g.fillStyle = '#fff'; g.fillText(txt, x0 + w1, 668); }
+  if (t >= 27.6) { const u = clamp((t - 27.6) / 0.22, 0, 1), s = lerp(1.7, 1, ease(u));
+    g.fillStyle = `rgba(30,8,50,${0.55 * u})`; g.fillRect(0, 0, 1280, 720);
+    if (t < 27.75) { g.fillStyle = `rgba(255,255,255,${1 - (t - 27.6) / 0.15})`; g.fillRect(0, 0, 1280, 720); }
+    g.save(); g.translate(640, 330); g.scale(s, s); g.globalAlpha = u; textoFNF('RAPIDINHO', 0, 0, 150, ['#ffe86a', '#ff8a1a'], '#2a1240', 0.14, -0.04); g.restore();
+    g.globalAlpha = clamp((t - 27.95) / 0.3, 0, 1); textoFNF('BF  vs  TONINHO  •  RUA DA FOLIA', 640, 455, 46, ['#ffffff', '#cfe9ff'], '#2a1240', 0.12); g.globalAlpha = 1; }
+  const preto = Math.max(clamp(1 - t / 0.5, 0, 1), clamp((t - 29.4) / 0.6, 0, 1)); if (preto > 0) { g.fillStyle = `rgba(0,0,0,${preto})`; g.fillRect(0, 0, 1280, 720); }
+  return cv.toDataURL('image/jpeg', 0.93);
+};
+window.pronto = true;
+</script></body></html>

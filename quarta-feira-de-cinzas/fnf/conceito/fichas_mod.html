@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;width:1600px;height:900px;font-family:Nunito,sans-serif;color:#24122f;background:#fbf3e4;overflow:hidden}
+.top{height:92px;display:flex;align-items:center;gap:18px;padding:0 34px;color:#fff}.top h1{font:64px Lilita;margin:0;text-shadow:4px 4px 0 #2a1240}.top .tag{font:24px Lilita;background:#2a1240;padding:6px 16px;border-radius:14px}
+.top .mod{margin-left:auto;font:22px Lilita;opacity:.9}
+.corpo{display:flex;height:808px}.esq{width:820px;position:relative;padding:14px 18px}.dir{flex:1;padding:12px 34px 18px 10px;font-size:18px;line-height:1.32}
+canvas{display:block}.cx{background:#fff;border:4px solid #2a1240;border-radius:22px;position:relative;overflow:hidden}
+.rot{font:17px Lilita;color:#2a1240;text-align:center;margin-top:2px}.lin{display:flex;gap:10px;margin-top:10px}
+h2{font:26px Lilita;margin:8px 0 2px;color:#2a1240}.dir p{margin:2px 0 8px}.k{font-weight:900}
+.cores{display:flex;gap:8px;margin:6px 0 8px}.cores div{width:64px;height:40px;border-radius:10px;border:3px solid #2a1240;font:12px Lilita;color:#fff;display:flex;align-items:end;justify-content:center;padding-bottom:2px;text-shadow:1px 1px 0 #000}
+.box{background:#fff;border:3px solid #2a1240;border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.tl{display:flex;flex-direction:column;gap:6px}.tl div{display:flex;gap:10px}.tl b{font:20px Lilita;min-width:92px;color:#2a1240}
+</style></head><body>
+<div class="top" id="top"></div><div class="corpo"><div class="esq" id="esq"></div><div class="dir" id="dir"></div></div>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { BF, GF, TONINHO } from '../web/anims.js'; import { desenhaPose } from '../web/desenha.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('20px Nunito');
+const Q = new URLSearchParams(location.search).get('p') || 'bf';
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const pose = (ch, p, w, h, k, y0 = h - 14) => { const c = cv(w, h); desenhaPose(c.getContext('2d'), ch, p, w / 2, y0, ch.escala * k); return c; };
+const quadro = (el, c, rot) => { const d = document.createElement('div'); d.className = 'cx'; d.appendChild(c); const r = document.createElement('div'); r.className = 'rot'; r.textContent = rot; const w = document.createElement('div'); w.append(d, r); el.appendChild(w); return w; };
+const comOp = (p, o) => ({ ...p, op: { ...(p.op || {}), ...o } });
+const FICHAS = {
+  bf: { ch: BF, cor: '#31b0d1', nome: 'BOYFRIEND (BF)', tag: 'jogador', idle: BF.anims.idle.f(0), k: 1.18,
+    poses: [['singLEFT', 6], ['singDOWN', 6], ['singUP', 6], ['singRIGHT', 6], ['singLEFTmiss', 4], ['hey', 10]], rot: ['LEFT', 'DOWN', 'UP', 'RIGHT', 'ERRO', 'HEY'],
+    exprs: ['grin', 'smirk', 'laugh', 'worried', 'shock'], paleta: [['#31b0d1', 'cabelo'], ['#e2343b', 'boné'], ['#f6f4ef', 'camiseta'], ['#2f5fb8', 'short'], ['#e2343b', 'tênis']],
+    info: [['Nome', 'Boyfriend, o "BF" (no mod: bf-qfc)'], ['Idade', 'não revelada (jovem adulto)'], ['Papel', 'o jogador: desafia o Toninho na Rapidinho'],
+      ['Visual', 'baixinho, no traço da série (cabeça redonda branca, corpo de palito). Cabelo azul espetado saindo do boné vermelho com aba de lado, camiseta branca com o símbolo de "proibido", short azul e tênis vermelhos. Sempre com o microfone na mão direita.'],
+      ['Personalidade', 'confiante, provocador e de bom humor. Não fala uma palavra: responde tudo em bips. Pra ele, qualquer conversa vira batalha de rima.'],
+      ['História', 'viajou com a GF atrás do Carnaval e chegou na Rua da Folia no último dia de bloco. Quando o Toninho pergunta se ele pediu o açaí, o BF responde que veio pra rimar.'],
+      ['Habilidades', 'ritmo perfeito, bips afinados (voz: Better BF Chromatic, de MelodyTheFelony), poses de FNF com impacto e retorno.'],
+      ['Relações', 'namorado da GF · rival do Toninho na Rapidinho · a turma da calçada torce pros dois.']] },
+  gf: { ch: { ...GF }, cor: '#a8352a', nome: 'GIRLFRIEND (GF)', tag: 'torcida', idle: GF.anims.danceLeft.f(0), k: 0.92,
+    poses: [['danceLeft', 4], ['danceRight', 4], ['cheer', 10], ['sad', 4], ['hairBlow', 4], ['hairFall', 6]], rot: ['DANÇA E', 'DANÇA D', 'HEY', 'TRISTE', 'VENTO', 'CABELO'],
+    exprs: ['smile', 'grin', 'laugh', 'worried', 'shock'], paleta: [['#a8352a', 'cabelo'], ['#e2343b', 'vestido'], ['#e2343b', 'sapatos'], ['#4a4650', 'caixas'], ['#f2d64a', 'letreiro']],
+    info: [['Nome', 'Girlfriend, a "GF" (no mod: gf-qfc)'], ['Idade', 'não revelada (jovem adulta)'], ['Papel', 'a torcida: dança em cima das caixas de som do Bloco do Último Dia durante a música'],
+      ['Visual', 'o corpo padrão da série (igual ao de todo mundo do elenco), com o cabelo ruivo enorme e volumoso, vestido vermelho e sapatos vermelhos. No palco fica de pé em cima da pilha de caixas "BLOCO DO ÚLTIMO DIA".'],
+      ['Personalidade', 'animada, leal e impossível de assustar. Quando a rua fica roxa e os foliões viram zumbis, ela só balança o cabelo e continua dançando.'],
+      ['História', 'chega andando com o BF na cutscene e, quando o Toninho aceita o desafio, pula na caixa de som do bloco pra começar a festa.'],
+      ['Habilidades', 'dança em qualquer caixa de som, puxa o "Hey!" da plateia, cabelo que reage ao vento da virada.'],
+      ['Relações', 'namorada do BF · a turma da calçada (Zefa, Kaíque, Rose, Baltazar, Jussara, Helena) dança junto com ela.']] },
+  toninho: { ch: TONINHO, cor: '#f2a81d', nome: 'TONINHO', tag: 'oponente', idle: TONINHO.anims.idle.f(0), k: 1.12,
+    poses: [['singLEFT', 6], ['singDOWN', 6], ['singUP', 6], ['singRIGHT', 6], ['hey', 12], ['idle', 6]], rot: ['LEFT: isopor', 'DOWN: abaixa', 'UP: ergue', 'RIGHT: celular', 'HEY: pedido', 'IDLE: alça'],
+    exprs: ['grin', 'beam', 'nervous', 'smirk', 'laugh'], paleta: [['#e2343b', 'boné'], ['#f2a81d', 'colete'], ['#c8322b', 'bolsa térmica'], ['#3f5f8f', 'jeans'], ['#6b2fa0', 'isopor']],
+    info: [['Nome', 'Antônio Carlos da Silva, o Toninho (no mod: toninho-qfc)'], ['Idade', '23 anos'], ['Papel', 'protagonista da série e oponente do mod: canta contra o BF na Rapidinho'],
+      ['Visual', 'boné vermelho, colete amarelo do app Rapidinho com o raio no peito, bolsa térmica vermelha nas costas, jeans. Carrega o isopor roxo do Açaí do Bigode e o celular com o app aberto.'],
+      ['Personalidade', 'carioca, nervoso mas determinado, bem-humorado mesmo no caos. Nunca cancelou uma entrega (nota 5,0, zero cancelamentos).'],
+      ['História', 'estava entregando açaí no Bloco do Último Dia quando o BF apareceu. Achou que era o cliente; era um desafio. "Ih... isso não foi uma buzina. Isso foi um convite."'],
+      ['Habilidades', 'equilibra isopor, celular e microfone ao mesmo tempo. Animações próprias, mais simples que as do BF: segura o isopor de lado, abaixa, ergue rindo, confere o pedido no celular. Voz: chromatic feita das falas dele na série (voz V3, carioca).'],
+      ['Relações', 'Helena (a cliente que virou missão), Vó Zefa, Kaíque e Baltazar, que assistem da calçada · rival (amigável) do BF.']] },
+};
+if (Q === 'historia') {
+  document.getElementById('top').style.background = 'linear-gradient(90deg,#6b2fa0,#e8318a)';
+  document.getElementById('top').innerHTML = '<h1>DESENVOLVIMENTO DA SEMANA</h1><span class="tag">Rapidinho na Rua da Folia</span><span class="mod">FNF · Quarta-Feira de Cinzas</span>';
+  const esq = document.getElementById('esq'), dir = document.getElementById('dir');
+  esq.innerHTML = `<div class="box"><h2>Resumo</h2><p>Sábado de Carnaval, último dia de bloco na Rua da Folia. O Toninho, entregador do Rapidinho, recebe um pedido no celular bem na hora em que o BF e a GF chegam. Ele acha que o BF é o cliente; o BF responde em bips que veio rimar. O Toninho aceita ("isso foi um convite"), a GF sobe na caixa de som e a turma da série assiste da calçada. No meio da música a festa vira: a rua fica roxa e os foliões viram zumbis, mas ninguém para de cantar.</p></div>
+  <div class="box"><h2>Cenário: Rua da Folia</h2><p>Sobrados coloridos (roxo, verde-água com o <b>Açaí do Bigode</b>, amarelo, verde), banca de jornal, postes, bandeirinhas e confete, calçadão de ondas. Duas versões: <b>tarde</b> (início) e <b>roxa</b> (a virada, compasso 40). Na calçada: Helena, Vó Zefa, Kaíque, Rose, Baltazar e Jussara dançam no tempo, comemoram com "Hey!" e se assustam quando o jogador erra. Foliões na frente viram zumbis na virada; Kaíque e Zefa aparecem acenando nos refrões.</p></div>
+  <div class="box"><h2>Semana</h2><p>1 música (<b>Rapidinho</b>, 130 BPM, ré menor, sobe 2 semitons na virada) · Story Mode com cutscene · Freeplay · Easy / Normal / Hard com charts diferentes.</p></div>`;
+  dir.innerHTML = `<div class="box"><h2>Linha do tempo da cutscene (30 s)</h2><div class="tl">
+  <div><b>0–4 s</b>Toninho na frente do Açaí do Bigode; o celular apita: "É notificação de pedido!"</div>
+  <div><b>4–10 s</b>BF e GF chegam andando pela rua; a câmera abre.</div><div><b>10–12 s</b>O BF acena pro Toninho.</div>
+  <div><b>12–14 s</b>Toninho oferece o isopor: "...Entrega do Rapidinho?"</div><div><b>14–17 s</b>BF responde em bips: "Bip bop bap! Skee-bop!"</div>
+  <div><b>17–23 s</b>"Ih... isso não foi uma buzina. Isso foi um convite."</div><div><b>23–25 s</b>GF pula na caixa de som; a plateia comemora.</div>
+  <div><b>25–28 s</b>BF aponta o microfone, Toninho ergue o isopor.</div><div><b>28–30 s</b>Título: RAPIDINHO · BF vs TONINHO.</div></div></div>
+  <div class="box"><h2>Estrutura da música</h2><div class="tl">
+  <div><b>0–2</b>intro</div><div><b>2–10</b>verso (Toninho começa)</div><div><b>10–14</b>preparação</div><div><b>14–22</b>refrão (zoom no tempo, cameo do Kaíque)</div>
+  <div><b>22–38</b>verso 2 + refrão 2 (Hey! no compasso 22, cameo da Zefa)</div><div><b>38–40</b>pausa (a rua escurece)</div><div><b>40–48</b>virada: +2 semitons, sirene, rua roxa, zumbis</div><div><b>48–58</b>final e fim (Hey! no 56)</div></div></div>`;
+} else {
+  const F = FICHAS[Q]; const top = document.getElementById('top'); top.style.background = F.cor;
+  top.innerHTML = `<h1>${F.nome}</h1><span class="tag">${F.tag}</span><span class="mod">FNF · Quarta-Feira de Cinzas · ficha de personagem</span>`;
+  const esq = document.getElementById('esq'); const linha1 = document.createElement('div'); linha1.className = 'lin'; esq.appendChild(linha1);
+  const big = pose(F.ch, F.idle, 300, 500, F.k * 0.96); quadro(linha1, big, 'POSE PARADA');
+  const ex = document.createElement('div'); ex.style.cssText = 'display:grid;grid-template-columns:repeat(3,150px);gap:10px;align-content:start'; linha1.appendChild(ex);
+  for (const e of F.exprs) { const ch = { ...F.ch, caixas: false }; const c = cv(150, 150); const g = c.getContext('2d');
+    const t = cv(900, 1500); desenhaPose(t.getContext('2d'), ch, comOp(F.idle, { expr: e, talk: 0, mic: undefined, segura: undefined }), 450, 1450, ch.escala * 2.2);
+    const tg = t.getContext('2d').getImageData(0, 0, 900, 1500).data; let y0 = 0; for (let y = 0; y < 1500 && !y0; y++) for (let x = 0; x < 900; x += 3) if (tg[(y * 900 + x) * 4 + 3] > 10) { y0 = y; break; }
+    const s = Q === 'gf' ? 300 : Q === 'bf' ? 300 : 250; const desce = Q === 'gf' ? 0.32 : Q === 'bf' ? 0.3 : 0.36; g.drawImage(t, 450 - s / 2, y0 + s * desce, s, s, 0, 0, 150, 150); quadro(ex, c, e.toUpperCase()); }
+  const pal = document.createElement('div'); pal.innerHTML = '<h2 style="margin-top:4px">Cores</h2><div class="cores">' + F.paleta.map(([c, n]) => `<div style="background:${c}">${n}</div>`).join('') + '</div>'; ex.appendChild(pal); pal.style.gridColumn = 'span 3';
+  const linha2 = document.createElement('div'); linha2.className = 'lin'; esq.appendChild(linha2);
+  F.poses.forEach(([a, i], j) => quadro(linha2, pose(F.ch, F.ch.anims[a].f(i), 110, 176, F.k * 0.34, 168), F.rot[j]));
+  document.getElementById('dir').innerHTML = F.info.map(([k, v]) => `<h2>${k}</h2><p>${v}</p>`).join('');
+}
+window.pronto = true;
+</script></body></html>

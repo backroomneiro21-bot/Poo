@@ -1,0 +1,13 @@
+{
+	"name": "Quarta-Feira de Cinzas",
+	"description": "BF e GF chegam na Rua da Folia e encaram o Toninho do Rapidinho. Uma música (Rapidinho), 3 dificuldades, cutscene e cenário com a turma da série reagindo.",
+	"restart": false,
+	"runsGlobally": true,
+	"color": [
+		242,
+		168,
+		29
+	],
+	"discordRPC": "863222024192262205",
+	"iconFramerate": 10
+}
