@@ -82,6 +82,20 @@ for b in sorted(VOZ):
     q, ns = VOZ[b]
     for st, ln, m in ns: NOTAS.append(dict(quem=q, bar=b, step=b * 16 + st, len=ln, midi=m + tom(b)))
 
+# afina a melodia com a harmonia: nota fora da escala do acorde (ex.: dó# em cima de si bemol) ou nota longa
+# meio tom colada num som do acorde vai pra nota do acorde mais perto
+ESCALA = {0, 2, 4, 5, 7, 9, 10}  # ré menor natural (em relação a dó: ré mi fá sol lá si♭ dó)
+def afina(n):
+    t = tom(n['bar']); ac = [(m + t) % 12 for m in ACORDE[acorde(n['bar'])]]
+    ok = {(x + t) % 12 for x in ESCALA} | set(ac); pc = n['midi'] % 12
+    perto = lambda pc: min(min((pc - c) % 12, (c - pc) % 12) for c in ac)
+    if pc in ok and not (n['len'] >= 3 and perto(pc) == 1): return
+    cands = [n['midi'] + d for d in (0, -1, 1, -2, 2, -3, 3) if (n['midi'] + d) % 12 in ac]
+    n['midi'] = cands[0]
+for n in NOTAS: afina(n)
+# altura de cada cantor (o BF original canta em volta de mi♭4; o Toninho fala em volta de ré#3): os dois descem uma oitava
+for n in NOTAS: n['midi'] -= 12
+
 # ---------------- síntese ----------------
 L = np.zeros(N); R = np.zeros(N); DUCK = np.ones(N)
 def t0(step): return int(step * STEP * SR)
@@ -267,22 +281,24 @@ def escolhe(q, nt, i, prev):
         if nt['len'] >= 3: return 'bop' if (i % 3 or nt['midi'] > 73) else 'bu'
         if prev and prev['midi'] == nt['midi'] and prev['len'] == 1: return 'bap' if prev.get('sil') == 'bop' else 'bop'
         return ['bap', 'bop'][i % 2]
-    if nt['len'] >= 3: return 'nao' if i % 3 else 'o'
-    if nt['midi'] >= 71: return 'mais'
-    if prev and prev['midi'] == nt['midi'] and prev['len'] == 1: return 'dois' if prev.get('sil') == 'vai' else 'vai'
-    return ['vai', 'de', 'dois'][i % 3]
+    # sílaba gravada mais perto do tom da nota (tom natural: vai 47, dois 50, o 58, de 60, mais 61, não 63), pra não esticar a voz
+    m = nt['midi']
+    if nt['len'] >= 3: return ('dois' if m < 52 else 'o') if i % 3 else ('o' if m < 59 else 'nao')
+    if prev and prev['midi'] == m and prev['len'] == 1: return ('dois' if prev.get('sil') == 'vai' else 'vai') if m < 54 else ('mais' if prev.get('sil') == 'de' else 'de')
+    return (['vai', 'dois'] if m < 52 else ['de', 'vai', 'mais'] if m < 58 else ['de', 'mais', 'o'])[i % (2 if m < 52 else 3)]
 VP = np.zeros(N); VO = np.zeros(N)
 prev = {'B': None, 'T': None}
 for i, nt in enumerate(NOTAS):
     q = nt['quem']; nt['sil'] = escolhe(q, nt, i, prev[q]); prev[q] = nt
     dur = nt['len'] * STEP * (0.92 if nt['len'] == 1 else 0.96)
-    y = bf_canta(nt['midi'], dur) if q == 'B' else TN[nt['sil']].canta(nt['midi'], dur)  # tom reto
+    # Toninho canta uma oitava abaixo da melodia, na faixa da voz dele (fala em ~160 Hz), com o timbre natural (sem mexer nos formantes)
+    y = bf_canta(nt['midi'], dur) if q == 'B' else TN[nt['sil']].canta(nt['midi'], dur, formante=0)  # tom reto
     y = y / (np.sqrt(np.mean(y[: int(min(len(y), 0.15 * SR))] ** 2)) + 1e-6) * 0.16
     a = t0(nt['step']) - int(0.012 * SR)  # entra um tiquinho antes (consoante)
     dst = VP if q == 'B' else VO; a = max(a, 0); y = y[: N - a]; dst[a:a + len(y)] += y
     nt['t'] = round(nt['step'] * STEP * 1000, 3); nt['dur'] = round(nt['len'] * STEP * 1000, 3)
 def voz_final(v, pan):
-    v = hp(v, 110); v = np.tanh(v * 1.4) / 1.4
+    v = hp(v, 65); v = np.tanh(v * 1.4) / 1.4
     st = np.stack([v * (1 - pan * 0.3), v * (1 + pan * 0.3)], 1); st = reverb(st, 1.0, 0.16)
     return st / (np.abs(st).max() + 1e-9) * 0.85
 vp = voz_final(VP, 0.1); vo = voz_final(VO, -0.1)

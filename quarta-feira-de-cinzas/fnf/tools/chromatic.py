@@ -67,7 +67,7 @@ class Silaba:
 def normaliza(y, pico=0.89):
     m = np.abs(y).max(); return y * (pico / m) if m > 0 else y
 
-def gera_escala(silabas, notas, pasta, prefixo, dur=0.55, gap=0.12):
+def gera_escala(silabas, notas, pasta, prefixo, dur=0.55, gap=0.12, **kw):
     """grava um WAV por nota/sílaba e um arquivo com a escala inteira (todas as notas subindo)."""
     import os
     os.makedirs(pasta, exist_ok=True); tudo = []
@@ -75,7 +75,7 @@ def gera_escala(silabas, notas, pasta, prefixo, dur=0.55, gap=0.12):
         os.makedirs(f"{pasta}/{s.nome}", exist_ok=True); linha = []
         for m in notas:
             if m > getattr(s, 'max_midi', 999): continue
-            y = normaliza(s.canta(m, dur)) * 0.8
+            y = normaliza(s.canta(m, dur, **kw)) * 0.8
             sf.write(f"{pasta}/{s.nome}/{prefixo}_{s.nome}_{nome_nota(m).replace('#', 's')}.wav", y, SR)
             linha += [y, np.zeros(int(gap * SR))]
         esc = np.concatenate(linha); sf.write(f"{pasta}/{prefixo}_escala_{s.nome}.wav", esc, SR)

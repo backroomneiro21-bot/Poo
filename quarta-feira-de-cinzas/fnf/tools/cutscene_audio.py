@@ -24,7 +24,7 @@ for t, q, f, (a, b), txt in FALAS:
 # BF responde em bips (notas da chromatic, como no FNF)
 BFGB = os.path.join(FNF, 'build', 'bf_gb'); ini = json.load(open(os.path.join(BFGB, 'inicio.json')))
 t = 14.7
-for m, d, pausa in [(64, 0.16, 0.05), (67, 0.16, 0.05), (71, 0.34, 0.22), (69, 0.18, 0.04), (72, 0.18, 0.04), (76, 0.5, 0)]:
+for m, d, pausa in [(52, 0.16, 0.05), (55, 0.16, 0.05), (59, 0.34, 0.22), (57, 0.18, 0.04), (60, 0.18, 0.04), (64, 0.5, 0)]:
     x, _ = sf.read(os.path.join(BFGB, f'bf_gb_{m}.wav')); x = x[int(ini[str(m)] * SR):][:int(d * SR)]; poe(bf, fade(x, 0.004, 0.04) * 0.9, t); t += d + pausa
 leg.append([14.7, t + 0.4, 'BF', 'Bip bop bap! Skee-bop! (Que entrega o quê... a gente veio rimar!)'])
 # efeitos e música
