@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+.cena{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;left:-40px;top:-10px;width:1360px;height:765px;object-fit:cover;filter:saturate(1.45) contrast(1.12) brightness(1.5)}
+.vin{position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 40% 60%,rgba(0,0,0,0) 45%,rgba(10,0,25,.6) 100%),linear-gradient(180deg,rgba(15,5,35,.55) 0%,rgba(15,5,35,0) 38%)}
+.brilho{position:absolute;left:250px;top:250px;width:520px;height:330px;background:radial-gradient(ellipse at 50% 50%,rgba(255,90,60,.45),rgba(255,90,60,0) 65%);mix-blend-mode:screen}
+canvas{position:absolute;left:0;top:0}
+.txt{position:absolute;font-family:Lilita;color:#ffd23a;-webkit-text-stroke:15px #120818;paint-order:stroke fill;line-height:.86;letter-spacing:2px;text-shadow:0 9px 0 #120818}
+.t1{left:34px;top:22px;font-size:132px;transform:rotate(-4deg)}
+.t2{left:70px;top:150px;font-size:150px;color:#fff;transform:rotate(-4deg)}
+.t2 b{color:#5fe06a;font-weight:normal}
+.ep{position:absolute;left:26px;bottom:24px;font-family:Lilita;font-size:58px;color:#fff;background:#e0242a;border:7px solid #120818;border-radius:22px;padding:2px 26px 6px;transform:rotate(-3deg);box-shadow:0 7px 0 #120818}
+.serie{position:absolute;left:250px;bottom:26px;font-family:Lilita;font-size:36px;color:#fff;-webkit-text-stroke:9px #120818;paint-order:stroke fill;letter-spacing:1px}
+.live{position:absolute;right:30px;top:28px;display:flex;align-items:center;gap:10px;font-family:Lilita;font-size:30px;color:#fff;background:#e0242a;border:5px solid #120818;border-radius:18px;padding:2px 16px 4px;transform:rotate(3deg);box-shadow:0 5px 0 #120818}
+.live i{width:16px;height:16px;border-radius:50%;background:#fff;display:block}
+.live span{font-size:24px}
+</style></head><body><div class="cena" id="c">
+<img class="bg" src="/youtube/thumb_ep03_fundo.jpg"><div class="vin"></div><div class="brilho"></div>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div class="txt t1">SEGURA,</div><div class="txt t2">BRASIL<b>!</b></div>
+<div class="live"><i></i>AO VIVO <span>· 1 MILHÃO</span></div>
+<div class="ep">EP. 3</div><div class="serie">QUARTA-FEIRA DE CINZAS</div>
+</div>
+<script type="module">
+import { drawChar3, CAST, lagrimas, juntaExtras } from '/engine3d/chars.js';
+await document.fonts.load('40px Lilita');
+await new Promise((r) => { const im = document.querySelector('.bg'); im.complete ? r() : (im.onload = r); });
+const g = document.getElementById('cv').getContext('2d'); const Q = new URLSearchParams(location.search);
+const X = +(Q.get('x') || 1050), Y = +(Q.get('y') || 1130), K = +(Q.get('k') || 1.22);
+const M = { expr: 'scream', R: 'up', L: 'point', look: -1, headTilt: -6, after: juntaExtras(lagrimas(0.35)) };
+for (const brilho of [true, false]) { g.save(); if (brilho) { g.shadowColor = 'rgba(255,210,60,0.95)'; g.shadowBlur = 40; } g.translate(X, Y); g.scale(-K, K); drawChar3(g, CAST.mari3, M); g.restore(); }
+window.ready = true;
+</script></body></html>

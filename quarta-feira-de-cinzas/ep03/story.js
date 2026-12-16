@@ -158,6 +158,7 @@ const AVO = +(typeof location !== 'undefined' && new URLSearchParams(location.se
 const sSerra = (t) => { const T_C = SH.cruz.t0, tP = T_C + 2.6, sP = SE.uCruz + 1.0 / SLEN; if (t >= T_C) return sP + (t - tP) * 1.0 / SLEN; const sT = sP + (T_C - tP) * 1.0 / SLEN; return sT - (T_C - t) * 2.8 / SLEN; };
 const avaT = (t) => { const l = t - T_A() - 0.15; return l < 0 ? -1 : l < 4 ? l * 0.5 : 2 + (l - 4); }; // câmera lenta nos primeiros 4 s
 const uGate = (t) => sSerra(t) - 14 / SLEN;
+const longe = (st, raio) => { const p = st.cam.pos; st.actors = st.actors.filter((a) => a.cab || Math.hypot(a.x - p[0], a.z - p[2]) > raio); st.fx = st.fx.filter((e) => !e.p || Math.hypot(e.p[0] - p[0], e.p[1] - p[1], e.p[2] - p[2]) > raio + 1.2); }; // tira da frente da lente quem passa colado na câmera
 const serraBase = (st, t, o = {}) => { st.set = ['serra', 'saudade']; st.light = o.luz || LUZ.serra; const s = sSerra(t); SAU.seguir(SE.curve, s); SAU.luzes(o.luzes ?? 4); SAU.pula(t, 0.2); SAU.vidroMari(0); SAU.foneNaMao(false);
   SAU.temp(o.temp ?? 0.3); SAU.abreTampa(t > T_A() ? ezo((t - T_A()) / 0.6) : 0); if (t > T_A() && t < SH.cruz.t0) SE.avalanche(avaT(t), uGate(t)); else SE.avalanche(-1, 0.5);
   if ((o.luzes ?? 4) > 0) st.lights.push({ p: SE.ponto(s + 7 / SLEN, 0, 1.4).toArray(), c: '#fff2cc', i: 6, d: 28 }); return s; };
@@ -358,15 +359,15 @@ const SC = {
   horda(st, lt, Dd, t) { const s = serraBase(st, t, { temp: 0.55 }); horda(st, t);
     const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(s - 20 / SLEN, 2.6, 3.4).toArray(), SE.ponto(s - 36 / SLEN, 0, 1.0).toArray(), 46], { h: 0.025 })], [2.0, CF(() => [SE.ponto(s - 31 / SLEN, -1.5, 0.5).toArray(), SE.ponto(s - 18 / SLEN, 0, 2.5).toArray(), 48], { h: 0.03, rollAmp: 2 })]]);
     st.lights.push({ p: SE.ponto(s - 20 / SLEN, 0, 1.2).toArray(), c: '#ff3a2a', i: 3, d: 12 }, { p: SE.ponto(s - 28 / SLEN, 0, 6).toArray(), c: '#c8d4ff', i: 4, d: 26 });
-    st.cam = r; st.dof = { focus: r.seg ? 12 : 9, cinf: 1.5 }; },
+    st.cam = r; st.dof = { focus: r.seg ? 12 : 9, cinf: 1.5 }; if (r.seg === 1) longe(st, 2.2); },
   segura(st, lt, Dd, t) { serraBase(st, t, { temp: 0.55 }); horda(st, t); st.cam = CCk('par', { h: 0.04, roll: 4, push: 0.2, zoom: 6 })(lt / Dd, lt, Dd);
     cabCast(st, t, { mari3: { expr: 'scream', R: 'up', L: 'hold' }, toninho3: { expr: 'scared' }, zefa3: { expr: 'scared' }, kaique3b: { expr: 'scream', R: 'up', propR: null }, helena3: { expr: 'shock' }, baltazar3: { expr: 'shock' } }); cabLights(st, t, { pass: false }); },
   avalanche(st, lt, Dd, t) { const s = serraBase(st, t, { temp: 0.5 }); horda(st, t); const uG = uGate(t);
-    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(uG + (2 - u * 2) / SLEN, AVO, 5.6).toArray(), SE.ponto(uG - 5 / SLEN, 0, 0.6).toArray(), 56], { h: 0.02 })], [2.2, CF((u) => [SE.ponto(uG - 15 / SLEN, -1.4, 0.65).toArray(), SE.ponto(uG - 4 / SLEN, 0.8, 1.1).toArray(), 52], { h: 0.035, rollAmp: 3 })],
+    const r = seq(lt, Dd, [[0, CF((u) => [SE.ponto(uG + (2 - u * 2) / SLEN, AVO, 5.6).toArray(), SE.ponto(uG - 5 / SLEN, 0, 0.6).toArray(), 56], { h: 0.02 })], [2.2, CF((u) => [SE.ponto(uG - (15 + u * 1.5) / SLEN, 3.0, 1.0).toArray(), SE.ponto(uG - 4 / SLEN, 1.5, 1.6).toArray(), 50 - u * 3], { h: 0.035, rollAmp: 3 })],
       [4.2, CF((u) => [SE.ponto(uG + 2 / SLEN, 12, 13 + u * 3).toArray(), SE.ponto(uG - 14 / SLEN, 0, 0).toArray(), 50], { h: 0.02 })]]);
     st.lights.push({ p: SE.ponto(uG - 8 / SLEN, 0, 7).toArray(), c: '#c8d4ff', i: 6, d: 34 }, { p: SE.ponto(uG - 7 / SLEN, 0, 1.2).toArray(), c: '#ff3a2a', i: 2.5, d: 10 });
     st.cam = r; const at = avaT(t); for (let k = 0; k < 6; k++) { const u = uG - (8 + k * 9) / SLEN; fxSplat(st, SE.ponto(u, (hs(k) - 0.5) * 6, 0.4).toArray(), (at - 0.7 - k * 0.22) * 1.3, 12, '#e0344a', 0.16, 2.6); }
-    st.dof = { focus: r.seg === 1 ? 6 : r.seg === 0 ? 8 : 16, cinf: 1.2 }; },
+    st.dof = { focus: r.seg === 1 ? 9 : r.seg === 0 ? 8 : 16, cinf: 1.2 }; if (r.seg === 1) longe(st, 2.4); },
   k03(st, lt, Dd, t, sh) { serraBase(st, t, { temp: 0.5 }); horda(st, t); const k3 = lo(sh, 'k03');
     st.cam = CCk('selfie', { h: 0.03, roll: 3, push: 0.03 })(lt / Dd, lt, Dd);
     cabCast(st, t, { kaique3b: { expr: lt < k3 + 3.0 ? 'shock' : 'nervous', R: 'holdUp', propR: 'selfie' }, zefa3: { expr: 'laugh' }, helena3: { expr: 'bored' }, baltazar3: { expr: 'think' } }); cabLights(st, t, { pass: false });
@@ -454,4 +455,4 @@ export function frame(f, E) {
     if (!['titulo', 'fim', 'valdo'].includes(sh.id) && !(sh.id === 'abre' && lt < 2)) badge(g, t); legenda(g, t); };
   return st;
 }
-export const _dbg = () => ({ SE, SAU, PE, PO, VA, GD });
+export const _dbg = () => ({ SE, SAU, PE, PO, VA, GD, uGate, sSerra, SLEN });
