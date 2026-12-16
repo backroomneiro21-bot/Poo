@@ -4,7 +4,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [story, outDir, a0, a1, passo = '1'] = process.argv.slice(2); fs.mkdirSync(outDir, { recursive: true });
 const srv = await servir(); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const pg = await b.newPage(); pg.on('pageerror', (e) => console.log('[err]', e.message)); pg.on('console', (m) => { const t = m.text(); if (!t.includes('GPU stall')) console.log('[pg]', t.slice(0, 200)); });
-await pg.goto(`http://localhost:${srv.address().port}/engine3d/index.html?story=${story}`); await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });
+await pg.goto(`http://localhost:${srv.address().port}/engine3d/index.html?story=${story}${process.env.QS || ''}`); await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });
 const f1 = Math.min(+a1, await pg.evaluate('window.TOTAL') - 1); const t0 = Date.now(); let n = 0;
 for (let f = +a0; f <= f1; f += +passo) {
   const p = path.join(outDir, `f${String(f).padStart(5, '0')}.jpg`); if (fs.existsSync(p)) continue;

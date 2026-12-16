@@ -249,10 +249,21 @@ inst = np.tanh(inst / np.abs(inst).max() * 1.6) ; inst = inst / np.abs(inst).max
 FONTES = os.path.join(os.path.dirname(__file__), '..', 'chromatic', 'fontes')
 def silaba(nome):
     x, sr = sf.read(os.path.join(FONTES, nome + '.wav')); return Silaba(x, sr, nome)
-BF = {n: silaba('bf_' + n) for n in ['bap', 'bop', 'bu']}
+# voz do BF: "Better BF Chromatic (More Pitches + Longer Notes)" de MelodyTheFelony (GameBanana, uso livre com crédito)
+# uma vogal longa e estável por semitom (C2–B5); cada nota da melodia usa o começo da nota certa (ataque + vogal)
+BFGB = os.path.join(os.path.dirname(__file__), '..', 'build', 'bf_gb')
+_bfcache = {}
+_bfini = json.load(open(os.path.join(BFGB, 'inicio.json')))  # começa onde o tom já está firme (sem subidinha)
+def bf_canta(m, dur):
+    if m not in _bfcache: _bfcache[m] = sf.read(os.path.join(BFGB, f'bf_gb_{m}.wav'))[0].astype(np.float64)[int(_bfini[str(m)] * SR):]
+    x = _bfcache[m]; n = int(dur * SR); y = x[:n].copy() if len(x) >= n else np.r_[x, np.zeros(n - len(x))]
+    a = int(0.004 * SR); y[:a] *= np.linspace(0, 1, a); r = min(n, int(0.035 * SR)); y[-r:] *= np.linspace(1, 0, r) ** 1.5
+    return y
+BF = None
 TN = {n: silaba('toninho_' + n) for n in ['nao', 'dois', 'o', 'vai', 'mais', 'de']}
 def escolhe(q, nt, i, prev):
     if q == 'B':
+        return 'oh'  # chromatic do GameBanana: uma vogal só
         if nt['len'] >= 3: return 'bop' if (i % 3 or nt['midi'] > 73) else 'bu'
         if prev and prev['midi'] == nt['midi'] and prev['len'] == 1: return 'bap' if prev.get('sil') == 'bop' else 'bop'
         return ['bap', 'bop'][i % 2]
@@ -265,8 +276,7 @@ prev = {'B': None, 'T': None}
 for i, nt in enumerate(NOTAS):
     q = nt['quem']; nt['sil'] = escolhe(q, nt, i, prev[q]); prev[q] = nt
     dur = nt['len'] * STEP * (0.92 if nt['len'] == 1 else 0.96)
-    s = (BF if q == 'B' else TN)[nt['sil']]
-    y = s.canta(nt['midi'], dur)  # tom reto, sem subidinha nem vibrato
+    y = bf_canta(nt['midi'], dur) if q == 'B' else TN[nt['sil']].canta(nt['midi'], dur)  # tom reto
     y = y / (np.sqrt(np.mean(y[: int(min(len(y), 0.15 * SR))] ** 2)) + 1e-6) * 0.16
     a = t0(nt['step']) - int(0.012 * SR)  # entra um tiquinho antes (consoante)
     dst = VP if q == 'B' else VO; a = max(a, 0); y = y[: N - a]; dst[a:a + len(y)] += y

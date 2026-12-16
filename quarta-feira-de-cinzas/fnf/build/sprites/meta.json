@@ -107,5 +107,255 @@
     "loop": false
    }
   }
+ },
+ "zefa": {
+  "w": 1728,
+  "h": 1688,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
+ },
+ "kaique": {
+  "w": 1600,
+  "h": 1458,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
+ },
+ "rose": {
+  "w": 1792,
+  "h": 1915,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
+ },
+ "baltazar": {
+  "w": 1792,
+  "h": 1790,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
+ },
+ "jussara": {
+  "w": 1792,
+  "h": 1789,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
+ },
+ "helena": {
+  "w": 1664,
+  "h": 1465,
+  "n": 54,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   }
+  }
+ },
+ "foliao_abada": {
+  "w": 1536,
+  "h": 1335,
+  "n": 24,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "foliao_pirata": {
+  "w": 1408,
+  "h": 1412,
+  "n": 24,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "foliao_marinheiro": {
+  "w": 1344,
+  "h": 1287,
+  "n": 24,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "zumbi_abada": {
+  "w": 1536,
+  "h": 1335,
+  "n": 24,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "zumbi_pirata": {
+  "w": 1408,
+  "h": 1412,
+  "n": 24,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "zumbi_marinheiro": {
+  "w": 1344,
+  "h": 1287,
+  "n": 24,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   }
+  }
+ },
+ "cameo_kaique": {
+  "w": 1024,
+  "h": 849,
+  "n": 16,
+  "anims": {
+   "acena": {
+    "n": 16,
+    "loop": true
+   }
+  }
+ },
+ "cameo_zefa": {
+  "w": 1344,
+  "h": 1497,
+  "n": 16,
+  "anims": {
+   "acena": {
+    "n": 16,
+    "loop": true
+   }
+  }
  }
 }
