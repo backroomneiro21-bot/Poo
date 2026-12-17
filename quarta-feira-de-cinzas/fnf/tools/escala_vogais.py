@@ -5,18 +5,10 @@
 # formante=0: o timbre da vogal não acompanha o tom (com 10% o "o" agudo virava "a" e o "a" grave virava "o").
 #   python3 tools/escala_vogais.py eu 36 72   -> chromatic/eu_vogais/<v>/eu_<v>_<Nota>.wav, eu_vogais_chromatic_scale.mp3, eu_vogais_chromatic_wavs.zip
 import os, sys, glob, shutil, subprocess, numpy as np, soundfile as sf
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Fala, normaliza, nome_nota, SR
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Fala, normaliza, nome_nota, SR, nivela
 nome, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); DUR = float(os.environ.get('DUR', 0.7))
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); ch = os.path.join(AQ, 'chromatic')
 PASTA = os.path.join(ch, f'{nome}_vogais'); shutil.rmtree(PASTA, ignore_errors=True); os.makedirs(PASTA)
-def nivela(y, ini=0.06, fim=0.09, teto=2.0):
-    # a vogal segurada não pode ir sumindo: sobe devagar o volume onde a fonte decai (no máx. +6 dB), sem mexer no ataque nem no release
-    w = int(0.05 * SR); env = np.sqrt(np.convolve(y ** 2, np.ones(w) / w, 'same')) + 1e-9
-    a, b = int(ini * SR), max(int(ini * SR) + 1, len(y) - int(fim * SR)); ref = env[a:a + int(0.2 * SR)].max()
-    g = np.ones(len(y)); g[a:b] = np.clip((ref / env[a:b]) ** 0.8, 1, teto)
-    g[b:] = g[b - 1] if b > a else 1; g = np.convolve(g, np.ones(w) / w, 'same'); g[:a] = np.minimum(g[:a], np.linspace(1, g[a], a)) if a else g[:a]
-    return y * g
-
 tudo = []
 for vg in 'aeiou':
     f = os.path.join(ch, 'fontes', 'vogais', f'{nome}_{vg}.wav')

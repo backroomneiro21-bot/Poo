@@ -145,6 +145,20 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
 
 > Se eu **não** falar de vogais, use o modo fala (palavras inteiras). Se eu pedir as duas coisas, faça os dois modos.
 
+## Chromatic com slide (quando eu pedir "efeito slide" nas notas longas)
+
+O slide (também chamado portamento ou glide) é o tom deslizando de uma altura para outra dentro da nota, como as "slide notes" do FL Studio e os bends dos cantores. É um tempero: no cover, use só em alguns momentos (refrões e fins de frase), nunca em todas as notas.
+
+- Gere cada nota longa (1 s) em 5 versões, nos dois modos (`python3 tools/escala_slides.py <nome> <de> <até>`, `FALAS=01,02,...` escolhe as palavras com vogal longa):
+  - `sobe`: entra 3 semitons abaixo e desliza até a nota em ~0,22 s (scoop);
+  - `cai`: segura a nota e cai 7 semitons nos últimos 0,3 s (fall);
+  - `onda`: sobe 2 semitons e volta no meio da nota (bend);
+  - `slide_cima` / `slide_baixo`: começa na nota e desliza 1 tom para cima/baixo no meio, e fica lá (slide note).
+- As curvas são suaves (smoothstep). A parte segurada fica afinada, com vibrato leve depois de 0,35 s. No modo vogais, use `formante=0` e o volume nivelado.
+- Passe a curva para `Fala.canta(..., bend=função(t, L))`, que devolve os cents ao longo da parte com voz.
+- Confira com `python3 tools/fig_slides.py <nome>`: o tom medido tem que seguir a curva pedida (mediana ≤ 10 cents de distância).
+- Entregue um MP3 de demonstração por modo (C3, E3, G3 e C4 em cada slide) e um ZIP por modo, com os nomes `<nome>_<palavra|vogal>_<Nota>_<slide>.wav`.
+
 ## Passo 5: cover (quando eu pedir)
 
 1. **Use as notas EXATAS da música.** Se eu mandar os MIDIs (ex.: `Pico.mid` com as notas e `Pico_atonals.mid` com as falas sem tom), use **eles**, e não uma estimativa tirada do áudio, que erra.

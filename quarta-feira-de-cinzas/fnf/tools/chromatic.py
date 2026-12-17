@@ -130,7 +130,8 @@ class Fala:
         """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio.
         v2 (2026): a vogal esticada é interpolada quadro a quadro (sem "degrau"/zumbido de quadro repetido),
         vibrato leve só no fim das notas longas, formantes acompanham um pouco (10%) quando o tom vai longe
-        da fala, e dá pra entortar a nota como o BF (bend = 'sobe' | 'cai' | 'desliza' | 'onda' | 'vem' | 'sobecai')."""
+        da fala, e dá pra entortar a nota como o BF (bend = 'sobe' | 'cai' | 'desliza' | 'onda' | 'vem' | 'sobecai',
+        ou uma função bend(t, L) -> cents, usada nas chromatics com slide)."""
         nt = len(self.v); pos = np.arange(nt, dtype=float)
         if dur is not None:
             alvo = max(int(dur * 1000 / FP), 4)
@@ -150,15 +151,17 @@ class Fala:
         dev = np.clip(mi, -2.5, 2.5); nq = len(pos); tt = np.arange(nq) * FP / 1000
         c = k * dev * 100   # cents
         if bend:
-            from voz_bf import curva
+            if not callable(bend): from voz_bf import curva
             iv = np.where(v)[0]; c2 = np.zeros(nq)
-            if len(iv) > 4:   # o bend acontece na parte com voz
+            if len(iv) > 4 and callable(bend):   # curva própria: bend(t, L) -> cents, t = segundos dentro da parte com voz, L = duração dela
+                a, b = iv[0], iv[-1] + 1; tv = np.arange(b - a) * FP / 1000; c2[a:b] = bend(tv, (b - a) * FP / 1000)
+            elif len(iv) > 4:   # o bend acontece na parte com voz
                 a, b = iv[0], iv[-1] + 1; n_ = int((b - a) * FP / 1000 * SR)
                 cc = curva(bend, n_, 100.0 * ((prox if prox is not None else midi) - midi))
                 c2[a:b] = np.interp(np.arange(b - a) * FP / 1000 * SR, np.arange(n_), cc)
                 if bend in ('desliza', 'vem') and prox is not None and abs(prox - midi) > 7: c2[:] = 0
             c = c + c2
-        if vib and dur is not None and dur > 0.45 and bend not in ('onda', 'cai', 'sobecai'):
+        if vib and dur is not None and dur > 0.45 and (callable(bend) or bend not in ('onda', 'cai', 'sobecai')):
             c = c + vib * np.sin(2 * np.pi * 5.2 * tt) * np.clip((tt - 0.35) / 0.2, 0, 1)
         f0 = np.where(v, hz(midi) * 2 ** (c / 1200), 0.0)
         fs = float(np.clip((midi - self.midi) * formante, -1.2, 1.2)) if formante else 0
@@ -178,6 +181,15 @@ class Fala:
         if len(y) <= (pre + 0.08) * SR: return pre
         w = y[:int((pre + 0.15) * SR)]; e = np.sqrt(np.convolve(w ** 2, np.ones(88) / 88, 'same'))
         return pre + float(np.clip(np.argmax(e > 0.5 * e.max()) / SR - pre, -0.03, 0.03))
+
+
+def nivela(y, ini=0.06, fim=0.09, teto=2.0):
+    # a vogal segurada não pode ir sumindo: sobe devagar o volume onde a fonte decai (no máx. +6 dB), sem mexer no ataque nem no release
+    w = int(0.05 * SR); env = np.sqrt(np.convolve(y ** 2, np.ones(w) / w, 'same')) + 1e-9
+    a, b = int(ini * SR), max(int(ini * SR) + 1, len(y) - int(fim * SR)); ref = env[a:a + int(0.2 * SR)].max()
+    g = np.ones(len(y)); g[a:b] = np.clip((ref / env[a:b]) ** 0.8, 1, teto)
+    g[b:] = g[b - 1] if b > a else 1; g = np.convolve(g, np.ones(w) / w, 'same'); g[:a] = np.minimum(g[:a], np.linspace(1, g[a], a)) if a else g[:a]
+    return y * g
 
 
 def gera_escala_fala(falas, notas, pasta, prefixo, gap=0.15, **kw):
