@@ -40,7 +40,8 @@ jan = (15.6, 21.3)
 fig, ax = plt.subplots(3, 2, figsize=(22, 13), gridspec_kw=dict(height_ratios=[1.2, 0.7, 0.8]), facecolor='#fff6e0')
 TIT = {'dueto': '2Hot — dueto no modo vogais: notas exatas do Pico.mid e do Darnell.mid, na região de cada voz',
        'trevor_grave': '2Hot — Trevor no modo vogais: antes (fina, notas até D5) × agora (1 oitava abaixo, até D4, timbre encorpado)',
-       'trevor': '2Hot — cover com o TREVOR: notas exatas do Pico.mid, 1 oitava abaixo (na região dele), nos dois modos'}
+       'trevor': '2Hot — cover com o TREVOR: notas exatas do Pico.mid, 1 oitava abaixo (na região dele), nos dois modos',
+       'valdo': '2Hot — cover com o COACH VALDO: notas exatas do Pico.mid · fala 1 oitava abaixo (região empolgada dele) · vogais 2 oitavas abaixo'}
 fig.suptitle('2Hot — cover com a SUA voz: notas exatas do Pico.mid, 2 oitavas abaixo (na sua região), nos dois modos' if len(sys.argv) <= 2 else TIT.get(sys.argv[1], f'2Hot — cover {sys.argv[1]}'), fontsize=15)
 for k, (tag, tit, cor) in enumerate(MODOS):
     r = R[tag]; A = ax[0, k]; a, b = r['jan'] if len(sys.argv) > 2 else jan

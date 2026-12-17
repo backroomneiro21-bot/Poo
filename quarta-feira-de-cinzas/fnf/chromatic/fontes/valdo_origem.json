@@ -1,0 +1,107 @@
+{
+ "fala01": {
+  "palavra": "Bem-vindo",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 0.03,
+  "ate": 0.625,
+  "tom": 58.4,
+  "whisper_ouviu": "Bem-vindo!"
+ },
+ "fala02": {
+  "palavra": "Zona",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 0.75,
+  "ate": 1.06,
+  "tom": 48.4,
+  "whisper_ouviu": "Zona"
+ },
+ "fala03": {
+  "palavra": "seguro",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 2.96,
+  "ate": 3.34,
+  "tom": 45.6,
+  "whisper_ouviu": "seguro"
+ },
+ "fala04": {
+  "palavra": "tudo",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 3.565,
+  "ate": 3.999,
+  "tom": 50.1,
+  "whisper_ouviu": "TUDO!"
+ },
+ "fala05": {
+  "palavra": "querido",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 5.49,
+  "ate": 6.15,
+  "tom": 47.3,
+  "whisper_ouviu": "Querido..."
+ },
+ "fala06": {
+  "palavra": "fila",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 6.54,
+  "ate": 6.964,
+  "tom": 52.9,
+  "whisper_ouviu": "Fila!"
+ },
+ "fala07": {
+  "palavra": "Uhuu",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 7.96,
+  "ate": 8.84,
+  "tom": 70.6,
+  "whisper_ouviu": "Uhuuu!"
+ },
+ "fala08": {
+  "palavra": "Hoje",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 8.96,
+  "ate": 9.3,
+  "tom": 57.1,
+  "whisper_ouviu": "Hoje..."
+ },
+ "fala09": {
+  "palavra": "Olha",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 10.72,
+  "ate": 11.28,
+  "tom": 50.1,
+  "whisper_ouviu": "Olha..."
+ },
+ "fala10": {
+  "palavra": "produto",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 12.0,
+  "ate": 12.46,
+  "tom": 56.3,
+  "whisper_ouviu": "Produto"
+ },
+ "fala11": {
+  "palavra": "lindo",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 12.51,
+  "ate": 13.4,
+  "tom": 51.6,
+  "whisper_ouviu": "Lindo!"
+ },
+ "fala12": {
+  "palavra": "Não",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 13.64,
+  "ate": 14.52,
+  "tom": 62.8,
+  "whisper_ouviu": "NÃO!"
+ },
+ "fala13": {
+  "palavra": "shopping",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 14.99,
+  "ate": 15.758,
+  "tom": 58.7,
+  "whisper_ouviu": "SHOPPING!"
+ },
+ "reprovadas": []
+}
