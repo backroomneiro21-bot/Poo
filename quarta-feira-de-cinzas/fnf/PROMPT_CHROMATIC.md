@@ -104,6 +104,7 @@ Faça isto para cada palavra:
   - Acima de ~880 Hz o `harvest` erra. Confira essas notas pelo pico do espectro.
   - Use **dois detectores** (`harvest` e `dio`+`stonemask`, com piso = nota/2,5). Cada um às vezes erra a oitava numa nota aguda; quando discordam, vale o que não deu salto absurdo. Se só um detector disser que a nota está fora, ela não está.
   - Na voz pronta do cover, meça com `harvest`: o `dio` perde nota curtinha isolada e diz que não tem voz.
+  - Se o `harvest` disser que uma nota aguda tem buraco sem voz, confira no `dio`: no Trevor, F5 e B5 do "u" deram 70% no `harvest` e 98% no `dio` (afinadas a 0,5 cent). Era erro do detector.
   - Conferência pronta: `python3 tools/fig_chromatic_pessoa.py <nome> <de> <até>` (afinação dos dois modos, teste das vogais, tom ao longo da nota e espectrograma).
   - Confira que não tem clique: nenhum salto grande entre amostras.
 
@@ -116,6 +117,8 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
    - Se não, ache nas falas limpas do personagem palavras em que a vogal (a, e, i, o, u) aparece **longa e clara**, como em "nããão", "siiim", "ooi", "tuuudo".
    - Recorte **só a vogal**, de dentro de **um único trecho contínuo** de voz. **Nunca cole pedaços com buraco no meio.**
    - Pegue de 2 a 3 versões de cada vogal e escolha a mais limpa e estável.
+   - Teste as versões gerando a escala com cada uma (ex.: uma nota a cada 2 semitons) e fique com a que: (1) mais se afasta do timbre das outras 4 vogais (cepstro), (2) não dá engasgo nas pontas e (3) é 100% com voz. No Trevor, o "u" do fim de "yOU" (tom grave, voz caindo) dava engasgo de 10,9 dB nas notas agudas; o de "put yOU off" deu 2,6 dB e ficou o "u" mais distinto do "o".
+   - Personagem que grita muito (como o Trevor): evite o grito rouco/rasgado (o `harvest` marca metade como sem voz). Prefira o grito de harmônicos limpos e retos no espectrograma.
 2. **Corte:**
    - Tire a consoante de antes e a de depois.
    - Deixe 10–20 ms de entrada suave (fade-in de 3–5 ms) e faça o corte num ponto de volume baixo.

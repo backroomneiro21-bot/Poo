@@ -1,0 +1,73 @@
+{
+ "fala01": {
+  "palavra": "Trevor",
+  "de": 17.0,
+  "ate": 17.74
+ },
+ "fala02": {
+  "palavra": "Me",
+  "de": 53.9,
+  "ate": 54.48
+ },
+ "fala03": {
+  "palavra": "Oh",
+  "de": 68.45,
+  "ate": 68.95
+ },
+ "fala04": {
+  "palavra": "No",
+  "de": 79.7,
+  "ate": 80.43
+ },
+ "fala05": {
+  "palavra": "Hello",
+  "de": 33.72,
+  "ate": 34.22
+ },
+ "fala06": {
+  "palavra": "Kid",
+  "de": 64.56,
+  "ate": 65.24
+ },
+ "fala07": {
+  "palavra": "Mikey",
+  "de": 78.88,
+  "ate": 79.72
+ },
+ "fala08": {
+  "palavra": "Name",
+  "de": 16.08,
+  "ate": 16.58
+ },
+ "fala09": {
+  "palavra": "Franklin",
+  "de": 69.2,
+  "ate": 70.28
+ },
+ "a": {
+  "de_onde": "AAAAHHH (grito do começo)",
+  "de": 10.45,
+  "ate": 11.85
+ },
+ "e": {
+  "de_onde": "nAme",
+  "de": 16.17,
+  "ate": 16.42
+ },
+ "i": {
+  "de_onde": "mE",
+  "de": 54.02,
+  "ate": 54.36
+ },
+ "o": {
+  "de_onde": "Oh",
+  "de": 68.5,
+  "ate": 68.88
+ },
+ "u": {
+  "de_onde": "put yOU off",
+  "de": 38.47,
+  "ate": 38.62
+ },
+ "arquivo": "72823795-73bb0a0d591a74ba74df1d9504b20f89.mp4 (vídeo de vozes do Trevor enviado pelo usuário)"
+}
