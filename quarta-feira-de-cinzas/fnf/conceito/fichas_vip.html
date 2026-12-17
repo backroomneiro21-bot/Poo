@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,sans-serif;color:#24122f;background:#fbf3e4;overflow:hidden;width:1600px;height:900px}
+.top{height:92px;display:flex;align-items:center;gap:18px;padding:0 34px;color:#fff}.top h1{font:56px Lilita;margin:0;text-shadow:4px 4px 0 #2a1240}.top .tag{font:22px Lilita;background:#2a1240;padding:6px 16px;border-radius:14px}
+.top .mod{margin-left:auto;font:21px Lilita;opacity:.95;text-align:right}
+canvas{display:block}.cx{background:#fff;border:4px solid #2a1240;border-radius:16px;position:relative;overflow:hidden}
+.rot{font:15px Lilita;color:#2a1240;text-align:center;margin-top:1px;line-height:1.05}
+h2{font:22px Lilita;margin:5px 0 1px;color:#2a1240}h3{font:19px Lilita;margin:2px 0 0;color:#2a1240}p{margin:1px 0 5px}
+.pill{display:inline-block;font:13px Lilita;border:3px solid #2a1240;border-radius:9px;padding:0 6px;margin:2px 2px 0 0;background:#ffe3a3}
+.col{background:#fff;border:4px solid #2a1240;border-radius:18px;padding:6px 8px;display:flex;flex-direction:column;align-items:center}
+</style></head><body><div id="W"></div>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { CAST, drawFNF, headCenterY3 } from '../web/chars_fnf.js';
+import { desenhaPose } from '../web/desenha.js';
+import { FERIDOS, HORDA, CLIENTES, BRUTUS, VALDO_CENAS, GF_VIP } from '../web/anims_vip.js';
+import { BF } from '../web/anims.js';
+import { VALDO } from '../web/anims_exp.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('20px Nunito');
+const Q = new URLSearchParams(location.search), PG = Q.get('p') || 'turma', W = document.getElementById('W');
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
+const topo = (cor, titulo, tag, dir) => W.appendChild(el(`<div class="top" style="background:${cor}"><h1>${titulo}</h1>${tag ? `<span class="tag">${tag}</span>` : ''}<span class="mod">${dir || 'ficha de personagem · música 7 · Zona VIP'}</span></div>`));
+// um quadro de animação, pés em (w/2, h-pe), escala k
+const fr = (ch, an, i, w, h, k, pe = 10, fundo = '#fff', dx = 0) => { const c = cv(w, h), g = c.getContext('2d'); g.fillStyle = fundo; g.fillRect(0, 0, w, h);
+  const A = ch.anims[an]; desenhaPose(g, ch, A.f(Math.min(i, A.n - 1)), w / 2 + dx, h - pe, k); return c; };
+const quadro = (pai, c, rot, css = '') => { const d = el(`<div style="${css}"><div class="cx"></div><div class="rot">${rot}</div></div>`); d.firstElementChild.appendChild(c); pai.appendChild(d); return d; };
+const cabeca = (o, p, r) => { const c = cv(2 * r, 2 * r), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 2 * r, 2 * r);
+  const k = r / 150, hy = headCenterY3(o); g.translate(r, r - hy * k + 8 * k); g.scale(k, k); drawFNF(g, o, p); return c; };
+const achar = (lista, n) => lista.find((c) => c.nome === n);
+
+// =====================================================================================
+if (PG === 'turma') {
+  topo('#8a6a1e', 'A TURMA NA ZONA VIP', 'atualizado: machucados', 'character sheet · plateia da final');
+  const T = [
+    ['toninho', 'TONINHO', '#e07b1a', 'grita', 'curativo na testa, braço ralado, sujo de estrada. Não larga o isopor nem no apagão.', 'Grita a regra dois ("eles seguem o som mais alto!") no Corte 1.'],
+    ['kaique', 'KAÍQUE', '#6c4fd6', 'filma', 'só arranhões e lama (regra da série: o Kaíque nunca se machuca feio).', 'Filma tudo. No final: "Chat... UM MILHÃO."'],
+    ['baltazar', 'SGT. BALTAZAR', '#c0392b', 'medo', 'curativo no braço da mordida curada, farda rasgada no ombro, fuligem.', 'Braços cruzados até o fim. Comemora só com um joinha.'],
+    ['zefa', 'VÓ ZEFA', '#2f8fd0', 'pa', 'curativo na bochecha, farinha na roupa, cansada, mas com a frigideira.', '"Sai pra lá, COISA RUIM!" e PÁ! no Brutus (Corte 2).'],
+    ['mari', 'MARI', '#1f6f4a', 'segura', 'corte na testa, braço ralado, sujeira de estrada.', 'Puxa a turma de volta no apagão: "Segura, Brasil!" (Corte 3).'],
+    ['helena', 'DRA. HELENA', '#c76b8f', 'medo', 'ralada no braço e no rosto, jaleco rasgado e sujo.', 'Assusta mais forte quando a porta trinca. Sabe que o spray é falso.'],
+  ];
+  const linha = el('<div style="display:flex;gap:9px;padding:10px 14px 0"></div>'); W.appendChild(linha);
+  T.forEach(([id, nome, cor, extra, dano, cena]) => { const ch = achar(FERIDOS, id + '_ferido');
+    const c = el(`<div class="col" style="width:251px;height:668px;border-color:${cor}"><div style="font:23px Lilita;color:${cor};margin-bottom:2px">${nome}</div></div>`); linha.appendChild(c);
+    quadro(c, fr(ch, 'danceLeft', 0, 220, 236, 0.35, 8), 'DANÇA CANSADA');
+    const r = el('<div style="display:flex;gap:4px;margin-top:4px"></div>'); c.appendChild(r);
+    quadro(r, fr(ch, 'hey', 6, 70, 98, 0.14, 4), 'HEY');
+    quadro(r, fr(ch, 'medo', 3, 70, 98, 0.14, 4), 'SUSTO');
+    quadro(r, fr(ch, 'agacha', 2, 70, 98, 0.14, 4), 'APAGÃO');
+    const r2 = el('<div style="display:flex;gap:4px;margin-top:3px"></div>'); c.appendChild(r2);
+    quadro(r2, fr(ch, 'levanta', 17, 107, 98, 0.14, 4), 'LEVANTA');
+    quadro(r2, fr(ch, extra, extra === 'pa' ? 12 : 8, 107, 98, 0.14, 4), extra === 'medo' ? 'SUSTO FORTE' : extra.toUpperCase());
+    c.appendChild(el(`<div style="font-size:13px;line-height:1.18;margin-top:3px;align-self:stretch"><b>Machucados:</b> ${dano}<br><b>Na final:</b> ${cena}</div>`));
+  });
+  W.appendChild(el(`<div style="position:absolute;top:776px;left:0;right:0;padding:4px 26px;font-size:14px;line-height:1.22;display:flex;gap:30px">
+    <div style="flex:1"><h3>O que mudou desde a estrada</h3>Depois de toda a Dutra, a turma chega na Zona VIP machucada. As reações ficam <b>mais fracas</b> (dançam sem pular e comemoram com um braço só, segurando o machucado) e o <b>susto fica mais forte</b> quando a porta de vidro trinca.</div>
+    <div style="flex:1"><h3>Animações novas (24 fps)</h3><span class="pill">danceLeft/Right cansado</span><span class="pill">hey sem pulo</span><span class="pill">medo forte</span><span class="pill">agacha (apagão)</span><span class="pill">levanta (Corte 3)</span><span class="pill">grita · filma · PÁ! · segura</span></div>
+    <div style="flex:.8"><h3>Onde ficam</h3>Esquerda: Toninho, Zefa, Kaíque. Direita: Baltazar, Mari, Helena. O BF continua <b>zero dano</b> (é a piada).</div></div>`));
+}
+
+// =====================================================================================
+if (PG === 'brutus') {
+  topo('#1d1d26', 'BRUTUS', 'estreia no mod · o segurança', 'character sheet · música 7 · Zona VIP');
+  const corpo = el('<div style="display:flex;height:808px"><div id="esq" style="width:820px;padding:12px 16px"></div><div id="dir" style="flex:1;padding:8px 30px 10px 8px;font-size:16.5px;line-height:1.28"></div></div>'); W.appendChild(corpo);
+  const esq = corpo.querySelector('#esq'), dir = corpo.querySelector('#dir');
+  const l1 = el('<div style="display:flex;gap:10px"></div>'); esq.appendChild(l1);
+  quadro(l1, fr(BRUTUS, 'parado', 0, 300, 430, 0.41, 10), 'PARADO (BRAÇOS CRUZADOS)');
+  const col = el('<div style="display:flex;flex-direction:column;gap:8px"></div>'); l1.appendChild(col);
+  const ex = el('<div style="display:flex;gap:8px;flex-wrap:wrap;width:490px"></div>'); col.appendChild(ex);
+  [['stern', 'SÉRIO'], ['bored', 'TÉDIO'], ['shock', 'SUSTO'], ['gentle', 'A FILHA']].forEach(([e, n]) => quadro(ex, cabeca(CAST.brutus, { expr: e }, 52), n));
+  const l1b = el('<div style="display:flex;gap:8px"></div>'); col.appendChild(l1b);
+  quadro(l1b, fr(BRUTUS, 'fala', 0, 150, 200, 0.29, 6), 'FALA');
+  quadro(l1b, fr(BRUTUS, 'anda', 4, 150, 200, 0.29, 6), 'ANDA (SACO DE R$)');
+  quadro(l1b, fr(BRUTUS, 'anda', 12, 150, 200, 0.29, 6), 'ANDA 2');
+  const l2 = el('<div style="display:flex;gap:8px;margin-top:10px"></div>'); esq.appendChild(l2);
+  [0, 4, 8, 12, 15].forEach((i) => quadro(l2, fr(BRUTUS, 'anda', i, 148, 210, 0.3, 6), `ANDA ${i}`));
+  esq.appendChild(el('<p style="font-size:14px;margin-top:6px">Sprite próprio (24 fps): <b>parado</b>, <b>fala</b> e <b>anda</b> (de três-quartos, com o saco de dinheiro do Valdo no Corte 2 e no final).</p>'));
+  [['Nome', 'Brutus (ninguém sabe o nome de verdade)'], ['Idade', '42 anos'], ['Papel no mod', 'segurança do Coach Valdo. Aparece nas cutscenes da <b>Zona VIP</b>: cobra o ingresso na porta, carrega o dinheiro e vai atrás do Valdo pro helicóptero.'],
+    ['Visual', 'enorme, terno preto, óculos escuros até de noite, ponto no ouvido, careca. Quase nunca descruza os braços.'],
+    ['Personalidade', 'fala pouco e seco ("Nove mil, novecentos e noventa e nove. Por cabeça."). Por trás da cara fechada, um pai cansado.'],
+    ['História', 'tem uma filha de 11 anos, bailarina, em Petrópolis com a mãe. Trabalha pro Valdo porque paga bem. Na série, hesita, olha pro Kaíque… e mesmo assim vai atrás do chefe.'],
+    ['Na música', '<b>Corte 2 (O Helicóptero):</b> entra com o saco de dinheiro pra pegar o isopor e leva a frigideirada da Vó Zefa ("PÁ!"). No <b>final</b>, carrega a mala e corre pro helicóptero.'],
+    ['Habilidades', 'força, porta-voz da maquininha de cartão, cara de "não passa". Não canta: só segura a porta.'],
+    ['Relações', 'obedece ao Valdo · respeita a Vó Zefa depois da frigideirada · lembra da filha quando vê o Kaíque.']].forEach(([t, v]) => dir.insertAdjacentHTML('beforeend', `<h2>${t}</h2><p>${v}</p>`));
+}
+
+// =====================================================================================
+if (PG === 'figurantes') {
+  topo('#2b5a3a', 'A HORDA, OS CLIENTES VIP E A GF', null, 'character sheet · figurantes da Zona VIP');
+  const box = el('<div style="display:flex;gap:12px;padding:10px 14px"></div>'); W.appendChild(box);
+  // horda
+  const h = el('<div class="col" style="width:760px;height:780px;border-color:#4d7a3a;align-items:stretch"><div style="font:26px Lilita;color:#4d7a3a;text-align:center">A HORDA (LÁ FORA, NA PORTA DE VIDRO)</div></div>'); box.appendChild(h);
+  const hl = el('<div style="display:flex;gap:6px;justify-content:center"></div>'); h.appendChild(hl);
+  [['horda_roupao', 'ROUPÃO VIP'], ['horda_polo', 'POLO'], ['horda_abada', 'ABADÁ'], ['horda_turista', 'TURISTA']].forEach(([n, r]) => quadro(hl, fr(achar(HORDA, n), 'bate', 3, 176, 250, 0.26, 6), r));
+  const hl2 = el('<div style="display:flex;gap:6px;justify-content:center;margin-top:6px"></div>'); h.appendChild(hl2);
+  [['horda_roupao', 'corre', 0], ['horda_polo', 'corre', 4], ['horda_abada', 'corre', 8], ['horda_turista', 'idle', 4]].forEach(([n, a, i]) => quadro(hl2, fr(achar(HORDA, n), a, i, 176, 236, 0.25, 6), `${a.toUpperCase()}`));
+  h.appendChild(el(`<div style="font-size:15px;line-height:1.28;margin-top:6px"><b>Quem são:</b> os foliões do bloco e os próprios clientes VIP que viraram zumbi. Seguem o som mais alto, e o som mais alto agora é o <b>Som do Shopping</b> que o Valdo ligou.<br>
+    <b>Animações:</b> <span class="pill">bate no vidro</span><span class="pill">corre (entra no final atrás do BF)</span><span class="pill">parado balançando</span><br>
+    <b>Na música:</b> batem mais forte quando o jogador erra; a porta trinca em 3 estágios (Corte 1, Corte 2, Corte 3) e quebra no fim: KRAAACK.</div>`));
+  // clientes + gf + bf
+  const d = el('<div style="display:flex;flex-direction:column;gap:10px"></div>'); box.appendChild(d);
+  const c = el('<div class="col" style="width:790px;height:372px;border-color:#b08a2a;align-items:stretch"><div style="font:24px Lilita;color:#b08a2a;text-align:center">OS CLIENTES VIP (AINDA GENTE)</div></div>'); d.appendChild(c);
+  const cl = el('<div style="display:flex;gap:6px;justify-content:center"></div>'); c.appendChild(cl);
+  [['vip_roupao', 'relaxa', 4, 'RELAXA (DRINK)'], ['vip_polo', 'relaxa', 12, 'RELAXA'], ['vip_roupao', 'medo', 3, 'PÂNICO'], ['vip_polo', 'corre', 4, 'CORRE']].forEach(([n, a, i, r]) => quadro(cl, fr(achar(CLIENTES, n), a, i, 150, 196, 0.27, 6), r));
+  c.appendChild(el('<div style="font-size:14.5px;line-height:1.25;margin-top:4px">Pagaram <b>R$ 9.999</b> pra ficar "seguros" de roupão branco. Relaxam com o drink no começo, entram em pânico quando a porta trinca e saem correndo no apagão.</div>'));
+  const g = el('<div class="col" style="width:790px;height:398px;border-color:#c23a5a;align-items:stretch"><div style="font:24px Lilita;color:#c23a5a;text-align:center">GF CANSADA · BF ZERO DANO</div></div>'); d.appendChild(g);
+  const gl = el('<div style="display:flex;gap:8px;justify-content:center;align-items:flex-end"></div>'); g.appendChild(gl);
+  quadro(gl, fr(GF_VIP, 'danceLeft', 4, 230, 250, 0.2, 6), 'GF-VIP: SUADA E SUJA');
+  quadro(gl, fr(GF_VIP, 'cheer', 6, 230, 250, 0.2, 6), 'GF-VIP: CHEER');
+  quadro(gl, fr(BF, 'idle', 0, 230, 250, 0.36, 6), 'BF: NEM UM ARRANHÃO');
+  g.appendChild(el('<div style="font-size:14.5px;line-height:1.25;margin-top:4px">A GF chega cansada (suor e poeira da estrada), mas continua dançando em cima das caixas. O BF está <b>impecável</b> e sorrindo: pra ele tudo isso é a maior turnê de Carnaval da vida.</div>'));
+}
+
+// =====================================================================================
+if (PG === 'valdo') {
+  topo('#c9a23a', 'COACH VALDO', 'atualizado: as cutscenes da final', 'character sheet · chefão final');
+  const corpo = el('<div style="display:flex;height:808px"><div id="esq" style="width:950px;padding:12px 16px"></div><div id="dir" style="flex:1;padding:8px 26px 10px 10px;font-size:15.5px;line-height:1.25"></div></div>'); W.appendChild(corpo);
+  const esq = corpo.querySelector('#esq'), dir = corpo.querySelector('#dir');
+  const l1 = el('<div style="display:flex;gap:8px"></div>'); esq.appendChild(l1);
+  quadro(l1, fr(VALDO, 'idle', 0, 250, 360, 0.42, 10), 'NO PALCO (GAMEPLAY)');
+  const col = el('<div style="display:flex;flex-direction:column;gap:6px"></div>'); l1.appendChild(col);
+  const g1 = el('<div style="display:flex;gap:6px"></div>'); col.appendChild(g1);
+  [['singLEFT', 'LEFT'], ['singDOWN', 'DOWN'], ['singUP', 'UP'], ['singRIGHT', 'RIGHT'], ['spray', 'SPRAY']].forEach(([a, r]) => quadro(g1, fr(VALDO, a, 4, 112, 160, 0.2, 5), r));
+  col.appendChild(el('<div style="font:19px Lilita;color:#2a1240;margin-top:2px">POSES NOVAS SÓ DAS CUTSCENES (sprite "valdo_cenas")</div>'));
+  const g2 = el('<div style="display:flex;gap:6px"></div>'); col.appendChild(g2);
+  [['uhul', 9, 'UHUUUL!'], ['faders', 16, 'FADERS'], ['pega', 4, 'PEGA'], ['tonto', 6, 'TONTO'], ['medo', 2, 'MEDO']].forEach(([a, i, r]) => quadro(g2, fr(VALDO_CENAS, a, i, 112, 178, 0.2, 5), r));
+  const l2 = el('<div style="display:flex;gap:8px;margin-top:10px"></div>'); esq.appendChild(l2);
+  const seq = [['uhul', 0], ['uhul', 6], ['uhul', 10], ['faders', 0], ['faders', 8], ['faders', 16]];
+  seq.forEach(([a, i]) => quadro(l2, fr(VALDO_CENAS, a, i, 140, 200, 0.24, 6), `${a} ${i}`));
+  esq.appendChild(el(`<div style="font-size:14.5px;line-height:1.28;margin-top:8px"><h3>As 3 cutscenes no meio da música</h3>
+    <b>Corte 1 · O Som do Shopping:</b> "Uhuuul! Hoje é o meu dia!", sobe os faders, a porta trinca (1) e o Toninho grita a regra dois.<br>
+    <b>Corte 2 · O Helicóptero:</b> "Ooolha só que produto lindo…" estica a mão pro isopor; a Vó Zefa: "Sai pra lá, COISA RUIM!" e PÁ! no Brutus; trinca (2).<br>
+    <b>Corte 3 · Apagão:</b> a luz cai, a turma se agacha, a Mari grita "Segura, Brasil!", a luz volta e o tom sobe pra Dó menor; trinca (3).</div>`));
+  [['Na final', 'a música 7, <b>Zona VIP</b>: 3 minutos, 175 BPM, 10 seções com ritmos diferentes (jingle de comercial em 3/4, phonk, funk mandelão, épico orquestral em 12/8, drum and bass) e 3 cutscenes no meio.'],
+    ['Estado', 'impecável no começo; suado e desesperado no fim, quando a horda entra.'],
+    ['Mecânicas', '<b>Pix Falso</b> (notas douradas "R$" que não pode acertar: −R$ 9.999 e risada falsa), <b>Spray ZUMBI ZERO</b> (nuvem verde nas setas) e <b>Som do Shopping</b> (as notas dele drenam vida da fase 3 até o clímax).'],
+    ['Falas (voz do Valdo)', '"Bem-vindo à Zona VIP!", "Ingresso no Pix, meu querido… sem fila!", "Uhuuul! Hoje é o meu dia!", "Ooolha só que produto lindo…" e, no final, "Nããão! O meu shopping!".'],
+    ['Final', 'a porta quebra (KRAAACK), a horda segue o BF (o som mais alto) e atropela o Valdo, que foge de helicóptero com o Brutus. O Kaíque bate um milhão na live e o isopor é "entregue ★★★★★". Créditos.'],
+    ['Relações', 'quer o BF como jingle · contra o protocolo do Baltazar · contra a verdade da Helena · leva frigideirada indireta da Vó Zefa.']].forEach(([t, v]) => dir.insertAdjacentHTML('beforeend', `<h2>${t}</h2><p>${v}</p>`));
+}
+window.pronto = true;
+</script></body></html>

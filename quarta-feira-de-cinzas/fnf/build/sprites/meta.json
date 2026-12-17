@@ -628,5 +628,398 @@
     "loop": false
    }
   }
+ },
+ "toninho_ferido": {
+  "w": 2368,
+  "h": 2143,
+  "n": 100,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   },
+   "agacha": {
+    "n": 12,
+    "loop": true
+   },
+   "levanta": {
+    "n": 18,
+    "loop": false
+   },
+   "grita": {
+    "n": 16,
+    "loop": false
+   }
+  }
+ },
+ "kaique_ferido": {
+  "w": 2176,
+  "h": 1970,
+  "n": 100,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   },
+   "agacha": {
+    "n": 12,
+    "loop": true
+   },
+   "levanta": {
+    "n": 18,
+    "loop": false
+   },
+   "filma": {
+    "n": 16,
+    "loop": true
+   }
+  }
+ },
+ "baltazar_ferido": {
+  "w": 2176,
+  "h": 2103,
+  "n": 84,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   },
+   "agacha": {
+    "n": 12,
+    "loop": true
+   },
+   "levanta": {
+    "n": 18,
+    "loop": false
+   }
+  }
+ },
+ "zefa_ferido": {
+  "w": 2304,
+  "h": 2277,
+  "n": 100,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   },
+   "agacha": {
+    "n": 12,
+    "loop": true
+   },
+   "levanta": {
+    "n": 18,
+    "loop": false
+   },
+   "pa": {
+    "n": 16,
+    "loop": false
+   }
+  }
+ },
+ "mari_ferido": {
+  "w": 2368,
+  "h": 2141,
+  "n": 100,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   },
+   "agacha": {
+    "n": 12,
+    "loop": true
+   },
+   "levanta": {
+    "n": 18,
+    "loop": false
+   },
+   "segura": {
+    "n": 16,
+    "loop": false
+   }
+  }
+ },
+ "helena_ferido": {
+  "w": 2048,
+  "h": 1789,
+  "n": 84,
+  "anims": {
+   "danceLeft": {
+    "n": 12,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 12,
+    "loop": false
+   },
+   "hey": {
+    "n": 16,
+    "loop": false
+   },
+   "medo": {
+    "n": 14,
+    "loop": false
+   },
+   "agacha": {
+    "n": 12,
+    "loop": true
+   },
+   "levanta": {
+    "n": 18,
+    "loop": false
+   }
+  }
+ },
+ "horda_roupao": {
+  "w": 1920,
+  "h": 2117,
+  "n": 40,
+  "anims": {
+   "bate": {
+    "n": 12,
+    "loop": true
+   },
+   "corre": {
+    "n": 12,
+    "loop": true
+   },
+   "idle": {
+    "n": 16,
+    "loop": true
+   }
+  }
+ },
+ "horda_polo": {
+  "w": 1920,
+  "h": 1690,
+  "n": 40,
+  "anims": {
+   "bate": {
+    "n": 12,
+    "loop": true
+   },
+   "corre": {
+    "n": 12,
+    "loop": true
+   },
+   "idle": {
+    "n": 16,
+    "loop": true
+   }
+  }
+ },
+ "horda_abada": {
+  "w": 1984,
+  "h": 1762,
+  "n": 40,
+  "anims": {
+   "bate": {
+    "n": 12,
+    "loop": true
+   },
+   "corre": {
+    "n": 12,
+    "loop": true
+   },
+   "idle": {
+    "n": 16,
+    "loop": true
+   }
+  }
+ },
+ "horda_turista": {
+  "w": 1856,
+  "h": 2023,
+  "n": 40,
+  "anims": {
+   "bate": {
+    "n": 12,
+    "loop": true
+   },
+   "corre": {
+    "n": 12,
+    "loop": true
+   },
+   "idle": {
+    "n": 16,
+    "loop": true
+   }
+  }
+ },
+ "vip_roupao": {
+  "w": 1792,
+  "h": 1707,
+  "n": 40,
+  "anims": {
+   "relaxa": {
+    "n": 16,
+    "loop": true
+   },
+   "medo": {
+    "n": 12,
+    "loop": true
+   },
+   "corre": {
+    "n": 12,
+    "loop": true
+   }
+  }
+ },
+ "vip_polo": {
+  "w": 1792,
+  "h": 1695,
+  "n": 40,
+  "anims": {
+   "relaxa": {
+    "n": 16,
+    "loop": true
+   },
+   "medo": {
+    "n": 12,
+    "loop": true
+   },
+   "corre": {
+    "n": 12,
+    "loop": true
+   }
+  }
+ },
+ "brutus": {
+  "w": 1792,
+  "h": 1672,
+  "n": 44,
+  "anims": {
+   "parado": {
+    "n": 16,
+    "loop": true
+   },
+   "anda": {
+    "n": 16,
+    "loop": true
+   },
+   "fala": {
+    "n": 12,
+    "loop": true
+   }
+  }
+ },
+ "valdo_cenas": {
+  "w": 3648,
+  "h": 3371,
+  "n": 92,
+  "anims": {
+   "uhul": {
+    "n": 20,
+    "loop": false
+   },
+   "faders": {
+    "n": 20,
+    "loop": false
+   },
+   "pega": {
+    "n": 16,
+    "loop": true
+   },
+   "tonto": {
+    "n": 24,
+    "loop": true
+   },
+   "medo": {
+    "n": 12,
+    "loop": true
+   }
+  }
+ },
+ "gf-vip": {
+  "w": 5504,
+  "h": 4941,
+  "n": 86,
+  "anims": {
+   "danceLeft": {
+    "n": 15,
+    "loop": false
+   },
+   "danceRight": {
+    "n": 15,
+    "loop": false
+   },
+   "cheer": {
+    "n": 20,
+    "loop": false
+   },
+   "sad": {
+    "n": 12,
+    "loop": true
+   },
+   "hairBlow": {
+    "n": 12,
+    "loop": true
+   },
+   "hairFall": {
+    "n": 12,
+    "loop": false
+   }
+  }
  }
 }

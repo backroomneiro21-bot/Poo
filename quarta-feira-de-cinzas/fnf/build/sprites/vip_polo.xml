@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod: vip_polo (24 fps) -->
+<TextureAtlas imagePath="vip_polo.png">
+	<SubTexture name="vip_polo relaxa0000" x="376" y="0" width="142" height="422" frameX="-152" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0001" x="520" y="0" width="142" height="422" frameX="-152" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0002" x="664" y="0" width="139" height="422" frameX="-159" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0003" x="805" y="0" width="139" height="422" frameX="-159" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0004" x="946" y="0" width="139" height="422" frameX="-161" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0005" x="1087" y="0" width="139" height="422" frameX="-161" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0006" x="1228" y="0" width="139" height="422" frameX="-159" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0007" x="1369" y="0" width="139" height="422" frameX="-159" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0008" x="1510" y="0" width="142" height="422" frameX="-152" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0009" x="0" y="427" width="142" height="422" frameX="-152" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0010" x="144" y="427" width="147" height="422" frameX="-144" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0011" x="293" y="427" width="147" height="422" frameX="-144" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0012" x="442" y="427" width="148" height="422" frameX="-141" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0013" x="592" y="427" width="148" height="422" frameX="-141" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0014" x="742" y="427" width="147" height="422" frameX="-144" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo relaxa0015" x="891" y="427" width="147" height="422" frameX="-144" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0000" x="1040" y="427" width="166" height="422" frameX="-137" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0001" x="1208" y="427" width="166" height="422" frameX="-137" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0002" x="1376" y="427" width="167" height="422" frameX="-132" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0003" x="1545" y="427" width="167" height="422" frameX="-132" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0004" x="0" y="851" width="167" height="422" frameX="-139" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0005" x="169" y="851" width="167" height="422" frameX="-139" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0006" x="338" y="851" width="167" height="422" frameX="-139" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0007" x="507" y="851" width="167" height="422" frameX="-139" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0008" x="676" y="851" width="167" height="422" frameX="-132" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0009" x="845" y="851" width="167" height="422" frameX="-132" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0010" x="1014" y="851" width="166" height="422" frameX="-137" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo medo0011" x="1182" y="851" width="166" height="422" frameX="-137" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0000" x="0" y="1275" width="163" height="420" frameX="-182" frameY="-149" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0001" x="165" y="1275" width="163" height="420" frameX="-182" frameY="-149" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0002" x="660" y="1275" width="181" height="417" frameX="-181" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0003" x="843" y="1275" width="181" height="417" frameX="-181" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0004" x="1350" y="851" width="179" height="422" frameX="-183" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0005" x="1531" y="851" width="179" height="422" frameX="-183" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0006" x="330" y="1275" width="163" height="418" frameX="-182" frameY="-149" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0007" x="495" y="1275" width="163" height="418" frameX="-182" frameY="-149" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0008" x="1026" y="1275" width="188" height="414" frameX="-157" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0009" x="1216" y="1275" width="188" height="414" frameX="-157" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0010" x="0" y="0" width="186" height="425" frameX="-159" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_polo corre0011" x="188" y="0" width="186" height="425" frameX="-159" frameY="-142" frameWidth="440" frameHeight="580"/>
+</TextureAtlas>

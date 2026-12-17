@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;font-family:Nunito,sans-serif;color:#24122f;background:#fbf3e4;overflow:hidden;position:relative}
+.top{height:88px;display:flex;align-items:center;gap:18px;padding:0 30px;color:#fff;background:linear-gradient(90deg,#1b0f2e,#5a1a6e 55%,#c9a23a)}
+.top h1{font:58px Lilita;margin:0;text-shadow:4px 4px 0 #120a20}.top .tag{font:22px Lilita;background:#120a20;padding:6px 14px;border-radius:14px}
+.top .mod{margin-left:auto;font:20px Lilita;text-align:right;line-height:1.1}
+.card{background:#fff;border:4px solid #2a1240;border-radius:18px;position:absolute;overflow:hidden}
+h2{font:24px Lilita;margin:0 0 2px;color:#2a1240}p{margin:0 0 4px}canvas{display:block}
+.lab{font:15px Lilita;color:#fff;text-shadow:1px 1px 0 #000}
+.sb{position:absolute;width:368px;top:418px}.sb .cx{border:4px solid #2a1240;border-radius:16px;overflow:hidden;background:#000}
+.sb h3{font:21px Lilita;margin:4px 0 0;color:#2a1240}.sb .t{font:14px Lilita;color:#7a2a8a}.sb ul{margin:2px 0 0;padding-left:18px;font-size:14px;line-height:1.22;font-weight:700}
+.mec{position:absolute;top:904px;height:162px;width:460px}.mec .in{display:flex;gap:10px;padding:8px 12px}.mec p{font-size:14.5px;line-height:1.22;font-weight:700}
+</style></head><body><div class="top"><h1>ZONA VIP</h1><span class="tag">a música final · Coach Valdo vs BF</span>
+<span class="mod">175 BPM · Si menor → Dó menor · 3:00<br>5 ritmos · 3 cutscenes no meio · abertura e final</span></div>
+<canvas id="tl" width="1880" height="300" style="position:absolute;left:20px;top:100px"></canvas>
+<div id="W"></div>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { drawFNF, CAST } from '../web/chars_fnf.js';
+import { pinta } from './poses.js';
+import { seta } from './arte.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('20px Nunito');
+const W = document.getElementById('W');
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+
+// ======================= LINHA DO TEMPO =======================
+const BEAT = 60 / 175, BAR = BEAT * 4;
+const S = [ // nome, compassos, batidas por compasso, cor, ritmo, conteúdo, corte?
+  ['JINGLE', 12, 3, '#d9a7c7', 'bossa-valsa de elevador (3/4)', 'propaganda do ZUMBI ZERO'],
+  ['FASE 1', 20, 4, '#6b3fa0', 'phonk (meio-tempo, cowbell, 808)', 'Pix Falso começa'],
+  ['CORTE 1', 8, 4, '#120a20', 'O SOM DO SHOPPING', 'hino VAL-DO! + porta trinca 1', 1],
+  ['FASE 2', 24, 4, '#1f8f4a', 'funk mandelão (tamborzão)', 'Spray ZUMBI ZERO + Pix'],
+  ['CORTE 2', 8, 4, '#120a20', 'O HELICÓPTERO', 'orquestra + rotor · trinca 2', 1],
+  ['FASE 3', 20, 4, '#b3402a', 'épico em 12/8 (orquestra, coro)', 'o Som drena a vida'],
+  ['CORTE 3', 6, 4, '#120a20', 'APAGÃO', 'coração + sobe o tom · trinca 3', 1],
+  ['FASE 4', 24, 4, '#c9a23a', 'drum and bass + orquestra (Dó m)', 'tudo junto, a mais difícil'],
+  ['CLÍMAX', 8, 4, '#e0242a', 'pergunta e resposta, 1 compasso', 'a porta não aguenta'],
+  ['FIM', 4, 4, '#2a1240', 'acorde final', 'KRACK!'],
+];
+const tl = document.getElementById('tl'), g = tl.getContext('2d');
+let total = 0; for (const s of S) total += s[1] * s[2] * BEAT;
+const X0 = 10, WT = 1860, px = (t) => X0 + t / total * WT;
+g.fillStyle = '#fff'; rr(g, 0, 0, 1880, 300, 18); g.fill(); g.lineWidth = 4; g.strokeStyle = '#2a1240'; g.stroke();
+g.font = '24px Lilita'; g.fillStyle = '#2a1240'; g.fillText('A MÚSICA (3 min): cada fase tem um ritmo diferente, e a música não para nas cutscenes', 16, 30);
+let t = 0; const Y = 48, H = 120;
+for (const [nome, nb, bpb, cor, ritmo, cont, corte] of S) {
+  const d = nb * bpb * BEAT, x = px(t), w = px(t + d) - x;
+  g.fillStyle = cor; g.fillRect(x, Y, w - 2, H);
+  if (corte) { g.save(); g.beginPath(); g.rect(x, Y, w - 2, H); g.clip(); g.strokeStyle = 'rgba(255,200,60,0.35)'; g.lineWidth = 10;
+    for (let k = -H; k < w; k += 22) { g.beginPath(); g.moveTo(x + k, Y + H); g.lineTo(x + k + H, Y); g.stroke(); } g.restore();
+    g.fillStyle = '#ffd34a'; g.font = '13px Lilita'; g.fillText('🎬 CUTSCENE', x + 6, Y + H - 8); }
+  g.fillStyle = '#fff'; g.font = (w > 150 ? 26 : 19) + 'px Lilita'; g.fillText(nome, x + 8, Y + 28);
+  g.font = '13px Lilita'; const ws = ritmo.split(' ');
+  let ln = '', yy = Y + 48; for (const p of ws) { if (g.measureText(ln + p).width > w - 14) { g.fillText(ln, x + 8, yy); ln = ''; yy += 15; } ln += p + ' '; } g.fillText(ln, x + 8, yy);
+  g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '12px Nunito'; g.font = 'bold 12px Nunito'; ln = ''; yy += 17;
+  for (const p of cont.split(' ')) { if (g.measureText(ln + p).width > w - 14) { g.fillText(ln, x + 8, yy); ln = ''; yy += 14; } ln += p + ' '; } g.fillText(ln, x + 8, yy);
+  g.fillStyle = '#2a1240'; g.font = '14px Lilita'; const m = Math.floor(t / 60), sg = Math.floor(t % 60);
+  g.fillText(`${m}:${String(sg).padStart(2, '0')}`, x + 2, Y + H + 18); t += d;
+}
+
+// faixas das mecânicas
+const faixa = (y, cor, nome, a, b, txt) => { g.fillStyle = cor; rr(g, px(a), y, px(b) - px(a), 22, 8); g.fill(); g.fillStyle = '#fff'; g.font = '14px Lilita'; g.fillText(nome, px(a) + 8, y + 16);
+  if (txt) { g.fillStyle = '#2a1240'; g.font = 'bold 12px Nunito'; g.fillText(txt, px(b) + 6, y + 16); } };
+const ini = (i) => S.slice(0, i).reduce((s, x) => s + x[1] * x[2] * BEAT, 0);
+faixa(196, '#c9a23a', 'PIX FALSO (notas douradas R$: não aperte!)', ini(1), ini(10));
+faixa(222, '#1f9f5a', 'SPRAY ZUMBI ZERO (nuvem verde tapa as setas)', ini(3), ini(9));
+faixa(248, '#c0392b', 'SOM DO SHOPPING: as notas do Valdo drenam a vida', ini(5), ini(9));
+for (const [i, n] of [[2, 1], [4, 2], [6, 3]]) { const x = px(ini(i) + S[i][1] * 2 * BEAT); g.fillStyle = '#7fd3ff'; g.beginPath(); g.arc(x, 286, 11, 0, 7); g.fill(); g.strokeStyle = '#2a1240'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#2a1240'; g.font = '13px Lilita'; g.fillText(n, x - 4, 291); }
+g.font = '14px Lilita'; g.fillStyle = '#2a1240'; g.fillText('● = a porta de vidro trinca (1, 2, 3); no fim ela quebra', px(ini(7)) + 110, 291);
+g.fillStyle = '#5a1a6e'; g.fillText('Si menor', px(ini(1)) + 4, 291); g.fillText('Dó menor', px(ini(7)) + 8, 291);
+
+// ======================= STORYBOARD =======================
+const ator = (gg, o, p, x, y, k, flip) => pinta(gg, drawFNF, o, p, x, y, k, flip);
+const ZB = [{ ...CAST.z_abada }, { ...CAST.z_roupao }, { ...CAST.z_polo }, { ...CAST.z_pirata }, { ...CAST.z_marinheiro }];
+const MACH = { toninho: { curativo: ['testa'], ralado: ['bracoE'], sujo: 0.8 }, kaique: { ralado: ['bracoE'], sujo: 0.6 }, baltazar: { curativo: ['bracoE'], curado: true, rasgado: ['ombroD'], sujo: 1, fuligem: 0.6 },
+  zefa: { curativo: ['bochecha'], farinha: 0.7, sujo: 0.5 }, mari: { sangue: [{ onde: 'testa' }], ralado: ['bracoD'], sujo: 1 }, helena: { ralado: ['bracoD', 'rosto'], rasgado: ['barriga'], sujo: 0.9 } };
+// fundo: o átrio do shopping com a parede de vidro e a horda lá fora
+const fundo = (gg, w, h, luz = 'neon', trinca = 0, horda = 6) => {
+  const ceu = gg.createLinearGradient(0, 0, 0, h * 0.7); ceu.addColorStop(0, luz === 'apagao' ? '#100' : '#0c1030'); ceu.addColorStop(1, luz === 'apagao' ? '#300' : '#2a1e4a');
+  gg.fillStyle = ceu; gg.fillRect(0, 0, w, h);
+  gg.fillStyle = luz === 'apagao' ? '#200' : '#141a3a'; for (let i = 0; i < 9; i++) gg.fillRect(i * w / 9 + 6, h * 0.25 + (i * 37 % 40), w / 12, h);   // prédios de SP
+  for (let i = 0; i < horda; i++) ator(gg, ZB[i % ZB.length], { expr: 'zumbiAtento', L: 'up', R: 'up', headTilt: (i % 3 - 1) * 8 }, 30 + i * (w - 60) / Math.max(1, horda - 1), h * 0.74, 0.13 + 0.01 * (i % 2));
+  // vidro
+  gg.fillStyle = 'rgba(160,200,255,0.10)'; gg.fillRect(0, h * 0.12, w, h * 0.62);
+  gg.strokeStyle = '#c9a23a'; gg.lineWidth = 4; for (let i = 0; i <= 4; i++) { gg.beginPath(); gg.moveTo(i * w / 4, h * 0.12); gg.lineTo(i * w / 4, h * 0.74); gg.stroke(); }
+  gg.beginPath(); gg.moveTo(0, h * 0.12); gg.lineTo(w, h * 0.12); gg.stroke();
+  if (trinca) { gg.strokeStyle = 'rgba(255,255,255,0.9)'; gg.lineWidth = 1.6; const cx = w * 0.5, cy = h * 0.42;
+    for (let k = 0; k < 5 + trinca * 5; k++) { const a = k * 2.4; let x = cx, y = cy; gg.beginPath(); gg.moveTo(x, y);
+      for (let j = 0; j < 4; j++) { x += Math.cos(a + j * 0.3) * (8 + trinca * 9); y += Math.sin(a + j * 0.3) * (8 + trinca * 9); gg.lineTo(x, y); } gg.stroke(); } }
+  gg.fillStyle = luz === 'apagao' ? '#2a0a0a' : '#3a2a50'; gg.fillRect(0, h * 0.74, w, h);   // piso
+  gg.fillStyle = luz === 'apagao' ? 'rgba(255,40,40,0.5)' : 'rgba(255,215,90,0.25)'; gg.fillRect(0, h * 0.74, w, 4);
+  if (luz !== 'apagao') { gg.font = '22px Lilita'; gg.textAlign = 'center'; gg.shadowColor = '#ff4fd8'; gg.shadowBlur = 14; gg.fillStyle = '#ffe9ff'; gg.fillText('ZONA SEGURA VIP', w / 2, h * 0.1); gg.shadowBlur = 0; gg.textAlign = 'left'; }
+};
+const balao = (gg, x, y, txt, cor = '#fff') => { gg.font = '14px Lilita'; const w = gg.measureText(txt).width + 16; gg.fillStyle = cor; rr(gg, x, y, w, 24, 10); gg.fill(); gg.strokeStyle = '#120a20'; gg.lineWidth = 2.5; gg.stroke();
+  gg.fillStyle = '#120a20'; gg.fillText(txt, x + 8, y + 17); };
+const painel = (i, titulo, quando, itens, desenha) => {
+  const c = cv(360, 220), gg = c.getContext('2d'); desenha(gg, 360, 220);
+  const d = el(`<div class="sb" style="left:${20 + i * 378}px"><div class="cx"></div><h3>${titulo}</h3><div class="t">${quando}</div><ul>${itens.map((x) => `<li>${x}</li>`).join('')}</ul></div>`);
+  d.firstElementChild.appendChild(c); W.appendChild(d);
+};
+const V = CAST.valdo3, BFo = CAST.bf, MIC = { lado: 1 }, MICV = { lado: 1, tipo: 'micCoach' };
+painel(0, 'ABERTURA · "Bem-vindo à Zona VIP!"', 'Story Mode, antes da música (~25 s)', [
+  'O Valdo recebe todo mundo na porta, com a maquininha: "Aqui é tudo seguro. <b>TUDO!</b>" (atrás dele, a horda bate no vidro).',
+  '"Ingresso no Pix, meu querido... sem fila!" e a risada falsa.',
+  'O BF faz joinha pra horda e responde "bip bop". A GF sobe na caixa e o jingle começa.'],
+  (gg, w, h) => { fundo(gg, w, h, 'neon', 0, 6); ator(gg, V, { expr: 'laugh', mic: MICV, L: 'holdUp', propL: 'maquininha' }, 110, 206, 0.2);
+    ator(gg, BFo, { expr: 'grin', mic: MIC, L: 'thumb' }, 260, 206, 0.19, true); balao(gg, 12, 20, 'TUDO seguro!'); balao(gg, 236, 52, 'bip bop!', '#bdf'); });
+painel(1, 'CORTE 1 · O SOM DO SHOPPING', '0:40 a 0:51 · a música vira o hino "VAL-DO! VEN-CE-DOR!"', [
+  'A interface some, entram as faixas pretas de cinema. O Valdo sobe os faders da mesa de som e as caixas gigantes tremem.',
+  'Regra 2: o som mais alto chama a horda. Ela se joga no vidro e a porta <b>trinca (1)</b>. Os clientes VIP correm de roupão.',
+  'Toninho: "Regra dois!" · Valdo: "Uhuuul! Hoje é o meu dia!"'],
+  (gg, w, h) => { fundo(gg, w, h, 'neon', 1, 7); gg.fillStyle = '#1a1420'; gg.fillRect(20, 70, 56, 100); gg.fillRect(286, 70, 56, 100);
+    for (const x of [48, 314]) for (const y of [96, 140]) { gg.fillStyle = '#333'; gg.beginPath(); gg.arc(x, y, 20, 0, 7); gg.fill(); gg.fillStyle = '#c9a23a'; gg.beginPath(); gg.arc(x, y, 8, 0, 7); gg.fill(); }
+    gg.fillStyle = '#2b2b33'; gg.fillRect(120, 150, 110, 30); for (let k = 0; k < 6; k++) { gg.fillStyle = '#aaa'; gg.fillRect(128 + k * 17, 154 - (k % 3) * 2, 6, 22); gg.fillStyle = '#ffd34a'; gg.fillRect(126 + k * 17, 156 - k * 1, 10, 5); }
+    ator(gg, V, { expr: 'laugh', L: 'up', R: 'point' }, 175, 160, 0.16); ator(gg, CAST.toninho3, { expr: 'scream', L: 'mouth', R: 'hang', dano: MACH.toninho }, 318, 214, 0.16, true);
+    balao(gg, 236, 186, 'Regra dois!'); gg.fillStyle = '#000'; gg.fillRect(0, 0, w, 14); gg.fillRect(0, h - 14, w, 14); });
+painel(2, 'CORTE 2 · O HELICÓPTERO', '1:24 a 1:35 · orquestra subindo + o rotor', [
+  'Holofotes pela claraboia: o helicóptero preto e roxo do Valdo desce no teto. O Brutus chega com o saco de dinheiro.',
+  'O Valdo tenta pegar o isopor da cura ("Ooolha só que produto lindo...") e a Vó Zefa dá uma frigideirada: <b>PÁ!</b> Chove dinheiro.',
+  'A porta <b>trinca (2)</b>.'],
+  (gg, w, h) => { fundo(gg, w, h, 'neon', 2, 5); const lz = gg.createLinearGradient(180, 0, 180, h); lz.addColorStop(0, 'rgba(255,255,220,0.55)'); lz.addColorStop(1, 'rgba(255,255,220,0)');
+    gg.fillStyle = lz; gg.beginPath(); gg.moveTo(160, 0); gg.lineTo(200, 0); gg.lineTo(290, h); gg.lineTo(90, h); gg.fill();
+    gg.fillStyle = '#0a0a12'; gg.fillRect(0, 0, w, 24); gg.fillStyle = 'rgba(150,180,255,0.18)'; gg.fillRect(60, 0, 240, 24);   // claraboia
+    gg.fillStyle = '#1b1028'; gg.beginPath(); gg.ellipse(180, 30, 52, 20, 0, 0, 7); gg.fill(); gg.fillStyle = '#6b2fa0'; gg.beginPath(); gg.moveTo(222, 26); gg.lineTo(300, 22); gg.lineTo(304, 32); gg.lineTo(222, 38); gg.fill();
+    gg.fillStyle = '#9fd0ff'; gg.beginPath(); gg.ellipse(150, 28, 18, 11, 0, 0, 7); gg.fill(); gg.fillStyle = '#c9a23a'; gg.font = '11px Lilita'; gg.fillText('VALDO', 248, 33);
+    gg.strokeStyle = '#333'; gg.lineWidth = 3; gg.beginPath(); gg.moveTo(140, 52); gg.lineTo(222, 52); gg.moveTo(160, 46); gg.lineTo(156, 52); gg.moveTo(204, 46); gg.lineTo(208, 52); gg.stroke();
+    gg.strokeStyle = 'rgba(220,220,230,0.8)'; gg.lineWidth = 3; gg.beginPath(); gg.moveTo(100, 9); gg.lineTo(262, 7); gg.stroke();
+    ator(gg, CAST.brutus, { expr: 'flat', L: 'holdUp', propL: 'bolsa', R: 'hang' }, 56, 214, 0.17);
+    ator(gg, V, { expr: 'shock', L: 'up', R: 'hang', headTilt: 18 }, 190, 210, 0.16); ator(gg, CAST.zefa3, { expr: 'angry', R: 'up', propR: 'pan', dano: MACH.zefa }, 268, 214, 0.17, true);
+    gg.font = '30px Lilita'; gg.fillStyle = '#ffd34a'; gg.strokeStyle = '#000'; gg.lineWidth = 5; gg.strokeText('PÁ!', 196, 120); gg.fillText('PÁ!', 196, 120);
+    for (let k = 0; k < 9; k++) { gg.save(); gg.translate(110 + k * 23, 60 + (k * 53) % 90); gg.rotate(k); gg.fillStyle = '#6fbf6a'; gg.fillRect(-8, -4, 16, 8); gg.restore(); } });
+painel(3, 'CORTE 3 · APAGÃO', '2:02 a 2:10 · coração batendo + a música sobe de tom', [
+  'A luz cai, só a luz vermelha de emergência e o alarme. A porta <b>trinca (3)</b>, mãos de zumbi no vidro.',
+  'A turma machucada levanta, um por um. Mari: "Segura, Brasil!"',
+  'A luz volta e a música vai de Si menor pra <b>Dó menor</b>: a fase final.'],
+  (gg, w, h) => { fundo(gg, w, h, 'apagao', 3, 7);
+    const T = [['toninho', CAST.toninho3, 'determined'], ['mari', CAST.mari3, 'determined'], ['baltazar', CAST.baltazar3, 'stern'], ['zefa', CAST.zefa3, 'angry'], ['helena', CAST.helena3, 'determined'], ['kaique', CAST.kaique3, 'grin']];
+    T.forEach(([id, o, e], i) => ator(gg, o, { expr: e, L: i === 1 ? 'up' : 'hang', R: 'hang', dano: MACH[id] }, 34 + i * 58, 214, o.kid ? 0.15 : 0.15));
+    gg.fillStyle = 'rgba(255,0,0,0.18)'; gg.fillRect(0, 0, w, h); balao(gg, 70, 30, 'Segura, Brasil!', '#bfe8c8'); });
+painel(4, 'FINAL · a porta quebra', 'depois da última nota (~45 s) + créditos', [
+  '<b>KRAAAACK!</b> O vidro estoura e a horda entra. O BF não para de cantar: a horda segue o som dele e sai atrás do BF.',
+  'O Valdo é atropelado pela horda ("Nããão! O meu shopping!") e o helicóptero vai embora sem ele.',
+  'Kaíque: "Chat... UM MILHÃO." No celular do Toninho: <b>Entrega concluída ★★★★★</b>. Créditos e FIM.'],
+  (gg, w, h) => { fundo(gg, w, h, 'neon', 0, 0); gg.fillStyle = 'rgba(200,230,255,0.85)';
+    for (let k = 0; k < 24; k++) { gg.save(); gg.translate(60 + (k * 97) % 260, 30 + (k * 61) % 130); gg.rotate(k); gg.beginPath(); gg.moveTo(0, -7); gg.lineTo(6, 5); gg.lineTo(-5, 4); gg.fill(); gg.restore(); }
+    for (let i = 0; i < 4; i++) ator(gg, ZB[i], { expr: 'zumbiAtento', L: 'up', R: 'point' }, 40 + i * 50, 210, 0.15);
+    ator(gg, BFo, { expr: 'laugh', mic: MIC, L: 'up' }, 300, 206, 0.18, true);
+    gg.save(); gg.translate(236, 212); gg.rotate(-1.45); ator(gg, V, { expr: 'shock', L: 'up', R: 'up' }, 0, 0, 0.13); gg.restore(); balao(gg, 150, 186, 'Nããão!');
+    gg.fillStyle = '#111'; rr(gg, 6, 12, 92, 70, 8); gg.fill(); gg.fillStyle = '#ffd34a'; gg.font = '11px Lilita'; gg.fillText('Entrega', 14, 34); gg.fillText('concluída', 14, 48); gg.fillText('★★★★★', 14, 66);
+    gg.font = '30px Lilita'; gg.fillStyle = '#fff'; gg.strokeStyle = '#000'; gg.lineWidth = 5; gg.strokeText('KRAAAACK!', 110, 60); gg.fillText('KRAAAACK!', 110, 60); });
+
+// ======================= MECÂNICAS =======================
+const mec = (i, titulo, cor, txt, des) => { const c = cv(120, 120), gg = c.getContext('2d'); des(gg);
+  const d = el(`<div class="card mec" style="left:${20 + i * 476}px"><div class="in"><div></div><div><h2 style="color:${cor}">${titulo}</h2><p>${txt}</p></div></div></div>`);
+  d.querySelector('.in > div').appendChild(c); W.appendChild(d); };
+mec(0, 'PIX FALSO', '#a0780a', 'Notas douradas com <b>R$</b> no meio das suas. <b>Não aperte!</b> Se apertar: "−R$ 9.999", a vida cai e o Valdo ri. A partir da Fase 1.',
+  (gg) => { seta(gg, 60, 60, 2, 96, '#e8b923'); gg.font = '34px Lilita'; gg.fillStyle = '#5a3a00'; gg.textAlign = 'center'; gg.fillText('R$', 60, 76); });
+mec(1, 'SPRAY ZUMBI ZERO', '#1f8f4a', 'Nas notas "Spray", o Valdo borrifa o perfume falso: uma <b>nuvem verde com purpurina</b> tapa uma ou duas setas por um tempinho. Fase 2 em diante.',
+  (gg) => { for (let k = 0; k < 9; k++) { gg.fillStyle = `rgba(80,220,120,${0.5 - k * 0.03})`; gg.beginPath(); gg.arc(30 + (k * 37) % 70, 30 + (k * 23) % 64, 24, 0, 7); gg.fill(); }
+    for (let k = 0; k < 18; k++) { gg.fillStyle = ['#fff', '#ffd34a', '#ff7be0'][k % 3]; gg.fillRect(14 + (k * 41) % 94, 16 + (k * 29) % 90, 4, 4); } });
+mec(2, 'O SOM DO SHOPPING', '#c0392b', 'Depois do Corte 1 o som fica no talo: na Fase 3 em diante, <b>cada nota do Valdo drena um pouco da sua vida</b> (nunca mata sozinho). As caixas pulsam na batida.',
+  (gg) => { gg.fillStyle = '#1a1420'; rr(gg, 22, 10, 76, 104, 10); gg.fill(); for (const y of [40, 86]) { gg.fillStyle = '#444'; gg.beginPath(); gg.arc(60, y, 24, 0, 7); gg.fill(); gg.fillStyle = '#c9a23a'; gg.beginPath(); gg.arc(60, y, 9, 0, 7); gg.fill(); }
+    gg.strokeStyle = '#e0242a'; gg.lineWidth = 4; for (const r of [36, 48]) { gg.beginPath(); gg.arc(60, 60, r + 14, -0.6, 0.6); gg.stroke(); } });
+mec(3, 'A PORTA DE VIDRO', '#2a6fb0', 'A horda bate no vidro o tempo todo (e mais forte quando você erra). A porta <b>trinca em 3 etapas</b>, uma em cada cutscene, e na última nota ela quebra.',
+  (gg) => { gg.fillStyle = '#bfe3ff'; gg.fillRect(20, 6, 80, 108); gg.strokeStyle = '#c9a23a'; gg.lineWidth = 5; gg.strokeRect(20, 6, 80, 108); gg.strokeStyle = '#fff'; gg.lineWidth = 2;
+    for (let k = 0; k < 12; k++) { const a = k * 0.53; gg.beginPath(); gg.moveTo(60, 58); gg.lineTo(60 + Math.cos(a) * 20, 58 + Math.sin(a) * 18); gg.lineTo(60 + Math.cos(a + 0.2) * 40, 58 + Math.sin(a + 0.2) * 50); gg.stroke(); } });
+window.pronto = true;
+</script></body></html>
