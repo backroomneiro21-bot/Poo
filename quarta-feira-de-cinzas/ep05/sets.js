@@ -72,6 +72,12 @@ const chapaTex = (rx, ry) => P.tex(uma('chapa', () => { const [c, g] = cv(128, 1
 const geladeiraTex = (L, lat) => uma('gel' + L + lat, () => { const w = Math.round(L * 64), [c, g] = cv(w, 128), r = rng(Math.round(L * 10) + (lat ? 1 : 0)); const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#f4fbff'); gr.addColorStop(1, '#bcd8ec'); g.fillStyle = gr; g.fillRect(0, 0, w, 128);
   for (let row = 0; row < 4; row++) { g.fillStyle = '#9ab2c4'; g.fillRect(0, row * 32 + 28, w, 3); for (let x = 2; x < w - 8; x += 9 + Math.floor(r() * 4)) { if (r() < 0.25) continue; const h = 10 + r() * 14; g.fillStyle = lat ? ['#ffffff', '#f5c63a', '#2a6fd0', '#7ae0ff'][Math.floor(r() * 4)] : ['#c8222c', '#e8707a', '#f2d0c8', '#a01a24'][Math.floor(r() * 4)]; g.fillRect(x, row * 32 + 28 - h, 7, h); } }
   g.fillStyle = 'rgba(255,255,255,0.25)'; for (let x = 0; x < w; x += 58) { g.beginPath(); g.moveTo(x + 10, 0); g.lineTo(x + 22, 0); g.lineTo(x + 2, 128); g.lineTo(x - 10, 128); g.fill(); } return tex(c); });
+const N2c = (g, s, x, y, size, fill) => txt(g, s, x, y, size, fill, { font: 'Nunito', peso: '900' });
+const chitaTex = () => uma('chita', () => { const [c, g] = cv(256, 256), r = rng(31); g.fillStyle = '#d8322a'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 26; i++) { const x = r() * 256, y = r() * 256, rr0 = 10 + r() * 14; const cor = ['#f5c63a', '#2a6fd0', '#ffffff', '#f08ac0'][i % 4];
+    for (let k = 0; k < 5; k++) { const a = k / 5 * PI * 2; g.fillStyle = cor; g.beginPath(); g.ellipse(x + Math.cos(a) * rr0 * 0.6, y + Math.sin(a) * rr0 * 0.6, rr0 * 0.5, rr0 * 0.32, a, 0, 7); g.fill(); }
+    g.fillStyle = '#1a1620'; g.beginPath(); g.arc(x, y, rr0 * 0.22, 0, 7); g.fill(); g.strokeStyle = '#2f8a3a'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + rr0, y); g.quadraticCurveTo(x + rr0 * 1.6, y + rr0, x + rr0 * 2.2, y + rr0 * 0.4); g.stroke(); }
+  return c; });
 // ---------------- peças ----------------
 const palete = (p, x, y, z, ry = 0) => { const g = grp(p, x, y, z, ry); const m = toon('#b8875a'); for (const s of [-0.45, 0, 0.45]) add(g, box(1.2, 0.1, 0.16), m, 0, 0.05, s); for (let k = 0; k < 5; k++) add(g, box(0.12, 0.03, 1.0), m, -0.54 + k * 0.27, 0.115, 0); return g; };
 const caixasPalete = (p, x, z, ry, seed, alt = 3) => { const r = rng(seed); const g = palete(p, x, 0, z, ry); const cores = ['#c9a77a', '#b99560', '#d6b98c'];
@@ -164,7 +170,9 @@ export function fundos(E) {
   add(st, box(17.4, 6.5, 0.4), parede, -9.35, 3.25, ZCF, NC); add(st, box(17.4, 6.5, 0.4), parede, 9.35, 3.25, ZCF, NC); add(st, box(1.3, 4.2, 0.4), parede, 0, 4.4, ZCF, NC);
   for (const s of [1, -1]) { const zz = ZCF + s * 0.22; tela(st, emergTex(), 0.9, 0.28, 0, 2.62, zz, s > 0 ? 0 : PI); tela(st, cfTex(), 0.8, 0.4, -1.3, 1.6, zz, s > 0 ? 0 : PI); add(st, box(1.5, 0.12, 0.08), toon('#8a1018'), 0, 2.33, zz, NC); for (const x of [-0.7, 0.7]) add(st, box(0.1, 2.35, 0.08), toon('#8a1018'), x, 1.17, zz, NC); }
   { const pd = grp(S, -0.62, 0, ZCF); dyn(pd); const folha = grp(pd, 0.62, 0, 0); const aco = toon('#c03a30');
-    add(folha, box(1.22, 2.26, 0.07), aco, 0, 1.14, 0); add(folha, box(0.4, 0.5, 0.075), toon('#2a2f3e'), 0.15, 1.62, 0, NC); const vj = add(folha, box(0.34, 0.44, 0.08), vidroT(), 0.15, 1.62, 0, NC); vj.userData.ndSkip = true;
+    // folha com o vão da janelinha (x -0.05..0.35, y 1.37..1.87) de verdade, para filmar através do vidro aramado
+    add(folha, box(0.56, 2.26, 0.07), aco, -0.33, 1.14, 0); add(folha, box(0.26, 2.26, 0.07), aco, 0.48, 1.14, 0); add(folha, box(0.4, 1.36, 0.07), aco, 0.15, 0.69, 0); add(folha, box(0.4, 0.4, 0.07), aco, 0.15, 2.07, 0);
+    const vj = add(folha, box(0.4, 0.5, 0.01), vidroT(), 0.15, 1.62, 0, NC); vj.userData.ndSkip = true; const moldura = toon('#1d1d22'); for (const s of [1, -1]) { add(folha, box(0.46, 0.04, 0.09), moldura, 0.15, 1.62 + s * 0.27, 0, NC); add(folha, box(0.04, 0.58, 0.09), moldura, 0.15 + s * 0.22, 1.62, 0, NC); }
     for (const s of [1, -1]) { add(folha, box(0.9, 0.06, 0.06), cromo, 0.05, 1.02, s * 0.07); for (const x of [-0.42, 0.52]) add(folha, box(0.05, 0.06, 0.12), cromo, x, 1.02, s * 0.05); }
     add(folha, box(0.03, 0.42, 0.075), toon('#f2efe6'), 0.15, 1.62, 0, NC).visible = false;
     X.cf = { g: pd, folha, abre: (k, tremor = 0, t = 0) => { pd.rotation.y = -k * 1.5 + Math.sin(t * 37) * 0.012 * tremor; folha.position.z = Math.sin(t * 29) * 0.012 * tremor; }, janela: [0.15, 1.62, ZCF] }; X.cf.abre(0); }
@@ -197,13 +205,15 @@ export function fundos(E) {
   for (const x of [-12, 0, 12]) { add(st, box(0.7, 0.3, 0.7), toon('#3a3d46'), x, 6.3, ZDOCA - 0.55); add(st, box(0.5, 0.06, 0.5), glowM('#ffe8b8'), x, 6.14, ZDOCA - 0.55, NC); }
   for (const x of [-7, 7]) for (const s of [-1, 1]) add(st, box(0.15, 0.012, 18), amarelo, x + s * 1.6, YP + 0.006, ZDOCA - 9, NC);
   // muro, portão, guarita, postes, árvores, outras carretas paradas, morros e a cidade de manhã
-  add(st, box(160, 2.6, 0.4), concreto, -20, YP + 1.3, -150, NC); for (let x = -98; x <= 58; x += 4) add(st, cyl(0.02, 0.02, 0.6, 4), M.aco, x, YP + 2.9, -150, NC); add(st, box(160, 0.03, 0.03), M.aco, -20, YP + 3.1, -150, NC);
+  for (const [a, b] of [[-100, 0], [14, 60]]) { add(st, box(b - a, 2.6, 0.4), concreto, (a + b) / 2, YP + 1.3, -150, NC); add(st, box(b - a, 0.03, 0.03), M.aco, (a + b) / 2, YP + 3.1, -150, NC); for (let x = a + 2; x < b; x += 4) add(st, cyl(0.02, 0.02, 0.6, 4), M.aco, x, YP + 2.9, -150, NC); }
+  for (const x of [0, 14]) { add(st, box(0.6, 3.4, 0.6), toon('#c8222c'), x, YP + 1.7, -150, NC); } // portão de saída (aberto)
+  for (let z = -152; z > -400; z -= 6) add(st, box(0.2, 0.012, 3), toon('#f2efe6'), 7, YP + 0.006, z, NC); // faixa da estrada
   { const gu = grp(st, 66, YP, -146); add(gu, box(3, 2.8, 3), toon('#efe9de'), 0, 1.4, 0); add(gu, box(3.4, 0.2, 3.4), toon('#3a3640'), 0, 2.9, 0); add(gu, box(1.4, 1.0, 0.05), V3.vidro(false), 0, 1.6, -1.53); }
   for (const [x, z] of [[-30, -100], [30, -100], [-30, -130], [30, -130], [0, -140]]) { add(st, cyl(0.12, 0.18, 9, 8), toon('#6a6d76'), x, YP + 4.5, z); add(st, box(1.4, 0.15, 0.4), toon('#6a6d76'), x + 0.5, YP + 9, z); }
   for (let k = 0; k < 14; k++) arvore(st, -110 + k * 16 + r() * 6, -156 - r() * 10, 6 + r() * 4, k % 3 ? 'copa' : 'palmeira', YP);
   for (const [x, z, ry, c] of [[-26, -112, 0.05, '#2c3550'], [-34, -118, -0.04, '#8a2a20'], [28, -122, PI + 0.1, '#1f6f4a']]) { const cg = new THREE.Group(); st.add(cg); cg.position.set(x, YP, z); cg.rotation.y = ry; V3.carreta(cg, { L: 12, tipo: 'bau', cor: '#3a3d46', seed: Math.abs(Math.round(x)), h: 2.6 }); }
   for (let k = 0; k < 36; k++) { const h = add(st, sph(1, 14, 8), toon(['#3a5a48', '#41604c', '#36523f', '#4a6a50'][k % 4]), -320 + k * 18 + r() * 10, YP - 10, -330 - r() * 140, NC); h.scale.set(38 + r() * 40, 26 + r() * 34, 30); }
-  for (let k = 0; k < 70; k++) { const x = -260 + r() * 480, z = -190 - r() * 90, w = 6 + r() * 9, h = 4 + r() * 9, d = 6 + r() * 6; add(st, box(w, h, d), toon(['#d8cfc0', '#cfc2ae', '#e0d6c4', '#bfb4a2'][k % 4]), x, YP + h / 2, z, NC); add(st, box(w + 0.4, 0.5, d + 0.4), toon('#a04a32'), x, YP + h + 0.25, z, NC); }
+  for (let k = 0; k < 70; k++) { const x = -260 + r() * 480, z = -190 - r() * 90, w = 6 + r() * 9, h = 4 + r() * 9, d = 6 + r() * 6; if (Math.abs(x - 7) < 16) continue; add(st, box(w, h, d), toon(['#d8cfc0', '#cfc2ae', '#e0d6c4', '#bfb4a2'][k % 4]), x, YP + h / 2, z, NC); add(st, box(w + 0.4, 0.5, d + 0.4), toon('#a04a32'), x, YP + h + 0.25, z, NC); }
   X.fumacas = [[-120, 6, -260], [80, 4, -300]];
   // ===== CAMINHÃO FRIGORÍFICO "BOI BOM" encostado na doca 1 (de ré) =====
   { const bb = V3.caminhaoBoiBom(S, { abertas: 0 }); bb.position.set(-7, YP, ZDOCA - 0.3 - 13.15); bb.rotation.y = PI / 2; dyn(bb); const bau = bb.userData.bau; X.bb = bb;
@@ -222,6 +232,15 @@ export function fundos(E) {
   // ===== caixinha de som (dinâmica) =====
   { const cx = new THREE.Group(); S.add(cx); dyn(cx); add(cx, cyl(0.07, 0.07, 0.2, 14), toon('#1b1b20'), 0, 0.07, 0).rotation.z = PI / 2; for (const s of [-1, 1]) add(cx, cyl(0.072, 0.072, 0.02, 14), toon('#3ad0ff'), s * 0.1, 0.07, 0, NC).rotation.z = PI / 2;
     add(cx, box(0.14, 0.02, 0.06), toon('#e8303a'), 0, 0.145, 0, NC); X.caixinha = cx; cx.visible = false; }
+  // termômetro digital do baú (na doca 1) — o Baltazar lê "menos dois"
+  { const c = cv(256, 128); const [cc, g] = c; g.fillStyle = '#14161c'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#2a2d36'; g.fillRect(0, 0, 256, 30); N2c(g, 'TEMP. BAÚ', 128, 16, 20, '#c8d0dc'); N2c(g, '-2,0 °C', 128, 80, 58, '#ff4a3a');
+    const tt = tex(cc); add(st, box(0.62, 0.34, 0.06), toon('#3a3d46'), -9.25, 2.0, ZDOCA + 0.23, NC); tela(st, tt, 0.56, 0.28, -9.25, 2.0, ZDOCA + 0.27, 0); X.termo = [-9.25, 2.0, ZDOCA + 0.27]; }
+  // a frigideira de ferro (3D, quando cai da mão da Vó) e o xale de chita que cobre a Vó
+  { const pn = new THREE.Group(); S.add(pn); dyn(pn); const ferro = toon('#26262c'); add(pn, cyl(0.15, 0.12, 0.05, 20), ferro, 0, 0.025, 0); add(pn, cyl(0.13, 0.13, 0.008, 20), toon('#3a3a42'), 0, 0.048, 0, NC);
+    add(pn, box(0.28, 0.03, 0.04), ferro, 0.28, 0.04, 0).rotation.z = 0.12; pn.visible = false; X.panela = pn; }
+  { const mt = new THREE.Group(); S.add(mt); dyn(mt); const ch = toon('#ffffff', { map: P.tex(chitaTex(), 2, 2) });
+    const corpo = add(mt, new THREE.LatheGeometry([[0, 0.0], [0.34, 0.02], [0.4, 0.2], [0.34, 0.5], [0.26, 0.72], [0.2, 0.86], [0.16, 0.98], [0.09, 1.04], [0, 1.06]].map(([a, b]) => new THREE.Vector2(a, b)), 14), ch, 0, 0, 0);
+    corpo.scale.set(1, 1, 0.8); corpo.rotation.x = -0.12; const pe = add(mt, new THREE.CapsuleGeometry(0.17, 0.5, 4, 10), ch, 0, 0.14, 0.36); pe.rotation.x = PI / 2; pe.scale.set(1.4, 1, 0.7); mt.visible = false; X.manto = mt; }
   X.halosDoca = halos(S, dl, '#fff2dc', 1.4, 0.3);
   S.add(E.mergeStatic(st));
   return X;

@@ -5,6 +5,8 @@ export const LUZ = {
   ...L4,
   // Corredor C às 05h00: claraboia rosa/dourada, o resto na penumbra
   corredor: { sky: '#ffcfc4', ground: '#4a3a40', hemi: 0.72, sun: '#ffc89a', sunI: 1.25, az: 270, el: 40, fog: '#3a2834', fogNear: 18, fogFar: 85, skyTop: '#3a3a6a', skyHor: '#ff9a7a', skyLow: '#2a1a2a', sunDisc: '#fff0d0', sunSize: 0.02, glow: '#ff9a7a', stars: 0, sat: 1.14, gain: '#fff0e6', lift: '#0a0608', vig: 0.44, shadowExt: 34, tint: '#ffe6dc', inkFar: 120 },
+  // Corredor C às 04h25 (antes do amanhecer): só as luzes de emergência
+  corredorN: { sky: '#7a86c0', ground: '#2a2430', hemi: 0.6, sun: '#9fb0ff', sunI: 0.3, az: 270, el: 40, fog: '#0c0e1c', fogNear: 12, fogFar: 70, skyTop: '#02040d', skyHor: '#141a38', skyLow: '#0a0a1a', stars: 0.6, sat: 1.0, gain: '#e6eaff', lift: '#04040a', vig: 0.5, shadowExt: 30, tint: '#d8dcff', inkFar: 90 },
   // o átrio às 04h20: a porta acabou de ceder (noite azul + alarme vermelho)
   caos: { sky: '#b88aa0', ground: '#2a1a20', hemi: 0.62, sun: '#ff9a9a', sunI: 0.35, az: 70, el: 70, fog: '#140a12', fogNear: 12, fogFar: 85, skyTop: '#05020a', skyHor: '#1a1026', skyLow: '#0a0510', stars: 0.6, sat: 1.06, gain: '#ffe6ea', lift: '#08030a', vig: 0.52, shadowExt: 26, tint: '#ffd8dc', inkFar: 100 },
   // supermercado: luminária fria pela metade, poeira de farinha
@@ -16,5 +18,5 @@ export const LUZ = {
   // dentro do baú frigorífico: -2 °C, luz azul
   bau: { sky: '#a8d4ff', ground: '#1a2a3a', hemi: 1.0, sun: '#d0e8ff', sunI: 0.35, az: 270, el: 11, fog: '#0a1a2a', fogNear: 6, fogFar: 40, skyTop: '#4a5a9a', skyHor: '#ffb080', skyLow: '#c07a6a', stars: 0, sat: 1.08, gain: '#eef8ff', lift: '#040810', vig: 0.5, shadowExt: 20, tint: '#d8ecff', inkFar: 60 },
   // o pátio e a estrada: nascer do sol aberto
-  patio: { sky: '#ffd0b0', ground: '#6a5a54', hemi: 1.15, sun: '#ffbe84', sunI: 1.3, az: 270, el: 13, fog: '#c49a8e', fogNear: 60, fogFar: 520, skyTop: '#4a64a8', skyHor: '#ffb88a', skyLow: '#e0907a', sunDisc: '#fff4d0', sunSize: 0.04, glow: '#ffa070', stars: 0, sat: 1.12, gain: '#fff2e2', lift: '#0a0606', vig: 0.36, shadowExt: 60, tint: '#ffeadc', inkFar: 600 },
+  patio: { sky: '#ffd0b0', ground: '#6a5a54', hemi: 1.15, sun: '#ffbe84', sunI: 1.3, az: 270, el: 13, fog: '#c49a8e', fogNear: 60, fogFar: 520, skyTop: '#4a64a8', skyHor: '#ffb88a', skyLow: '#e0907a', sunDisc: '#fff4d0', sunSize: 0.022, glow: '#ffa070', stars: 0, sat: 1.12, gain: '#fff2e2', lift: '#0a0606', vig: 0.36, shadowExt: 60, tint: '#ffeadc', inkFar: 600 },
 };
