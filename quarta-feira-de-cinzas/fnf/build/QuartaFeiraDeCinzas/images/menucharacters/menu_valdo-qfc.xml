@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod -->
+<TextureAtlas imagePath="menu_valdo-qfc.png">
+	<SubTexture name="M valdo idle0000" x="189" y="332" width="189" height="319" frameX="0" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0001" x="726" y="0" width="184" height="326" frameX="-7" frameY="-4" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0002" x="0" y="0" width="182" height="330" frameX="-11" frameY="0" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0003" x="184" y="0" width="179" height="330" frameX="-14" frameY="0" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0004" x="365" y="0" width="179" height="330" frameX="-14" frameY="0" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0005" x="546" y="0" width="178" height="330" frameX="-15" frameY="0" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0006" x="0" y="332" width="187" height="325" frameX="-5" frameY="-5" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0007" x="380" y="332" width="189" height="319" frameX="-1" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0008" x="571" y="332" width="189" height="319" frameX="-1" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0009" x="762" y="332" width="189" height="319" frameX="-1" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0010" x="0" y="659" width="189" height="319" frameX="0" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0011" x="191" y="659" width="189" height="319" frameX="0" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0012" x="382" y="659" width="189" height="319" frameX="0" frameY="-11" frameWidth="193" frameHeight="330"/>
+	<SubTexture name="M valdo idle0013" x="573" y="659" width="189" height="319" frameX="0" frameY="-11" frameWidth="193" frameHeight="330"/>
+</TextureAtlas>

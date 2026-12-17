@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod: vip_roupao (24 fps) -->
+<TextureAtlas imagePath="vip_roupao.png">
+	<SubTexture name="vip_roupao relaxa0000" x="867" y="430" width="142" height="424" frameX="-152" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0001" x="1011" y="430" width="142" height="424" frameX="-152" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0002" x="376" y="0" width="139" height="425" frameX="-159" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0003" x="517" y="0" width="139" height="425" frameX="-159" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0004" x="658" y="0" width="139" height="425" frameX="-161" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0005" x="799" y="0" width="139" height="425" frameX="-161" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0006" x="940" y="0" width="139" height="425" frameX="-159" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0007" x="1081" y="0" width="139" height="425" frameX="-159" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0008" x="1155" y="430" width="142" height="424" frameX="-152" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0009" x="1299" y="430" width="142" height="424" frameX="-152" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0010" x="1443" y="430" width="147" height="424" frameX="-144" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0011" x="1592" y="430" width="147" height="424" frameX="-144" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0012" x="0" y="857" width="148" height="424" frameX="-141" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0013" x="150" y="857" width="148" height="424" frameX="-141" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0014" x="300" y="857" width="147" height="424" frameX="-144" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao relaxa0015" x="449" y="857" width="147" height="424" frameX="-144" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0000" x="598" y="857" width="166" height="424" frameX="-137" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0001" x="766" y="857" width="166" height="424" frameX="-137" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0002" x="934" y="857" width="167" height="424" frameX="-132" frameY="-140" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0003" x="1103" y="857" width="167" height="424" frameX="-132" frameY="-140" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0004" x="1222" y="0" width="167" height="425" frameX="-139" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0005" x="1391" y="0" width="167" height="425" frameX="-139" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0006" x="1560" y="0" width="167" height="425" frameX="-139" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0007" x="0" y="430" width="167" height="425" frameX="-139" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0008" x="1272" y="857" width="167" height="424" frameX="-132" frameY="-140" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0009" x="1441" y="857" width="167" height="424" frameX="-132" frameY="-140" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0010" x="169" y="430" width="166" height="425" frameX="-137" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao medo0011" x="337" y="430" width="166" height="425" frameX="-137" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0000" x="1610" y="857" width="163" height="424" frameX="-182" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0001" x="0" y="1283" width="163" height="424" frameX="-182" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0002" x="495" y="1283" width="181" height="420" frameX="-181" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0003" x="678" y="1283" width="181" height="420" frameX="-181" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0004" x="505" y="430" width="179" height="425" frameX="-183" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0005" x="686" y="430" width="179" height="425" frameX="-183" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0006" x="165" y="1283" width="163" height="422" frameX="-182" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0007" x="330" y="1283" width="163" height="422" frameX="-182" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0008" x="861" y="1283" width="188" height="417" frameX="-157" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0009" x="1051" y="1283" width="188" height="417" frameX="-157" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0010" x="0" y="0" width="186" height="428" frameX="-159" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="vip_roupao corre0011" x="188" y="0" width="186" height="428" frameX="-159" frameY="-139" frameWidth="440" frameHeight="580"/>
+</TextureAtlas>

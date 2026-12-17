@@ -1,0 +1,91 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "danceLeft",
+			"indices": [],
+			"name": "gf-vip danceLeft"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "danceRight",
+			"indices": [],
+			"name": "gf-vip danceRight"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "cheer",
+			"indices": [],
+			"name": "gf-vip cheer"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "sad",
+			"indices": [],
+			"name": "gf-vip sad"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "hairBlow",
+			"indices": [],
+			"name": "gf-vip hairBlow"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "hairFall",
+			"indices": [],
+			"name": "gf-vip hairFall"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/gf-vip",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "gf-qfc",
+	"flip_x": false,
+	"healthbar_colors": [
+		168,
+		53,
+		42
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 0.85,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

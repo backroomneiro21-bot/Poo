@@ -1,0 +1,297 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#222}</style></head><body>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+// Cenário da "Zona VIP" (música 7, a final): a nova ZONA SEGURA VIP do Coach Valdo, num shopping na entrada de São Paulo,
+// domingo 18h. A batalha é no palco do "Valdo Summit", no átrio. Atrás do palco, a fachada de vidro de dois andares;
+// lá fora, no estacionamento, a horda (seguindo o som mais alto) bate no vidro. No mezanino, os clientes VIP de roupão.
+// Feito em CAMADAS:  ?camada=fora|vidro|grade|palco|frente|tudo
+//   fora   = o lado de fora visto pelo vidro: céu do fim de tarde, São Paulo, o estacionamento, holofotes e a horda ao longe
+//   vidro  = a fachada de vidro (caixilhos e reflexos), o teto, as paredes do átrio com as lojas, a laje do mezanino e o neon
+//   grade  = o guarda-corpo de vidro do mezanino (vai POR CIMA dos clientes VIP, que ficam em pé na laje)
+//   palco  = o palco do Valdo Summit (piso de LED, frente com letreiro), a treliça com as luzes e os banners
+//   frente = primeiro plano (pedestais dourados com a corda de veludo)
+// e PEÇAS soltas: ?peca=caixa|mesa|fader|trinca1|trinca2|trinca3|heli|rotor|feixe|nota|celular|caco|luz|faisca
+// 3300x1500, pés em y=1245 (igual aos outros palcos).
+import { drawFNF, CAST, headCenterY3 } from './chars_fnf.js';
+await document.fonts.load('40px Lilita');
+const Q = new URLSearchParams(location.search), CAM = Q.get('camada') || 'tudo', PECA = Q.get('peca'), QUEBRADO = !!Q.get('quebrado');
+let W = 3300, H = 1500;
+const TAM = { caixa: [280, 620], mesa: [330, 230], fader: [34, 22], trinca1: [440, 400], trinca2: [440, 400], trinca3: [980, 700], heli: [820, 330],
+  rotor: [980, 60], feixe: [420, 1300], nota: [180, 76], celular: [400, 720], caco: [70, 70], luz: [256, 256], faisca: [64, 64] };
+if (PECA) [W, H] = TAM[PECA];
+const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c);
+let g = c.getContext('2d'); const TR = '#1c1424';
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (x0, y0, x1, y1, cs) => { const gr = g.createLinearGradient(x0, y0, x1, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+const contorno = (lw = 6, cor = TR) => { g.lineWidth = lw; g.strokeStyle = cor; g.lineJoin = 'round'; g.stroke(); };
+const rr = (x, y, w, h, r, cor, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); if (lw) contorno(lw); };
+const txt = (s, x, y, px, cor, al = 'center', borda = 0, bc = TR) => { g.font = `${px}px Lilita`; g.textAlign = al; g.textBaseline = 'middle';
+  if (borda) { g.lineWidth = borda; g.strokeStyle = bc; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = cor; g.fillText(s, x, y); };
+const neon = (s, x, y, px, cor, glow, al = 'center') => { g.save(); g.font = `${px}px Lilita`; g.textAlign = al; g.textBaseline = 'middle';
+  g.shadowColor = glow; for (const b of [40, 22, 10]) { g.shadowBlur = b; g.fillStyle = glow; g.fillText(s, x, y); }
+  g.shadowBlur = 4; g.shadowColor = '#fff'; g.fillStyle = cor; g.fillText(s, x, y); g.restore(); };
+const poly = (pts, cor, lw = 0) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); if (cor) { g.fillStyle = cor; g.fill(); } if (lw) contorno(lw); };
+const brilho = (x, y, r, cor) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, cor); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const pinta = (k) => CAM === k || CAM === 'tudo';
+const FX0 = 560, FX1 = 2940, FY0 = 170, LAJE = 520, LAJE1 = 560, FY1 = 1180;   // a fachada de vidro e a laje do mezanino
+const PAINEL = 238;   // largura de cada vidro
+const HZ = 770;       // horizonte lá fora
+const OURO = '#e8c252', OURO2 = '#b8902a', ROXO = '#5a2a8a';
+
+// ============================== LÁ FORA ==============================
+function predio(x, w, h, cor, janelas) {
+  g.fillStyle = cor; g.fillRect(x, HZ - h, w, h);
+  if (janelas) for (let y = HZ - h + 12; y < HZ - 10; y += 16) for (let xx = x + 8; xx < x + w - 8; xx += 14) if (rnd() < 0.42) {
+    g.fillStyle = rnd() < 0.8 ? 'rgba(255,214,140,0.85)' : 'rgba(180,220,255,0.8)'; g.fillRect(xx, y, 7, 8); }
+}
+function carro(x, y, s, cor) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  rr(-90, -46, 180, 46, 14, cor, 4); rr(-56, -82, 106, 40, 16, cor, 4); rr(-46, -76, 40, 28, 6, 'rgba(170,200,240,0.8)', 3); rr(2, -76, 40, 28, 6, 'rgba(170,200,240,0.8)', 3);
+  for (const dx of [-55, 55]) { g.beginPath(); g.arc(dx, -2, 20, 0, 7); g.fillStyle = '#18141c'; g.fill(); }
+  g.fillStyle = 'rgba(255,240,180,0.9)'; g.fillRect(80, -36, 10, 10); g.restore();
+}
+function zumbiLonge(x, y, h, cor, roupa) {   // folião-zumbi visto de longe: corpo, cabeça verde, braços pra cima
+  const w = h * 0.26;
+  g.fillStyle = roupa; g.beginPath(); g.roundRect(x - w / 2, y - h * 0.72, w, h * 0.42, w * 0.3); g.fill();
+  g.fillStyle = '#2a2230'; g.fillRect(x - w * 0.36, y - h * 0.32, w * 0.24, h * 0.32); g.fillRect(x + w * 0.12, y - h * 0.32, w * 0.24, h * 0.32);
+  g.fillStyle = cor; g.beginPath(); g.arc(x, y - h * 0.83, h * 0.15, 0, 7); g.fill();
+  g.strokeStyle = cor; g.lineWidth = Math.max(2, h * 0.06); g.lineCap = 'round';
+  const a = rnd() < 0.6; g.beginPath(); g.moveTo(x - w * 0.45, y - h * 0.66); g.lineTo(x - w * (a ? 0.7 : 1.3), y - h * (a ? 1.08 : 0.7)); g.stroke();
+  g.beginPath(); g.moveTo(x + w * 0.45, y - h * 0.66); g.lineTo(x + w * (a ? 0.75 : 1.2), y - h * (a ? 1.1 : 0.82)); g.stroke();
+}
+function fora() {
+  // céu de fim de tarde (domingo, 18h): roxo lá em cima, laranja no horizonte
+  g.fillStyle = lin(0, 0, 0, HZ, ['#1b1040', '#3a1f63', '#7a3a78', '#d86a5a', '#ffb066']); g.fillRect(0, 0, W, HZ + 40);
+  brilho(2450, HZ - 10, 700, 'rgba(255,170,90,0.55)'); brilho(2450, HZ, 260, 'rgba(255,220,150,0.7)');
+  seed = 3; for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + rnd() * 0.5})`; g.fillRect(rnd() * W, rnd() * 300, 3, 3); }
+  for (let i = 0; i < 5; i++) { const x = rnd() * W, y = 220 + rnd() * 260; g.fillStyle = 'rgba(255,150,140,0.28)'; g.beginPath(); g.ellipse(x, y, 260 + rnd() * 200, 18 + rnd() * 14, 0, 0, 7); g.fill(); }
+  // São Paulo no horizonte: prédios, antenas da Paulista (luz vermelha), e a ponte estaiada (o mastro em X)
+  seed = 21; for (let x = -20; x < W; x += 50 + rnd() * 40) predio(x, 46 + rnd() * 50, 60 + rnd() * 170, ['#3b2550', '#432a5c', '#352048'][Math.floor(rnd() * 3)], true);
+  for (const [x, h] of [[640, 300], [1220, 260], [2860, 330], [3120, 250]]) { g.fillStyle = '#2c1a3e'; g.fillRect(x, HZ - h, 8, h); g.fillRect(x - 20, HZ - h * 0.55, 48, h * 0.55);
+    brilho(x + 4, HZ - h, 22, 'rgba(255,40,40,0.95)'); g.fillStyle = '#ff5050'; g.beginPath(); g.arc(x + 4, HZ - h, 5, 0, 7); g.fill(); }
+  const ex = 1820, ey = HZ - 330;   // o mastro em X da ponte estaiada, com os cabos
+  g.strokeStyle = '#efe6ff'; g.lineWidth = 3;
+  for (let k = -9; k <= 9; k++) { if (!k) continue; g.beginPath(); g.moveTo(ex, ey + 70 + Math.abs(k) * 7); g.lineTo(ex + k * 46, HZ - 46); g.stroke(); }
+  g.strokeStyle = '#f4ecff'; g.lineWidth = 14; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(ex - 60, HZ - 30); g.lineTo(ex + 18, ey); g.stroke(); g.beginPath(); g.moveTo(ex + 60, HZ - 30); g.lineTo(ex - 18, ey); g.stroke();
+  g.fillStyle = '#2a1a3a'; g.fillRect(ex - 520, HZ - 52, 1040, 14);
+  for (let x = ex - 500; x < ex + 520; x += 26) { g.fillStyle = 'rgba(255,230,170,0.9)'; g.fillRect(x, HZ - 54, 5, 4); }
+  // o estacionamento: asfalto com faixas em perspectiva, postes, carros largados, a barricada de carrinhos
+  g.fillStyle = lin(0, HZ, 0, FY1 + 20, ['#3a2e48', '#2a2232', '#1c1820']); g.fillRect(0, HZ, W, H - HZ);
+  g.strokeStyle = 'rgba(255,240,200,0.45)'; g.lineWidth = 3;
+  for (let X = -6000; X < 9000; X += 300) { g.beginPath(); g.moveTo(1750 + (X - 1750) * 0.08, HZ + 6); g.lineTo(X, FY1 + 40); g.stroke(); }
+  for (const y of [820, 900, 1010]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (const [x, y, s] of [[300, 840, 0.55], [980, 870, 0.65], [2280, 860, 0.62], [2950, 900, 0.72], [1500, 820, 0.45], [3220, 840, 0.5]]) {
+    g.fillStyle = '#251c2e'; g.fillRect(x - 4 * s, y - 520 * s, 8 * s, 520 * s); rr(x - 60 * s, y - 540 * s, 120 * s, 22 * s, 8 * s, '#251c2e', 0);
+    brilho(x, y - 520 * s, 160 * s, 'rgba(255,220,150,0.55)'); brilho(x, y, 300 * s, 'rgba(255,210,140,0.18)'); }
+  seed = 31; for (const [x, y, s] of [[190, 880, 0.62], [720, 860, 0.55], [1320, 900, 0.7], [2060, 880, 0.62], [2620, 940, 0.8], [3150, 910, 0.72], [1700, 840, 0.5]])
+    carro(x, y, s, ['#c83a3a', '#e8e8f0', '#2a5ac8', '#e0b030', '#3a3a44', '#7a2a9a'][Math.floor(rnd() * 6)]);
+  // os HOLOFOTES do estacionamento, apontando pro céu
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [x, a] of [[420, -0.35], [1120, 0.18], [2380, -0.15], [3020, 0.32]]) {
+    g.save(); g.translate(x, 900); g.rotate(a); g.fillStyle = lin(0, 0, 0, -900, ['rgba(255,250,220,0.45)', 'rgba(255,250,220,0)']);
+    g.beginPath(); g.moveTo(-14, 0); g.lineTo(14, 0); g.lineTo(110, -900); g.lineTo(-110, -900); g.closePath(); g.fill(); g.restore(); }
+  g.restore();
+  for (const x of [420, 1120, 2380, 3020]) { rr(x - 26, 880, 52, 34, 8, '#3a3440', 4); brilho(x, 884, 50, 'rgba(255,255,230,0.9)'); }
+  // a barricada de carrinhos de supermercado
+  for (let x = 40; x < W; x += 74) { const y = 1000 + 6 * Math.sin(x / 90);
+    g.strokeStyle = '#b8bcc8'; g.lineWidth = 4; g.strokeRect(x, y - 46, 60, 36); g.beginPath(); for (let k = 8; k < 60; k += 10) { g.moveTo(x + k, y - 46); g.lineTo(x + k, y - 10); } g.stroke();
+    g.beginPath(); g.moveTo(x + 4, y - 10); g.lineTo(x + 10, y); g.moveTo(x + 56, y - 10); g.lineTo(x + 50, y); g.stroke(); g.fillStyle = '#e83a3a'; g.fillRect(x + 56, y - 56, 12, 6); }
+  // a HORDA ao longe enchendo o estacionamento (os de perto do vidro são sprites do jogo)
+  seed = 77; const ROUPA = ['#e8e8ee', '#e89ac0', '#f2d23a', '#3ac0a8', '#4a8ae0', '#e86a3a', '#9a5ad0'];
+  for (let i = 0; i < 420; i++) { const y = 790 + rnd() * rnd() * 420, x = rnd() * W, h = 24 + (y - HZ) * 0.55 * (0.9 + rnd() * 0.2);
+    if (y > 990 && y < 1012) continue; zumbiLonge(x, y, h, `rgb(${120 + rnd() * 40},${170 + rnd() * 30},${110 + rnd() * 30})`, ROUPA[Math.floor(rnd() * ROUPA.length)]); }
+  g.fillStyle = lin(0, HZ, 0, FY1, ['rgba(60,30,90,0.05)', 'rgba(40,20,70,0.32)']); g.fillRect(0, HZ, W, FY1 - HZ + 40);   // a sombra do fim de tarde em cima da horda
+  g.fillStyle = lin(0, HZ, 0, HZ + 120, ['rgba(255,150,120,0.35)', 'rgba(255,150,120,0)']); g.fillRect(0, HZ, W, 120);   // a névoa do fim de tarde
+}
+
+// ============================== A FACHADA, O ÁTRIO E AS LOJAS ==============================
+function cabecaValdo(x, y, r, expr) { g.save(); const o = CAST.valdo3, k = r / 150, hy = headCenterY3(o); g.translate(x, y - hy * k); g.scale(k, k); drawFNF(g, o, { expr }); g.restore(); }
+function lata(x, y, s) { rr(x - 13 * s, y - 52 * s, 26 * s, 52 * s, 6 * s, '#2ad05a', 3); rr(x - 9 * s, y - 62 * s, 18 * s, 12 * s, 3 * s, '#e8e8e8', 3);
+  g.fillStyle = '#fff'; g.fillRect(x - 13 * s, y - 36 * s, 26 * s, 12 * s); g.fillStyle = '#e83aa0'; g.fillRect(x - 13 * s, y - 33 * s, 26 * s, 5 * s); }
+function vidro() {
+  // o teto do átrio (com as luzes embutidas)
+  g.fillStyle = lin(0, 0, 0, FY0, ['#24152f', '#3a2348']); g.fillRect(0, 0, W, FY0 + 6);
+  for (let x = 120; x < W; x += 260) { g.fillStyle = '#fff6d8'; g.beginPath(); g.ellipse(x, FY0 - 40, 34, 9, 0, 0, 7); g.fill(); brilho(x, FY0 - 30, 90, 'rgba(255,230,170,0.35)'); }
+  g.fillStyle = OURO2; g.fillRect(0, FY0 - 8, W, 12);
+  // as paredes do átrio nos dois lados (dois andares de lojas)
+  for (const [x0, x1] of [[0, FX0], [FX1, W]]) { g.fillStyle = lin(0, FY0, 0, FY1, ['#4a2d5c', '#3a2248', '#2c1a38']); g.fillRect(x0, FY0, x1 - x0, FY1 - FY0 + 30);
+    g.fillStyle = 'rgba(255,255,255,0.04)'; for (let x = x0; x < x1; x += 60) g.fillRect(x, FY0, 2, FY1 - FY0); }
+  // o piso do átrio (mármore) que aparece atrás do palco
+  g.fillStyle = lin(0, FY1 - 20, 0, FY1 + 40, ['#d8c8e0', '#a890b8']); g.fillRect(0, FY1 - 6, W, 60);
+  // ---- a FACHADA DE VIDRO (2 andares) ----
+  // (?quebrado=1: a fachada depois do KRAAACK: sem vidro, só os cacos presos nas bordas de cada caixilho)
+  for (let x = FX0; x < FX1; x += PAINEL) for (const [y0, y1] of [[FY0, LAJE], [LAJE1, FY1]]) {
+    if (QUEBRADO) { seed = 100 + x + y0; for (const [ax, ay, dx, dy, n] of [[x, y0, 1, 0, 5], [x, y1, 1, 0, 5], [x, y0, 0, 1, 6], [x + PAINEL, y0, 0, 1, 6]]) {
+        const L = dx ? PAINEL : y1 - y0, inX = dy ? (ax === x ? 1 : -1) : 0, inY = dx ? (ay === y0 ? 1 : -1) : 0; const pts = [[ax, ay]];
+        for (let k = 1; k <= n; k++) { const f = k / (n + 1); pts.push([ax + dx * L * (f - 0.5 / (n + 1)) + inX * (10 + rnd() * 50), ay + dy * L * (f - 0.5 / (n + 1)) + inY * (10 + rnd() * 50)]); pts.push([ax + dx * L * f, ay + dy * L * f]); }
+        pts.push([ax + dx * L, ay + dy * L]); poly(pts, 'rgba(170,200,255,0.30)'); g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 2; g.stroke(); }
+      continue; }
+    g.fillStyle = 'rgba(140,170,255,0.10)'; g.fillRect(x, y0, PAINEL, y1 - y0);
+    g.save(); g.beginPath(); g.rect(x, y0, PAINEL, y1 - y0); g.clip(); g.globalCompositeOperation = 'lighter';
+    for (const [dx, w, a] of [[-40, 60, 0.07], [60, 22, 0.09], [130, 90, 0.04]]) poly([[x + dx, y1], [x + dx + w, y1], [x + dx + w + 260, y0], [x + dx + 260, y0]], `rgba(220,200,255,${a})`);
+    g.restore(); }
+  if (!QUEBRADO) { g.fillStyle = 'rgba(150,80,220,0.10)'; g.fillRect(FX0, LAJE1, FX1 - FX0, FY1 - LAJE1); }   // o reflexo roxo do neon no vidro de baixo
+  // os caixilhos (bronze escuro) e a porta automática no meio (atrás da GF)
+  const caix = '#3a2a30';
+  for (let x = FX0; x <= FX1 + 1; x += PAINEL) { g.fillStyle = caix; g.fillRect(x - 9, FY0, 18, FY1 - FY0); g.fillStyle = 'rgba(255,220,160,0.35)'; g.fillRect(x - 9, FY0, 4, FY1 - FY0); }
+  for (const y of [FY0, 860, FY1]) { g.fillStyle = caix; g.fillRect(FX0 - 9, y - 9, FX1 - FX0 + 18, 18); }
+  const PX = 1512;   // a porta: os dois vidros do meio (x 1512..1988)
+  g.fillStyle = caix; g.fillRect(PX + PAINEL - 5, 860, 10, FY1 - 860);
+  if (!QUEBRADO) { for (const x of [PX + 60, PX + PAINEL * 2 - 60]) rr(x - 6, 960, 12, 110, 6, '#c8ccd4', 3); txt('ENTRADA VIP', PX + PAINEL, 900, 26, 'rgba(255,230,160,0.8)'); }
+  // ---- as LOJAS ----
+  // esquerda, em cima: o TELÃO de LED com a cara do Valdo
+  rr(70, 215, 440, 270, 14, '#120a18', 8); g.save(); g.beginPath(); g.roundRect(82, 227, 416, 246, 8); g.clip();
+  g.fillStyle = lin(0, 227, 0, 473, ['#3a1a6a', '#7a2aa0']); g.fillRect(82, 227, 416, 246); cabecaValdo(200, 350, 112, 'smugsmile');
+  txt('R$ 9.999', 390, 300, 54, OURO, 'center', 8, '#2a1240'); txt('NO PIX', 390, 352, 40, '#fff', 'center', 6, '#2a1240'); txt('SEM FILA!', 390, 404, 32, '#7affb0', 'center', 6, '#2a1240');
+  g.fillStyle = 'rgba(0,0,0,0.18)'; for (let y = 227; y < 473; y += 4) g.fillRect(82, y, 416, 1.5); g.restore();
+  // esquerda, embaixo: a banca ZUMBI ZERO (spray com purpurina, R$ 999)
+  rr(60, 940, 470, 240, 12, '#f4f0f8', 6); rr(60, 940, 470, 54, 12, '#2ad05a', 6); txt('ZUMBI ZERO', 295, 968, 44, '#fff', 'center', 7, '#0a4a1a');
+  for (let r = 0; r < 3; r++) for (let k = 0; k <= 4 - r; k++) lata(110 + k * 48 + r * 24, 1168 - r * 58, 0.82);
+  rr(380, 1010, 130, 150, 10, '#e83aa0', 5); txt('R$', 445, 1045, 34, '#fff'); txt('999', 445, 1095, 52, '#fff', 'center', 6, '#7a0a4a'); txt('cada', 445, 1138, 22, '#ffd0ea');
+  seed = 5; for (let i = 0; i < 70; i++) { g.fillStyle = ['#ffd84a', '#ff7ad0', '#7affd0', '#fff'][i % 4]; g.fillRect(70 + rnd() * 450, 1000 + rnd() * 170, 4, 4); }
+  // direita, em cima: a FARMÁCIA VIP (tudo R$ 999)
+  rr(2990, 220, 290, 270, 12, '#f8f6fa', 6); rr(2990, 220, 290, 56, 12, '#2a7ad8', 6); txt('FARMÁCIA VIP', 3135, 249, 34, '#fff', 'center', 6, '#0a2a5a');
+  for (let r = 0; r < 3; r++) { g.fillStyle = '#c8b8d8'; g.fillRect(3005, 330 + r * 52, 260, 6); for (let k = 0; k < 9; k++) rr(3012 + k * 28, 296 + r * 52, 20, 32, 4, ['#e85a5a', '#5ab0e8', '#f2d23a', '#8ae05a'][(k + r) % 4], 2); }
+  txt('TUDO R$ 999', 3135, 465, 32, '#e8302a', 'center', 5, '#fff');
+  // direita, embaixo: a QUARENTENA VIP (sala de vidro com clientes-zumbi de roupão grudados no vidro)
+  rr(2975, 880, 310, 300, 10, '#20302a', 7); g.fillStyle = 'rgba(120,220,170,0.18)'; g.fillRect(2985, 935, 290, 238);
+  seed = 9; for (const [x, y] of [[3030, 1010], [3110, 990], [3190, 1020], [3250, 1000]]) {
+    g.fillStyle = '#eef0f0'; g.beginPath(); g.roundRect(x - 28, y + 22, 56, 120, 16); g.fill(); g.fillStyle = '#9ac89a'; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill();
+    g.fillStyle = '#1c1424'; g.beginPath(); g.arc(x - 10, y - 4, 5, 0, 7); g.arc(x + 10, y - 4, 5, 0, 7); g.fill(); g.fillRect(x - 8, y + 12, 16, 5);
+    g.fillStyle = '#9ac89a'; g.beginPath(); g.ellipse(x - 34, y + 16, 11, 16, 0, 0, 7); g.ellipse(x + 34, y + 16, 11, 16, 0, 0, 7); g.fill(); }
+  g.save(); g.globalCompositeOperation = 'lighter'; poly([[2985, 1173], [3030, 1173], [3120, 935], [3075, 935]], 'rgba(255,255,255,0.10)'); g.restore();
+  rr(2995, 888, 270, 42, 8, '#e8302a', 5); txt('QUARENTENA VIP', 3130, 910, 30, '#fff');
+  // ---- a LAJE do mezanino (por cima do vidro, de ponta a ponta) e o NEON "ZONA SEGURA VIP" pendurado embaixo ----
+  g.fillStyle = lin(0, LAJE, 0, LAJE1, ['#f2e8f6', '#c8b8d4']); g.fillRect(0, LAJE, W, LAJE1 - LAJE); g.fillStyle = OURO; g.fillRect(0, LAJE1 - 8, W, 8);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, LAJE1, W, 14);
+  for (const x of [1310, 2190]) { g.strokeStyle = '#2a1a30'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, LAJE1); g.lineTo(x, 584); g.stroke(); }
+  rr(1290, 584, 920, 92, 20, 'rgba(30,14,40,0.88)', 5);
+  neon('ZONA SEGURA VIP', 1750, 632, 70, '#fff6c8', '#ffc83a');
+  for (const x of [1340, 2160]) { g.save(); g.translate(x, 630); neon('★', 0, 0, 44, '#ffd6ff', '#e04aff'); g.restore(); }
+}
+function grade() {   // o guarda-corpo de vidro do mezanino (na frente dos clientes VIP)
+  const Y0 = 432;
+  g.fillStyle = 'rgba(190,210,255,0.22)'; g.fillRect(0, Y0, W, LAJE - Y0);
+  g.save(); g.globalCompositeOperation = 'lighter'; for (let x = -100; x < W; x += 210) poly([[x, LAJE], [x + 40, LAJE], [x + 120, Y0], [x + 80, Y0]], 'rgba(255,255,255,0.08)'); g.restore();
+  for (let x = 30; x < W; x += 210) { g.fillStyle = '#c8b070'; g.fillRect(x - 5, Y0, 10, LAJE - Y0); }
+  g.beginPath(); g.roundRect(-20, Y0 - 12, W + 40, 18, 9); g.fillStyle = lin(0, Y0 - 12, 0, Y0 + 6, ['#fff3c0', OURO, OURO2]); g.fill(); contorno(4);
+}
+
+// ============================== O PALCO DO VALDO SUMMIT ==============================
+function trelica(x0, y0, x1, y1, vert) {   // treliça de alumínio (dois tubos e o zigue-zague)
+  g.strokeStyle = '#a8acb8'; g.lineWidth = 7; g.lineCap = 'round';
+  if (!vert) { for (const y of [y0, y1]) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); } g.lineWidth = 4;
+    g.beginPath(); for (let x = x0, k = 0; x < x1; x += 36, k++) { g.moveTo(x, k % 2 ? y0 : y1); g.lineTo(x + 36, k % 2 ? y1 : y0); } g.stroke(); }
+  else { for (const x of [x0, x1]) { g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke(); } g.lineWidth = 4;
+    g.beginPath(); for (let y = y0, k = 0; y < y1; y += 36, k++) { g.moveTo(k % 2 ? x0 : x1, y); g.lineTo(k % 2 ? x1 : x0, y + 36); } g.stroke(); }
+}
+function palco() {
+  const P0 = 1172, P1 = 1428;   // borda de trás e borda da frente do piso
+  // o piso: preto brilhante com a grade de LED roxa em perspectiva e o reflexo das luzes
+  g.fillStyle = lin(0, P0, 0, P1, ['#1e1228', '#2a1838', '#180e20']); g.fillRect(0, P0, W, P1 - P0);
+  g.strokeStyle = 'rgba(190,110,255,0.35)'; g.lineWidth = 3;
+  for (const y of [1195, 1232, 1282, 1346]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let X = -5000; X < 9000; X += 300) { g.beginPath(); g.moveTo(1750 + (X - 1750) * 0.55, P0); g.lineTo(X, P1); g.stroke(); }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [x, cor] of [[900, 'rgba(255,200,90,0.18)'], [1750, 'rgba(200,120,255,0.20)'], [2600, 'rgba(255,200,90,0.18)']]) { g.fillStyle = cor; g.beginPath(); g.ellipse(x, 1300, 420, 60, 0, 0, 7); g.fill(); }
+  g.restore();
+  g.fillStyle = OURO; g.fillRect(0, P0 - 4, W, 6);
+  // a frente do palco: o letreiro de LED
+  g.fillStyle = '#120a18'; g.fillRect(0, P1, W, H - P1); g.fillStyle = OURO; g.fillRect(0, P1, W, 8);
+  g.save(); g.beginPath(); g.rect(0, P1 + 12, W, 60); g.clip();
+  for (let x = 0; x < W; x += 1100) { neon('VALDO SUMMIT', x + 300, P1 + 44, 46, '#ffe9a0', '#ffb020'); neon('★', x + 620, P1 + 44, 40, '#ffd6ff', '#e04aff'); neon('VAL-DO! VEN-CE-DOR!', x + 880, P1 + 44, 34, '#f0d0ff', '#b04aff'); }
+  g.restore();
+  // as torres de treliça dos lados e a treliça lá em cima, com as luzes (moving heads) penduradas
+  trelica(530, 40, 590, P0, true); trelica(2910, 40, 2970, P0, true); trelica(530, 40, 2970, 96, false);
+  for (const x of [760, 1080, 1360, 2140, 2420, 2740]) { rr(x - 30, 100, 60, 26, 6, '#2a2430', 4); rr(x - 24, 124, 48, 46, 10, '#3a3440', 4); g.fillStyle = '#fff6d0'; g.beginPath(); g.arc(x, 162, 14, 0, 7); g.fill(); brilho(x, 162, 50, 'rgba(255,240,200,0.6)'); }
+  // a placa do VALDO SUMMIT presa no meio da treliça
+  rr(1500, 18, 500, 96, 16, '#1e0e2a', 6); neon('VALDO SUMMIT', 1750, 60, 58, '#ffe9a0', '#ffb020');
+  for (const x of [1530, 1970]) { g.save(); neon('★', x, 62, 34, '#ffd6ff', '#e04aff'); g.restore(); }
+  // confete dourado no chão
+  seed = 44; for (let i = 0; i < 260; i++) { const y = P0 + 10 + rnd() * (P1 - P0 - 20); g.save(); g.translate(rnd() * W, y); g.rotate(rnd() * 3); g.fillStyle = [OURO, '#c86aff', '#fff', '#ff6ab0'][i % 4]; g.fillRect(-5, -2.5, 10, 5); g.restore(); }
+}
+function frente() {   // pedestais dourados com a corda de veludo (desfocados)
+  g.save(); g.filter = 'blur(5px)';
+  for (const [a, b] of [[-60, 330], [330, 720], [2590, 2980], [2980, 3370]]) {
+    g.strokeStyle = '#a0103a'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.moveTo(a, 1330); g.quadraticCurveTo((a + b) / 2, 1430, b, 1330); g.stroke(); }
+  for (const x of [-60, 330, 720, 2590, 2980, 3370]) { g.fillStyle = lin(x - 20, 0, x + 20, 0, ['#8a6a1a', '#ffe9a0', '#b8902a']); g.fillRect(x - 16, 1300, 32, 220);
+    g.beginPath(); g.arc(x, 1296, 30, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, 1500, 80, 26, 0, 0, 7); g.fill(); }
+  g.restore();
+}
+
+// ============================== PEÇAS SOLTAS ==============================
+function caixa() {   // caixa de som do tamanho de geladeira (duas caixas empilhadas)
+  for (const [y, h, f] of [[10, 300, 1], [318, 296, 0]]) { rr(12, y, 256, h, 14, '#26202c', 7);
+    g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 2; for (let k = y + 14; k < y + h - 8; k += 8) { g.beginPath(); g.moveTo(20, k); g.lineTo(260, k); g.stroke(); }
+    const cones = f ? [[140, y + 90, 62], [140, y + 220, 62]] : [[140, y + 150, 104]];
+    for (const [x, yy, r] of cones) { g.beginPath(); g.arc(x, yy, r + 10, 0, 7); g.fillStyle = '#4a4450'; g.fill(); contorno(5); g.beginPath(); g.arc(x, yy, r, 0, 7); g.fillStyle = lin(0, yy - r, 0, yy + r, ['#3a3440', '#0e0a12']); g.fill();
+      g.beginPath(); g.arc(x, yy, r * 0.32, 0, 7); g.fillStyle = '#5a5262'; g.fill(); contorno(3); } }
+  rr(70, 286, 140, 30, 8, OURO, 4); txt('VALDO', 140, 302, 24, '#2a1240');
+}
+function mesa() {   // a mesa de som do palco (os faders são peças à parte, pro Valdo empurrar)
+  rr(40, 150, 26, 78, 4, '#3a3440', 4); rr(264, 150, 26, 78, 4, '#3a3440', 4); rr(20, 214, 290, 14, 6, '#2a2430', 4);
+  poly([[10, 160], [320, 160], [300, 40], [30, 40]], '#2c2632', 7); poly([[10, 160], [320, 160], [320, 176], [10, 176]], '#1a161e', 5);
+  for (let k = 0; k < 8; k++) { const x = 58 + k * 30; g.fillStyle = '#0c0a10'; g.fillRect(x - 3, 92, 6, 58); for (const y of [56, 72]) { g.fillStyle = ['#e8302a', '#f2d23a', '#3ac0ff'][(k + y) % 3]; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } }
+  rr(110, 8, 110, 36, 6, '#120c18', 4); for (let k = 0; k < 10; k++) { g.fillStyle = k < 6 ? '#3ae05a' : k < 8 ? '#f2d23a' : '#e8302a'; g.fillRect(118 + k * 10, 16, 7, 20); }
+  txt('VALDO SOUND', 165, 168, 14, OURO);
+}
+function fader() { rr(2, 2, 30, 18, 5, '#e8e8ee', 3); g.fillStyle = '#1c1424'; g.fillRect(4, 10, 26, 3); }
+function trinca(semente, cx, cy, R, ramos) {   // a rachadura: linhas tortas saindo do ponto do impacto, galhos e anéis
+  seed = semente; const linhas = [];
+  for (let i = 0; i < ramos; i++) { let a = (i / ramos) * Math.PI * 2 + rnd() * 0.5, x = cx, y = cy; const pts = [[x, y]]; const L = R * (0.55 + rnd() * 0.45);
+    for (let d = 0; d < L; d += 18 + rnd() * 22) { a += (rnd() - 0.5) * 0.5; x += Math.cos(a) * 26; y += Math.sin(a) * 26; pts.push([x, y]);
+      if (rnd() < 0.18) { let b = a + (rnd() < 0.5 ? 1 : -1) * (0.5 + rnd() * 0.6), bx = x, by = y; const bp = [[bx, by]]; for (let e = 0; e < 4 + rnd() * 5; e++) { b += (rnd() - 0.5) * 0.4; bx += Math.cos(b) * 20; by += Math.sin(b) * 20; bp.push([bx, by]); } linhas.push(bp); } }
+    linhas.push(pts); }
+  for (const r of [R * 0.12, R * 0.26, R * 0.45]) { const n = 26; const pts = []; for (let k = 0; k <= n; k++) { const a = k / n * Math.PI * 2; if (rnd() < 0.25) { if (pts.length > 1) linhas.push(pts.splice(0)); else pts.length = 0; continue; } const rr_ = r * (0.85 + rnd() * 0.3); pts.push([cx + Math.cos(a) * rr_, cy + Math.sin(a) * rr_]); } if (pts.length > 1) linhas.push(pts); }
+  const traca = (lw, cor) => { g.lineWidth = lw; g.strokeStyle = cor; g.lineJoin = 'round'; g.lineCap = 'round'; for (const pts of linhas) { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } };
+  g.save(); g.shadowColor = 'rgba(200,230,255,0.9)'; g.shadowBlur = 10; traca(7, 'rgba(40,30,60,0.55)'); g.restore();
+  traca(3.2, 'rgba(255,255,255,0.95)');
+  brilho(cx, cy, R * 0.16, 'rgba(255,255,255,0.55)');
+}
+function heli() {   // o helicóptero do Valdo (preto e roxo, com o nome em dourado)
+  g.translate(20, 40);
+  rr(330, 0, 60, 34, 8, '#2a2430', 5);   // o mastro do rotor
+  g.beginPath(); g.moveTo(120, 110); g.lineTo(780, 120); g.lineTo(790, 150); g.lineTo(380, 170); g.closePath(); g.fillStyle = '#1c1820'; g.fill(); contorno(6);   // a cauda
+  rr(730, 70, 40, 90, 10, ROXO, 6); g.beginPath(); g.arc(752, 112, 34, 0, 7); g.strokeStyle = 'rgba(200,200,220,0.6)'; g.lineWidth = 6; g.stroke();
+  g.beginPath(); g.moveTo(40, 150); g.bezierCurveTo(30, 60, 120, 26, 260, 26); g.lineTo(420, 30); g.bezierCurveTo(500, 36, 520, 120, 500, 200); g.lineTo(120, 210); g.bezierCurveTo(70, 206, 44, 186, 40, 150); g.closePath();
+  g.fillStyle = lin(0, 26, 0, 210, ['#2e2838', '#16121c']); g.fill(); contorno(7);
+  g.beginPath(); g.moveTo(52, 140); g.bezierCurveTo(48, 80, 110, 48, 200, 46); g.lineTo(206, 140); g.closePath(); g.fillStyle = lin(60, 50, 200, 140, ['#9ad0ff', '#3a6aa8']); g.fill(); contorno(5);
+  rr(230, 60, 110, 70, 10, '#3a6aa8', 5);
+  g.fillStyle = ROXO; g.fillRect(120, 150, 380, 22); txt('VALDO', 400, 102, 46, OURO, 'center', 6, TR); txt('VIP', 448, 140, 22, '#fff');
+  g.strokeStyle = '#2a2430'; g.lineWidth = 10; g.lineCap = 'round'; for (const x of [150, 420]) { g.beginPath(); g.moveTo(x, 205); g.lineTo(x - 14, 250); g.stroke(); }
+  g.beginPath(); g.moveTo(80, 250); g.lineTo(480, 250); g.stroke();
+  rr(36, 168, 34, 24, 6, '#fff6c8', 4);   // o farol de busca
+}
+function rotor() { g.fillStyle = 'rgba(40,36,48,0.55)'; g.beginPath(); g.ellipse(W / 2, H / 2, W / 2 - 6, H / 2 - 8, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(30,26,36,0.9)'; g.fillRect(20, H / 2 - 5, W - 40, 10); }
+function feixe() { g.fillStyle = lin(0, 0, 0, H, ['rgba(255,255,240,0.95)', 'rgba(255,255,240,0.35)', 'rgba(255,255,240,0)']);
+  g.beginPath(); g.moveTo(W / 2 - 22, 0); g.lineTo(W / 2 + 22, 0); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill(); g.globalCompositeOperation = 'destination-in';
+  const gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+function nota() { rr(4, 4, W - 8, H - 8, 8, '#f2d27a', 4); rr(12, 12, W - 24, H - 24, 4, '#e8c252', 2); txt('R$ 9.999', W / 2 + 18, H / 2 + 1, 25, '#6a4a0a'); g.beginPath(); g.arc(30, H / 2, 15, 0, 7); g.fillStyle = '#c8a03a'; g.fill(); txt('V', 30, H / 2 + 1, 18, '#fff'); }
+function celular() {   // "entrega concluída ★★★★★" (o isopor chegou no Butantan)
+  rr(8, 8, W - 16, H - 16, 50, '#18141c', 10); rr(28, 60, W - 56, H - 110, 18, '#f6f2fa', 0); rr(W / 2 - 50, 26, 100, 16, 8, '#2a2430', 0);
+  rr(28, 60, W - 56, 90, 18, '#31b0d1', 0); g.fillStyle = '#31b0d1'; g.fillRect(28, 120, W - 56, 30); txt('ENTREGAS QFC', W / 2, 106, 36, '#fff');
+  g.beginPath(); g.arc(W / 2, 270, 82, 0, 7); g.fillStyle = '#3ad06a'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 18; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(W / 2 - 38, 272); g.lineTo(W / 2 - 8, 302); g.lineTo(W / 2 + 42, 240); g.stroke();
+  txt('Entrega', W / 2, 400, 46, '#2a1240'); txt('concluída!', W / 2, 450, 46, '#2a1240');
+  txt('★★★★★', W / 2, 520, 54, '#f2b81d', 'center', 4, '#8a5a0a');
+  txt('1 isopor de açaí (a cura)', W / 2, 580, 22, '#6a5a78'); txt('destino: Butantan', W / 2, 610, 22, '#6a5a78'); txt('entregador: BF ♪', W / 2, 640, 22, '#31b0d1');
+}
+function caco() { seed = 12; poly([[8, 40], [30, 4], [62, 22], [50, 64], [18, 60]], 'rgba(200,230,255,0.75)', 3); g.save(); g.globalCompositeOperation = 'lighter'; poly([[22, 30], [32, 12], [40, 20], [28, 44]], 'rgba(255,255,255,0.6)'); g.restore(); }
+function luz() { brilho(W / 2, H / 2, W / 2, 'rgba(255,255,255,1)'); }
+function faisca() { g.fillStyle = '#fff'; poly([[32, 0], [38, 26], [64, 32], [38, 38], [32, 64], [26, 38], [0, 32], [26, 26]], '#fff'); brilho(32, 32, 14, 'rgba(255,240,180,1)'); }
+
+if (PECA) {
+  ({ caixa, mesa, fader, heli, rotor, feixe, nota, celular, caco, luz, faisca })[PECA]?.();
+  if (PECA === 'trinca1') trinca(7, 220, 200, 230, 11);
+  if (PECA === 'trinca2') trinca(19, 220, 200, 230, 12);
+  if (PECA === 'trinca3') trinca(33, 490, 360, 560, 16);
+} else {
+  if (pinta('fora')) fora();
+  if (pinta('vidro')) vidro();
+  if (pinta('grade')) grade();
+  if (pinta('palco')) palco();
+  if (pinta('frente')) frente();
+}
+window.png = () => c.toDataURL('image/png'); window.pronto = true;
+</script></body></html>

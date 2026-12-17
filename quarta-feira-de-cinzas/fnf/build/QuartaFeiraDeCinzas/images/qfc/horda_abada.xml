@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod: horda_abada (24 fps) -->
+<TextureAtlas imagePath="horda_abada.png">
+	<SubTexture name="horda_abada bate0000" x="736" y="443" width="192" height="440" frameX="-124" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0001" x="930" y="443" width="192" height="440" frameX="-124" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0002" x="410" y="1328" width="189" height="429" frameX="-119" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0003" x="601" y="1328" width="189" height="429" frameX="-119" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0004" x="792" y="1328" width="189" height="429" frameX="-119" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0005" x="983" y="1328" width="189" height="429" frameX="-119" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0006" x="1124" y="443" width="192" height="440" frameX="-124" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0007" x="1318" y="443" width="192" height="440" frameX="-124" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0008" x="1174" y="1328" width="189" height="429" frameX="-132" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0009" x="1365" y="1328" width="189" height="429" frameX="-132" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0010" x="1556" y="1328" width="189" height="429" frameX="-132" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada bate0011" x="1747" y="1328" width="189" height="429" frameX="-132" frameY="-136" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0000" x="740" y="886" width="203" height="437" frameX="-164" frameY="-131" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0001" x="945" y="886" width="203" height="437" frameX="-164" frameY="-131" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0002" x="1560" y="886" width="201" height="434" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0003" x="1763" y="886" width="201" height="434" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0004" x="1512" y="443" width="201" height="440" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0005" x="1715" y="443" width="201" height="440" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0006" x="1150" y="886" width="203" height="436" frameX="-164" frameY="-131" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0007" x="1355" y="886" width="203" height="436" frameX="-164" frameY="-131" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0008" x="0" y="1328" width="203" height="434" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0009" x="205" y="1328" width="203" height="434" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0010" x="0" y="0" width="203" height="441" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada corre0011" x="205" y="0" width="203" height="441" frameX="-164" frameY="-125" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0000" x="410" y="0" width="182" height="441" frameX="-129" frameY="-126" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0001" x="594" y="0" width="182" height="441" frameX="-129" frameY="-126" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0002" x="778" y="0" width="182" height="441" frameX="-140" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0003" x="962" y="0" width="182" height="441" frameX="-140" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0004" x="0" y="886" width="183" height="440" frameX="-143" frameY="-128" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0005" x="185" y="886" width="183" height="440" frameX="-143" frameY="-128" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0006" x="1146" y="0" width="182" height="441" frameX="-140" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0007" x="1330" y="0" width="182" height="441" frameX="-140" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0008" x="1514" y="0" width="182" height="441" frameX="-129" frameY="-126" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0009" x="1698" y="0" width="182" height="441" frameX="-129" frameY="-126" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0010" x="0" y="443" width="182" height="441" frameX="-118" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0011" x="184" y="443" width="182" height="441" frameX="-118" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0012" x="370" y="886" width="183" height="440" frameX="-114" frameY="-128" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0013" x="555" y="886" width="183" height="440" frameX="-114" frameY="-128" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0014" x="368" y="443" width="182" height="441" frameX="-118" frameY="-127" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_abada idle0015" x="552" y="443" width="182" height="441" frameX="-118" frameY="-127" frameWidth="440" frameHeight="580"/>
+</TextureAtlas>

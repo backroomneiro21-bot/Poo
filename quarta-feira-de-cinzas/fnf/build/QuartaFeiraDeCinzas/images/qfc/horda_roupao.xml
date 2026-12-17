@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod: horda_roupao (24 fps) -->
+<TextureAtlas imagePath="horda_roupao.png">
+	<SubTexture name="horda_roupao bate0000" x="1398" y="429" width="192" height="424" frameX="-124" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0001" x="1592" y="429" width="192" height="424" frameX="-124" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0002" x="1170" y="1282" width="188" height="413" frameX="-120" frameY="-152" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0003" x="1360" y="1282" width="188" height="413" frameX="-120" frameY="-152" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0004" x="1550" y="1282" width="188" height="413" frameX="-120" frameY="-152" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0005" x="0" y="1704" width="188" height="413" frameX="-120" frameY="-152" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0006" x="0" y="429" width="192" height="425" frameX="-124" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0007" x="194" y="429" width="192" height="425" frameX="-124" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0008" x="410" y="1282" width="188" height="415" frameX="-132" frameY="-150" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0009" x="600" y="1282" width="188" height="415" frameX="-132" frameY="-150" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0010" x="790" y="1282" width="188" height="415" frameX="-132" frameY="-150" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao bate0011" x="980" y="1282" width="188" height="415" frameX="-132" frameY="-150" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0000" x="656" y="856" width="173" height="423" frameX="-194" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0001" x="831" y="856" width="173" height="423" frameX="-194" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0002" x="1356" y="856" width="192" height="420" frameX="-173" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0003" x="1550" y="856" width="192" height="420" frameX="-173" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0004" x="406" y="0" width="190" height="426" frameX="-175" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0005" x="598" y="0" width="190" height="426" frameX="-175" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0006" x="1006" y="856" width="173" height="422" frameX="-194" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0007" x="1181" y="856" width="173" height="422" frameX="-194" frameY="-145" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0008" x="0" y="1282" width="203" height="420" frameX="-164" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0009" x="205" y="1282" width="203" height="420" frameX="-164" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0010" x="0" y="0" width="201" height="427" frameX="-166" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao corre0011" x="203" y="0" width="201" height="427" frameX="-166" frameY="-139" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0000" x="0" y="856" width="162" height="424" frameX="-139" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0001" x="164" y="856" width="162" height="424" frameX="-139" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0002" x="790" y="0" width="163" height="426" frameX="-142" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0003" x="955" y="0" width="163" height="426" frameX="-142" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0004" x="1120" y="0" width="170" height="426" frameX="-143" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0005" x="1292" y="0" width="170" height="426" frameX="-143" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0006" x="1464" y="0" width="163" height="426" frameX="-142" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0007" x="1629" y="0" width="163" height="426" frameX="-142" frameY="-142" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0008" x="328" y="856" width="162" height="424" frameX="-139" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0009" x="492" y="856" width="162" height="424" frameX="-139" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0010" x="388" y="429" width="164" height="425" frameX="-134" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0011" x="554" y="429" width="164" height="425" frameX="-134" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0012" x="720" y="429" width="171" height="425" frameX="-126" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0013" x="893" y="429" width="171" height="425" frameX="-126" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0014" x="1066" y="429" width="164" height="425" frameX="-134" frameY="-143" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_roupao idle0015" x="1232" y="429" width="164" height="425" frameX="-134" frameY="-143" frameWidth="440" frameHeight="580"/>
+</TextureAtlas>

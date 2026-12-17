@@ -1,0 +1,32 @@
+{
+	"songs": [
+		[
+			"Zona VIP",
+			"valdo-qfc",
+			[
+				201,
+				162,
+				58
+			]
+		]
+	],
+	"weekCharacters": [
+		"valdo-qfc",
+		"bf-qfc",
+		"gf-qfc"
+	],
+	"weekBackground": "zonavip",
+	"weekBefore": "qfc-dutra",
+	"storyName": "A FINAL: BF vs Coach Valdo na Zona Segura VIP",
+	"weekName": "Semana Final: Zona VIP",
+	"freeplayColor": [
+		201,
+		162,
+		58
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": false,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

@@ -754,6 +754,8 @@ js({'songs': [['Rapidinho', 'toninho-qfc', [242, 168, 29]], ['Ao Vivo', 'kaique-
 exec(open(os.path.join(AQUI, 'bloco_saudade.py')).read())
 exec(open(os.path.join(AQUI, 'bloco_frigideira.py')).read())
 exec(open(os.path.join(AQUI, 'bloco_umagota.py')).read())
+# ---------------- música 7: "Zona VIP" (Coach Valdo) — a FINAL, no shopping cercado pela horda ----------------
+exec(open(os.path.join(AQUI, 'bloco_zonavip.py')).read())
 
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
@@ -791,5 +793,10 @@ A frigideira::turma::O "PA!" da serie (som da frigideira de ferro da Vo)::https:
 Uma Gota (musica 6, Semana 2)
 Dra. Helena (voz)::turma::Chromatic de PALAVRAS da Dra. Helena ("gelo", "agua", "cura", "remedio", "tempo", "Agora", "Brasil") e as falas inteiras dela (Ep. 2 e 3)::https://github.com/backroomneiro21-bot/Poo::C76B8F
 Sgt. Baltazar::turma::"Nunca se sabe quando vai precisar de uma nuvem." (Ep. 3) - o esguicho de neblina do extintor::https://github.com/backroomneiro21-bot/Poo::C0392B
+
+Zona VIP (musica 7, a final)
+Coach Valdo (voz)::turma::Chromatic de VOGAIS do Coach Valdo (sorteada) e as falas dele ("Bem-vindo a Zona VIP!", "Pix! Pix! Pix-Pix!")::https://github.com/backroomneiro21-bot/Poo::E8B83A
+Turma machucada::turma::Toninho, Kaique, Baltazar, Vo Zefa, Mari e Dra. Helena na plateia do palco, enfaixados depois da Dutra::https://github.com/backroomneiro21-bot/Poo::F2A81D
+Brutus::turma::O seguranca do shopping ("Nove mil, novecentos e noventa e nove. Por cabeca.")::https://github.com/backroomneiro21-bot/Poo::5A5A6A
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

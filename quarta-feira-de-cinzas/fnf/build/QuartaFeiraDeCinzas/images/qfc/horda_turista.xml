@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod: horda_turista (24 fps) -->
+<TextureAtlas imagePath="horda_turista.png">
+	<SubTexture name="horda_turista bate0000" x="0" y="818" width="192" height="405" frameX="-124" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0001" x="194" y="818" width="192" height="405" frameX="-124" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0002" x="604" y="1225" width="188" height="395" frameX="-120" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0003" x="794" y="1225" width="188" height="395" frameX="-120" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0004" x="984" y="1225" width="188" height="395" frameX="-120" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0005" x="1174" y="1225" width="188" height="395" frameX="-120" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0006" x="388" y="818" width="192" height="405" frameX="-124" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0007" x="582" y="818" width="192" height="405" frameX="-124" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0008" x="1364" y="1225" width="188" height="395" frameX="-132" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0009" x="1554" y="1225" width="188" height="395" frameX="-132" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0010" x="0" y="1628" width="188" height="395" frameX="-132" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista bate0011" x="190" y="1628" width="188" height="395" frameX="-132" frameY="-170" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0000" x="776" y="818" width="173" height="404" frameX="-194" frameY="-164" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0001" x="951" y="818" width="173" height="404" frameX="-194" frameY="-164" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0002" x="1476" y="818" width="192" height="401" frameX="-173" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0003" x="0" y="1225" width="192" height="401" frameX="-173" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0004" x="406" y="0" width="190" height="407" frameX="-175" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0005" x="598" y="0" width="190" height="407" frameX="-175" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0006" x="1126" y="818" width="173" height="403" frameX="-194" frameY="-164" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0007" x="1301" y="818" width="173" height="403" frameX="-194" frameY="-164" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0008" x="194" y="1225" width="203" height="401" frameX="-164" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0009" x="399" y="1225" width="203" height="401" frameX="-164" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0010" x="0" y="0" width="201" height="408" frameX="-166" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista corre0011" x="203" y="0" width="201" height="408" frameX="-166" frameY="-158" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0000" x="790" y="0" width="162" height="406" frameX="-139" frameY="-161" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0001" x="954" y="0" width="162" height="406" frameX="-139" frameY="-161" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0002" x="1118" y="0" width="168" height="406" frameX="-142" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0003" x="1288" y="0" width="168" height="406" frameX="-142" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0004" x="1458" y="0" width="173" height="406" frameX="-143" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0005" x="1633" y="0" width="173" height="406" frameX="-143" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0006" x="0" y="410" width="168" height="406" frameX="-142" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0007" x="170" y="410" width="168" height="406" frameX="-142" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0008" x="340" y="410" width="162" height="406" frameX="-139" frameY="-161" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0009" x="504" y="410" width="162" height="406" frameX="-139" frameY="-161" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0010" x="668" y="410" width="168" height="406" frameX="-130" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0011" x="838" y="410" width="168" height="406" frameX="-130" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0012" x="1008" y="410" width="173" height="406" frameX="-124" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0013" x="1183" y="410" width="173" height="406" frameX="-124" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0014" x="1358" y="410" width="168" height="406" frameX="-130" frameY="-162" frameWidth="440" frameHeight="580"/>
+	<SubTexture name="horda_turista idle0015" x="1528" y="410" width="168" height="406" frameX="-130" frameY="-162" frameWidth="440" frameHeight="580"/>
+</TextureAtlas>

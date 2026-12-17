@@ -1,0 +1,12 @@
+{
+	"image": "menu_valdo-qfc",
+	"scale": 1,
+	"position": [
+		-64,
+		-24
+	],
+	"idle_anim": "M valdo idle",
+	"confirm_anim": "M valdo idle",
+	"flipX": false,
+	"antialiasing": true
+}

@@ -1,0 +1,45 @@
+{
+	"directory": "",
+	"defaultZoom": 0.8,
+	"stageUI": "",
+	"isPixelStage": false,
+	"boyfriend": [
+		796,
+		156
+	],
+	"girlfriend": [
+		264,
+		69
+	],
+	"opponent": [
+		-20,
+		148
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		0,
+		40
+	],
+	"camera_opponent": [
+		0,
+		40
+	],
+	"camera_girlfriend": [
+		0,
+		40
+	],
+	"camera_speed": 1,
+	"preload": {
+		"images/qfc/zv_fora": 1,
+		"images/qfc/zv_vidro": 1,
+		"images/qfc/zv_vidro_quebrado": 1,
+		"images/qfc/zv_grade": 1,
+		"images/qfc/zv_palco": 1,
+		"images/qfc/zv_frente": 1
+	},
+	"_editorMeta": {
+		"dad": "valdo-qfc",
+		"boyfriend": "bf-qfc",
+		"gf": "gf-vip"
+	}
+}
