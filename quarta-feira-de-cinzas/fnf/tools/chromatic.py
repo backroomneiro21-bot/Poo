@@ -126,7 +126,7 @@ class Fala:
         self.v = v; self.m = m; self.midi = float(np.median(miolo))
         idx = np.where(v)[0]; self.v0, self.v1 = int(idx[0]), int(idx[-1])
 
-    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1, formante_fixo=0.0):
+    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1, formante_fixo=0.0, centra=False):
         """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio.
         v2 (2026): a vogal esticada é interpolada quadro a quadro (sem "degrau"/zumbido de quadro repetido),
         vibrato leve só no fim das notas longas, formantes acompanham um pouco (10%) quando o tom vai longe
@@ -149,6 +149,8 @@ class Fala:
         v = self.v[np.rint(pos).astype(int).clip(0, nt - 1)]
         mi = np.nan_to_num(self.m[i0] - self.midi) * (1 - w[:, 0]) + np.nan_to_num(self.m[i1] - self.midi) * w[:, 0]
         dev = np.clip(mi, -2.5, 2.5); nq = len(pos); tt = np.arange(nq) * FP / 1000
+        if centra and dur is not None and len(pos) > nt:   # o pedaço SEGURADO fica exatamente no tom (o sobe-e-desce gira em volta dele):
+            dev = dev - np.median(dev[seg])                 # sem isso, se o miolo da vogal estava abaixo do tom médio da fala, a nota longa saía ~12 cents baixa
         c = k * dev * 100   # cents
         if bend:
             if not callable(bend): from voz_bf import curva

@@ -17,7 +17,7 @@ for vg in 'aeiou':
     print(f'  vogal {vg}: tom natural {nome_nota(round(s.midi))} ({s.midi:.1f}), {s.n / SR:.2f} s, lead {s.lead * 1000:.0f} ms')
     os.makedirs(os.path.join(PASTA, vg)); linha = []
     for m in range(lo, hi + 1):
-        y = normaliza(nivela(s.canta(m, dur=DUR, k=0.08, rel_ms=70, vib=12, formante=0))) * 0.8
+        y = normaliza(nivela(s.canta(m, dur=DUR, k=0.08, rel_ms=70, vib=12, formante=0, centra=True))) * 0.8
         sf.write(os.path.join(PASTA, vg, f'{nome}_{vg}_{nome_nota(m).replace("#", "s")}.wav'), y, SR)
         linha += [y, np.zeros(int(0.12 * SR))]
     esc = np.concatenate(linha); sf.write(os.path.join(PASTA, f'{nome}_escala_{vg}.wav'), esc, SR); tudo += [esc, np.zeros(int(0.6 * SR))]

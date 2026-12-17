@@ -6,18 +6,28 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 nome, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); rng = range(lo, hi + 1)
 COR = {'a': '#d0342c', 'e': '#e8a317', 'i': '#2e9e4f', 'o': '#2c6fd0', 'u': '#8a3fc0'}
 
-def tom(y, m):  # dois detectores; quando discordam (erro de oitava de um deles) vale o que não saltou
-    cs = []; vz = 0
-    for det in ('harvest', 'dio'):
-        f0, t = getattr(pw, det)(y, SR, f0_floor=max(50, hz(m) / 2.5), f0_ceil=1400, frame_period=5)
-        if det == 'dio': f0 = pw.stonemask(y, f0, t, SR)
+def tom(y, m):  # três detectores (harvest, dio, Praat); quando discordam (erro de oitava de um deles) vale o que não saltou
+    # no "i" agudo o 4º harmônico cai em cima do F2 (~2,7 kHz) e fica mais forte que a fundamental: o harvest se perde, o Praat não
+    import parselmouth
+    cs = []
+    for det in ('harvest', 'dio', 'praat'):
+        if det == 'praat':
+            p = parselmouth.Sound(y, SR).to_pitch_ac(0.005, max(50, hz(m) / 2), 15, False, 0.03, 0.45, 0.01, 0.35, 0.14, 2000)
+            f0 = np.nan_to_num(p.selected_array['frequency']); t = p.xs()
+        else:
+            f0, t = getattr(pw, det)(y, SR, f0_floor=max(50, hz(m) / 2.5), f0_ceil=1400, frame_period=5)
+            if det == 'dio': f0 = pw.stonemask(y, f0, t, SR)
         v = f0[f0 > 0]
-        if det == 'harvest': vz = len(v) / max(1, len(f0)); fh, th = f0, t
-        if len(v) >= 8: v = v[len(v) // 3:]; cs.append(np.median(1200 * np.log2(v / hz(m))))
-    return (min(cs, key=abs) if cs else np.nan), vz, fh, th
+        if len(v) >= 8: c = np.median(1200 * np.log2(v[len(v) // 3:] / hz(m))); cs.append((abs(c), c, len(v) / max(1, len(f0)), f0, t))
+    if not cs: return np.nan, 0, np.zeros(1), np.zeros(1)
+    bons = [z for z in cs if z[0] < 50]   # entre os que acertaram a oitava, vale o que ouviu voz o tempo todo
+    _, c, vz, f0, t = max(bons, key=lambda z: z[2]) if bons else min(cs, key=lambda z: z[0]); return c, vz, f0, t
 
 def ceps(y, m=None):  # "cara" da vogal: cepstro do envelope do WORLD (até 5 kHz), no miolo da nota
-    f0, t = pw.harvest(y, SR, f0_floor=50 if m is None else max(50, hz(m) / 2.5), f0_ceil=1400, frame_period=5); sp = pw.cheaptrick(y, f0, t, SR)
+    f0, t = pw.harvest(y, SR, f0_floor=50 if m is None else max(50, hz(m) / 2.5), f0_ceil=1400, frame_period=5)
+    if m is not None and (f0 > 0).mean() < 0.5:   # harvest perdido (i agudo): usa o dio
+        f0, t = pw.dio(y, SR, f0_floor=max(50, hz(m) / 2.5), f0_ceil=1600, frame_period=5); f0 = pw.stonemask(y, f0, t, SR)
+    sp = pw.cheaptrick(y, f0, t, SR)
     v = np.where(f0 > 0)[0]; v = v[len(v) // 4: 3 * len(v) // 4]
     fr = np.linspace(0, SR / 2, sp.shape[1]); L = np.log(np.mean(sp[v], 0)[fr < 5000] + 1e-12)
     from scipy.fft import dct
@@ -46,7 +56,7 @@ for vg in 'aeiou':
         y, _ = sf.read(f'chromatic/{nome}_vogais/{vg}/{nome}_{vg}_{nome_nota(m).replace("#", "s")}.wav')
         c, vz, f0, t = tom(y, m); xs.append(m); ys.append(m + c / 100); err.append(abs(c))
         # voz contínua: entre o primeiro e o último quadro com voz não pode haver buraco
-        iv = np.where(f0 > 0)[0]; buraco = (iv[-1] - iv[0] + 1) - len(iv); vz_min = min(vz_min, 1 - buraco / max(1, len(iv)))
+        iv = np.where(f0 > 0)[0]; buraco = (iv[-1] - iv[0] + 1) - len(iv) if len(iv) else len(f0); vz_min = min(vz_min, 1 - buraco / max(1, len(iv)))
         h = int(0.02 * SR); e = np.array([np.sqrt(np.mean(y[i:i + h] ** 2)) for i in range(0, len(y) - h, h)])
         # engasgo = o volume cai e VOLTA (buraco no meio); o fim natural da nota não conta
         mid = e[3:-4]

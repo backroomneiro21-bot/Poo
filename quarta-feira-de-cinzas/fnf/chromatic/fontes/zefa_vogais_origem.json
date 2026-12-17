@@ -1,0 +1,64 @@
+{
+ "a": {
+  "de_onde": "LAta",
+  "arquivo": "ep03/vozes/z03.mp3",
+  "de": 6.34,
+  "ate": 6.46,
+  "tom": "F3",
+  "engasgo_teste_dB": 1.7,
+  "F1": 910,
+  "F2": 1556
+ },
+ "e": {
+  "de_onde": "Ele",
+  "arquivo": "ep03/vozes/z01.mp3",
+  "de": 2.4,
+  "ate": 2.625,
+  "tom": "E4",
+  "engasgo_teste_dB": 1.6,
+  "F1": 666,
+  "F2": 2413
+ },
+ "i": {
+  "de_onde": "soZInho",
+  "arquivo": "ep02/vozes_v4/z01.mp3",
+  "de": 4.62,
+  "ate": 4.805,
+  "tom": "B3",
+  "engasgo_teste_dB": 1.5,
+  "F1": 398,
+  "F2": 2622
+ },
+ "o": {
+  "de_onde": "ROUba",
+  "arquivo": "ep03/vozes/z03.mp3",
+  "de": 8.765,
+  "ate": 8.89,
+  "tom": "D#4",
+  "engasgo_teste_dB": 1.7,
+  "F1": 612,
+  "F2": 941
+ },
+ "u": {
+  "de_onde": "O (mundo)",
+  "arquivo": "ep02/vozes_v4/z04.mp3",
+  "de": 1.92,
+  "ate": 2.125,
+  "tom": "A#3",
+  "engasgo_teste_dB": 1.1,
+  "F1": 270,
+  "F2": 1359
+ },
+ "distancias_entre_vogais": {
+  "a-e": 38.4,
+  "a-i": 48.4,
+  "a-o": 51.9,
+  "a-u": 43.6,
+  "e-i": 35.1,
+  "e-o": 55.2,
+  "e-u": 39.4,
+  "i-o": 57.3,
+  "i-u": 41.9,
+  "o-u": 41.0
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "quando": "2026-12-17T01:35:41",
+ "como": "secrets.choice, uma moeda por personagem",
+ "resultado": {
+  "Vó Zefa": "vogais (a, e, i, o, u)",
+  "Dra. Helena": "palavras",
+  "Coach Valdo": "vogais (a, e, i, o, u)"
+ }
+}
