@@ -119,10 +119,10 @@ export function santuario(E) {
   const tij = toon('#ffffff', { map: P.tex(tijoloTex(), 4, 4) }), pedra = toon('#efe6d4'), telh = toon('#5a5f66'), branco = toon('#f2efe6'), concreto = texM(T.concreto(6, '#d2ccc0'), 6, 4);
   // chão: esplanada de placas + gramado em volta + morros
   add(st, box(170, 0.1, 140), texM(T.concreto(11, '#d8d2c6'), 34, 28), 0, -0.05, 6, NC);
-  add(st, box(900, 0.1, 900), texM(T.grama(12), 90, 90), 0, -0.12, 0, NC);
+  add(st, box(900, 0.1, 900), texM(T.grama(12), 90, 90), 0, -0.12, 0, NC).userData.noink = true;
   for (let k = 0; k < 40; k++) { const a = k / 40 * PI * 2, d = 330 + r() * 120; const h = add(st, sph(1, 14, 8), toon(['#4f7a48', '#5a8450', '#47704a', '#62885a'][k % 4]), Math.cos(a) * d, -14, Math.sin(a) * d, NC); h.scale.set(60 + r() * 50, 30 + r() * 40, 50 + r() * 30); }
   // a cidade em volta (casinhas e prédios baixos)
-  for (let k = 0; k < 120; k++) { const a = r() * PI * 2, d = 140 + r() * 160; const x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(z - PASS.z) < 14 && x < -90) continue; const w = 6 + r() * 8, h = 4 + r() * (r() < 0.2 ? 22 : 8), dd = 6 + r() * 7;
+  for (let k = 0; k < 120; k++) { const a = r() * PI * 2, d = 140 + r() * 160; const x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(z - PASS.z) < 14 && x < -90) continue; const w = 6 + r() * 8, h = 4 + r() * (r() < 0.2 ? 22 : 8), dd = 6 + r() * 7; if (Math.abs(x) < 55 && z > 60) continue; // livra a estrada de chegada
     add(st, box(w, h, dd), toon(['#efe6d4', '#f4d9b0', '#d8e6ec', '#f2c9b8', '#e6e2d8'][k % 5]), x, h / 2, z, NC); add(st, box(w + 0.4, 0.6, dd + 0.4), toon('#b0583a'), x, h + 0.3, z, NC); }
   // ===== BASÍLICA =====
   const B = grp(st, 0, 0, -95); const H = 24;
@@ -224,7 +224,7 @@ export function santuario(E) {
     X.chamas = chamas.map(([x, y, z]) => [x + SALA[0], y, z + SALA[1]]);
     // o canto da foto da Vó (mesinha com toalha de renda)
     const mf = grp(sg, FOTO_L[0], 0, FOTO_L[1]); add(mf, box(0.9, 0.8, 0.6), toon('#8a5a36'), 0, 0.4, 0); add(mf, box(0.95, 0.02, 0.65), toon('#f7f4ea'), 0, 0.81, 0); }
-  { const fg = new THREE.Group(); S.add(fg); dyn(fg); const c3 = { ...E.CAST.zefa3, propR: 'pan', R: 'up' }; const ft = fotoTex(E, c3, { bg: '#7ab8e8', legenda: 'A VÓ MAIS BRABA DO BRASIL', expr: 'determined', w: 384, h: 450 });
+  { const fg = new THREE.Group(); S.add(fg); dyn(fg); const c3 = { ...E.CAST.zefa3, propR: 'pan', R: 'up' }; const ft = fotoTex(E, c3, { bg: '#7ab8e8', legenda: 'A VÓ MAIS BRABA DO BRASIL', expr: 'determined', w: 512, h: 600 });
     const fm = add(fg, new THREE.PlaneGeometry(0.38, 0.445), basic(ft), 0, 0.23, 0, NC); fm.userData.noink = true; add(fg, box(0.42, 0.49, 0.02), toon('#6a4426'), 0, 0.23, -0.012, NC); fg.position.set(SALA[0] + FOTO_L[0] + 0.1, 0.82, SALA[1] + FOTO_L[1] - 0.12); fg.rotation.y = PI / 2 + 0.2; fg.rotation.x = -0.1;
     // vela nova (acesa pela Irmã Socorro)
     const vp = [SALA[0] + FOTO_L[0] + 0.05, 0.82, SALA[1] + FOTO_L[1] + 0.2]; const vn = grp(S, ...vp); dyn(vn); add(vn, cyl(0.035, 0.035, 0.26, 8), toon('#f7f2e4'), 0, 0.13, 0); const ch = add(vn, new THREE.ConeGeometry(0.025, 0.08, 6), glowM('#ffd27a'), 0, 0.31, 0, NC); X.velaNova = { g: vn, chama: ch, p: [vp[0], vp[1] + 0.31, vp[2]] }; X.foto = fg; }
@@ -232,6 +232,14 @@ export function santuario(E) {
   { const og = grp(st, ESC[0], 0, ESC[1]); const W = 6, D = 5, Hh = 3.2; const azul = toon('#a8c8e0'), cal = toon('#f4f0e6');
     add(og, box(W, 0.1, D), toon('#b98a5a'), 0, 0, 0, NC); add(og, box(W, 0.1, D), cal, 0, Hh, 0, NC);
     for (const [x, z, w, d] of [[0, -D / 2, W, 0.2], [-W / 2, 0, 0.2, D], [W / 2, 0, 0.2, D]]) { add(og, box(w, 1.2, d), azul, x, 0.6, z, NC); add(og, box(w, Hh - 1.2, d), cal, x, 1.2 + (Hh - 1.2) / 2, z, NC); }
+    // parede da frente (com porta), pra não ver o céu atrás da Helena
+    for (const [x, w] of [[-2.65, 0.7], [0.85, 4.3]]) { add(og, box(w, 1.2, 0.2), azul, x, 0.6, D / 2, NC); add(og, box(w, Hh - 1.2, 0.2), cal, x, 1.2 + (Hh - 1.2) / 2, D / 2, NC); }
+    add(og, box(1.0, Hh - 2.15, 0.2), cal, -1.8, 2.15 + (Hh - 2.15) / 2, D / 2, NC); add(og, box(0.94, 2.1, 0.06), toon('#7a4a2a'), -1.8, 1.05, D / 2 - 0.02, NC); add(og, cyl(0.03, 0.03, 0.1, 6), toon('#e2c27a'), -1.42, 1.0, D / 2 - 0.08, NC);
+    for (const [x, y, w, h] of [[-2.3, 1.08, 0.08, 2.16], [-1.3, 1.08, 0.08, 2.16], [-1.8, 2.16, 1.08, 0.08]]) add(og, box(w, h, 0.26), toon('#f2efe6'), x, y, D / 2, NC);
+    // mural de cortiça com avisos, calendário e relógio na parede da frente
+    add(og, box(1.6, 1.0, 0.04), toon('#b5895a'), 0.6, 1.75, D / 2 - 0.12, NC); for (let k = 0; k < 9; k++) add(og, box(0.26, 0.3, 0.01), toon(['#f7f2e4', '#fff3a8', '#ffd1e8', '#cfe6b8', '#f7f2e4', '#bfe0ff'][k % 6]), 0.0 + (k % 4) * 0.38 + ((k * 37) % 7) * 0.008, 1.5 + Math.floor(k / 4) * 0.34 + ((k * 53) % 5) * 0.008, D / 2 - 0.145, NC);
+    add(og, box(0.5, 0.62, 0.02), toon('#f7f2e4'), 2.0, 1.75, D / 2 - 0.12, NC); add(og, box(0.5, 0.16, 0.025), toon('#e8303a'), 2.0, 1.98, D / 2 - 0.125, NC);
+    { const rl = add(og, cyl(0.22, 0.22, 0.05, 20), toon('#f7f2e4'), -0.6, 2.55, D / 2 - 0.12, NC); rl.rotation.x = PI / 2; const ar = add(og, cyl(0.24, 0.24, 0.04, 20), toon('#2b2b3a'), -0.6, 2.55, D / 2 - 0.1, NC); ar.rotation.x = PI / 2; add(og, box(0.02, 0.15, 0.02), toon('#2b2b3a'), -0.6, 2.6, D / 2 - 0.16, NC); add(og, box(0.11, 0.02, 0.02), toon('#2b2b3a'), -0.55, 2.55, D / 2 - 0.16, NC); }
     // janela na parede do fundo com a Basílica lá fora
     tela(og, ceuJanTex(), 2.2, 1.6, 1.2, 1.9, -D / 2 + 0.12, 0); for (const [x, y, w, h] of [[1.2, 2.72, 2.4, 0.1], [1.2, 1.08, 2.4, 0.1], [0.02, 1.9, 0.1, 1.7], [2.38, 1.9, 0.1, 1.7], [1.2, 1.9, 0.06, 1.6]]) add(og, box(w, h, 0.12), toon('#f2efe6'), x, y, -D / 2 + 0.14, NC);
     // mesa, cadeira, arquivo, estante, crucifixo e a imagem de Nossa Senhora
@@ -255,6 +263,11 @@ export function santuario(E) {
     const arc = add(ag, geo, am, 0, 0, 0, NC); arc.userData.noink = true; arc.userData.ndSkip = true; ag.position.set(-30, 2, PASS.z - 6); X.arco = (k, x = -30) => { am.opacity = 0.55 * k; ag.visible = k > 0.01; ag.position.x = x; }; X.arco(0); }
   X.nuvemTex = nuvemTex();
   X.halosVelas = halos(S, X.chamas, '#ffb347', 0.9, 1.0);
+  // estrada de chegada (fora do portão, para +z) com faixa e acostamento
+  add(st, box(11, 0.1, 340), texM(T.asfalto(32), 3, 85), 0, -0.04, 246, NC); for (let z = 80; z < 410; z += 12) add(st, box(0.15, 0.012, 4), toon('#f5c63a'), 0, 0.02, z, NC);
+  for (const s of [-1, 1]) add(st, box(0.15, 0.012, 340), toon('#f2efe6'), s * 5.2, 0.02, 246, NC);
+  // o helicóptero do Valdo passando alto sobre o Santuário (no último plano)
+  { const hg = new THREE.Group(); S.add(hg); dyn(hg); const heli = V3.helicopteroValdo(hg); dyn(heli); X.heli = { g: hg, pos: (x, y, z, ry = 0, roll = 0) => { hg.position.set(x, y, z); hg.rotation.set(roll, ry, 0); }, rotor: (a) => { heli.userData.rotor.rotation.y = a; heli.userData.rotorCauda.rotation.z = a * 3; } }; X.heli.pos(0, -300, 0); }
   S.add(E.mergeStatic(st));
   return X;
 }
@@ -265,17 +278,21 @@ export const DUT = { x: 4.5 };
 export function dutra6(E) {
   const S = E.set('dutra6'), st = new THREE.Group(), X = {}, r = rng(707);
   const Z0 = 400, Z1 = -3200, L = Z0 - Z1, zc = (Z0 + Z1) / 2;
-  add(st, box(1600, 0.1, L + 1200), texM(T.grama(21), 160, 400), 0, -0.14, zc, NC);
-  for (const s of [-1, 1]) { add(st, box(8.4, 0.1, L), texM(T.asfalto(31), 2, L / 8), s * 5, -0.04, zc, NC); add(st, box(0.15, 0.012, L), toon('#f2efe6'), s * 8.8, 0.012, zc, NC); add(st, box(0.15, 0.012, L), toon('#f5c63a'), s * 1.2, 0.012, zc, NC); }
+  // peças muito compridas: sem contorno (o contorno de malha gigante risca a tela quando passa atrás da câmera) ou em trechos de 100 m
+  const nk = (m) => { m.userData.noink = true; return m; };
+  // (uma malha só, mas subdividida a cada 100 m: triângulo de 3 km atrás da câmera vira risco na tela)
+  const trecho = (w, h, x, y, mat, seg = 100, z0 = Z0, z1 = Z1) => add(st, new THREE.BoxGeometry(w, h, z0 - z1, 1, 1, Math.ceil((z0 - z1) / seg)), mat, x, y, (z0 + z1) / 2, NC);
+  trecho(1600, 0.1, 0, -0.14, texM(T.grama(21), 160, 400), 100, Z0 + 600, Z1 - 600);
+  for (const s of [-1, 1]) { trecho(8.4, 0.1, s * 5, -0.04, texM(T.asfalto(31), 2, L / 8)); trecho(0.15, 0.012, s * 8.8, 0.012, toon('#f2efe6')); trecho(0.15, 0.012, s * 1.2, 0.012, toon('#f5c63a')); }
   for (let z = Z0; z > Z1; z -= 12) for (const s of [-1, 1]) add(st, box(0.15, 0.012, 4), toon('#f2efe6'), s * 5, 0.012, z, NC);
-  add(st, box(1.6, 0.04, L), toon('#5d8a3c'), 0, 0.0, zc, NC); add(st, box(0.1, 0.35, L), M.aco, 0, 0.55, zc, NC); for (let z = Z0; z > Z1; z -= 4) add(st, box(0.1, 0.55, 0.1), M.aco, 0, 0.28, z, NC);
-  for (const s of [-1, 1]) { add(st, box(0.1, 0.35, L), M.aco, s * 10.4, 0.55, zc, NC); for (let z = Z0; z > Z1; z -= 4) add(st, box(0.1, 0.55, 0.1), M.aco, s * 10.4, 0.28, z, NC); }
+  trecho(1.6, 0.04, 0, 0.0, toon('#5d8a3c')); trecho(0.1, 0.35, 0, 0.55, M.aco); for (let z = Z0; z > Z1; z -= 4) add(st, box(0.1, 0.55, 0.1), M.aco, 0, 0.28, z, NC);
+  for (const s of [-1, 1]) { trecho(0.1, 0.35, s * 10.4, 0.55, M.aco); for (let z = Z0; z > Z1; z -= 4) add(st, box(0.1, 0.55, 0.1), M.aco, s * 10.4, 0.28, z, NC); }
   // eucaliptos em fileiras, morros (Mantiqueira de um lado, Serra do Mar do outro), pastos com cerca
   const euc = (x, z, h) => { add(st, cyl(0.12, 0.2, h, 6), toon('#d8d2c4'), x, h / 2, z, NC); const c = add(st, sph(1, 8, 6), toon(['#5f7f52', '#6a8a5a', '#56744a'][Math.floor(r() * 3)]), x, h * 0.78, z, NC); c.scale.set(1.6, h * 0.28, 1.6); };
   for (let z = Z0; z > Z1; z -= 7 + r() * 6) { if (r() < 0.55) for (let k = 0; k < 3; k++) euc(-24 - k * 6 - r() * 3, z + r() * 3, 14 + r() * 8); if (r() < 0.35) euc(22 + r() * 30, z, 12 + r() * 8); if (r() < 0.25) arvore(st, 16 + r() * 40, z, 5 + r() * 3, 'copa'); }
   for (let k = 0; k < 70; k++) { const s = k % 2 ? -1 : 1; const h = add(st, sph(1, 14, 8), toon(s < 0 ? ['#4a6a7a', '#56788a', '#5f8292'][k % 3] : ['#6a8a5a', '#5f7f52', '#7a9a62'][k % 3]), s * (260 + r() * 300), -10, Z0 - k * 55 - r() * 30, NC);
     h.scale.set(130 + r() * 120, s < 0 ? 140 + r() * 120 : 50 + r() * 50, 90 + r() * 60); }
-  for (let z = Z0; z > Z1; z -= 3) add(st, box(0.08, 1.1, 0.08), toon('#8a6a4a'), 14, 0.55, z, NC); add(st, box(0.04, 0.04, L), toon('#8a6a4a'), 14, 0.9, zc, NC);
+  for (let z = Z0; z > Z1; z -= 3) add(st, box(0.08, 1.1, 0.08), toon('#8a6a4a'), 14, 0.55, z, NC); trecho(0.04, 0.04, 14, 0.9, toon('#8a6a4a'));
   for (let k = 0; k < 40; k++) { const g = grp(st, 30 + r() * 120, 0, Z0 - r() * L, r() * 6); add(g, box(1.6, 0.9, 0.6), toon(['#f2efe6', '#2b2b33', '#c9a77a'][k % 3]), 0, 0.9, 0); add(g, box(0.5, 0.5, 0.45), toon('#f2efe6'), 0.95, 1.2, 0); } // vacas
   // placas e o outdoor do Valdo
   for (const [z, l1, l2] of [[-120, 'APARECIDA 95 km', 'SÃO PAULO 255 km'], [-1150, 'APARECIDA 60 km', 'GUARATINGUETÁ 45 km'], [-2300, 'APARECIDA 25 km', 'SANTUÁRIO NACIONAL']]) { const g = grp(st, 11.5, 0, z); for (const s of [-1, 1]) add(g, cyl(0.12, 0.12, 6.5, 8), M.aco, 0, 3.25, s * 1.6); const pl = tela(g, verdePlaca(l1, l2), 5.2, 2.0, -0.08, 5.6, 0, -PI / 2); }
