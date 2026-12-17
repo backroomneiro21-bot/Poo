@@ -1,0 +1,64 @@
+{
+ "a": {
+  "de_onde": "filA",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 6.72,
+  "ate": 6.91,
+  "tom": "A#2",
+  "engasgo_teste_dB": 2.7,
+  "F1": 588,
+  "F2": 1367
+ },
+ "e": {
+  "de_onde": "mEu (querido)",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 5.33,
+  "ate": 5.425,
+  "tom": "C3",
+  "engasgo_teste_dB": 2.9,
+  "F1": 387,
+  "F2": 1473
+ },
+ "i": {
+  "de_onde": "dIa",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 9.93,
+  "ate": 10.12,
+  "tom": "D3",
+  "engasgo_teste_dB": 2.9,
+  "F1": 297,
+  "F2": 1962
+ },
+ "o": {
+  "de_onde": "Ooolha",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 10.86,
+  "ate": 11.04,
+  "tom": "D3",
+  "engasgo_teste_dB": 3.1,
+  "F1": 648,
+  "F2": 918
+ },
+ "u": {
+  "de_onde": "segUro",
+  "arquivo": "fnf/vozes_mod/valdo01.mp3",
+  "de": 3.05,
+  "ate": 3.205,
+  "tom": "A#2",
+  "engasgo_teste_dB": 2.6,
+  "F1": 360,
+  "F2": 935
+ },
+ "distancias_entre_vogais": {
+  "a-e": 24.8,
+  "a-i": 62.5,
+  "a-o": 23.8,
+  "a-u": 29.1,
+  "e-i": 55.2,
+  "e-o": 37.4,
+  "e-u": 29.5,
+  "i-o": 68.1,
+  "i-u": 51.3,
+  "o-u": 28.0
+ }
+}

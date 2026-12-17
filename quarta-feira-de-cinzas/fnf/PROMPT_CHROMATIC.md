@@ -128,6 +128,10 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
      - **soluço de glote dentro da própria vogal** (volume que cai > 6 dB e volta, em janelas de 10 ms): o "É" de "promoção" da Zefa caía 12,8 dB no meio;
      - **vogal que soa como outra** pelos formantes F1/F2 (Praat, mediana de 5 tetos), depois de ajustar uma escala pro trato vocal do personagem: "GOSta" recortado soava "a", "tomA" e "viu" soavam "o";
      - e desempata por: vogal oral (anasalada soa "im"/"um"), tom firme, vogal mais longa e **mesma força de voz** (vogal gritada, bem acima do tom típico, destoa das faladas).
+     - Margem de formante: o "e" e o "o" têm duas versões no protótipo (fechado ê/ô e aberto é/ó). Na combinação final, conte **só a versão que a vogal escolhida é**: senão o "u" de verdade nunca passa (o "ô" fechado fica colado nele) e um "o" que na verdade é [u] ("isOpor" do Valdo) passa como "o". Sozinho, cada candidato precisa de margem > −0,8 bark.
+     - Voz nas notas de teste = o maior entre `dio` e Praat (no "i" agudo o `dio` perde a voz: deu 60% numa nota limpa).
+   - **A lista do `escolhe_vogais` é um ponto de partida; quem decide é a conferência.** Se os 2 primeiros forem parecidos, gere a escala com os dois e fique com o que tem **mais notas reconhecidas**. Na Zefa, "faRInha" afinava 1,6 cents melhor que "soZInho", mas 3 notas do "i" soavam "e": ficou "soZInho" (180/185 reconhecidas).
+   - Se o personagem não tem fala boa com alguma vogal (todas sussurradas, roucas ou sem o "u"), gere falas novas com a **mesma voz da série** (com a minha permissão, poucas e curtas, ~250 caracteres) cheias de vogal longa e clara: "TUDO!", "Uhuuul", "Ooolha", "meu querido", "segUro". No Valdo, a fala "Achei o meu produto" era sussurrada (4% com voz) e a outra não tinha "u" nem "e".
    - Formante de voz aguda é instável num teto só (o mesmo trecho vira "u" ou "o" conforme o teto): use a mediana de vários tetos. **Reconhecedor de fonemas (wav2vec2) não serve** pra vogal isolada cantada: erra até casos claros e quase nunca responde "e" ou "o".
    - Teste as versões gerando a escala com cada uma (ex.: uma nota a cada 2 semitons) e fique com a que: (1) mais se afasta do timbre das outras 4 vogais (cepstro), (2) não dá engasgo nas pontas e (3) é 100% com voz. No Trevor, o "u" do fim de "yOU" (tom grave, voz caindo) dava engasgo de 10,9 dB nas notas agudas; o de "put yOU off" deu 2,6 dB e ficou o "u" mais distinto do "o".
    - Personagem que grita muito (como o Trevor): evite o grito rouco/rasgado (o `harvest` marca metade como sem voz). Prefira o grito de harmônicos limpos e retos no espectrograma.
@@ -238,6 +242,8 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
 - Esticar "40–75% da parte com voz" numa palavra com consoante surda no meio: a nota longa fica com buraco.
 - Confiar no tom pedido ao WORLD em palavra com formante andando rápido: sai 15–20 cents baixo; use a afinação em malha fechada.
 - Escolher vogal só pela distância de cepstro: ela prefere vogal "diferente" mesmo que seja outra vogal disfarçada. Confira formantes.
+- Usar fala sussurrada (`[softly]`, `[whispers]`) como fonte: sem voz, o WORLD não tem o que cantar.
+- Tirar a decisão da vogal só da nota da lista: confira a escala pronta (reconhecimento) antes de trocar uma vogal que já foi aprovada.
 - Aceitar o corte só porque o whisper ouviu a palavra "dentro" do que ouviu ("gelo virou" contém "gelo"): tem que ser a mesma palavra.
 
 ## Entrega

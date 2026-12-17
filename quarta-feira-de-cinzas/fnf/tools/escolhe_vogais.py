@@ -71,10 +71,16 @@ def formantes(f, s, e):
         r.append([np.nanmedian([fm.get_value_at_time(k, t) for t in ts]) for k in (1, 2)])
     return np.median(np.array(r), 0)
 def margens(F, alfa):   # quanto cada vogal está mais perto da sua categoria do que da vizinha (bark), com a escala do falante alfa
+    # e/o têm 2 variantes (ê/é, ô/ó). Numa combinação com o "o" e o "e" já escolhidos, só a variante que eles REALMENTE são
+    # concorre com as outras vogais: se o "o" é um "ó" aberto, o "u" não pode ser confundido com um "ô" que não está no conjunto.
+    P = {w: [(p1 * alfa, p2 * alfa) for p1, p2 in PROTO[w]] for w in PROTO}
+    def d(f, p): return np.hypot(bark(f[0]) - bark(p[0]), bark(f[1]) - bark(p[1]))
+    for w in 'eo':
+        if w in F and len(F) > 1: P[w] = [min(P[w], key=lambda p: d(F[w], p))]
     out = {}
-    for v, (f1, f2) in F.items():
-        d = {w: min(np.hypot(bark(f1) - bark(p1 * alfa), bark(f2) - bark(p2 * alfa)) for p1, p2 in PROTO[w]) for w in 'aeiou'}
-        out[v] = min(d[w] for w in 'aeiou' if w != v) - d[v]
+    for v, f in F.items():
+        dd = {w: min(d(f, p) for p in P[w]) for w in 'aeiou'}
+        out[v] = min(dd[w] for w in 'aeiou' if w != v) - dd[v]
     return out
 ALFAS = np.linspace(0.8, 1.25, 19) * ESC
 TESTE = list(range(lo, hi + 1, 3))
@@ -92,7 +98,11 @@ for v, lst in CAND.items():
         for m in TESTE:
             z = normaliza(nivela(F.canta(m, dur=0.7, k=0.08, rel_ms=70, vib=12, formante=0, centra=True))) * 0.8
             engs.append(engasgo(z))
-            f0, _ = pw.dio(np.ascontiguousarray(z), SR, f0_floor=hz(m) / 2.5, f0_ceil=1600, frame_period=5); vozes.append((f0[10:-14] > 0).mean())
+            # voz: vale o detector que ouviu voz (dio ou Praat). No "i" agudo o 4º harmônico fica mais forte que a fundamental
+            # e o dio "perde" a voz numa nota limpa (C6 do "faRInha": dio 60%, Praat 100%)
+            f0, _ = pw.dio(np.ascontiguousarray(z), SR, f0_floor=hz(m) / 2.5, f0_ceil=1600, frame_period=5)
+            pp = parselmouth.Sound(z, SR).to_pitch_ac(0.005, hz(m) / 2, 15, False, 0.03, 0.45, 0.01, 0.35, 0.14, 2000).selected_array['frequency']
+            vozes.append(max((f0[10:-14] > 0).mean(), (pp[8:-16] > 0).mean()))
         d = dict(v=v, rot=rot, f=f, s=round(s, 3), e=round(e, 3), dur=round(e - s, 3), midi=round(F.midi, 1), voz_fonte=round(float(F.v.mean()), 3), queda=round(float(queda_fonte(y)), 1),
                  eng=round(float(max(engs)), 1), voz=round(float(min(vozes)), 3), ceps=cc, y=y, nasal='nasal' in marca,
                  tremido=round(float(np.nanstd(F.m[F.v]) * 100), 0),   # quanto o tom balança dentro da vogal (cents)
@@ -106,7 +116,8 @@ for v in INFO:
     for d in INFO[v]:
         F, rot, s, e = None, d['rot'], d['s'], d['e']
         d['marg_solo'] = max(margens({v: d['F']}, al)[v] for al in (ALFA * 0.95, ALFA, ALFA * 1.05))   # é essa vogal mesmo, nessa voz?
-        d['passa'] = d['eng'] <= 4.5 and d['voz'] >= 0.965 and d['dur'] >= 0.09 and d['voz_fonte'] >= 0.9 and d['queda'] <= 6 and d['marg_solo'] > 0
+        # sozinha só reprova a vogal CLARAMENTE disfarçada (margem < -0,8 bark); a fronteira ô/u e ê/i quem decide é a combinação
+        d['passa'] = d['eng'] <= 4.5 and d['voz'] >= 0.965 and d['dur'] >= 0.09 and d['voz_fonte'] >= 0.9 and d['queda'] <= 6 and d['marg_solo'] > -0.8
         print(f"  {v} {rot:14s} núcleo {s:.2f}-{e:.2f} ({e - s:.2f} s) tom {nome_nota(round(d['midi']))} tremido {d['tremido']:3.0f} c{' nasal' if d['nasal'] else ''} engasgo {d['eng']:4.1f} dB voz {100 * d['voz']:.0f}% (fonte {100 * d['voz_fonte']:.0f}%, queda {d['queda']} dB) F1 {d['F'][0]:4.0f} F2 {d['F'][1]:4.0f} margem {d['marg_solo']:+.1f} {'ok' if d['passa'] else '--'}", flush=True)
 # melhor combinação: a menor distância entre duas vogais é a maior possível (só candidatos que passam; se nenhum passa, usa todos)
 opc = {v: [d for d in INFO[v] if d['passa']] or INFO[v] for v in INFO}
