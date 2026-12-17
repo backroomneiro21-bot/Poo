@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden;background:#f3e9d6}
+.top{position:absolute;left:40px;top:22px;display:flex;align-items:center;gap:18px} h1{font-family:Lilita;font-weight:400;font-size:62px;margin:0;line-height:1}
+.selo{font-family:Lilita;font-size:24px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg)}
+.sub{position:absolute;left:40px;top:92px;font-size:22px;font-weight:800}
+.hud{position:absolute;right:40px;top:26px;display:flex;gap:10px}
+.hud span{font-family:Lilita;font-size:26px;background:#2b1f1c;color:#ffd23a;border-radius:12px;padding:4px 14px}.hud span.g{color:#8fd8ff}
+.grid{position:absolute;left:40px;top:136px;width:1840px;height:910px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:16px}
+.c{position:relative;border:5px solid #2b1f1c;border-radius:22px;overflow:hidden;background:#fff}
+.c canvas{position:absolute;left:0;top:0}
+.n{position:absolute;left:14px;top:8px;font-family:Lilita;font-size:30px;line-height:1}
+.st{position:absolute;left:12px;right:10px;top:42px;font-family:Lilita;font-size:14.5px;line-height:1.15;background:#2b1f1c;color:#fff;border-radius:9px;padding:1px 10px}
+.tx{position:absolute;left:150px;right:10px;top:76px;font-size:13.6px;line-height:1.24}
+.tx b{font-family:Lilita;font-weight:400;font-size:15px;display:block;margin-top:5px}
+.tx p{margin:0}
+.c.morto{background:#3a2440;color:#f3e9d6}.c.morto .st{background:#f3e9d6;color:#3a2440}.c.morto .n{color:#ffd23a}
+.cruz{position:absolute;right:14px;top:6px;font-family:Lilita;font-size:34px;color:#ffd23a}
+.novo{position:absolute;right:12px;top:12px;font-family:Lilita;font-size:16px;color:#fff;background:#e0242a;border:3px solid #2b1f1c;border-radius:10px;padding:0 8px;transform:rotate(4deg)}
+.novo.v{background:#5b2a86}
+
+.regras{background:#2b1f1c;color:#f3e9d6;padding:16px 18px}.regras h2{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:28px;margin:0 0 10px;line-height:1}
+.regras .r{border:3px solid #ffd23a;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:15px;line-height:1.25}.regras .r b{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:17px;display:block}
+.regras .r.neg{border-color:#e0242a}.regras .r.neg b{color:#ff7a6a}
+</style></head><body>
+<div class="top"><h1>O ELENCO DEPOIS DO EP. 4</h1><span class="selo">ZONA SEGURA VIP</span></div>
+<div class="sub">Fichas atualizadas: como cada personagem sai do Shopping Resende, o que mudou e o que ele carrega para o Ep. 5.</div>
+<div class="hud"><span>KM 140 / 402</span><span class="g">GELO 18:00</span><span>DOMINGO 04h30</span></div>
+<div class="grid" id="g"></div>
+<script type="module">
+import { drawChar3, CAST, lagrimas, juntaExtras } from '/engine3d/chars.js';
+import { FICHAS } from '/temporada/personagens/fichas_t1.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const JONAS_D = { sangue: [{ onde: 'ombroD', k: 1, grande: true }, { onde: 'peito', k: 0.6 }, { onde: 'maoE', k: 0.8 }], mordida: ['bracoD'], palidez: 0.5, suor: 0.7 };
+const L = [
+  { id: 'mari', st: 'Sem mangueira · a Saudade ficou lá fora', o: { expr: 'worried', L: 'hip' },
+    ep: 'Achou a mangueira do radiador por R$ 9.999. "Isso não é shopping. É assalto com ar-condicionado."',
+    agora: 'A Saudade está no estacionamento, do outro lado da horda. Sem ela, não passam de Itatiaia.' },
+  { id: 'toninho', st: 'Trocou a cura de lugar · herói da evacuação', o: { expr: 'smugsmile', R: 'hold', propR: 'bolsa', dano: { suor: 0.4, acai: 1 } },
+    ep: 'De madrugada, pôs água com anil no tubinho e escondeu a cura de verdade no gelo da bolsa do Rapidinho.',
+    agora: '"Embalagem é comigo." Subiu na mesa e juntou todo mundo: "Quem quiser viver, fica junto da gente!"' },
+  { id: 'helena', st: 'Recusou o palco · viu o Jonas virar', o: { expr: 'sad', dano: { sujo: 0.45 }, tears: 0.3 },
+    ep: 'O Valdo ofereceu 5 milhões de seguidores. "Prefiro ser ignorada falando a verdade." Teve que dizer ao Jonas: "São dez minutos."',
+    agora: 'A amostra está salva, mas ela sabe que agora o Brasil inteiro quer o isopor.' },
+  { id: 'zefa', st: 'Remédio pago pelo chat · segredo guardado', o: { expr: 'gentle', R: 'hold', propR: 'pan', dano: { palidez: 0.75, farinha: 0.5 } },
+    ep: 'Mil pessoas mandaram R$ 1 e o Kaíque comprou o remédio da pressão. "Então eu tô devendo mil abraços."',
+    agora: 'Está mais pálida. Ensinou ao Toninho o truque da lata de farinha e segurou o Kaíque: "Vó tá aqui."' },
+  { id: 'kaique', st: 'Pix do chat · o segredo da Vó', o: { cast: 'kaique3', expr: 'sad', R: 'holdUp', propR: 'celular' },
+    ep: 'Pegou um ZUMBI ZERO da banca e usou o Pix do chat para pagar o remédio da Vó. Guardou o segredo dela.',
+    agora: 'Viu a live do Valdo mostrar uma mordida ao vivo para 5 milhões. Já não acha graça em viralizar.' },
+  { id: 'baltazar', st: 'Protocolo de evacuação', o: { expr: 'determined', R: 'point', dano: { fuligem: 0.7 } },
+    ep: '"Somos seis. E um isopor." Dormiu com o machado no colo e não viu a mão do Brutus levar o isopor.',
+    agora: 'Comanda a saída: "Ninguém corre, ninguém grita, todo mundo junto!" A porta de vidro não aguentou.' },
+  { id: 'valdo', st: 'Fugiu de helicóptero com a cura falsa', o: { expr: 'smugsmile', L: 'hold', propL: 'briefcase' },
+    ep: 'Roubou o isopor, anunciou a "única cura do mundo" ao vivo e borrifou ZUMBI ZERO no vidro. O Jonas foi mordido.',
+    agora: 'Ligou o jingle no máximo para chamar a horda e decolou: "Foi um ótimo investimento!" Ainda não sabe que o tubo é falso.' },
+  { id: 'brutus', st: 'Ficou com o patrão · pensa na filha', o: { expr: 'sad' },
+    ep: 'Cobrou "nove mil, novecentos e noventa e nove por cabeça". Mostrou ao Toninho a filha de tutu. Levou o isopor.',
+    agora: 'Hesitou na escada do heliponto. Foi com o Valdo, mas olhou para o Kaíque, da idade da filha.' },
+  { id: 'jonas', morto: true, st: '✝ Mordido na quarentena · virou', o: { cast: 'z_jonas', expr: 'zumbiQuieto', dano: JONAS_D },
+    ep: 'Filmava a live quando o Valdo abriu o vidro da quarentena. Perguntou à Helena se eram mesmo dez minutos.',
+    agora: 'Virou sozinho perto do ring light ensanguentado. A live dele provou que a cura do Valdo era falsa.' },
+];
+const G = document.getElementById('g');
+for (const p of L) {
+  const F = FICHAS.find((f) => f.id === p.id); const c = document.createElement('div'); c.className = 'c' + (p.morto ? ' morto' : ''); if (!p.morto) c.style.background = F.fundo;
+  c.innerHTML = `<div class="n" style="${p.morto ? '' : `color:${F.cor};-webkit-text-stroke:0`}">${F.nome}</div><div class="st">${p.st}</div>${p.morto ? '<div class="cruz">✝</div>' : ''}${p.id === 'jonas' || p.id === 'brutus' ? '<div class="novo">ESTREIA</div>' : ''}
+    <div class="tx"><b>NO EP. 4</b><p>${p.ep}</p><b>AGORA</b><p>${p.agora}</p></div>`;
+  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 440; c.appendChild(cv); G.appendChild(c);
+  const g = cv.getContext('2d'); const o = CAST[p.o.cast || F.cast]; const op = { ...p.o }; delete op.cast;
+  if (op.tears) { op.after = juntaExtras(lagrimas(op.tears)); delete op.tears; }
+  const k = o.kid || o.mini ? 0.42 : 0.34; g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.ellipse(76, 432, 62, 9, 0, 0, 6.3); g.fill();
+  g.save(); g.translate(76, 432); g.scale(k, k); drawChar3(g, o, op); g.restore();
+}
+const R = document.createElement('div'); R.className = 'c regras';
+R.innerHTML = `<h2>O QUE O EP. 4 ENSINOU</h2><div class="r"><b>REGRA Nº 1</b>Dez minutos depois da mordida, a pessoa vira. (O Jonas.)</div>
+<div class="r"><b>REGRA Nº 2</b>Eles seguem o som mais alto. (O jingle do Valdo chamou a horda.)</div>
+<div class="r neg"><b>A CURA FALSA</b>Spray ZUMBI ZERO não protege: é perfume com purpurina. O tubo do Valdo é água com anil.</div>
+<div class="r"><b>A CURA DE VERDADE</b>Escondida pelo Toninho no gelo da bolsa do Rapidinho.</div>`;
+G.appendChild(R);
+window.ready = true;
+</script></body></html>

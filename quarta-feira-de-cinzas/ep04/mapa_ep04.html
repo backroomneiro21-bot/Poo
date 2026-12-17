@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#241a33;color:#fff;font-family:Nunito}
+.top{position:absolute;left:40px;top:22px} h1{font-family:Lilita;font-weight:400;font-size:64px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #120818}
+.sub{font-size:22px;font-weight:800;opacity:.9;margin-top:4px}
+.serie{position:absolute;right:40px;top:26px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;opacity:.9}.serie b{display:block;font-size:36px;font-weight:400;color:#fff}
+#linha{position:absolute;left:40px;top:128px;width:1840px;height:200px;background:rgba(255,255,255,.06);border:4px solid #120818;border-radius:20px}
+.grid{position:absolute;left:40px;top:346px;width:1840px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cena{display:flex;gap:12px;background:#fff;color:#2b1f1c;border:5px solid #120818;border-radius:18px;height:228px;padding:10px;position:relative;overflow:hidden}
+.cena img{width:300px;height:169px;object-fit:cover;border:4px solid #120818;border-radius:12px;flex:none}
+.cena .n{position:absolute;left:16px;top:146px;font-family:Lilita;font-size:26px;color:#fff;background:#120818;border-radius:10px;padding:0 10px}
+.cena h3{font-family:Lilita;font-weight:400;font-size:28px;margin:0 0 2px;line-height:1}
+.cena .onde{font-size:15.5px;font-weight:800;opacity:.7;margin-bottom:5px;line-height:1.15}
+.cena p{margin:0;font-size:16.5px;line-height:1.2}
+.cena .tom{position:absolute;left:12px;bottom:8px;font-family:Lilita;font-size:17px;padding:1px 10px;border-radius:9px;border:3px solid #120818}
+.cena .tempo{position:absolute;left:150px;bottom:9px;font-family:Lilita;font-size:17px;opacity:.75}
+</style></head><body>
+<div class="top"><h1>MAPA DO EPISÓDIO 4 · "ZONA SEGURA VIP"</h1><div class="sub">Shopping Resende, domingo 00h50 → 04h30 · KM 138 → 140 de 402 · gelo da cura: 21h30 → 18h00 · 5:21 de episódio, 41 planos, 9 cenas</div></div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>
+<canvas id="linha" width="1840" height="200"></canvas>
+<div class="grid" id="g"></div>
+<script type="module">
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const TOM = { 'SÁTIRA + TENSÃO': '#ffb347', 'COMÉDIA': '#ffe07a', 'CORAÇÃO': '#ff6fb5', 'TERROR + SANGUE': '#e0344a', 'COMÉDIA → LUTO': '#7f8cff', 'ESPETÁCULO + TENSÃO': '#5fe06a', 'TERROR → GANCHO': '#b98cff', 'DRAMA': '#7ad8ff' };
+const C = [
+  { t: [0, 31.5], f: 709, nome: 'O anúncio', onde: 'Via Dutra · KM 138 · painel de LED roxo', tom: 'SÁTIRA + TENSÃO', txt: 'O Coach Valdo no rádio: "vencedor não dorme em posto". Mari: "Nove mil pra dormir em shopping?" Mas a Saudade precisa de mangueira. Kaíque: "…Tem farmácia."' },
+  { t: [31.5, 71.5], f: 1427, nome: 'Herói não paga', onde: 'Shopping Resende · KM 140 · porta de vidro', tom: 'COMÉDIA', txt: 'Brutus: "Nove mil, novecentos e noventa e nove. Por cabeça." Valdo desce a escada rolante: "Esses aqui são HERÓIS! E herói… não paga!"' },
+  { t: [71.5, 105.5], f: 2650, nome: 'O tour VIP', onde: 'Átrio · banca ZUMBI ZERO · Quarentena VIP', tom: 'SÁTIRA + TENSÃO', txt: '"Borrifou, protegeu!" Helena: "Perfume com purpurina." Os mordidos no vidro? "Clientes que não renovaram o plano." Vó: "Queijo de graça só na ratoeira."' },
+  { t: [105.5, 135.9], f: 3545, nome: 'A oferta', onde: 'Escritório do Valdo · 01h40', tom: 'DRAMA', txt: '"Quarenta e sete e-mails. Faltou palco." Cinco milhões de seguidores em troca da cura. Helena: "Prefiro ser ignorada falando a verdade."' },
+  { t: [135.9, 180.6], f: 4560, nome: 'Mil abraços', onde: 'Farmácia · praça de alimentação · 03h00', tom: 'CORAÇÃO', txt: 'O chat manda R$ 1 mil vezes e o Kaíque compra o remédio da Vó: "Tô devendo mil abraços." Brutus mostra a filha de tutu. Todos dormem.' },
+  { t: [180.6, 211.9], f: 6190, nome: 'A cura do Valdo', onde: 'Átrio · ao vivo para 5 milhões · 04h00', tom: 'TERROR + SANGUE', txt: 'A mão do Brutus leva o isopor. Live: "a única cura do mundo… tem dono". Valdo borrifa ZUMBI ZERO e abre o vidro. O Jonas é mordido. "CORTA!"' },
+  { t: [211.9, 249.0], f: 7345, nome: 'A amostra falsa', onde: 'Átrio · flashback no posto, três horas antes', tom: 'COMÉDIA → LUTO', txt: '"Isso não é a minha amostra." Toninho trocou por água com anil: "Embalagem é comigo." Jonas: "É verdade que são dez minutos?" Regra nº 1.' },
+  { t: [249.0, 295.3], f: 7767, nome: 'O som', onde: 'Palco Valdo Summit · heliponto', tom: 'ESPETÁCULO + TENSÃO', txt: 'Valdo sobe os faders: o jingle chama a horda de 2.600. Regra nº 2. Foge de helicóptero ("ótimo investimento!"). Toninho: "Fica junto da gente!"' },
+  { t: [295.3, 321.4], f: 9345, nome: 'A porta', onde: 'Entrada do shopping · KM 140', tom: 'TERROR → GANCHO', txt: 'O helicóptero decola. O vidro racha. O Jonas vira sozinho. KRAACK: a horda entra. A Saudade ficou do lado de lá. Próximo: "Frigideira de Ferro".' },
+];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const g = document.getElementById('g');
+C.forEach((c, i) => { const d = document.createElement('div'); d.className = 'cena';
+  d.innerHTML = `<img src="/ep04/amostras/mapa/f${String(c.f).padStart(5, '0')}.jpg"><span class="n">${i + 1}</span><div><h3>${c.nome}</h3><div class="onde">${c.onde}</div><p>${c.txt}</p></div>
+  <span class="tom" style="background:${TOM[c.tom]}">${c.tom}</span><span class="tempo" style="left:auto;right:14px">${mmss(c.t[0])}–${mmss(c.t[1])}</span>`; g.appendChild(d); });
+const cv = document.getElementById('linha'), x = cv.getContext('2d'), T = 321.4, X0 = 150, X1 = 1810, px = (t) => X0 + (t / T) * (X1 - X0);
+x.font = '20px Lilita'; x.textBaseline = 'middle';
+C.forEach((c, i) => { const a = px(c.t[0]), b = px(c.t[1]); x.fillStyle = TOM[c.tom]; x.fillRect(a, 150, b - a, 34); x.strokeStyle = '#120818'; x.lineWidth = 3; x.strokeRect(a, 150, b - a, 34);
+  x.fillStyle = '#120818'; x.textAlign = 'center'; if (b - a > 26) x.fillText(String(i + 1), (a + b) / 2, 168); });
+x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('CENAS', 18, 168);
+const curvas = [['EMOÇÃO', '#ff6fb5', [0.3, 0.25, 0.3, 0.7, 0.9, 0.85, 1.0, 0.6, 0.8]], ['HUMOR', '#ffd23a', [0.6, 0.9, 0.85, 0.25, 0.35, 0.1, 0.55, 0.3, 0.05]], ['AÇÃO', '#ff8a3d', [0.2, 0.4, 0.2, 0.05, 0.1, 0.9, 0.3, 0.75, 1.0]]];
+curvas.forEach(([nome, cor, v], k) => { const pts = C.map((c, i) => [px((c.t[0] + c.t[1]) / 2), 135 - v[i] * 110]);
+  x.beginPath(); x.moveTo(px(0), pts[0][1]); pts.forEach((p, i) => { if (i === 0) return x.lineTo(...p); const q = pts[i - 1]; const mx = (q[0] + p[0]) / 2; x.bezierCurveTo(mx, q[1], mx, p[1], p[0], p[1]); }); x.lineTo(px(T), pts[8][1]);
+  x.lineWidth = 6; x.strokeStyle = cor; x.stroke(); x.fillStyle = cor; x.fillText(nome, 18, 34 + k * 34); });
+[0, 60, 120, 180, 240, 300, 321.4].forEach((s) => { x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '16px Lilita'; x.textAlign = 'center'; x.fillText(mmss(s), px(s), 194); });
+[[17.3, '"Nove mil?"'], [43.7, '"Por cabeça."'], [53.7, '"Herói não paga!"', 1], [73.9, '"Borrifou, protegeu!"'], [131.8, '"…falando a verdade."'], [152.2, '"Mil abraços"', 1], [168.1, 'a filha de tutu'], [198.8, '"…tem dono"'], [204.0, 'a mordida', 1], [234.1, '"Embalagem é comigo"'], [245.5, '"…dez minutos."', 1], [262, 'o jingle'], [272.8, '"ótimo investimento!"', 1], [292.6, '"Vó tá aqui."'], [313, 'KRAACK', 1]].forEach(([s, t, r]) => { const y = r ? 40 : 12; x.font = '15px Lilita'; x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(t, px(s), y); x.fillRect(px(s) - 1, y + 8, 2, 8); });
+await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+window.ready = true;
+</script></body></html>
