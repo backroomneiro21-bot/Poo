@@ -13,7 +13,7 @@ export const SEQ = [
   // 2 — TÍTULO
   { id: 'titulo', d: 4.8, mus: ['bat', 0.75], sfx: [['titulo', 0.1, 0.9], ['helice', 0, 0.25]] },
   // 3 — HERÓI NÃO PAGA (Shopping Resende, km 140)
-  { id: 'chegada', d: 6.2, mus: ['tensao', 0.4], sfx: [['holofote', 0.3, 0.6], ['carrinhos', 1.6, 0.8], ['freio_ar', 4.6, 0.8], ['diesel', 0, 0.5], ['helice', 0, 0.18]] },
+  { id: 'chegada', d: 6.2, mus: ['tensao', 0.4], sfx: [['holofote', 0.3, 0.6], ['carrinhos', 4.9, 0.8], ['freio_ar', 4.6, 0.8], ['diesel', 0, 0.5], ['helice', 0, 0.18]] },
   { id: 'brutus', L: ['br01', 'b01'], pre: 1.2, gap: 0.6, post: 0.6, mus: ['tensao', 0.3], sfx: [['passos', 0.2, 0.5], ['maquininha', 'br01-0.4', 0.6]] },
   { id: 'escada', L: ['v02'], pre: 2.8, post: 0.5, mus: ['brega', 0.7], sfx: [['porta_vidro', 0.1, 0.9], ['escada', 0.4, 0.5], ['ar_cond', 0, 0.3]] },
   { id: 'helena1', L: ['h01', 'v03'], pre: 0.35, gap: 0.45, post: 0.5, mus: ['brega', 0.35], sfx: [['ar_cond', 0, 0.3]] },
