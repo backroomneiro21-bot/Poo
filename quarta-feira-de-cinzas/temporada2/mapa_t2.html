@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f1f6e8;color:#1e1418;font-family:Nunito;position:relative}
+h1{font-family:Lilita;font-weight:400;font-size:70px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #1e1418;text-shadow:5px 5px 0 #1e1418;letter-spacing:1px}
+.top{position:absolute;left:56px;top:34px}.sub{font-size:25px;font-weight:800;margin-top:10px;opacity:.85}
+.serie{position:absolute;right:56px;top:38px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;background:#1e1418;color:#fff;border-radius:18px;padding:14px 22px}.serie b{display:block;font-size:34px;font-weight:400;color:#ffd23a}
+.card{position:absolute;width:420px;background:#fff;border:5px solid #1e1418;border-radius:18px;box-shadow:8px 8px 0 #1e1418;padding:12px 16px 12px;overflow:hidden}
+.card .faixa{position:absolute;left:0;right:0;top:0;height:12px}
+.card .ep{display:inline-block;font-family:Lilita;font-size:21px;background:#1e1418;color:#fff;border-radius:8px;padding:0 9px;margin-top:6px}
+.card .rel{float:right;font-family:Lilita;font-size:18px;margin-top:8px;opacity:.75}
+.card h3{font-family:Lilita;font-weight:400;font-size:31px;margin:4px 0 3px;line-height:1}
+.card p{margin:0 0 6px;font-size:16.5px;line-height:1.22;font-weight:600}
+.card .lin{display:flex;gap:10px;align-items:center;font-family:Lilita;font-size:18px;flex-wrap:wrap}
+.km{color:#c7800f}.gelo{color:#1d84c9}.tmp{color:#d2362b}
+.morte{display:inline-flex;align-items:center;gap:5px;background:#1e1418;color:#fff;border-radius:8px;padding:1px 9px 1px 6px;font-family:Lilita;font-size:17px}
+.sangue{display:inline-flex;gap:1px;align-items:center}
+.cor{font-size:15.5px;font-weight:800;color:#b42a6a;margin-top:6px;line-height:1.2}
+.leg{position:absolute;right:56px;bottom:40px;background:#1e1418;color:#fff;border-radius:16px;padding:14px 20px;font-family:Lilita;font-size:19px;line-height:1.55}
+</style></head><body>
+<script type="module">
+await document.fonts.load('40px Lilita'); await document.fonts.load('800 20px Nunito');
+const gota = (c = '#a3172a') => `<svg width="15" height="20" viewBox="0 0 15 20"><path d="M7.5 1 C9 6 14 9 14 13.2 A6.5 6.5 0 0 1 1 13.2 C1 9 6 6 7.5 1Z" fill="${c}" stroke="#1e1418" stroke-width="2"/><ellipse cx="5" cy="13" rx="1.6" ry="2.4" fill="#ff8a95"/></svg>`;
+const sangueN = (n) => n ? `<span class="sangue">${Array.from({ length: n }, () => gota()).join('')}</span>` : '';
+const EPS = [
+  { n: 1, t: 'Pedido #0002', cor: '#ff5fa2', km: '0', rel: 'quinta · dia 1', d: '40', tmp: '38°', txt: 'O Rio comemora a cura. No Norte, a Cepa do Calor não dança e não trava. Uma menina pede: "Vem buscar o remédio da minha vó?"', mortes: [], s: 1, emo: '"…Pedido aceito. De novo."' },
+  { n: 2, t: 'Trem Bão', cor: '#ff8a3d', km: '0 → 440', rel: 'sábado · dia 3', d: '38', tmp: '9°', txt: 'Mantiqueira de madrugada, 9 graus, e eles não travam. Mordida vira em um minuto. Eles seguem o tambor.', mortes: [], s: 2, emo: '"Frio não segura mais, doutora."' },
+  { n: 3, t: 'Capital Federal', cor: '#7f93a8', km: '440 → 1.180', rel: 'quarta · dia 7', d: '34', tmp: '33°', txt: 'Brasília quer o biorreator "em três vias". Os 47 e-mails estão lá, impressos e carimbados. Rick Rodeio assina contrato.', mortes: [], s: 1, emo: '"Ninguém leu. Mas tá carimbado."' },
+  { n: 4, t: 'Festa do Peão', cor: '#d6a12e', km: '1.180 → 2.300', rel: 'domingo · dia 11', d: '30', tmp: '43°', txt: 'Cuiabá. A arena do Rick vira curral de zumbi. Seu Bento segura a porteira. A Luana joga o laço.', mortes: ['SEU BENTO'], s: 2, emo: '"Pai, deixa que eu levo o laço."' },
+  { n: 5, t: 'Um Minuto', cor: '#2f8fd6', km: '2.300 → 3.400', rel: 'sexta · dia 16', d: '25', tmp: '41°', txt: 'Rondônia. O Baltazar é mordido pela cepa nova: curado não é imune. Sessenta segundos. Ele vira.', mortes: [], vira: 'BALTAZAR', s: 3, emo: '"Jussara… lê o relatório pra mim."' },
+  { n: 6, t: 'Atoleiro', cor: '#8a5a2b', km: '3.400 → 3.900', rel: 'quarta · dia 21', d: '20', tmp: '35°', txt: 'BR-319 na chuva. Lama até o eixo, ponte de madeira, os homens do Rick na mata. O Brutus segura o cabo do guincho.', mortes: ['BRUTUS'], s: 2, emo: '"Fala pra Duda que o pai dirigiu a cura."' },
+  { n: 7, t: 'Encontro das Águas', cor: '#2fbf71', km: '3.900 → 4.300', rel: 'domingo · dia 33', d: '8', tmp: '37°', txt: 'A balsa, o barco da Comandante Nazaré, a casa flutuante. A Helena reencontra a Iracema e testa a cura nova em si mesma.', mortes: [], vira: 'HELENA', s: 2, emo: '"Demorou, menina. Mas veio."' },
+  { n: 8, t: 'Sábado de Aleluia', cor: '#d2362b', km: '4.300', rel: 'sábado · dia 40', d: '0', tmp: '39°', txt: 'Manaus na cheia. Os tambores do boi vermelho e do boi azul juntos. A névoa no Rio Negro. Malhação do Judas de chapéu de caubói.', mortes: ['DONA IRACEMA'], s: 2, emo: '"Que cheiro de tucupi é esse?"' },
+];
+const card = (e, x, y) => `<div class="card" style="left:${x}px;top:${y}px;width:400px"><div class="faixa" style="background:${e.cor}"></div>
+  <span class="ep">EP. ${e.n}</span><span class="rel">${e.rel}</span><h3>${e.t}</h3><p>${e.txt}</p>
+  <div class="lin"><span class="km">● km ${e.km}</span><span class="gelo">⏳ ${e.d} dias</span><span class="tmp">🌡 ${e.tmp}</span>${sangueN(e.s)}${e.mortes.map((m) => `<span class="morte">✝ ${m}</span>`).join('')}${e.vira ? `<span class="morte" style="background:#2f8a5a">🧟 ${e.vira} vira</span>` : ''}</div>
+  <div class="cor">♥ ${e.emo}</div></div>`;
+document.body.insertAdjacentHTML('beforeend', `<div class="top"><h1>MAPA DA TEMPORADA 2</h1><div class="sub">Rio → Manaus pelo coração do Brasil · 4.300 km · 40 dias até o Sábado de Aleluia · 8 episódios · 3 mortes que doem</div></div>
+  <div class="serie">SÉRIE ANIMADA<b>BRASIL Z</b>Temporada 2 · Sábado de Aleluia</div>`);
+const W = 1920, H = 1080; const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2; cv.style = 'position:absolute;left:0;top:0;width:1920px;height:1080px'; document.body.appendChild(cv);
+const g = cv.getContext('2d'); g.scale(2, 2);
+const pts = [[1720, 640], [1600, 620], [1480, 585], [1370, 600], [1250, 560], [1120, 585], [990, 600], [860, 570], [740, 545], [620, 575], [500, 545], [400, 520], [310, 548], [235, 530]];
+const curva = () => { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } g.lineTo(...pts.at(-1)); };
+// floresta (BR-319)
+for (let i = 0; i < 16; i++) { const x = 345 + i * 19 + (i % 3) * 5, y = (i % 2 ? 604 : 486) + ((i * 7) % 3) * 6; if (i % 2 && x > 405 && x < 600) continue; g.beginPath(); g.arc(x, y, 14 + (i % 3) * 3, 0, 7); g.fillStyle = ['#2a9a5c', '#33b06a', '#1f8a4c'][i % 3]; g.fill(); g.lineWidth = 3; g.strokeStyle = '#1e1418'; g.stroke(); }
+// Mantiqueira
+for (const [x, h, c] of [[1540, 70, '#6aa86b'], [1590, 52, '#7dbb7a']]) { g.beginPath(); g.moveTo(x - h * 0.9, 600); g.lineTo(x, 600 - h); g.lineTo(x + h * 0.9, 600); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 4; g.strokeStyle = '#1e1418'; g.stroke(); }
+// rios: Madeira e Negro/Amazonas
+g.strokeStyle = '#7cc4ef'; g.lineWidth = 9; g.lineCap = 'round';
+g.beginPath(); g.moveTo(860, 690); g.bezierCurveTo(760, 660, 680, 690, 600, 668); g.bezierCurveTo(540, 652, 500, 664, 455, 655); g.stroke();
+g.strokeStyle = '#3a6f8f'; g.lineWidth = 12; g.beginPath(); g.moveTo(90, 470); g.bezierCurveTo(150, 480, 200, 470, 250, 482); g.stroke();
+g.strokeStyle = '#c9a36a'; g.lineWidth = 12; g.beginPath(); g.moveTo(250, 482); g.bezierCurveTo(300, 492, 330, 470, 380, 462); g.stroke();
+g.fillStyle = '#3d8fc4'; g.font = '800 15px Nunito'; g.textAlign = 'center'; g.fillText('Rio Madeira', 740, 700); g.fillText('Encontro das Águas · a balsa', 250, 452);
+curva(); g.lineWidth = 36; g.strokeStyle = '#1e1418'; g.lineJoin = 'round'; g.stroke(); curva(); g.lineWidth = 26; g.strokeStyle = '#575a66'; g.stroke();
+// BR-319 de terra
+g.save(); g.beginPath(); g.rect(290, 0, 380, 1080); g.clip(); curva(); g.lineWidth = 26; g.strokeStyle = '#8a5a2b'; g.stroke(); g.restore();
+curva(); g.setLineDash([18, 16]); g.lineWidth = 4; g.strokeStyle = '#ffd23a'; g.stroke(); g.setLineDash([]);
+const paradas = [
+  [1720, 640, 'RIO', 'km 0', 1], [1480, 588, 'Belo Horizonte', 'km 440', 0], [1250, 562, 'Brasília', 'km 1.180', 0], [990, 600, 'Cuiabá', 'km 2.300 · Seu Bento', 2],
+  [740, 546, 'Porto Velho', 'km 3.400', 0], [500, 546, 'BR-319', 'km 3.500–3.900 · Brutus', 2], [235, 530, 'MANAUS', 'km 4.300 · Iracema', 2]];
+for (const [x, y, nome, k, tipo] of paradas) {
+  g.beginPath(); g.arc(x, y, tipo === 1 || nome === 'MANAUS' ? 20 : 14, 0, 7); g.fillStyle = tipo === 2 ? '#1e1418' : '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = tipo === 2 ? '#fff' : '#1e1418'; g.stroke();
+  if (tipo === 2) { g.fillStyle = '#fff'; g.font = '20px Lilita'; g.textAlign = 'center'; g.fillText('✝', x, y + 7); }
+  const acima = ['Belo Horizonte', 'Cuiabá', 'BR-319', 'MANAUS'].includes(nome) ? 1 : -1;
+  g.textAlign = 'center'; g.font = `${nome === nome.toUpperCase() && nome.length > 3 && nome !== 'BR-319' ? 34 : nome === 'RIO' ? 34 : 23}px Lilita`; g.lineWidth = 7; g.strokeStyle = '#f1f6e8';
+  const ty = y + acima * 42 + (acima > 0 ? 14 : 0) + (nome === 'BR-319' ? 4 : 0);
+  g.strokeText(nome, x, ty); g.fillStyle = '#1e1418'; g.fillText(nome, x, ty); g.font = '17px Lilita'; g.strokeText(k, x, ty + 22); g.fillStyle = '#8a5a12'; g.fillText(k, x, ty + 22);
+}
+// Congresso (Brasília)
+{ const bx = 1250, by = 650; g.fillStyle = '#e8e4dc'; g.strokeStyle = '#1e1418'; g.lineWidth = 3.5; g.fillRect(bx - 8, by - 44, 7, 44); g.strokeRect(bx - 8, by - 44, 7, 44); g.fillRect(bx + 2, by - 44, 7, 44); g.strokeRect(bx + 2, by - 44, 7, 44);
+  g.beginPath(); g.arc(bx - 30, by, 14, Math.PI, 0); g.fill(); g.stroke(); g.beginPath(); g.arc(bx + 32, by - 14, 14, 0, Math.PI); g.fill(); g.stroke(); g.fillRect(bx - 50, by, 100, 7); g.strokeRect(bx - 50, by, 100, 7); }
+// Teatro Amazonas (Manaus)
+{ const bx = 105, by = 528; g.fillStyle = '#f2c6b4'; g.strokeStyle = '#1e1418'; g.lineWidth = 3.5; g.fillRect(bx - 30, by - 26, 60, 26); g.strokeRect(bx - 30, by - 26, 60, 26);
+  g.beginPath(); g.arc(bx, by - 26, 20, Math.PI, 0); g.fillStyle = '#2f9a6a'; g.fill(); g.stroke(); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(bx, by - 30, 6, Math.PI, 0); g.fill(); }
+// arena de rodeio (Cuiabá)
+{ const bx = 1010, by = 540; g.fillStyle = '#d6a12e'; g.strokeStyle = '#1e1418'; g.lineWidth = 3.5; g.beginPath(); g.ellipse(bx, by, 34, 12, 0, 0, 7); g.fill(); g.stroke(); for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(bx + i * 14, by - 4); g.lineTo(bx + i * 14, by - 22); g.stroke(); } }
+document.body.insertAdjacentHTML('beforeend', [card(EPS[0], 1470, 712), card(EPS[1], 1020, 712), card(EPS[2], 570, 712), card(EPS[3], 120, 712), card(EPS[4], 1470, 168), card(EPS[5], 1020, 168), card(EPS[6], 570, 168), card(EPS[7], 120, 168)].join(''));
+window.ready = true;
+</script></body></html>

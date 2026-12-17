@@ -278,6 +278,12 @@ HATS.bowler = (g, cx, cy, o) => { const c = o.hatCol ?? "#2a2428"; g.save(); g.t
   const dome = [[-74, -70], ...qc([-74, -70], [-80, -170], [0, -168]), ...qc([0, -168], [80, -170], [74, -70])];
   softShade(g, dome, 0, -120, 85, c, mulc(c, 0.6)); clip(g, dome, () => { g.fillStyle = "#4a2a2e"; g.fillRect(-90, -96, 180, 22); line(g, [[-30, -150], [-20, -110]], 6, mulc(c, 1.8)); }); inkRing(g, dome, 9, 0.3, Math.PI * 0.5, FC);
   const br = sup(0, -70, 112, 15, 2, 2); softShade(g, br, 0, -70, 110, mulc(c, 1.1), mulc(c, 0.7)); inkRing(g, br, 8, 0.3, Math.PI * 0.5, FC); g.restore(); };
+HATS.cowboy = (g, cx, cy, o) => { // chapéu de caubói (Temporada 2: Rick Rodeio, Luana)
+  const c = o.hatCol ?? "#c48a4a"; g.save(); g.translate(cx, cy - 16); g.rotate(-3 * D2R);
+  const crown = [[-66, -74], ...qc([-66, -74], [-86, -150], [-46, -170]), ...qc([-46, -170], [0, -146], [46, -170]), ...qc([46, -170], [86, -150], [66, -74])];
+  softShade(g, crown, 0, -120, 90, c, mulc(c, 0.6)); clip(g, crown, () => { g.fillStyle = o.faixa ?? "#3a2418"; g.fillRect(-90, -100, 180, 22); }); inkRing(g, crown, 9, 0.3, Math.PI * 0.5, FC);
+  const br = [[-172, -108], ...qc([-172, -108], [-122, -58], [0, -56]), ...qc([0, -56], [122, -58], [172, -108]), ...qc([172, -108], [112, -80], [0, -82]), ...qc([0, -82], [-112, -80], [-172, -108])];
+  softShade(g, br, 0, -72, 150, mulc(c, 1.1), mulc(c, 0.7)); inkRing(g, br, 8, 0.3, Math.PI * 0.5, FC); g.restore(); };
 HATS.gendarme = (g, cx, cy, o) => { const c = "#26304d"; g.save(); g.translate(cx, cy - 10);
   const top = [[-82, -62], [-90, -146], ...qc([-90, -146], [0, -158], [90, -146]), [82, -62]]; softShade(g, top, 0, -110, 95, c, mulc(c, 0.65));
   clip(g, top, () => { g.fillStyle = "#b52a32"; g.fillRect(-100, -150, 200, 16); g.fillStyle = "#e5c158"; g.fillRect(-100, -86, 200, 8); }); inkRing(g, top, 9, 0.3, Math.PI * 0.5, FC);

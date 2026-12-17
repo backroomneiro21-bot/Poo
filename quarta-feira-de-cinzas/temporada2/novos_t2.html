@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1240px;overflow:hidden;background:#e9f3e4;color:#1e1418;font-family:Nunito;position:relative}
+h1{font-family:Lilita;font-weight:400;font-size:62px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #1e1418;text-shadow:5px 5px 0 #1e1418}
+.top{position:absolute;left:44px;top:26px}.sub{font-size:22px;font-weight:800;margin-top:8px;opacity:.85}
+.serie{position:absolute;right:44px;top:28px;text-align:right;font-family:Lilita;font-size:20px;line-height:1.1;background:#1e1418;color:#fff;border-radius:16px;padding:12px 20px}.serie b{display:block;font-size:32px;font-weight:400;color:#ffd23a}
+#g{position:absolute;left:44px;top:150px;display:grid;grid-template-columns:repeat(4,446px);gap:18px}
+.c{height:525px;border:5px solid #1e1418;border-radius:18px;box-shadow:7px 7px 0 #1e1418;position:relative;overflow:hidden;background:#fff}
+.c canvas{position:absolute;left:0;top:44px}
+.c .nm{position:absolute;left:14px;top:8px;font-family:Lilita;font-size:31px;line-height:1}
+.c .sel{position:absolute;right:12px;top:12px;font-family:Lilita;font-size:15px;background:#1e1418;color:#fff;border-radius:8px;padding:1px 8px}
+.c .tx{position:absolute;left:176px;right:12px;top:64px;font-size:14.2px;line-height:1.22;font-weight:600}
+.c .tx b{font-family:Lilita;font-weight:400;font-size:14.5px;letter-spacing:.3px;display:block;margin-top:5px;opacity:.85}
+.c .fr{position:absolute;left:12px;right:12px;bottom:10px;background:#1e1418;color:#fff;border-radius:10px;padding:7px 11px;font-family:Lilita;font-size:17px;line-height:1.15}
+.c .ida{position:absolute;left:14px;top:41px;font-weight:800;font-size:14px;opacity:.75}
+.volta{background:#1e1418;color:#fff}.volta h3{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:30px;margin:12px 16px 6px}
+.volta .l{margin:0 16px;font-size:14.4px;line-height:1.3;font-weight:600}.volta .l div{margin-bottom:5px}.volta .l span{font-family:Lilita;color:#ffd23a;font-size:15.5px}
+</style></head><body>
+<div class="top"><h1>TEMPORADA 2 · OS PERSONAGENS NOVOS</h1><div class="sub">Brasil Z · "Sábado de Aleluia" · Rio → Manaus, 4.300 km · conceito</div></div>
+<div class="serie">SÉRIE ANIMADA<b>BRASIL Z</b>Temporada 2</div>
+<div id="g"></div>
+<script type="module">
+import { drawChar3, alturaChar } from '/engine3d/chars.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('800 20px Nunito');
+const P = [
+  { o: { name: 'Iracema', outfit: 'dress', top: '#2f8a7a', hairStyle: 'rabo', hair: '#ece8e0', rabo: true, baixa: true }, ex: 'sadsmile', alt: 1.50, cor: '#2f8a7a', fundo: '#d8efe6', sel: 'A CHAVE', nm: 'Dona Iracema', ida: 'Iracema dos Anjos · 84 anos · Rio Negro (AM)',
+    tx: '<b>QUEM É</b>Parteira e benzedeira de uma comunidade de casas flutuantes. Aos 17 anos teve uma "febre de dançar" que levou meia comunidade, e ela acordou no terceiro dia.<b>PERSONALIDADE</b>Calma, debochada, não se apressa por ninguém.<b>HABILIDADE</b>O sangue dela tem o anticorpo original. Foi dele que a Helena tirou a primeira cura, 20 anos atrás.<b>RELAÇÕES</b>Avó da Iara. Esperou a Helena voltar por 20 anos.', fr: '"Demorou, menina. Mas veio."' },
+  { o: { name: 'Iara', kid: true, mini: true, outfit: 'vestidinho', top: '#ef7d3a', hairStyle: 'rabo', hair: '#1d1410', rabo: true, shoes: '#2f8fd0' }, ex: 'grin', alt: 1.32, cor: '#e0662a', fundo: '#fde3d2', sel: 'FEZ O PEDIDO', nm: 'Iara', ida: 'Iara dos Anjos · 9 anos · neta da Iracema',
+    tx: '<b>QUEM É</b>A menina que digitou o pedido #0002 no celular velho da mãe, depois de ver a live do Kaíque: "Moço do Rapidinho, minha vó sabe o remédio. Vem buscar?"<b>PERSONALIDADE</b>Corajosa, mandona, fala com bicho e com zumbi.<b>HABILIDADE</b>Rema canoa melhor que adulto. Conhece cada igarapé.<b>RELAÇÕES</b>Vira a "irmã mais nova" do Kaíque. A Helena fica com ela no fim.', fr: '"Aqui quem manda no rio é a gente."' },
+  { o: { name: 'Rick Rodeio', outfit: 'xadrez', top: '#d6a12e', pants: '#2b3a5a', hat: 'cowboy', hatCol: '#f3ede2', faixa: '#c9a227', goatee: true, cordao: true, glasses: 'escuro' }, ex: 'smirk', alt: 1.84, cor: '#b8860b', fundo: '#f7ebc6', sel: 'VILÃO', nm: 'Rick Rodeio', ida: 'Ricardo "Rick Rodeio" Brandão · 41 anos · Mato Grosso',
+    tx: '<b>QUEM É</b>Cantor de sertanejo e "rei do agro" da internet. Dono de fazenda, de arena de rodeio e, escondido, do Garimpo Ouro Rodeio, no meio da floresta.<b>O SEGREDO</b>O paciente zero do Carnaval era peão do garimpo dele. O vírus saiu dali.<b>O QUE QUER</b>Achar a Iracema antes de todo mundo e lançar a "CURA RODEIO", com a cara dele no rótulo.<b>ARMA</b>Caminhonetes com caixa de som: ele toca e a horda vai atrás.', fr: '"Tô no agro, tô no topo, tô na cura."' },
+  { o: { name: 'Luana', outfit: 'xadrez', top: '#3f6fb0', pants: '#3f5f8f', hat: 'cowboy', hatCol: '#8a5a2b', hairStyle: 'rabo', hair: '#4a2a1a', rabo: true }, ex: 'determined', alt: 1.68, cor: '#3f6fb0', fundo: '#dbe6f6', sel: 'NOVA NO GRUPO', nm: 'Luana Pantaneira', ida: 'Luana Moraes · 22 anos · Poconé (MT)',
+    tx: '<b>QUEM É</b>Peoa de rodeio, campeã de laço. Trabalhava nos shows do Rick até ver o que ele fazia com a horda.<b>PERSONALIDADE</b>Seca, direta, ri pouco e só do Toninho.<b>HABILIDADE</b>Laço: prende zumbi sem machucar. Monta qualquer coisa que tenha quatro patas ou quatro rodas.<b>RELAÇÕES</b>Filha do Seu Bento. Faísca com o Toninho. Conhece o caminho do garimpo.', fr: '"Meu pai segurou a porteira. Eu seguro o laço."' },
+  { o: { name: "Talita", outfit: "tee", top: "#57b8a8", pants: "#57b8a8", hairStyle: "bun", hair: "#1f140f" }, ex: "determined", alt: 1.63, cor: '#2f9a8a', fundo: '#d6f0ec', sel: 'NOVA NO GRUPO', nm: 'Talita', ida: 'Talita da Silva · 20 anos · Madureira (RJ)',
+    tx: '<b>QUEM É</b>A irmã do Toninho: o curso de enfermagem que ele pagou pedalando 14 horas por dia. Estagiária no Butantan desde a quarta-feira.<b>PERSONALIDADE</b>Mais calma que o irmão e muito mais teimosa.<b>HABILIDADE</b>Mão boa pra agulha: é ela que tira o sangue da Iracema e cuida do Baltazar amarrado.<b>RELAÇÕES</b>Assistente da Helena. O medo do Toninho é ela.', fr: '"Tu pagou meu curso. Agora deixa eu trabalhar."' },
+  { o: { name: 'Seu Raimundo', outfit: 'regata', top: '#d9d2bd', pants: '#5a4a32', hat: 'capFe', hatCol: '#2f8a5a', capTxt: 'BR-319', beard: '#cfc8bb', beardK: 0.6, hair: '#e4dfd5' }, ex: 'laugh', alt: 1.70, cor: '#7a5a2a', fundo: '#efe2cc', sel: 'BR-319', nm: 'Seu Raimundo', ida: 'Raimundo "Atoleiro" Sales · 63 anos · Humaitá (AM)',
+    tx: '<b>QUEM É</b>Tratorista que tira carro da lama da BR-319 há 30 anos. Conhece cada buraco e cada ponte de madeira pelo nome.<b>PERSONALIDADE</b>Fala devagar, conta causo no pior momento, nunca se apressa.<b>HABILIDADE</b>Trator, guincho e paciência. "Lama não se vence, se negocia."<b>RELAÇÕES</b>Vira o parceiro de piada do Baltazar (mesmo com o Baltazar amarrado).', fr: '"Essa estrada é só um rio que ainda não decidiu."' },
+  { o: { name: 'Nazaré', outfit: 'marinheiro', pants: '#2b4f8f', hat: 'flatcap', hatCol: '#f3f0e6', hairStyle: 'rabo', hair: '#3a2418', rabo: true }, ex: 'smirk', alt: 1.66, cor: '#2b4f8f', fundo: '#dbe4f3', sel: 'NO RIO', nm: 'Comandante Nazaré', ida: 'Maria de Nazaré Cunha · 55 anos · Careiro (AM)',
+    tx: '<b>QUEM É</b>Dona do barco de recreio "Rainha do Rio Negro", com 200 redes. Desde o surto, leva gente de uma margem pra outra, porque eles não nadam.<b>PERSONALIDADE</b>Rainha de verdade: manda, grita, gargalha.<b>HABILIDADE</b>Navega a cheia de noite, sem luz.<b>RELAÇÕES</b>Conheceu a Mari por rádio, anos atrás. Ver a "Saudade" na balsa mexe com ela.', fr: '"Rainha da Dutra? Prazer. Rainha do Rio."' },
+];
+const g0 = document.getElementById('g');
+P.forEach((p) => {
+  const d = document.createElement('div'); d.className = 'c'; d.style.background = p.fundo;
+  d.innerHTML = `<div class="nm" style="color:${p.cor};-webkit-text-stroke:1px #1e1418">${p.nm}</div><span class="sel">${p.sel}</span><div class="ida">${p.ida}</div><div class="tx">${p.tx}</div><div class="fr">${p.fr}</div>`;
+  const cv = document.createElement('canvas'), W = 180, H = 400; cv.width = W * 2; cv.height = H * 2; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.scale(2, 2); const S = (300 * p.alt / 1.84) / alturaChar(p.o);
+  g.fillStyle = 'rgba(30,20,24,.12)'; g.beginPath(); g.ellipse(W / 2, H - 26, 60, 10, 0, 0, 7); g.fill();
+  g.save(); g.translate(W / 2, H - 26); g.scale(S, S); drawChar3(g, p.o, { expr: p.ex, view: 'frente' }); g.restore();
+  d.appendChild(cv); g0.appendChild(d);
+});
+const v = document.createElement('div'); v.className = 'c volta';
+v.innerHTML = `<h3>QUEM VOLTA</h3><div class="l">
+<div><span>Toninho</span> · na CG 160 do Jairzão, com o lenço da Vó. Batedor da estrada.</div>
+<div><span>Dra. Helena</span> · vai cumprir a promessa que fez à Iracema 20 anos atrás.</div>
+<div><span>Sgt. Baltazar</span> · o primeiro curado… e o primeiro a descobrir que curado não é imune.</div>
+<div><span>Kaíque</span> · a frigideira da Vó e a live de 120 milhões.</div>
+<div><span>Dona Rose</span> · "Meu filho não atravessa o Brasil sozinho."</div>
+<div><span>Cabo Jussara</span> · agora não larga mais o sargento.</div>
+<div><span>Brutus</span> · demitido, vira o motorista da Saudade.</div>
+<div><span>Jairzão · Kenji · Bia · Irmã Socorro · Valdo</span> · participações (o Valdo, da cadeia).</div></div>`;
+g0.appendChild(v);
+window.ready = true;
+</script></body></html>
