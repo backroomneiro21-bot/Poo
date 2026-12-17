@@ -1,0 +1,91 @@
+{
+ "fala01": {
+  "palavra": "Kaique",
+  "arquivo": "ep02/vozes_v4/h04.mp3",
+  "de": 0.115,
+  "ate": 0.718,
+  "tom": 56.9,
+  "whisper_ouviu": "Kaique."
+ },
+ "fala02": {
+  "palavra": "Não",
+  "arquivo": "ep02/vozes_v4/h01.mp3",
+  "de": 0.11,
+  "ate": 0.574,
+  "tom": 59.2,
+  "whisper_ouviu": "NÃO!"
+ },
+ "fala03": {
+  "palavra": "remédio",
+  "arquivo": "ep02/vozes_v4/h04.mp3",
+  "de": 5.755,
+  "ate": 6.36,
+  "tom": 55.1,
+  "whisper_ouviu": "Remédio"
+ },
+ "fala04": {
+  "palavra": "gelo",
+  "arquivo": "ep03/vozes/h03.mp3",
+  "de": 2.4,
+  "ate": 2.805,
+  "tom": 56.7,
+  "whisper_ouviu": "Gelo"
+ },
+ "fala05": {
+  "palavra": "água",
+  "arquivo": "ep03/vozes/h01.mp3",
+  "de": 4.87,
+  "ate": 5.32,
+  "tom": 53.3,
+  "whisper_ouviu": "água."
+ },
+ "fala06": {
+  "palavra": "cura",
+  "arquivo": "ep03/vozes/h05.mp3",
+  "de": 2.59,
+  "ate": 2.862,
+  "tom": 60.0,
+  "whisper_ouviu": "cura."
+ },
+ "fala07": {
+  "palavra": "Brasil",
+  "arquivo": "ep03/vozes/h05.mp3",
+  "de": 0.76,
+  "ate": 1.355,
+  "tom": 59.0,
+  "whisper_ouviu": "Brasil."
+ },
+ "fala08": {
+  "palavra": "doente",
+  "arquivo": "ep02/vozes_v4/h04.mp3",
+  "de": 3.865,
+  "ate": 4.519,
+  "tom": 56.4,
+  "whisper_ouviu": "doente."
+ },
+ "fala09": {
+  "palavra": "Agora",
+  "arquivo": "ep03/vozes/h05.mp3",
+  "de": 0.18,
+  "ate": 0.705,
+  "tom": 58.4,
+  "whisper_ouviu": "Agora..."
+ },
+ "fala10": {
+  "palavra": "calor",
+  "arquivo": "ep02/vozes_v4/h03.mp3",
+  "de": 2.45,
+  "ate": 3.069,
+  "tom": 54.9,
+  "whisper_ouviu": "Calor."
+ },
+ "fala11": {
+  "palavra": "tempo",
+  "arquivo": "ep03/vozes/h03.mp3",
+  "de": 0.99,
+  "ate": 1.285,
+  "tom": 56.5,
+  "whisper_ouviu": "Tempo"
+ },
+ "reprovadas": []
+}

@@ -124,9 +124,33 @@ class Fala:
         # referência = miolo da parte com voz (20–80%): é ele que cai em cima da nota
         iv = np.where(v)[0]; miolo = m[iv[int(len(iv) * 0.2):max(int(len(iv) * 0.2) + 1, int(len(iv) * 0.8))]]
         self.v = v; self.m = m; self.midi = float(np.median(miolo))
+        # quanto o fim da palavra cai/sobe em relação ao miolo (semitons): "NÃO!" despenca ~3 st no fim
+        self.fim = float(np.clip(np.median(m[iv[len(iv) // 3:]]) - self.midi, -2.5, 2.5)) if len(iv) >= 3 else 0.0
         idx = np.where(v)[0]; self.v0, self.v1 = int(idx[0]), int(idx[-1])
+        # trecho que a nota longa segura = o miolo da VOGAL mais forte e parada da palavra:
+        # quadros com voz, volume alto (até 8 dB do pico) e timbre parado (o envelope muda pouco de um quadro pro outro).
+        # Antes era 40–75% entre o 1º e o último quadro com voz: em "doen-te" caía no silêncio do "t", em "á-gua" no "gu",
+        # em "tem-po" no "m" — a nota longa ficava com buraco no meio.
+        from scipy.fft import dct
+        fr = np.linspace(0, SR / 2, self.sp.shape[1]); C = dct(np.log(self.sp[:, fr < 5000] + 1e-16), norm='ortho', axis=1)[:, 1:16]
+        flux = np.r_[0, np.linalg.norm(np.diff(C, axis=0), axis=1)]; flux = np.convolve(flux, np.ones(3) / 3, 'same')
+        db = 20 * np.log10(en / en.max() + 1e-9)
+        bom = v & (db > -8) & (flux <= np.median(flux[v]) * 1.3)
+        runs, i = [], 0
+        while i < len(bom):
+            if bom[i]:
+                j = i
+                while j < len(bom) and (bom[j] or (j + 1 < len(bom) and bom[j + 1] and v[j])): j += 1   # tolera 1 quadro
+                runs.append((j - i, float((en[i:j] ** 2).sum()), i, j - 1)); i = j
+            else: i += 1
+        runs = [r for r in runs if r[0] >= 4]
+        if runs:
+            _, _, r0, r1 = max(runs, key=lambda r: r[0] * r[1] ** 0.25)   # comprido e forte
+            self.s0 = r0 + int((r1 - r0) * 0.25); self.s1 = max(self.s0 + 2, r0 + int((r1 - r0) * 0.75))
+        else:
+            self.s0 = self.v0 + int((self.v1 - self.v0) * 0.4); self.s1 = max(self.s0 + 2, self.v0 + int((self.v1 - self.v0) * 0.75))
 
-    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1, formante_fixo=0.0, centra=False):
+    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1, formante_fixo=0.0, centra=True, afina=True):
         """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio.
         v2 (2026): a vogal esticada é interpolada quadro a quadro (sem "degrau"/zumbido de quadro repetido),
         vibrato leve só no fim das notas longas, formantes acompanham um pouco (10%) quando o tom vai longe
@@ -136,7 +160,7 @@ class Fala:
         if dur is not None:
             alvo = max(int(dur * 1000 / FP), 4)
             if alvo > nt:   # segura a vogal: anda devagar (e suave) pelo trecho estável (40–75% da parte com voz)
-                a = self.v0 + int((self.v1 - self.v0) * 0.4); b = max(a + 2, self.v0 + int((self.v1 - self.v0) * 0.75))
+                a, b = self.s0, self.s1
                 extra = alvo - nt; meio = np.linspace(a, b, b - a + extra)
                 pos = np.r_[np.arange(0, a), meio, np.arange(b, nt)].astype(float)
             else: pos = pos[:alvo]
@@ -149,8 +173,14 @@ class Fala:
         v = self.v[np.rint(pos).astype(int).clip(0, nt - 1)]
         mi = np.nan_to_num(self.m[i0] - self.midi) * (1 - w[:, 0]) + np.nan_to_num(self.m[i1] - self.midi) * w[:, 0]
         dev = np.clip(mi, -2.5, 2.5); nq = len(pos); tt = np.arange(nq) * FP / 1000
-        if centra and dur is not None and len(pos) > nt:   # o pedaço SEGURADO fica exatamente no tom (o sobe-e-desce gira em volta dele):
-            dev = dev - np.median(dev[seg])                 # sem isso, se o miolo da vogal estava abaixo do tom médio da fala, a nota longa saía ~12 cents baixa
+        if centra and dur is not None and len(pos) > nt:   # nota LONGA: a vogal segurada fica exatamente no tom; o sobe-e-desce gira em volta dela.
+            # Sem isso, se a vogal estava acima/abaixo do tom médio da palavra, a nota longa saía 12–17 cents fora ("Ele", "Não").
+            # (na duração natural a referência continua o miolo da palavra inteira: é o que o ouvido pega numa palavra falada)
+            nuc = np.clip(np.nan_to_num(self.m[self.s0:self.s1 + 1] - self.midi), -2.5, 2.5)
+            dev = dev - (np.median(nuc) if len(nuc) else 0)
+        # k adaptativo: o sobe-e-desce que sobra no fim da palavra não passa de 8 cents (senão a palavra inteira soa
+        # desafinada, como o "Não" da Helena: -20 cents em todas as notas com k=0,06)
+        if abs(k * self.fim * 100) > 8: k = 8 / abs(self.fim * 100)
         c = k * dev * 100   # cents
         if bend:
             if not callable(bend): from voz_bf import curva
@@ -172,10 +202,33 @@ class Fala:
             kf = 2 ** (fs / 12); nb = sp.shape[1]; src = np.clip(np.arange(nb) / kf, 0, nb - 1)
             sp = np.array([np.interp(src, np.arange(nb), r) for r in sp])
         y = pw.synthesize(np.ascontiguousarray(f0), np.ascontiguousarray(sp), np.ascontiguousarray(ap), SR, FP)
+        if afina: y = self._afina(y, f0, sp, ap, midi)
         if dur is not None:
             n = int(dur * SR); y = y[:n] if len(y) >= n else np.r_[y, np.zeros(n - len(y))]
         f = min(len(y), int((rel_ms if bend not in ('cai', 'sobecai') else 60) / 1000 * SR)); y[-f:] *= np.linspace(1, 0, f) ** 1.5
         a = min(len(y), int(0.003 * SR)); y[:a] *= np.linspace(0, 1, a)
+        return y
+
+    def _afina(self, y, f0, sp, ap, midi, passadas=2):
+        """afinação em malha fechada: mede o tom que SAIU e corrige o pedido, quadro a quadro.
+        Quando o formante anda rápido (n→ã→o em "Não"), a fase de cada harmônico muda de um pulso pro outro e o WORLD
+        entrega os harmônicos ~15–20 cents abaixo do pedido (o espaçamento dos harmônicos no espectro confirma: não é
+        erro de medida). Medindo e compensando 2 vezes, a nota cai no tom em qualquer palavra."""
+        from scipy.signal import medfilt
+        alvo = f0.copy(); g0 = f0.copy()
+        for _ in range(passadas):
+            g, t = pw.harvest(y, SR, f0_floor=max(50, hz(midi) / 2.5), f0_ceil=min(1600, hz(midi) * 2.5), frame_period=FP)
+            g = pw.stonemask(y, g, t, SR); n = min(len(g), len(alvo))
+            ok = np.zeros(len(alvo), bool); ok[:n] = (alvo[:n] > 0) & (g[:n] > 0)
+            err = np.full(len(alvo), np.nan); err[ok] = 1200 * np.log2(g[:n][ok[:n]] / alvo[:n][ok[:n]])
+            err[np.abs(np.nan_to_num(err)) > 80] = np.nan        # salto de oitava / leitura ruim: não corrige com isso
+            vz = alvo > 0; idx = np.where(vz & np.isfinite(err))[0]
+            if len(idx) < 5: break
+            e = np.interp(np.arange(len(alvo)), idx, err[idx])  # tapa buracos com os vizinhos
+            e = np.convolve(medfilt(e, 5), np.ones(7) / 7, 'same')
+            if np.max(np.abs(e[vz])) < 3: break                 # já está no tom
+            g0 = np.where(vz, g0 * 2 ** (-e / 1200), 0.0)
+            y = pw.synthesize(np.ascontiguousarray(g0), np.ascontiguousarray(sp), np.ascontiguousarray(ap), SR, FP)
         return y
 
     def forte(self, y, pre=None):

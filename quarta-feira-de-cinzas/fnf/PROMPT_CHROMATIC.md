@@ -26,6 +26,9 @@ Você vai fazer uma **chromatic scale de FNF** (Friday Night Funkin') para o per
 2. Separe **5 a 10 palavras curtas e limpas**, de 0,2 a 0,8 s cada. Cada uma precisa ter uma vogal clara, sem outro personagem falando junto e sem efeito sonoro.
 3. Varie as palavras para ter vogais diferentes (a, e, i, o, u) e entradas diferentes (consoante forte, vogal direto).
 4. Salve cada palavra como `<personagem>_falaNN.wav` e anote de onde veio cada uma (tempo no vídeo).
+   - **Recorte com `tools/recorta_palavras.py <nome> <palavras.json>`** (tempos do whisper como ponto de partida): cada ponta do corte vai pra **emenda mais silenciosa** perto do tempo do whisper; o fim vai até 40 ms depois do último trecho forte (−30 dB do pico), sem cauda de respiração.
+   - **Confira de ouvido com o whisper:** ele escuta a palavra recortada **sozinha** e tem que ouvir a mesma palavra (no máximo 1 letra a mais ou a menos). "gelo virou" (pegou a vizinha), "Curat-" (pegou o "t" do "tá") e "" (comeu o "á" de "água") = corte errado. Se a emenda automática errar, ache o corte exato no espectrograma e marque `"exato"` no JSON.
+   - **Não use fala sussurrada ou rouca**: falas geradas com `[whispers]`/`[softly]`/`[sinister]` no ElevenLabs saem quase sem tom (o "Achei o meu produto" do Valdo deu 4% de voz no harvest) e o "morreu" rouco (creaky) da Helena também não serve.
 5. Se o YouTube bloquear o download, **não tente burlar**. Peça para eu mandar o arquivo por outro link, como o MEGA.
 
 ## Passo 1b: chromatic de uma pessoa de verdade (a voz do usuário ou de um amigo)
@@ -84,7 +87,11 @@ Faça isto para cada palavra:
   - **Pessoa que fala com o tom caindo muito no fim da palavra** ("Bora↘"): use `k = 0,06` também na escala (`K=0.06 python3 tools/escala_personagem.py ...`). Com 0,12, o erro passou de 10 cents (12,6); com 0,06, ficou em 6,9.
 - Quadros **sem voz continuam sem voz** (f0 = 0). As consoantes e a respiração ficam como foram ditas.
 - Sintetize com o `sp` e o `ap` **originais** de cada quadro (`pyworld.synthesize`).
-- Se a nota for **mais longa** que a palavra, estique **só o trecho estável da vogal** (de 40% a 75% da parte com voz), andando devagar pelos quadros **com interpolação entre um quadro e o próximo** (nada de repetir quadro, que dá "degrau" e zumbido). Se for mais curta, corte o final.
+- Se a nota for **mais longa** que a palavra, estique **só o miolo da vogal mais forte e parada** (quadros com voz, até 8 dB do pico, timbre que muda pouco; o meio — 25% a 75% — desse trecho), andando devagar pelos quadros **com interpolação entre um quadro e o próximo** (nada de repetir quadro, que dá "degrau" e zumbido). Se for mais curta, corte o final.
+  - **Não** use "40–75% entre o primeiro e o último quadro com voz": em "doen-te" isso cai no silêncio do "t", em "á-gua" no "gu", em "tem-po" no "m", e a nota longa fica com buraco (engasgo de 24 dB). Com o miolo da vogal: 1,0 dB.
+  - **Nota longa: a vogal segurada fica exatamente no tom** (`centra`, padrão): o sobe-e-desce que sobra gira em volta dela. Sem isso, o "Ele" da Zefa saía −12 cents e o "Não" da Helena +17 cents na parte segurada.
+- **k adaptativo:** se a palavra cai/sobe muito no fim (o "NÃO!" despenca 3 semitons), o `k` diminui sozinho pra que o contorno que sobra não passe de 8 cents.
+- **Afinação em malha fechada (padrão, `afina=True`):** sintetize, meça o tom que saiu (harvest + stonemask), corrija o f0 pedido quadro a quadro e sintetize de novo (2 passadas). Quando o formante anda rápido (n→ã→o), a fase de cada harmônico muda de um pulso pro outro e o WORLD entrega os harmônicos ~15–20 cents abaixo do pedido — **não é erro de medida** (o espaçamento dos harmônicos no espectro confirma; com o envelope congelado o erro some). Com a malha fechada o "Não" foi de −18 para −2 cents. Custa ~0,1 s por nota.
 - Na vogal esticada, alise o timbre no tempo (envelope: média de 5 quadros; aperiodicidade: 7 quadros). Isso tira o chiado que treme.
 - Nota longa (> 0,45 s): vibrato leve de ±10 cents a 5,2 Hz, que só entra depois de 0,35 s.
 - Formantes: no **modo fala**, acompanham 10% do quanto o tom se afastou da fala (no máximo ±1,2 semitom). No **modo vogais, 0%** (veja abaixo).
@@ -116,7 +123,12 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
    - Se a pessoa gravou as vogais seguradas (Passo 1b), use essa gravação: é a melhor fonte.
    - Se não, ache nas falas limpas do personagem palavras em que a vogal (a, e, i, o, u) aparece **longa e clara**, como em "nããão", "siiim", "ooi", "tuuudo".
    - Recorte **só a vogal**, de dentro de **um único trecho contínuo** de voz. **Nunca cole pedaços com buraco no meio.**
-   - Pegue de 2 a 3 versões de cada vogal e escolha a mais limpa e estável.
+   - Pegue **várias** versões de cada vogal (3 a 12) e deixe o **`tools/escolhe_vogais.py <nome> <candidatos.json> <de> <até>`** escolher (`ESC=0.85` pra voz masculina). Ele acha o núcleo estável de cada candidato e reprova:
+     - engasgo > 4,5 dB nas notas de teste, voz < 96,5%, núcleo < 0,09 s;
+     - **soluço de glote dentro da própria vogal** (volume que cai > 6 dB e volta, em janelas de 10 ms): o "É" de "promoção" da Zefa caía 12,8 dB no meio;
+     - **vogal que soa como outra** pelos formantes F1/F2 (Praat, mediana de 5 tetos), depois de ajustar uma escala pro trato vocal do personagem: "GOSta" recortado soava "a", "tomA" e "viu" soavam "o";
+     - e desempata por: vogal oral (anasalada soa "im"/"um"), tom firme, vogal mais longa e **mesma força de voz** (vogal gritada, bem acima do tom típico, destoa das faladas).
+   - Formante de voz aguda é instável num teto só (o mesmo trecho vira "u" ou "o" conforme o teto): use a mediana de vários tetos. **Reconhecedor de fonemas (wav2vec2) não serve** pra vogal isolada cantada: erra até casos claros e quase nunca responde "e" ou "o".
    - Teste as versões gerando a escala com cada uma (ex.: uma nota a cada 2 semitons) e fique com a que: (1) mais se afasta do timbre das outras 4 vogais (cepstro), (2) não dá engasgo nas pontas e (3) é 100% com voz. No Trevor, o "u" do fim de "yOU" (tom grave, voz caindo) dava engasgo de 10,9 dB nas notas agudas; o de "put yOU off" deu 2,6 dB e ficou o "u" mais distinto do "o".
    - Personagem que grita muito (como o Trevor): evite o grito rouco/rasgado (o `harvest` marca metade como sem voz). Prefira o grito de harmônicos limpos e retos no espectrograma.
 2. **Corte:**
@@ -137,7 +149,9 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
    - Sem chiado: o espectrograma tem que mostrar harmônicos limpos.
    - Sem clique e sem "engasgo" (queda de volume no meio).
    - Ouça cada vogal: tem que dar pra reconhecer qual é (a, e, i, o ou u) em todas as notas.
-   - Teste automático: compare o timbre de cada nota (cepstro do envelope do WORLD até 5 kHz, coeficientes 1–15) com o das 5 vogais gravadas. **Todas as notas têm que ficar mais parecidas com a vogal certa.**
+   - Teste automático: compare o timbre de cada nota (cepstro do envelope do WORLD até 5 kHz, coeficientes 1–15) com o das 5 vogais gravadas. **Todas as notas têm que ficar mais parecidas com a vogal certa.** Exceção física: o "u" bem agudo (fundamental acima de ~550 Hz, maior que o F1 do "u") tem harmônicos de menos pra mostrar a cor da vogal — cantor de verdade também perde; algumas notas do "u" de D5 pra cima podem não bater.
+   - Use 3 detectores de tom (harvest, dio e Praat): no "i" agudo o 4º harmônico cai em cima do F2 (~2,7 kHz), fica mais forte que a fundamental e o harvest se perde (dá 0% de voz numa nota limpa).
+   - Conferência: `python3 tools/fig_chromatic_pessoa.py <nome> <de> <até>` (vale pros dois modos; só palavras = teste da nota longa de 0,9 s de cada palavra).
    - "Engasgo" é o volume cair e **voltar** no meio da nota. A nota ir terminando mais fraca no fim não conta.
 7. **Lições já testadas (código: `tools/escala_vogais.py`):**
    - **Não** deixe o timbre acompanhar o tom no modo vogais (`formante=0`). Com 10%, o "o" agudo virava "a" e o "a" grave virava "o".
@@ -221,6 +235,10 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
 - Tirar as notas do áudio quando existe MIDI: as notas ficam erradas.
 - Ganho sem teto em nota curta: dá clique e estouro.
 - Timestamps com salto que não bate com 5 ms: a voz vai saindo do tempo aos poucos.
+- Esticar "40–75% da parte com voz" numa palavra com consoante surda no meio: a nota longa fica com buraco.
+- Confiar no tom pedido ao WORLD em palavra com formante andando rápido: sai 15–20 cents baixo; use a afinação em malha fechada.
+- Escolher vogal só pela distância de cepstro: ela prefere vogal "diferente" mesmo que seja outra vogal disfarçada. Confira formantes.
+- Aceitar o corte só porque o whisper ouviu a palavra "dentro" do que ouviu ("gelo virou" contém "gelo"): tem que ser a mesma palavra.
 
 ## Entrega
 

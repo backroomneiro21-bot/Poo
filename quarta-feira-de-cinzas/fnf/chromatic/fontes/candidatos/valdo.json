@@ -1,0 +1,5 @@
+{"a": [["ep03/vozes/v01.mp3", 1.22, 1.55, "açAí"], ["ep03/vozes/v02.mp3", 0.18, 0.46, "Achei"]],
+ "e": [["ep03/vozes/v02.mp3", 0.45, 0.82, "achEi"], ["ep03/vozes/v02.mp3", 0.94, 1.10, "mEu"], ["ep03/vozes/v01.mp3", 1.06, 1.22, "de"]],
+ "i": [["ep03/vozes/v01.mp3", 0.10, 0.42, "Isopor"], ["ep03/vozes/v01.mp3", 1.50, 1.95, "açaÍ"], ["ep03/vozes/v02.mp3", 0.62, 0.84, "acheI"]],
+ "o": [["ep03/vozes/v01.mp3", 0.55, 0.95, "isOpor"], ["ep03/vozes/v01.mp3", 0.94, 1.12, "isopOr"], ["ep03/vozes/v02.mp3", 1.12, 1.33, "prOduto"]],
+ "u": [["ep03/vozes/v02.mp3", 0.80, 0.97, "o (=u)"], ["ep03/vozes/v02.mp3", 1.28, 1.53, "prodUto"], ["ep03/vozes/v02.mp3", 1.52, 1.90, "produtO (=u)"], ["ep03/vozes/v02.mp3", 1.04, 1.16, "meU"]]}

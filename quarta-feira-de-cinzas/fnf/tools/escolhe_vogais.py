@@ -110,6 +110,8 @@ for v in INFO:
         print(f"  {v} {rot:14s} núcleo {s:.2f}-{e:.2f} ({e - s:.2f} s) tom {nome_nota(round(d['midi']))} tremido {d['tremido']:3.0f} c{' nasal' if d['nasal'] else ''} engasgo {d['eng']:4.1f} dB voz {100 * d['voz']:.0f}% (fonte {100 * d['voz_fonte']:.0f}%, queda {d['queda']} dB) F1 {d['F'][0]:4.0f} F2 {d['F'][1]:4.0f} margem {d['marg_solo']:+.1f} {'ok' if d['passa'] else '--'}", flush=True)
 # melhor combinação: a menor distância entre duas vogais é a maior possível (só candidatos que passam; se nenhum passa, usa todos)
 opc = {v: [d for d in INFO[v] if d['passa']] or INFO[v] for v in INFO}
+falta = [v for v in 'aeiou' if not opc.get(v)]
+if falta: sys.exit(f'sem nenhum candidato com voz pra: {", ".join(falta)} — precisa de mais falas do personagem com essa(s) vogal(is)')
 melhor, best = None, -1e9; ranking = []
 for comb in itertools.product(*[opc[v] for v in 'aeiou']):
     dm = min(np.linalg.norm(p['ceps'] - q['ceps']) for p, q in itertools.combinations(comb, 2))

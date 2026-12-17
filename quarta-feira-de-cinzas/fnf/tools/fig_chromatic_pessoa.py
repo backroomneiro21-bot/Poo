@@ -1,6 +1,6 @@
 # conferência de uma chromatic feita com os dois modos (fala + vogais):
 #   python3 tools/fig_chromatic_pessoa.py eu 36 72  -> conceito/pranchas/<nome>_chromatic_conferencia.png
-import os, sys, glob, numpy as np, soundfile as sf, pyworld as pw
+import os, sys, glob, json, numpy as np, soundfile as sf, pyworld as pw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import SR, hz, nome_nota
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 nome, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); rng = range(lo, hi + 1)
@@ -32,7 +32,8 @@ def ceps(y, m=None):  # "cara" da vogal: cepstro do envelope do WORLD (até 5 kH
     fr = np.linspace(0, SR / 2, sp.shape[1]); L = np.log(np.mean(sp[v], 0)[fr < 5000] + 1e-12)
     from scipy.fft import dct
     return dct(L, norm='ortho')[1:16]
-REF = {vg: ceps(sf.read(f'chromatic/fontes/vogais/{nome}_{vg}.wav')[0]) for vg in 'aeiou'}
+SO_FALA = not os.path.isdir(f'chromatic/{nome}_vogais')   # personagem só no modo palavras
+REF = {} if SO_FALA else {vg: ceps(sf.read(f'chromatic/fontes/vogais/{nome}_{vg}.wav')[0]) for vg in 'aeiou'}
 def qual(y, m):
     c = ceps(y, m); return min('aeiou', key=lambda vg: np.linalg.norm(c - REF[vg]))
 
@@ -48,6 +49,36 @@ for d in sorted(glob.glob(f'chromatic/{nome}/fala*')):
 ax.plot(list(rng), list(rng), 'k-', alpha=.4); ax.grid(alpha=.3); err and ax.legend(ncol=10, fontsize=8); ax.set_xlabel('nota pedida (MIDI)'); ax.set_ylabel('nota medida')
 if not err: ax.text(0.5, 0.5, 'só modo vogais (sem palavras gravadas)', ha='center', fontsize=20, transform=ax.transAxes); ax.set_title('MODO FALA: —', fontsize=13)
 else: ax.set_title(f'MODO FALA: {len(glob.glob(f"chromatic/{nome}/fala*"))} palavras × {len(rng)} notas ({nome_nota(lo)}–{nome_nota(hi)}) · erro mediano {np.median(err):.1f} cents · p90 {np.percentile(err, 90):.1f}', fontsize=13)
+if SO_FALA:   # modo palavras: nota LONGA de cada palavra (como na música): a voz não pode sumir no meio nem desafinar
+    sys.path.insert(0, 'tools'); from chromatic import Fala, nivela, normaliza
+    FALAS = sorted(glob.glob(f'chromatic/fontes/{nome}_fala*.wav')); ORIG = json.load(open(f'chromatic/fontes/{nome}_origem.json'))
+    ax = fig.add_subplot(gs[1, :2]); ax2 = fig.add_subplot(gs[1, 2]); engs = []; errs = []; peças = []
+    M = 60 if lo <= 60 <= hi else (lo + hi) // 2
+    for k_, f in enumerate(FALAS):
+        rot = os.path.basename(f)[len(nome) + 1:-4]; F_ = Fala(sf.read(f)[0], SR, rot)
+        y = normaliza(nivela(F_.canta(M, dur=0.9, k=0.06, rel_ms=60, vib=10))) * 0.8; peças += [y, np.zeros(int(0.08 * SR))]
+        h = int(0.02 * SR); e = 20 * np.log10(np.array([np.sqrt(np.mean(y[i_:i_ + h] ** 2)) + 1e-9 for i_ in range(0, len(y) - h, h)]))
+        extra = max(0, int(0.9 * 1000 / 5) - len(F_.v))   # quadros a mais (5 ms) que a nota longa ganhou no trecho segurado
+        a_, b_ = F_.s0 * 5 / 1000, (F_.s1 + extra) * 5 / 1000   # SÓ o trecho esticado (as consoantes depois dele fazem parte da palavra)
+        ax.axvspan(a_, b_, color='C%d' % k_, alpha=0.04)
+        seg = e[int(a_ / 0.02):max(int(a_ / 0.02) + 3, int(b_ / 0.02))]; eng = max((min(seg[:j].max(), seg[j + 1:].max()) - seg[j] for j in range(1, len(seg) - 1)), default=0)
+        engs.append(eng); c, _, f0, t = tom(y[int(a_ * SR):int(b_ * SR)], M); errs.append(abs(c))   # afinação no trecho segurado
+        f0, t = pw.harvest(y, SR, f0_floor=max(50, hz(M) / 2.5), f0_ceil=1400, frame_period=5)
+        ax.plot(np.arange(len(e)) * 0.02, e - e.max(), lw=1.6, label=f"{rot} {ORIG[rot]['palavra']} ({eng:.1f} dB)")
+        ax2.plot(t, np.where(f0 > 0, 1200 * np.log2(np.maximum(f0, 1) / hz(M)), np.nan), lw=1.4)
+    ax.set_ylim(-45, 3); ax.grid(alpha=.3); ax.legend(ncol=4, fontsize=8, loc='lower center'); ax.set_xlabel('segundos'); ax.set_ylabel('volume (dB)')
+    ax.set_title(f'NOTA LONGA (0,9 s em {nome_nota(M)}) de cada palavra: o trecho esticado (faixa clara) segura sem buraco · maior engasgo {max(engs):.1f} dB · afinação mediana {np.median(errs):.1f} cents', fontsize=13)
+    ax2.set_ylim(-80, 80); ax2.axhline(0, color='k', alpha=.4); ax2.grid(alpha=.3); ax2.set_xlabel('segundos')
+    ax2.set_title(f'tom ao longo da nota longa (cents, {nome_nota(M)})', fontsize=12)
+    ax = fig.add_subplot(gs[0, 2]); ax.axis('off')
+    linhas = [f"{os.path.basename(f)[len(nome) + 1:-4]}  \"{ORIG[os.path.basename(f)[len(nome) + 1:-4]]['palavra']}\"  ← {ORIG[os.path.basename(f)[len(nome) + 1:-4]]['arquivo'].split('/')[-1]}"
+              f"   (whisper: \"{ORIG[os.path.basename(f)[len(nome) + 1:-4]]['whisper_ouviu']}\")" for f in FALAS]
+    ax.text(0, 1, 'palavras (recortadas e conferidas pelo whisper):\n\n' + '\n'.join(linhas), va='top', fontsize=10.5, family='DejaVu Sans')
+    ax = fig.add_subplot(gs[2, :]); y = np.concatenate(peças)
+    ax.specgram(y, NFFT=2048, Fs=SR, noverlap=1536, cmap='magma', vmin=-110); ax.set_ylim(0, 5000)
+    ax.set_title(f'espectrograma das notas longas em {nome_nota(M)}, uma palavra depois da outra (linhas = harmônicos limpos; nada de chiado nem buraco)', fontsize=12)
+    ax.set_ylabel('Hz'); ax.set_xlabel('segundos')
+    plt.tight_layout(); os.makedirs('conceito/pranchas', exist_ok=True); plt.savefig(f'conceito/pranchas/{nome}_chromatic_conferencia.png', dpi=65); print('ok'); sys.exit()
 # 2) modo vogais: afinação + voz contínua + volume sem engasgo
 ax = fig.add_subplot(gs[1, :2]); err = []; vz_min = 1; eng = []; CONF = np.zeros((5, 5), int); curvas = {}
 for vg in 'aeiou':
