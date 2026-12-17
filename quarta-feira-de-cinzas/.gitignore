@@ -26,3 +26,10 @@ ep03/frames/
 ep03/*.mp4
 ep03/mix/
 ep03/*.zip
+# Ep. 4: gerados (cortes, quadros, mix, vídeo, teste)
+ep04/vozes_trim/
+ep04/frames/
+ep04/mix/
+ep04/*.mp4
+ep04/*.zip
+ep04/teste/
