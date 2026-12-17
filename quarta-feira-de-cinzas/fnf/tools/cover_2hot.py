@@ -12,7 +12,10 @@ VOZ = os.environ.get('VOZ', 'toninho')
 MODO = os.environ.get('MODO', 'fala'); VG = MODO == 'vogais'
 # PARTE=darnell: a voz entra no lugar do Darnell (Darnell.mid + Darnell_atonals.mid, sai no Voices-Opponent.wav)
 PARTE = os.environ.get('PARTE', 'pico'); DARN = PARTE == 'darnell'
-TAG = VOZ + ('_vogais' if VG else '') + ('_darnell' if DARN else '')
+# SLIDES=1: slide (portamento) só nas notas longas (>= LONGA s): cai no fim de frase, sobe depois de salto pra cima,
+# desliza até a próxima nota quando ela vem colada e perto (até 5 st), onda nas outras; a nota bem longa ganha sobe + vibrato + cai
+SLIDES = os.environ.get('SLIDES', '0') == '1'; LONGA = float(os.environ.get('LONGA', 0.2))
+TAG = VOZ + ('_vogais' if VG else '') + ('_darnell' if DARN else '') + ('_slides' if SLIDES else '')
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.path.join(AQ, 'build', 'cover_2hot' + ('' if TAG == 'toninho' else '_' + TAG)); os.makedirs(OUT, exist_ok=True)
 MID = os.path.join(AQ, 'fontes', '2hot_midi')
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/opt/psych/PsychEngine/assets/songs/2hot'
@@ -82,22 +85,47 @@ if __name__ == '__main__':
         return sorted(perto)[k % len(perto)]
 
     V = np.zeros(N); usadas = []
+    sst = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1))
+    def curva_slide(tipo, iv=0):
+        # curvas em cents ao longo da parte com voz (t, L), na escala da nota (as notas longas do 2hot têm ~0,3 s)
+        if tipo == 'sobe': return lambda t, L: -300 * (1 - sst(t / min(0.22, 0.4 * L)))
+        if tipo == 'cai': return lambda t, L: -600 * np.clip((t - (L - min(0.3, 0.45 * L))) / min(0.3, 0.45 * L), 0, 1) ** 2
+        if tipo == 'onda': return lambda t, L: 200 * np.sin(np.pi * np.clip((t - 0.25 * L) / (0.5 * L), 0, 1)) ** 2
+        if tipo == 'desliza': return lambda t, L: 100 * iv * sst((t - 0.65 * L) / (0.3 * L))
+        if tipo == 'sobecai': return lambda t, L: -300 * (1 - sst(t / 0.22)) - 500 * np.clip((t - (L - 0.35)) / 0.35, 0, 1) ** 2
+    def alvo_de(n):
+        a_ = n['midi'] + OITAVA
+        while a_ > TETO: a_ -= 12
+        while a_ < PISO: a_ += 12
+        return a_
+    BEND = {}
+    if SLIDES:
+        for i, n in enumerate(TON):
+            if n['dur'] < LONGA: continue
+            ant = TON[i - 1] if i else None; prox = TON[i + 1] if i + 1 < len(TON) else None
+            gap = (prox['t'] - (n['t'] + n['dur'])) if prox else 9
+            pulo = alvo_de(n) - alvo_de(ant) if ant else 0; iv = alvo_de(prox) - alvo_de(n) if prox else 0
+            if n['dur'] >= 1.0: BEND[i] = 'sobecai'
+            elif gap >= 0.15: BEND[i] = 'cai'
+            elif pulo >= 5: BEND[i] = 'sobe'
+            elif gap < 0.05 and 1 <= abs(iv) <= 5: BEND[i] = ('desliza', iv)
+            else: BEND[i] = 'onda'
     def poe(y, t, pre_s):
         a = int(round((t - pre_s) * SR))
         if a < 0: y = y[-a:]; a = 0
         y = y[:N - a]; V[a:a + len(y)] += y
-    for n in TON:
-        alvo = n['midi'] + OITAVA
-        while alvo > TETO: alvo -= 12
-        while alvo < PISO: alvo += 12
+    for i_n, n in enumerate(TON):
+        alvo = alvo_de(n); bd = BEND.get(i_n)
+        cvb = (curva_slide(bd[0], bd[1]) if isinstance(bd, tuple) else curva_slide(bd)) if bd else None
+        n['slide'] = (bd[0] if isinstance(bd, tuple) else bd) if bd else None
         s = escolhe(alvo, n['ato'], n['dur']); n['sil'] = s; n['alvo'] = alvo; usadas.append(s)
         sil = SIL[s]; pre = min(sil.v0, int(80 / FP)) * FP / 1000
         curta = n['dur'] < 0.12
         if isinstance(sil, Fala): pre = sil.lead / 0.7 if n['dur'] < 0.12 else sil.lead / 0.5   # a parte forte da fala cai em cima da nota
         # a consoante entra um pouquinho antes da batida e a vogal cai em cima da nota (como um cantor faz)
         pre_s = pre * (0.7 if curta else 0.5); dur = n['dur'] + pre_s  # termina junto com a sílaba do Pico
-        if VG: y = sil.canta(alvo, dur, k=0.0, rel_ms=min(30, n['dur'] * 250), formante=0)   # vogal: reta (nota curta pega o começo da vogal, que sobe/desce sozinho) e o timbre não acompanha o tom
-        elif isinstance(sil, Fala): y = sil.canta(alvo, dur, k=0.06, rel_ms=min(30, n['dur'] * 250))   # a palavra como foi dita, afinada (no cover, quase reta)
+        if VG: y = sil.canta(alvo, dur, k=0.0, rel_ms=min(30, n['dur'] * 250) if not bd else 60, formante=0, bend=cvb, vib=12 if bd == 'sobecai' else (0 if bd else 10))   # vogal: reta (nota curta pega o começo da vogal, que sobe/desce sozinho) e o timbre não acompanha o tom
+        elif isinstance(sil, Fala): y = sil.canta(alvo, dur, k=0.06, rel_ms=min(30, n['dur'] * 250) if not bd else 60, bend=cvb, vib=10 if (not bd or bd == 'sobecai') else 0)   # a palavra como foi dita, afinada (no cover, quase reta)
         else: y = sil.canta(alvo, dur, formante=0, ataque_ms=15 if curta else 35, rel_ms=min(30, n['dur'] * 250))
         if isinstance(sil, Fala) and ALINHA and len(y) > (pre_s + 0.08) * SR:
             # depois da síntese a parte forte pode sair uns ms depois do lead (ou bem depois, quando a sílaba forte é a
@@ -127,4 +155,5 @@ if __name__ == '__main__':
     sf.write(os.path.join(OUT, f'cover_2hot_{TAG}.wav'), (mix / np.abs(mix).max() * 0.95).astype(np.float32), SR)
     json.dump(dict(oitava=OITAVA, parte=PARTE, piso=PISO, teto=TETO, notas=TON, so_fala=so_fala), open(os.path.join(OUT, f'notas_{TAG}.json'), 'w'), indent=0)
     from collections import Counter
+    print('slides:', Counter(n['slide'] for n in TON if n.get('slide'))) if SLIDES else None
     print('ok', len(TON), 'notas cantadas +', len(so_fala), 'faladas;', TAG, min(n['alvo'] for n in TON), '-', max(n['alvo'] for n in TON), Counter(usadas))
