@@ -42,3 +42,11 @@ ep05/*.mp4
 ep05/*.zip
 ep05/teste/
 ep05/entrega_tmp/
+# Ep. 6: gerados (cortes, quadros, mix, vídeo, entrega)
+ep06/vozes_trim/
+ep06/frames/
+ep06/mix/
+ep06/*.mp4
+ep06/*.zip
+ep06/teste/
+ep06/entrega_tmp/
