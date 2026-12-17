@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#241a33;color:#fff;font-family:Nunito}
+.top{position:absolute;left:40px;top:22px} h1{font-family:Lilita;font-weight:400;font-size:64px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #120818}
+.sub{font-size:22px;font-weight:800;opacity:.9;margin-top:4px}
+.serie{position:absolute;right:40px;top:26px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;opacity:.9}.serie b{display:block;font-size:36px;font-weight:400;color:#fff}
+#linha{position:absolute;left:40px;top:128px;width:1840px;height:200px;background:rgba(255,255,255,.06);border:4px solid #120818;border-radius:20px}
+.grid{position:absolute;left:40px;top:346px;width:1840px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cena{display:flex;gap:12px;background:#fff;color:#2b1f1c;border:5px solid #120818;border-radius:18px;height:228px;padding:10px;position:relative;overflow:hidden}
+.cena img{width:300px;height:169px;object-fit:cover;border:4px solid #120818;border-radius:12px;flex:none}
+.cena .n{position:absolute;left:16px;top:146px;font-family:Lilita;font-size:26px;color:#fff;background:#120818;border-radius:10px;padding:0 10px}
+.cena h3{font-family:Lilita;font-weight:400;font-size:28px;margin:0 0 2px;line-height:1}
+.cena .onde{font-size:15.5px;font-weight:800;opacity:.7;margin-bottom:5px;line-height:1.15}
+.cena p{margin:0;font-size:16.5px;line-height:1.2}
+.cena .tom{position:absolute;left:12px;bottom:8px;font-family:Lilita;font-size:17px;padding:1px 10px;border-radius:9px;border:3px solid #120818}
+.cena .tempo{position:absolute;left:150px;bottom:9px;font-family:Lilita;font-size:17px;opacity:.75}
+</style></head><body>
+<div class="top"><h1>MAPA DO EPISÓDIO 6 · "APARECIDA"</h1><div class="sub">Via Dutra → Santuário Nacional, domingo 05h52 → 13h10 · KM 145 → 240 de 402 · gelo da cura: 16h20 → 10h00 · gotas: 40 → 29 · 5:32 de episódio, 35 planos, 9 cenas</div></div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>
+<canvas id="linha" width="1840" height="200"></canvas>
+<div class="grid" id="g"></div>
+<script type="module">
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const TOM = { 'TERROR + DRAMA': '#e0344a', 'DRAMA': '#7ad8ff', 'TERROR + HUMOR': '#ffb347', 'CORAÇÃO': '#ff6fb5', 'LUTO': '#9a7cff', 'AÇÃO': '#ff8a3d', 'AÇÃO + EMOÇÃO': '#5fe06a', 'LÁGRIMAS': '#4fc0c0', 'VILÃO → GANCHO': '#b04aff' };
+const C = [
+  { t: [0, 24.9], f: 444, nome: 'Nove minutos', onde: 'Via Dutra · cabine da Saudade · 05h52, nascer do sol', tom: 'TERROR + DRAMA', txt: 'O cronômetro marca 09:12. Baltazar tira o capacete: "Se eu virar… me amarra no banco. E não deixa o menino olhar." O Kaíque aperta a frigideira da Vó.' },
+  { t: [24.9, 58.5], f: 1622, nome: 'Quarenta gotas', onde: 'Cabine · KM 145 · gelo 16:00', tom: 'DRAMA', txt: '"Quarenta gotas. É tudo que o Brasil tem." "Doutora. Não gasta comigo." Toninho: "Eu tô pedindo." Helena pinga UMA gota num litro de água. 40 → 39.' },
+  { t: [58.5, 89.6], f: 2337, nome: 'Borrifador', onde: 'Cabine · 00:00 no cronômetro', tom: 'TERROR + HUMOR', txt: 'Kaíque: "Borrifador." Psssht! O relógio zera, ele rosna, a Saudade freia… e o sargento acorda: "…Que cheiro de melancia é esse?" Regra nº 6: uma gota, um litro, ainda cura.' },
+  { t: [89.6, 141.3], f: 3185, nome: 'Aparecida', onde: 'Santuário Nacional · 07h30 · 30 mil abrigados', tom: 'CORAÇÃO', txt: '"Dá pra curar. Não dá pra multiplicar." No portão, a Irmã Socorro escreve "Curado" pela primeira vez e reconhece a Vó da live: "Paraibana não morre, meu filho. Vira saudade."' },
+  { t: [141.3, 176.3], f: 4756, nome: 'Era farinha', onde: 'Enfermaria de lona · Sala das Velas', tom: 'LUTO', txt: 'Iodo fica preto em amido: o remédio que o Valdo vendeu para a Vó era farinha. Kaíque soca a parede: "Eu guardei o segredo!" Toninho: "Não foi o teu segredo. Foi a farinha."' },
+  { t: [176.3, 209.8], f: 5878, nome: 'Dez gotas, mil pessoas', onde: 'Esplanada · 11h00 · 39 °C · a horda do calor', tom: 'AÇÃO', txt: 'O calor acorda a horda e derruba o muro de ônibus. O plano: dez gotas num extintor de 10 L com esguicho de neblina. A Socorro dá a ordem: "Sino." A torre chama mil zumbis.' },
+  { t: [209.8, 239.7], f: 6551, nome: 'Bombeiro apaga zumbi', onde: 'Passarela da Fé · meio-dia', tom: 'AÇÃO + EMOÇÃO', txt: '"Bombeiro não vira zumbi. Bombeiro APAGA zumbi!" Névoa, arco-íris e mil zumbis caindo como dominó. Silêncio. Um pirata acorda: "Que dia é hoje? …Ainda é Carnaval?"' },
+  { t: [239.7, 294.2], f: 8465, nome: 'Só falta você', onde: 'Esplanada · escritório da Socorro · Sala das Velas', tom: 'LÁGRIMAS', txt: 'Mãe e filha se reencontram. Kaíque volta à live: "Essa é pra Vó Zefa." 40 milhões. O Dr. Kenji, do Butantan: "Eu li os quarenta e sete e-mails." A Helena chora pela primeira vez.' },
+  { t: [294.2, 332.3], f: 9252, nome: 'Um milhão no Pix', onde: 'Helicóptero do Valdo · Via Dutra · 12h10', tom: 'VILÃO → GANCHO', txt: 'O Valdo assiste à live: "Aparecida." "Um milhão de reais no Pix pra quem me trouxer a bolsa vermelha. E a doutora… eu quero viva." 200 SUVs na Dutra. No próximo episódio… Garoa.' },
+];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const g = document.getElementById('g');
+C.forEach((c, i) => { const d = document.createElement('div'); d.className = 'cena';
+  d.innerHTML = `<img src="/ep06/amostras/mapa/f${String(c.f).padStart(5, '0')}.jpg"><span class="n">${i + 1}</span><div><h3>${c.nome}</h3><div class="onde">${c.onde}</div><p>${c.txt}</p></div>
+  <span class="tom" style="background:${TOM[c.tom]}">${c.tom}</span><span class="tempo" style="left:auto;right:14px">${mmss(c.t[0])}–${mmss(c.t[1])}</span>`; g.appendChild(d); });
+const cv = document.getElementById('linha'), x = cv.getContext('2d'), T = 332.3, X0 = 150, X1 = 1810, px = (t) => X0 + (t / T) * (X1 - X0);
+x.font = '20px Lilita'; x.textBaseline = 'middle';
+C.forEach((c, i) => { const a = px(c.t[0]), b = px(c.t[1]); x.fillStyle = TOM[c.tom]; x.fillRect(a, 150, b - a, 34); x.strokeStyle = '#120818'; x.lineWidth = 3; x.strokeRect(a, 150, b - a, 34);
+  x.fillStyle = '#120818'; x.textAlign = 'center'; if (b - a > 26) x.fillText(String(i + 1), (a + b) / 2, 168); });
+x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('CENAS', 18, 168);
+const curvas = [['EMOÇÃO', '#ff6fb5', [0.75, 0.85, 0.6, 0.8, 0.9, 0.45, 0.85, 1.0, 0.5]], ['HUMOR', '#ffd23a', [0.1, 0.15, 0.8, 0.45, 0.1, 0.2, 0.55, 0.35, 0.3]], ['AÇÃO', '#ff8a3d', [0.3, 0.15, 0.65, 0.2, 0.3, 0.9, 1.0, 0.1, 0.55]]];
+curvas.forEach(([nome, cor, v], k) => { const pts = C.map((c, i) => [px((c.t[0] + c.t[1]) / 2), 135 - v[i] * 110]);
+  x.beginPath(); x.moveTo(px(0), pts[0][1]); pts.forEach((p, i) => { if (i === 0) return x.lineTo(...p); const q = pts[i - 1]; const mx = (q[0] + p[0]) / 2; x.bezierCurveTo(mx, q[1], mx, p[1], p[0], p[1]); }); x.lineTo(px(T), pts[pts.length - 1][1]);
+  x.lineWidth = 6; x.strokeStyle = cor; x.stroke(); x.fillStyle = cor; x.fillText(nome, 18, 34 + k * 34); });
+[0, 60, 120, 180, 240, 300, 332.3].forEach((s) => { x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '16px Lilita'; x.textAlign = 'center'; x.fillText(mmss(s), px(s), 194); });
+const FIM = [-1e9, -1e9, -1e9];
+[[9.0, '09:12'], [14.3, '"Me amarra no banco."', 1], [26.0, 'título'], [30.5, '"Quarenta gotas."', 1], [43.4, '"Eu tô pedindo."'], [55.4, 'a gota', 1], [59.9, '"Borrifador."'], [70.8, '00:00', 1], [77.3, '"…melancia?"'], [86.9, 'REGRA Nº 6', 1], [104, 'o Santuário'], [121.5, '"Curado."', 1], [135.5, '"Vira saudade."'], [147.9, '"É farinha."', 1], [158.0, '"Eu guardei o segredo!"'], [179.5, 'o muro cai', 1], [190.0, 'o extintor'], [201.9, '"Sino."', 1], [215.4, '"APAGA zumbi!"'], [223.5, 'dominó', 1], [235.4, '"…Carnaval?"'], [242.5, 'mãe e filha', 1], [258.5, '40 milhões'], [273.3, '"47 e-mails"', 1], [283.2, 'ela chora'], [290.0, 'a vela', 1], [301.4, 'R$ 1.000.000'], [313.5, '200 SUVs', 1], [324.2, 'Garoa']].forEach(([s, t]) => { x.font = '15px Lilita'; const w = x.measureText(t).width, cx = px(s), a = cx - w / 2 - 4, b = cx + w / 2 + 4; let k = FIM.findIndex((f) => a > f + 6); if (k < 0) k = FIM.indexOf(Math.min(...FIM)); FIM[k] = b; const y = 12 + k * 24;
+  x.fillStyle = 'rgba(36,26,51,.88)'; x.fillRect(a, y - 10, b - a, 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(t, cx, y + 1); x.fillRect(cx - 1, y + 10, 2, 6); });
+await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+window.ready = true;
+</script></body></html>

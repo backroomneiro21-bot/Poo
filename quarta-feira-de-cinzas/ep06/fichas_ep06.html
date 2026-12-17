@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden;background:#f3e9d6}
+.top{position:absolute;left:40px;top:22px;display:flex;align-items:center;gap:18px} h1{font-family:Lilita;font-weight:400;font-size:62px;margin:0;line-height:1}
+.selo{font-family:Lilita;font-size:24px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg)}
+.sub{position:absolute;left:40px;top:92px;font-size:22px;font-weight:800}
+.hud{position:absolute;right:40px;top:26px;display:flex;gap:10px}
+.hud span{font-family:Lilita;font-size:26px;background:#2b1f1c;color:#ffd23a;border-radius:12px;padding:4px 14px}.hud span.g{color:#8fd8ff}
+.grid{position:absolute;left:40px;top:136px;width:1840px;height:910px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:16px}
+.c{position:relative;border:5px solid #2b1f1c;border-radius:22px;overflow:hidden;background:#fff}
+.c canvas{position:absolute;left:0;top:0}
+.n{position:absolute;left:14px;top:8px;font-family:Lilita;font-size:30px;line-height:1}
+.st{position:absolute;left:12px;right:10px;top:44px;font-family:Lilita;font-size:16px;line-height:1.15;background:#2b1f1c;color:#fff;border-radius:9px;padding:1px 10px}
+.tx{position:absolute;left:168px;right:12px;top:78px;font-size:15px;line-height:1.25}
+.tx b{font-family:Lilita;font-weight:400;font-size:16.5px;display:block;margin-top:6px}
+.tx p{margin:0}
+.c.morto{background:#3a2440;color:#f3e9d6}.c.morto .st{background:#f3e9d6;color:#3a2440}.c.morto .n{color:#ffd23a}
+.cruz{position:absolute;right:14px;top:6px;font-family:Lilita;font-size:34px;color:#ffd23a}
+.novo{position:absolute;right:12px;top:12px;font-family:Lilita;font-size:16px;color:#fff;background:#e0242a;border:3px solid #2b1f1c;border-radius:10px;padding:0 8px;transform:rotate(4deg)}
+.novo.v{background:#5b2a86}
+
+.regras{background:#2b1f1c;color:#f3e9d6;padding:16px 18px}.regras h2{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:28px;margin:0 0 10px;line-height:1}
+.regras .r{border:3px solid #ffd23a;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:15px;line-height:1.25}.regras .r b{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:17px;display:block}
+.regras .r.neg{border-color:#e0242a}.regras .r.neg b{color:#ff7a6a}
+</style></head><body>
+<div class="top"><h1>O ELENCO DEPOIS DO EP. 6</h1><span class="selo">APARECIDA</span></div>
+<div class="sub">Fichas atualizadas: como cada um sai do Santuário de Aparecida, o que mudou e o que leva para o Ep. 7. Duas estreias: a Irmã Socorro e o Dr. Kenji.</div>
+<div class="hud"><span>KM 240 / 402</span><span class="g">GELO 10:00</span><span>DOMINGO 13h10</span><span style="color:#7ad8ff">💧 29 GOTAS</span></div>
+<div class="grid" id="g"></div>
+<script type="module">
+import { drawChar3, CAST, lagrimas, juntaExtras } from '/engine3d/chars.js';
+import { FICHAS } from '/temporada/personagens/fichas_t1.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const EX = { baltazar3h: { ...CAST.baltazar3, hat: null, hairStyle: 'careca', hair: '#3a2418' }, toninho3L: { ...CAST.toninho3, lencoBolsa: true } };
+Object.assign(CAST, EX);
+const BAL_C = { mordida: ['bracoD'], rasgado: ['bracoD'], fuligem: 0.3, sangue: [{ onde: 'bracoD', k: 0.25 }] };
+const L = [
+  { id: 'baltazar', novoSelo: 'CURADO', st: 'O primeiro curado do Brasil', o: { expr: 'smile', R: 'holdUp', propR: 'extintor', dano: BAL_C },
+    ep: 'Com nove minutos no cronômetro, pediu para ser amarrado. Um borrifador com uma gota num litro d\'água, o 00:00, um rosnado… e: "Que cheiro de melancia é esse?"',
+    agora: 'Correu pela Passarela da Fé com o extintor de neblina: dez gotas, mil zumbis curados. "Bombeiro APAGA zumbi!"' },
+  { id: 'helena', st: 'Chorou pela primeira vez', o: { expr: 'holdtears', R: 'hold', propR: 'tuboGotas', dano: { sujo: 0.35 }, tears: 0.7 },
+    ep: 'Descobriu a regra nº 6 (uma gota por litro ainda cura) e provou com iodo que o remédio do Valdo era farinha.',
+    agora: 'Ouviu do Kenji: "Eu li os quarenta e sete e-mails." Chorou, e prometeu: "Eu chego antes do gelo acabar." 29 gotas.' },
+  { id: 'kaique', st: 'A live voltou · 40 milhões', o: { cast: 'kaique3', expr: 'determined', R: 'holdUp', propR: 'pan', dano: { suor: 0.2 } },
+    ep: 'Teve a ideia do borrifador. Na Sala das Velas, se culpou pela farinha: "Eu guardei o segredo!"',
+    agora: 'Ligou a live de novo: "Essa é pra Vó Zefa." Mil curados ao vivo para 40 milhões. Inclusive o Valdo.' },
+  { id: 'toninho', st: 'Pediu a gota · devolveu o capacete', o: { cast: 'toninho3L', expr: 'smile', dano: { suor: 0.3, acai: 1 } },
+    ep: '"Eu tô pedindo." Foi ele quem convenceu a Helena a gastar uma gota no Baltazar, e segurou o capacete do sargento a viagem toda.',
+    agora: 'Tirou a culpa do Kaíque: "Não foi o teu segredo. Foi a farinha." A bolsa vermelha agora vale R$ 1 milhão.' },
+  { id: 'mari', st: 'Dirigiu até a Basílica', o: { expr: 'sad', L: 'hip', tears: 0.3 },
+    ep: 'Pisou fundo do nascer do sol até Aparecida e freou quando o Baltazar rosnou. Chorou calada pela Vó no portão.',
+    agora: 'A Saudade abastecida no Santuário. Faltam 162 km até o Butantan, e a Dutra agora tem 200 SUVs pretos.' },
+  { id: 'socorro', novoSelo: 'NOVA', st: 'A freira do megafone', o: { expr: 'stern', R: 'holdUp', propR: 'megafone', L: 'hold', propL: 'clipboard' },
+    ep: 'Organiza 30 mil abrigados no Santuário. Escreveu "Curado" na lista pela primeira vez e deu a ordem: "Sino."',
+    agora: 'Reconheceu a Vó da live: "Paraibana não morre, meu filho. Vira saudade." Acendeu uma vela por ela.' },
+  { id: 'kenji', novoSelo: 'NOVO', st: 'O homem do outro lado da linha', o: { expr: 'gentle', R: 'mouth', propR: 'phone' },
+    ep: '"Butantan. Hayashi." O único que leu os 47 e-mails da Helena. Os biorreatores estão prontos desde quinta.',
+    agora: 'Espera 20 gotas vivas no Butantan: três dias, dois milhões de litros. "Só falta você."' },
+];
+const G = document.getElementById('g');
+for (const p of L) {
+  const F = FICHAS.find((f) => f.id === p.id); const c = document.createElement('div'); c.className = 'c' + (p.morto ? ' morto' : ''); if (!p.morto) c.style.background = F.fundo;
+  c.innerHTML = `<div class="n" style="${p.morto ? '' : `color:${F.cor};-webkit-text-stroke:0`}">${F.nome}</div><div class="st">${p.st}</div>${p.morto ? '<div class="cruz">✝</div>' : ''}${p.novoSelo ? `<div class="novo${p.novoSelo === 'CURADO' ? ' v' : ''}">${p.novoSelo}</div>` : ''}
+    <div class="tx"><b>NO EP. 6</b><p>${p.ep}</p><b>AGORA</b><p>${p.agora}</p></div>`;
+  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 440; c.appendChild(cv); G.appendChild(c);
+  const g = cv.getContext('2d'); const o = CAST[p.o.cast || F.cast]; const op = { ...p.o }; delete op.cast;
+  if (op.tears) { op.after = juntaExtras(lagrimas(op.tears)); delete op.tears; }
+  const k = o.kid || o.mini ? 0.46 : 0.37; g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.ellipse(76, 432, 62, 9, 0, 0, 6.3); g.fill();
+  g.save(); g.translate(76, 432); g.scale(k, k); drawChar3(g, o, op); g.restore();
+}
+const R = document.createElement('div'); R.className = 'c regras';
+R.innerHTML = `<h2>O QUE O EP. 6 ENSINOU</h2><div class="r"><b>REGRA Nº 6 · UMA GOTA</b>Uma gota num litro d'água ainda cura. Um litro em névoa cura cem.</div>
+<div class="r"><b>DEZ GOTAS, MIL PESSOAS</b>Extintor de 10 L com esguicho de neblina. 40 → 39 → 29 gotas.</div>
+<div class="r neg"><b>NÃO DÁ PRA MULTIPLICAR</b>Diluída, ela cura, mas não se copia. Só o biorreator do Butantan faz mais.</div>
+<div class="r neg"><b>PRÓXIMO: EP. 7 · GAROA</b>R$ 1 milhão no Pix pela bolsa vermelha. "E a doutora… eu quero viva."</div>`;
+G.appendChild(R);
+window.ready = true;
+</script></body></html>

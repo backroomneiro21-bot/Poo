@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+.cena{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;left:-20px;top:-10px;width:1320px;height:743px;object-fit:cover;filter:saturate(1.4) contrast(1.12) brightness(1.08)}
+.vin{position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 78% 50%,rgba(0,0,0,0) 40%,rgba(5,15,30,.45) 100%),linear-gradient(90deg,rgba(8,20,40,.7) 0%,rgba(8,20,40,0) 58%)}
+.brilho{position:absolute;left:700px;top:20px;width:640px;height:640px;background:radial-gradient(ellipse at 50% 50%,rgba(140,230,255,.55),rgba(140,230,255,0) 65%);mix-blend-mode:screen}
+.nevoa{position:absolute;left:380px;top:250px;width:620px;height:420px;background:radial-gradient(ellipse at 70% 45%,rgba(255,255,255,.85),rgba(220,245,255,.45) 35%,rgba(255,255,255,0) 70%);filter:blur(6px)}
+canvas{position:absolute;left:0;top:0}
+.txt{position:absolute;font-family:Lilita;color:#ffd23a;-webkit-text-stroke:15px #120818;paint-order:stroke fill;line-height:.86;letter-spacing:2px;text-shadow:0 9px 0 #120818}
+.t1{left:40px;top:112px;font-size:178px;transform:rotate(-4deg)}
+.t2{left:30px;top:282px;font-size:120px;color:#fff;transform:rotate(-4deg)}
+.pa{position:absolute;left:560px;top:430px;font-size:96px !important;font-family:Lilita;font-size:120px;color:#ffd23a;-webkit-text-stroke:14px #120818;paint-order:stroke fill;transform:rotate(-12deg);text-shadow:0 8px 0 #120818}
+.t2 b{color:#e0242a;font-weight:normal}
+.ep{position:absolute;left:26px;bottom:24px;font-family:Lilita;font-size:58px;color:#fff;background:#e0242a;border:7px solid #120818;border-radius:22px;padding:2px 26px 6px;transform:rotate(-3deg);box-shadow:0 7px 0 #120818}
+.serie{position:absolute;left:250px;bottom:26px;font-family:Lilita;font-size:36px;color:#fff;-webkit-text-stroke:9px #120818;paint-order:stroke fill;letter-spacing:1px}
+.live{position:absolute;left:34px;top:30px;background:#2f8a5a !important;display:flex;align-items:center;gap:10px;font-family:Lilita;font-size:30px;color:#fff;background:#e0242a;border:5px solid #120818;border-radius:18px;padding:2px 16px 4px;transform:rotate(3deg);box-shadow:0 5px 0 #120818}
+.live i{width:16px;height:16px;border-radius:50%;background:#fff;display:block}
+.live span{font-size:24px}
+</style></head><body><div class="cena" id="c">
+<img class="bg" src="/youtube/thumb_ep06_fundo.jpg"><div class="vin"></div><div class="brilho"></div><div class="nevoa"></div>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div class="txt t1">A CURA</div><div class="txt t2">FUNCIONA<b>!</b></div><div class="pa">PSSSHH!</div>
+<div class="live"><i></i>10 GOTAS <span>· MIL CURADOS</span></div>
+<div class="ep">EP. 6</div><div class="serie">QUARTA-FEIRA DE CINZAS</div>
+</div>
+<script type="module">
+import { drawChar3, CAST, headCenterY3 } from '/engine3d/chars.js';
+await document.fonts.load('40px Lilita');
+await new Promise((r) => { const im = document.querySelector('.bg'); im.complete ? r() : (im.onload = r); });
+const g = document.getElementById('cv').getContext('2d'); const Q = new URLSearchParams(location.search);
+const o = CAST.baltazar3, K = +(Q.get('k') || 1.25), X = +(Q.get('x') || 1050), Y = +(Q.get('y') || 300) - headCenterY3(o) * K;
+const M = { expr: Q.get('e') || 'scream', L: { sa: +(Q.get('sa') || 100), ea: +(Q.get('ea') || -20) }, propL: 'extintor', R: 'hip', headTilt: -6, dano: { mordida: ['bracoD'], rasgado: ['bracoD'], fuligem: 0.3, sangue: [{ onde: 'bracoD', k: 0.3 }] } };
+// o jato de névoa saindo do esguicho, na direção do título e da horda
+{ const jx = +(Q.get('jx') || 826), jy = +(Q.get('jy') || 398), dx = -0.94, dy = 0.34, nx = -dy, ny = dx, Lj = 430; let sd = 7; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const gr = g.createLinearGradient(jx, jy, jx + dx * Lj, jy + dy * Lj); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.5, 'rgba(225,248,255,0.55)'); gr.addColorStop(1, 'rgba(225,248,255,0)');
+  g.save(); g.filter = 'blur(5px)'; g.fillStyle = gr; g.beginPath(); g.moveTo(jx + nx * 6, jy + ny * 6); g.lineTo(jx + dx * Lj + nx * 120, jy + dy * Lj + ny * 120); g.lineTo(jx + dx * Lj - nx * 120, jy + dy * Lj - ny * 120); g.lineTo(jx - nx * 6, jy - ny * 6); g.fill(); g.restore();
+  for (let k = 0; k < 160; k++) { const t = rnd(), w = (rnd() - 0.5) * 2 * (8 + t * 120), x = jx + dx * Lj * t + nx * w, y = jy + dy * Lj * t + ny * w, r = 2 + rnd() * 5 * (0.4 + t);
+    g.fillStyle = `rgba(255,255,255,${(0.9 - t * 0.7).toFixed(2)})`; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); } }
+for (const brilho of [true, false]) { g.save(); if (brilho) { g.shadowColor = 'rgba(160,235,255,0.95)'; g.shadowBlur = 44; } g.translate(X, Y); g.scale(K, K); drawChar3(g, o, M); g.restore(); }
+window.ready = true;
+</script></body></html>

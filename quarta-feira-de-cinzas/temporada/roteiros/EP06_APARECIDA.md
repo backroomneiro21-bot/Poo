@@ -149,3 +149,21 @@ Valdo assiste à live do Kaíque num tablet. Ao fundo do vídeo aparece a cúpul
 | **Som** | Bip do cronômetro, sinos da Basílica, chiado do esguicho, silêncio depois da névoa, rotor do helicóptero no fim |
 | **Música** | Silêncio e respiração na contagem; sanfona com sinos na névoa (o tema da Vó em tom maior); synth do Valdo no gancho |
 | **Planos-chave** | (1) o cronômetro chegando a 00:00; (2) a gota em câmera lenta; (3) "cheiro de melancia"; (4) a Basílica pela primeira vez; (5) o iodo ficando preto; (6) Baltazar na Passarela com o arco-íris; (7) os curados sentando; (8) a Helena chorando ao telefone; (9) a vela ao lado da foto da Vó; (10) os SUVs na Dutra |
+
+## Versão final produzida
+| Item | Como ficou no episódio |
+|---|---|
+| **Duração** | 5:32 · 35 planos · 9 cenas (mapa em `ep06/mapa_ep06.png`) |
+| **Falas** | As 44 falas gravadas em ElevenLabs v4 valem como texto final. Estreiam as vozes da Irmã Socorro (a da Vó Zefa, outra entonação), do Dr. Kenji (a do narrador, mais suave, com filtro de telefone via satélite) e do folião-pirata. O narrador volta no fim: "No próximo episódio… Garoa." |
+| **Cronômetro** | 09:12 na abertura; 00:04 → 00:00 na contagem, já com o borrifador aplicado |
+| **Gelo / gotas / KM** | GELO 16:20 → 10:00 · GOTAS 40 → 39 (Baltazar) → 29 (extintor) · KM 145 → 240 de 402 |
+| **Baltazar** | Tira o capacete na cabine (o Toninho segura até o "Dá pra curar"); pálido e suando até o 00:00; acorda curado com a manga rasgada e a marca da mordida; corre pela Passarela com o extintor de 10 L e esguicho de neblina |
+| **Helena** | Faz a gota em câmera lenta, a regra nº 6 (cartão "REGRA Nº 6") e o teste do iodo na enfermaria de lona; chora pela primeira vez no escritório da Socorro, tampando a boca |
+| **Kaíque** | Fone verde e a frigideira da Vó o episódio inteiro; soca a parede na Sala das Velas; a live volta (2 mi → 10 mi → 40,2 mi assistindo) |
+| **Socorro** | Megafone, prancheta e lousa no portão; escreve "Curado"; ordena "Sino."; acende a vela ao lado da foto da Vó ("A VÓ MAIS BRABA DO BRASIL") |
+| **Kenji** | Só no telefone, em janela própria: laboratório do Butantan com os biorreatores, onda da voz e a legenda "DR. KENJI HAYASHI · INSTITUTO BUTANTAN · SÃO PAULO" |
+| **Valdo** | No helicóptero roxo, gravando o vídeo: REC, "R$ 1.000.000 NO PIX", "PROCURA-SE: bolsa vermelha" e "E A DOUTORA VIVA" com a foto da Helena; o comboio de 200 SUVs pretos na Dutra |
+| **Cenários** | Via Dutra no nascer do sol (estrada subdividida em trechos), cabine da Saudade, Santuário Nacional (Basílica, torre com sinos, Passarela da Fé, muro de ônibus de romaria, feira de barracas, enfermaria de lona), Sala das Velas, escritório da Socorro (janela com a Basílica, mural, porta), helicóptero e o arco-íris da névoa |
+| **Música** | Amanhecer (violão e flauta em Ré maior) · órgão e coro do Santuário em Fá maior com sinos · a toada da Vó em sanfona (Lá menor) na vozefa e na vela · a mesma toada virando hino em Ré maior com zabumba, triângulo e sinos na Passarela · esperança (piano e violino em Dó maior) · violino no choro da Helena · o pulso roxo do Valdo · silêncio e coração na contagem |
+| **Som** | Tique do relógio, coração e bipes na contagem, rosnado e freio, sinos de bronze sintetizados, jato do extintor, névoa, corpos caindo como dominó, multidão, telefone via satélite chamando, rotor do helicóptero, 200 motores · master −14 LUFS |
+| **Arquivos** | `ep06/story.js`, `ep06/sets.js`, `ep06/beats.mjs`, `ep06/montar_ep06.py`, fichas em `ep06/fichas/`, mapa `ep06/mapa_ep06.png`, thumbnail `youtube/thumbnail_ep06.png`, textos em `youtube/copiar_ep06/` |
