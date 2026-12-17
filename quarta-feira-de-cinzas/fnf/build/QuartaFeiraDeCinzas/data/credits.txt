@@ -22,6 +22,9 @@ Sgt. Baltazar (voz)::turma::Chromatic de fala do Baltazar: palavras dele dos epi
 2Hot (cover do Kaique)
 Kaique::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic de fala dele, uma oitava abaixo::https://github.com/backroomneiro21-bot/Poo::6C4FD6
 
+2Hot (cover do Coach Valdo)
+Coach Valdo::turma::Canta a melodia do Pico (MIDI da 2Hot) com 13 palavras dele (modo fala) e com a, e, i, o, u (modo vogais)::https://github.com/backroomneiro21-bot/Poo::C9A23A
+
 Saudade (musica 4, Semana 2)
 Mari (voz)::turma::Chromatic de fala da Mari: palavras dela do episodio 3 ("Cambio", "Dutra", "Rainha", "Segura", "Brasil", "Saudade") e as falas no radio PX::https://github.com/backroomneiro21-bot/Poo::1F6F4A
 Voz do BF com slides::bfchromatic::A mesma Better BF Chromatic, agora sem processar, com slides e bends so em alguns momentos::https://gamebanana.com/tools/19489::31B0D1

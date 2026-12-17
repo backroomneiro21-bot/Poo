@@ -362,6 +362,37 @@ js({'songs': [['2Hot Kaique', 'kaique-qfc', [108, 79, 214]]], 'weekCharacters': 
     'weekBefore': 'qfc-2hot-pencil', 'storyName': '2Hot - cover do Kaique', 'weekName': '2Hot (Kaique)', 'freeplayColor': [108, 79, 214],
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-2hot-kaique.json')
 
+# ---------------- cover: 2Hot com o Coach Valdo no lugar do Pico (modo fala e modo vogais) ----------------
+# voz: chromatic de fala do Valdo (13 palavras das falas dele) e a de vogais (a, e, i, o, u):
+#   ALINHA=1 VOZ=valdo OITAVA=-12 KF=0.03 EXCLUI=fala04 tools/cover_2hot.py   |   ALINHA=1 VOZ=valdo MODO=vogais OITAVA=-24 PISO=43 tools/cover_2hot.py
+# sprites: as animações 24 fps dele (anims_exp.js), sheet com o texto do spray/maquininha invertido (exporta_sprites.mjs valdo-qfc:esp)
+for tag, song, nome in [('valdo', '2hot-valdo', '2Hot Valdo'), ('valdo_vogais', '2hot-valdo-vogais', '2Hot Valdo Vogais')]:
+    VCOV = os.path.join(B, 'cover_2hot_' + tag)
+    for n in ['Inst', 'Voices-Player', 'Voices-Opponent']: ogg(os.path.join(VCOV, n + '.wav'), ('songs', song, n + '.ogg'))
+    for dif in ['', '-easy', '-hard']:
+        c = json.load(open(os.path.join(ORIG, 'shared', 'data', '2hot', f'2hot{dif}.json')))
+        c['song']['song'] = nome; c['song']['player1'] = 'valdo-player'
+        js(c, 'data', song, f'{song}{dif}.json')
+    shutil.copy(os.path.join(ORIG, 'shared', 'data', '2hot', 'notetypes.txt'), p('data', song, 'notetypes.txt'))
+    txt(open(p('data', '2hot-toninho', 'script.lua')).read().replace('toninho-player-dead', 'valdo-player-dead').replace('cover do Toninho', 'cover do Coach Valdo').replace('o Toninho', 'o Valdo'),
+        'data', song, 'script.lua')
+vq = S.le(os.path.join(SPR, 'valdo-qfc-esp'))
+vq = list(vq) + [(f'valdo-player miss{d}{i:04d}', roxo(f)) for d in DIRS for i, f in enumerate(S.anim(vq, f'valdo-qfc sing{d}')[:8])]
+S.escreve(p('images', 'characters', 'valdo-player'), vq)
+# mesmo quadro e mesmo pé do Kaíque jogador (820x820, pé em 410,750)
+js(dict(base('valdo-player', 'valdo-qfc', [201, 162, 58], False, 0.95, [200, 125],
+        [anim('idle', 'valdo-qfc idle')] + [anim('sing' + d, 'valdo-qfc sing' + TROCA[d]) for d in DIRS] +
+        [anim(f'sing{d}miss', 'valdo-player miss' + TROCA[d]) for d in DIRS] + [anim('hey', 'valdo-qfc spray')]), position=KPOS, _editor_isPlayer=True),
+   'characters', 'valdo-player.json')
+nmv = len(S.anim(vq, 'valdo-player missUP'))
+js(dict(base('valdo-player', 'valdo-qfc', [201, 162, 58], False, 0.95, [0, 0],
+        [anim('firstDeath', 'valdo-player missUP', fps=12), anim('deathLoop', 'valdo-player missUP', True, ind=[nmv - 2, nmv - 1] * 4),
+         anim('deathConfirm', 'valdo-qfc spray')]), position=KPOS), 'characters', 'valdo-player-dead.json')
+js({'songs': [['2Hot Valdo', 'valdo-qfc', [201, 162, 58]], ['2Hot Valdo Vogais', 'valdo-qfc', [201, 162, 58]]], 'weekCharacters': ['darnell', 'valdo-qfc', 'nene'],
+    'weekBackground': 'phillystreets', 'weekBefore': 'qfc-2hot-kaique', 'storyName': '2Hot - cover do Coach Valdo', 'weekName': '2Hot (Coach Valdo)',
+    'freeplayColor': [201, 162, 58], 'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': True, 'hideFreeplay': False, 'difficulties': ''},
+   'weeks', 'qfc-2hot-valdo.json')
+
 # ---------------- expansão "Pela Dutra": os 6 oponentes novos (animações 24 fps próprias de cada um) ----------------
 # mesmo tamanho e mesmo ponto do pé do Toninho no palco (origem 410,750 no quadro de 820)
 EXPN = [('kaique-qfc', [108, 79, 214], 'gg'), ('baltazar-qfc', [192, 57, 43], 'relatorio'), ('mari-qfc', [31, 111, 74], 'buzinaco'),
@@ -781,6 +812,9 @@ Sgt. Baltazar (voz)::turma::Chromatic de fala do Baltazar: palavras dele dos epi
 
 2Hot (cover do Kaique)
 Kaique::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic de fala dele, uma oitava abaixo::https://github.com/backroomneiro21-bot/Poo::6C4FD6
+
+2Hot (cover do Coach Valdo)
+Coach Valdo::turma::Canta a melodia do Pico (MIDI da 2Hot) com 13 palavras dele (modo fala) e com a, e, i, o, u (modo vogais)::https://github.com/backroomneiro21-bot/Poo::C9A23A
 
 Saudade (musica 4, Semana 2)
 Mari (voz)::turma::Chromatic de fala da Mari: palavras dela do episodio 3 ("Cambio", "Dutra", "Rainha", "Segura", "Brasil", "Saudade") e as falas no radio PX::https://github.com/backroomneiro21-bot/Poo::1F6F4A

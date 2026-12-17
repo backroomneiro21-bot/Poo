@@ -4,4 +4,5 @@ qfc-final
 qfc-2hot
 qfc-2hot-pencil
 qfc-2hot-kaique
+qfc-2hot-valdo
 qfc-previa-dutra

@@ -1,0 +1,41 @@
+{
+	"songs": [
+		[
+			"2Hot Valdo",
+			"valdo-qfc",
+			[
+				201,
+				162,
+				58
+			]
+		],
+		[
+			"2Hot Valdo Vogais",
+			"valdo-qfc",
+			[
+				201,
+				162,
+				58
+			]
+		]
+	],
+	"weekCharacters": [
+		"darnell",
+		"valdo-qfc",
+		"nene"
+	],
+	"weekBackground": "phillystreets",
+	"weekBefore": "qfc-2hot-kaique",
+	"storyName": "2Hot - cover do Coach Valdo",
+	"weekName": "2Hot (Coach Valdo)",
+	"freeplayColor": [
+		201,
+		162,
+		58
+	],
+	"startUnlocked": true,
+	"hiddenUntilUnlocked": false,
+	"hideStoryMode": true,
+	"hideFreeplay": false,
+	"difficulties": ""
+}

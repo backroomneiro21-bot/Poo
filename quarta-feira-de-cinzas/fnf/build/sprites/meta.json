@@ -1021,5 +1021,36 @@
     "loop": false
    }
   }
+ },
+ "valdo-qfc-esp": {
+  "w": 3904,
+  "h": 3801,
+  "n": 94,
+  "anims": {
+   "idle": {
+    "n": 14,
+    "loop": false
+   },
+   "singLEFT": {
+    "n": 15,
+    "loop": false
+   },
+   "singDOWN": {
+    "n": 15,
+    "loop": false
+   },
+   "singUP": {
+    "n": 15,
+    "loop": false
+   },
+   "singRIGHT": {
+    "n": 15,
+    "loop": false
+   },
+   "spray": {
+    "n": 20,
+    "loop": false
+   }
+  }
  }
 }

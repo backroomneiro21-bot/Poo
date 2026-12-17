@@ -775,4 +775,4 @@ menu('valdo-qfc', 330, 0, [('M valdo idle', ['idle'])])
 js({'songs': [['Zona VIP', 'valdo-qfc', [201, 162, 58]]], 'weekCharacters': ['valdo-qfc', 'bf-qfc', 'gf-qfc'], 'weekBackground': 'zonavip',
     'weekBefore': 'qfc-dutra', 'storyName': 'A FINAL: BF vs Coach Valdo na Zona Segura VIP', 'weekName': 'Semana Final: Zona VIP', 'freeplayColor': [201, 162, 58],
     'startUnlocked': True, 'hiddenUntilUnlocked': False, 'hideStoryMode': False, 'hideFreeplay': False, 'difficulties': ''}, 'weeks', 'qfc-final.json')
-txt('qfc\nqfc-dutra\nqfc-final\nqfc-2hot\nqfc-2hot-pencil\nqfc-2hot-kaique\nqfc-previa-dutra\n', 'weeks', 'weekList.txt')
+txt('qfc\nqfc-dutra\nqfc-final\nqfc-2hot\nqfc-2hot-pencil\nqfc-2hot-kaique\nqfc-2hot-valdo\nqfc-previa-dutra\n', 'weeks', 'weekList.txt')
