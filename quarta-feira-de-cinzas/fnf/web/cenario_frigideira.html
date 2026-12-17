@@ -1,0 +1,216 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#222}</style></head><body>
+<script type="module">
+// Cenário da "Frigideira": DENTRO do baú do caminhão frigorífico "BOI BOM", encostado na doca de carga do shopping de Resende
+// (Ep. 5 "Frigideira de Ferro"), olhando pra porta de trás aberta: lá fora a doca no amanhecer, de onde a horda vem atrás do som.
+// Perspectiva de um ponto (VP), feita em CAMADAS:
+//   ?camada=fora|bau|carnes|nevoa|tudo  &luz=frio|quente
+//   fora   = a doca vista pela porta (atrás de tudo; o jogo rola um pouco menos)
+//   bau    = o baú por dentro (paredes de alumínio com gelo, trilhos com as carnes, caixas, 2 zumbis congelados); a porta é um buraco
+//   carnes = carcaças e pingentes de gelo bem perto da câmera (na frente de todo mundo)
+//   nevoa  = a névoa gelada no chão
+// "quente": o baú esquentou (arrasta-pé): o gelo derreteu, luz laranja, chão molhado, o painel marca +18 °C.
+// 3300x1500, pés em y=1245 (igual aos outros palcos).
+await document.fonts.load('40px Lilita');
+const Q = new URLSearchParams(location.search), CAM = Q.get('camada') || 'tudo', QT = Q.get('luz') === 'quente';
+const W = 3300, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c);
+let g = c.getContext('2d'); const TR = '#1c1a24';
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (x0, y0, x1, y1, cs) => { const gr = g.createLinearGradient(x0, y0, x1, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+const contorno = (lw = 6, cor = TR) => { g.lineWidth = lw; g.strokeStyle = cor; g.lineJoin = 'round'; g.stroke(); };
+const rr = (x, y, w, h, r, cor, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); if (lw) contorno(lw); };
+const txt = (s, x, y, px, cor, al = 'center', borda = 0, bc = TR) => { g.font = `${px}px Lilita`; g.textAlign = al; g.textBaseline = 'middle';
+  if (borda) { g.lineWidth = borda; g.strokeStyle = bc; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = cor; g.fillText(s, x, y); };
+const poly = (pts, cor, lw = 0) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); if (cor) { g.fillStyle = cor; g.fill(); } if (lw) contorno(lw); };
+const brilho = (x, y, r, cor) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, cor); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const pinta = (k) => CAM === k || CAM === 'tudo';
+// ---- a caixa do baú: ponto de fuga VP; coordenadas do baú (X esquerda/direita, Y teto/chão) na profundidade s (1 = perto, SF = porta) ----
+const VX = 1800, VY = 650, XL = -2100, XR = 2100, YT = -1250, YB = 1100, SF = 0.2;
+const P = (X, Y, s) => [VX + X * s, VY + Y * s];
+const PORTA = [VX + XL * SF, VY + YT * SF, VX + XR * SF, VY + YB * SF];   // 1380, 400, 2220, 870
+const sDe = (z) => 1 / z;   // profundidade uniforme (z) -> escala
+
+// ===================== FORA: a doca de carga no amanhecer =====================
+function zumbiLonge(x, y, s, cor) {   // silhueta de zumbi contra a luz (longe, na porta de enrolar)
+  g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = cor;
+  g.beginPath(); g.ellipse(0, -190, 32, 36, 0, 0, 7); g.fill(); g.beginPath(); g.roundRect(-30, -150, 60, 100, 16); g.fill();
+  g.lineCap = 'round'; g.strokeStyle = cor; g.lineWidth = 16; g.beginPath(); g.moveTo(-12, -55); g.lineTo(-20, 0); g.moveTo(12, -55); g.lineTo(18, 0);
+  g.moveTo(24, -130); g.lineTo(84, -128); g.moveTo(-20, -130); g.lineTo(44, -116); g.stroke(); g.restore(); }
+function fora() {
+  // a parte que aparece pela porta do baú é x 1380-2220, y 400-870 (o jogo rola essa camada um pouco menos: desenho com folga)
+  const S2 = 0.085, yChao = VY + YB * S2;   // parede do fundo da doca, bem longe (y do chão = 744)
+  const parede = QT ? '#b89a7e' : '#6c6c88';
+  g.fillStyle = parede; g.fillRect(900, 150, 1800, yChao - 150);
+  g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 2; for (let y = 160; y < yChao; y += 18) { g.beginPath(); g.moveTo(900, y); g.lineTo(2700, y); g.stroke(); }
+  // a porta de enrolar do meio, aberta: lá fora o amanhecer (sol baixo), e a horda vindo
+  const x0 = 1610, x1 = 1990, yT = 470, yA = 548;
+  g.fillStyle = lin(0, yA, 0, yChao, QT ? ['#ffe08a', '#fff4c8', '#ffd890'] : ['#7a5aa8', '#ee8aa0', '#ffb88a']); g.fillRect(x0, yA, x1 - x0, yChao - yA);
+  brilho(1840, yChao - 40, 150, QT ? 'rgba(255,250,220,1)' : 'rgba(255,230,190,0.95)');
+  g.fillStyle = QT ? '#c98a4a' : '#4a3a5a'; g.fillRect(x0, yChao - 46, x1 - x0, 46);   // o estacionamento lá fora
+  for (let k = 0; k < 6; k++) zumbiLonge(x0 + 30 + k * 62 + rnd() * 16, yChao - 4 - rnd() * 6, 0.2 + rnd() * 0.04, QT ? 'rgba(90,50,40,0.9)' : 'rgba(40,25,60,0.9)');
+  g.fillStyle = QT ? '#8a7a68' : '#55566e'; g.fillRect(x0, yT, x1 - x0, yA - yT); for (let y = yT + 6; y < yA; y += 10) { g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(x0, y, x1 - x0, 3); }
+  for (const xx of [x0 - 16, x1]) { g.fillStyle = '#e8c21a'; g.fillRect(xx, yT - 10, 16, yChao - yT + 10); g.save(); g.beginPath(); g.rect(xx, yT - 10, 16, yChao - yT + 10); g.clip();
+    for (let k = 0; k < 12; k++) { g.fillStyle = TR; g.save(); g.translate(xx, yT + k * 26); g.rotate(-0.6); g.fillRect(-4, 0, 30, 10); g.restore(); } g.restore(); }
+  // o raio de sol entrando pela porta e deitando no chão da doca
+  g.globalCompositeOperation = 'lighter';
+  poly([[x0, yChao], [x1, yChao], [x1 + 260, 900], [x0 - 260, 900]], QT ? 'rgba(255,200,110,0.4)' : 'rgba(255,150,130,0.25)');
+  g.globalCompositeOperation = 'source-over';
+  // as portas de enrolar dos lados (fechadas), a porta corta-fogo e as placas
+  for (const xx of [1180, 2140]) { g.fillStyle = QT ? '#8a7a68' : '#55566e'; g.fillRect(xx, yT, 280, yChao - yT); for (let y = yT + 6; y < yChao; y += 10) { g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(xx, y, 280, 3); } }
+  rr(1455, yChao - 190, 120, 190, 5, '#b8322a', 5); rr(1470, yChao - 172, 90, 50, 4, QT ? '#ffe9b0' : '#9ab8d8', 3); txt('CORTA-FOGO', 1515, yChao - 50, 15, '#fff');
+  g.fillStyle = '#e8c21a'; g.fillRect(1700, 412, 200, 50); g.lineWidth = 4; g.strokeStyle = TR; g.strokeRect(1700, 412, 200, 50); txt('DOCA 3', 1800, 438, 40, TR);
+  rr(2030, 418, 160, 40, 6, '#1f6fd0', 4); txt('SUPERMERCADO', 2110, 439, 19, '#fff');
+  rr(1430, 420, 90, 34, 4, '#2a9a4a', 3); txt('SAÍDA', 1475, 438, 20, '#fff');
+  // chão da doca (concreto) até a beira do baú
+  g.fillStyle = lin(0, yChao, 0, 900, QT ? ['#9a846e', '#b49a80'] : ['#55556c', '#6a6a82']); g.fillRect(900, yChao, 1800, 900 - yChao);
+  g.strokeStyle = '#e8c21a'; g.lineWidth = 6; g.beginPath(); g.moveTo(1300, 812); g.lineTo(2300, 812); g.stroke();
+  // paletes com sacos de farinha (Ep. 5: a nuvem de farinha) e caixas
+  const palete = (x, y, s, saco) => { g.save(); g.translate(x, y); g.scale(s, s);
+    rr(-120, -26, 240, 26, 3, '#b0864e', 4);
+    if (saco) for (let r = 0; r < 3; r++) for (let k = 0; k < 3 - (r > 1); k++) { rr(-110 + k * 75 + r * 18, -86 - r * 52, 70, 56, 14, '#f4efe2', 4); txt('FARINHA', -75 + k * 75 + r * 18, -58 - r * 52, 13, '#a0522d'); }
+    else for (let r = 0; r < 2; r++) for (let k = 0; k < 2; k++) { rr(-110 + k * 110, -110 - r * 84, 104, 84, 4, '#c9a26e', 4); txt('BOI BOM', -58 + k * 110, -68 - r * 84, 18, '#8a2a1a'); }
+    g.restore(); };
+  palete(1490, 860, 0.62, true); palete(2120, 855, 0.58, false); palete(1420, 800, 0.42, false); palete(2190, 795, 0.42, true);
+}
+// ===================== BAÚ: o frigorífico por dentro =====================
+function carcaca(x, yTopo, s, fria) {   // quarto de boi pendurado pelo jarrete no gancho (desenho de cartum): gordura por fora, carne, costelas embaixo
+  g.save(); g.translate(x, yTopo); g.scale(s, s);
+  g.strokeStyle = '#8c949e'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 50); g.arc(16, 64, 16, Math.PI, 0.4, true); g.stroke();   // gancho
+  rr(-16, 84, 32, 90, 14, '#f4ead8', 6); g.fillStyle = '#f4ead8'; g.beginPath(); g.ellipse(0, 86, 30, 20, 0, 0, 7); g.fill(); contorno(6);   // o osso do jarrete
+  const corpo = () => { g.beginPath(); g.moveTo(-44, 160); g.bezierCurveTo(-130, 210, -175, 310, -158, 430); g.bezierCurveTo(-140, 545, -112, 610, -116, 690);
+    g.bezierCurveTo(-124, 810, -146, 905, -104, 1000); g.bezierCurveTo(-62, 1072, 62, 1072, 104, 1000); g.bezierCurveTo(142, 905, 126, 810, 116, 690);
+    g.bezierCurveTo(110, 610, 156, 525, 156, 410); g.bezierCurveTo(156, 290, 116, 200, 44, 160); g.closePath(); };
+  corpo(); g.fillStyle = '#f2dcc2'; g.fill(); contorno(10);   // a capa de gordura
+  g.save(); corpo(); g.clip();
+  g.save(); g.translate(22, 30); g.scale(0.84, 0.95); corpo(); g.fillStyle = QT ? '#d24a3e' : '#c0443f'; g.fill(); g.restore();   // a carne
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(-20, 380, 60, 160, 0.1, 0, 7); g.fill();   // brilho
+  g.fillStyle = '#9a2e2c'; g.beginPath(); g.ellipse(40, 860, 92, 190, 0.05, 0, 7); g.fill();   // a parte de dentro (costelas)
+  g.strokeStyle = '#f4ead8'; g.lineWidth = 16; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(40, 700 + k * 70, 96, 0.35 * Math.PI, 0.9 * Math.PI); g.stroke(); }
+  if (fria) { g.fillStyle = 'rgba(235,248,255,0.6)'; for (const [ex, ey, rx, ry] of [[-110, 330, 50, 120], [-90, 820, 40, 110], [90, 260, 40, 60], [0, 1040, 90, 30]]) { g.beginPath(); g.ellipse(ex, ey, rx, ry, 0.2, 0, 7); g.fill(); } }
+  g.restore(); g.restore(); }
+function zumbiCongelado(x, y, s, ri) {   // folião de roupão VIP que entrou dançando e congelou no meio do passo (Ep. 5)
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const pele = '#9ab4a8', roupa = ['#f3f0e6', '#2a6fd0', '#e8d44a'][ri % 3], calca = '#3a3a52';
+  g.lineCap = 'round';
+  for (const [a, b2, c2] of [[[-14, -70], [-34, -4], [-46, 0]], [[14, -70], [30, -26], [44, -20]]]) {   // pernas (uma dobrada: tava dançando)
+    g.strokeStyle = TR; g.lineWidth = 26; g.beginPath(); g.moveTo(...a); g.lineTo(...b2); g.lineTo(...c2); g.stroke(); g.strokeStyle = calca; g.lineWidth = 16; g.stroke(); }
+  g.beginPath(); g.moveTo(-34, -168); g.lineTo(34, -168); g.lineTo(46, -64); g.lineTo(-46, -64); g.closePath(); g.fillStyle = roupa; g.fill(); contorno(6);   // roupão até o joelho
+  g.strokeStyle = TR; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -168); g.lineTo(-8, -120); g.stroke(); rr(-40, -116, 82, 10, 4, roupa === '#f3f0e6' ? '#d8d2c2' : '#1a3a7a', 3);   // gola e faixa
+  rr(8, -152, 24, 18, 3, '#ffd23a', 3); txt('VIP', 20, -143, 10, TR);   // crachá VIP
+  for (const [a, b2] of [[[24, -156], [62, -206]], [[-24, -156], [-70, -128]]]) {   // braços pra cima (congelou dançando)
+    g.strokeStyle = TR; g.lineWidth = 24; g.beginPath(); g.moveTo(...a); g.lineTo(...b2); g.stroke(); g.strokeStyle = roupa; g.lineWidth = 15; g.stroke();
+    g.fillStyle = pele; g.beginPath(); g.arc(b2[0], b2[1], 11, 0, 7); g.fill(); contorno(4); }
+  g.fillStyle = pele; g.beginPath(); g.ellipse(4, -206, 34, 38, 0.15, 0, 7); g.fill(); contorno(6);
+  g.fillStyle = '#5a3a2a'; g.beginPath(); g.ellipse(0, -236, 30, 12, 0.1, 0, 7); g.fill();   // cabelo
+  g.fillStyle = '#c43aff'; g.beginPath(); g.arc(16, -210, 6, 0, 7); g.arc(-4, -210, 6, 0, 7); g.fill();
+  g.fillStyle = '#ffffff'; g.fillRect(-16, -224, 42, 6);   // gelo nas sobrancelhas
+  g.strokeStyle = TR; g.lineWidth = 4; g.beginPath(); g.moveTo(-4, -186); g.quadraticCurveTo(8, -180, 22, -188); g.stroke();
+  if (!QT) {   // o bloco de gelo em volta
+    g.fillStyle = 'rgba(190,230,255,0.42)'; g.beginPath(); g.roundRect(-110, -262, 220, 272, 18); g.fill(); g.lineWidth = 5; g.strokeStyle = 'rgba(240,252,255,0.9)'; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-90, -240); g.lineTo(-50, -180); g.moveTo(66, -60); g.lineTo(96, -120); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-100, -250, 22, 230);
+  } else { g.fillStyle = 'rgba(160,210,240,0.5)'; g.beginPath(); g.ellipse(0, 6, 120, 18, 0, 0, 7); g.fill(); }   // derretendo: poça
+  g.restore(); }
+function caixas(x, y, s, n) {   // pilha de caixas de papelão "BOI BOM — CARNE CONGELADA"
+  g.save(); g.translate(x, y); g.scale(s, s);
+  for (let r = 0; r < n; r++) for (let k = 0; k < 2; k++) { if (r === n - 1 && k === 1) continue;
+    rr(-130 + k * 130 + (r % 2) * 10, -110 - r * 108, 126, 104, 5, QT ? '#c9a26e' : '#b9a586', 5);
+    txt('BOI BOM', -67 + k * 130 + (r % 2) * 10, -66 - r * 108, 22, '#8a2a1a'); txt('CONGELADA', -67 + k * 130 + (r % 2) * 10, -40 - r * 108, 13, '#4a3a2a');
+    if (!QT) { g.fillStyle = 'rgba(235,248,255,0.7)'; g.fillRect(-130 + k * 130 + (r % 2) * 10, -110 - r * 108, 126, 10); } }
+  g.restore(); }
+function gelinhos(pts, n, tam) {   // pingentes de gelo pendurados numa linha
+  if (QT) return;
+  for (let i = 0; i < n; i++) { const t = rnd(), [x0, y0] = pts[0], [x1, y1] = pts[1], x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, h = tam * (0.4 + rnd());
+    g.fillStyle = 'rgba(225,245,255,0.92)'; g.beginPath(); g.moveTo(x - h * 0.12, y); g.lineTo(x + h * 0.12, y); g.lineTo(x, y + h); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(120,170,210,0.8)'; g.lineWidth = 2; g.stroke(); } }
+function geada(x, y, r, a) {   // mancha de geada (grãos brancos)
+  if (QT) return;
+  for (let i = 0; i < r * 1.2; i++) { const ang = rnd() * 7, d = Math.sqrt(rnd()) * r; g.fillStyle = `rgba(240,250,255,${a * (1 - d / r)})`;
+    g.beginPath(); g.arc(x + Math.cos(ang) * d, y + Math.sin(ang) * d * 0.7, 2 + rnd() * 5, 0, 7); g.fill(); } }
+function bau() {
+  const [px0, py0, px1, py1] = PORTA;
+  const cl = QT ? { pa: '#c8b4a2', pb: '#a8907e', teto: '#d6c2ae', chao: '#8a7a70', rib: 'rgba(90,60,40,0.35)' }
+               : { pa: '#a9c0d2', pb: '#8aa4ba', teto: '#c4d6e2', chao: '#7e94a8', rib: 'rgba(40,70,100,0.4)' };
+  // teto, paredes e chão
+  poly([P(XL, YT, 1), P(XR, YT, 1), P(XR, YT, SF), P(XL, YT, SF)], cl.teto);
+  poly([P(XL, YT, 1), P(XL, YT, SF), P(XL, YB, SF), P(XL, YB, 1)], lin(-300, 0, px0, 0, [cl.pb, cl.pa]));
+  poly([P(XR, YT, 1), P(XR, YT, SF), P(XR, YB, SF), P(XR, YB, 1)], lin(3900, 0, px1, 0, [cl.pb, cl.pa]));
+  poly([P(XL, YB, 1), P(XR, YB, 1), P(XR, YB, SF), P(XL, YB, SF)], cl.chao);
+  // nervuras das paredes (alumínio), costuras, sulcos do chão (piso em T) e frisos do teto
+  for (let z = 1; z <= 1 / SF; z += 0.16) { const s = sDe(z); g.strokeStyle = cl.rib; g.lineWidth = Math.max(2, 14 * s);
+    for (const X of [XL, XR]) { const [x, y0] = P(X, YT, s), [, y1] = P(X, YB, s); g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke(); }
+    const [a0, b0] = P(XL, YT, s), [a1] = P(XR, YT, s); g.lineWidth = Math.max(1, 6 * s); g.beginPath(); g.moveTo(a0, b0); g.lineTo(a1, b0); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 3;
+  for (let k = 1; k < 6; k++) for (const X of [XL, XR]) { const Y = YT + (YB - YT) * k / 6, [x0, y0] = P(X, Y, 1), [x1, y1] = P(X, Y, SF); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+  for (let X = XL + 120; X < XR; X += 120) { const [x0, y0] = P(X, YB, 1), [x1, y1] = P(X, YB, SF); g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 5; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+  // luz: o raio de sol da porta deitado no chão + as lâmpadas do teto
+  g.globalCompositeOperation = 'lighter';
+  poly([[px0 + 20, py1], [px1 - 20, py1], [px1 + 420, 1500], [px0 - 420, 1500]], QT ? 'rgba(255,170,80,0.28)' : 'rgba(255,170,150,0.14)');
+  g.globalCompositeOperation = 'source-over';
+  for (let z = 1.4; z < 1 / SF; z += 0.9) { const s = sDe(z), [x, y] = P(0, YT, s); rr(x - 260 * s, y + 6 * s, 520 * s, 34 * s, 8 * s, QT ? '#ffd9a0' : '#e8fbff', 2);
+    brilho(x, y + 40 * s, 520 * s, QT ? 'rgba(255,170,90,0.25)' : 'rgba(170,230,255,0.3)'); }
+  // trilhos das carnes no teto
+  for (const X of [-1650, 1650]) { const [x0, y0] = P(X, YT + 60, 1), [x1, y1] = P(X, YT + 60, SF); g.strokeStyle = '#6a7480'; g.lineWidth = 16; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+  // geada nos cantos e pingentes de gelo nas quinas
+  seed = 21;
+  for (let i = 0; i < 26; i++) { const s = 0.25 + rnd() * 0.6, lado = rnd() > 0.5 ? XL : XR, Y = rnd() > 0.5 ? YT + 120 : YB - 140; const [x, y] = P(lado, Y, s); geada(x, y, 260 * s, 0.5); }
+  for (const X of [XL, XR]) gelinhos([P(X, YT, 0.95), P(X, YT, SF)], 70, 90);
+  for (const X of [-1650, 1650]) gelinhos([P(X, YT + 60, 0.95), P(X, YT + 60, 0.3)], 40, 70);
+  // as carcaças penduradas, do fundo pra frente
+  for (const z of [4.4, 3.7, 3.1, 2.6, 2.2]) { const s = sDe(z); for (const X of [-1650, 1650]) { const [x, y] = P(X, YT + 60, s); carcaca(x + (X < 0 ? 1 : -1) * 20 * s, y, s * 1.02, !QT); } }
+  // caixas e os dois zumbis congelados (lá no meio do baú, encostados nas paredes)
+  { const s = sDe(4.1); let [x, y] = P(XL + 300, YB, s); caixas(x, y, s * 3.0, 3); [x, y] = P(XR - 300, YB, s); caixas(x, y, s * 3.0, 2); }
+  if (Q.get('congelados') === '1') { const s = sDe(2.6); let [x, y] = P(XL + 380, YB, s); zumbiCongelado(x, y, s * 4.2, 0); [x, y] = P(XR - 420, YB, s); zumbiCongelado(x, y, s * 4.2, 1); }
+  // (no jogo os zumbis congelados são sprites de verdade: descongelam quando o baú esquenta e voltam a dançar)
+  // painel de temperatura e o logo BOI BOM
+  { const s = 0.72, [x, y] = P(XL, 120, s); g.save(); g.translate(x + 20, y); g.transform(1, 0.42, 0, 1, 0, 0);
+    rr(0, -70, 220, 150, 10, '#2a2e36', 6); rr(16, -54, 188, 80, 6, '#0b0e12', 3); txt(QT ? '+18 °C' : '−2,0 °C', 110, -14, 56, QT ? '#ff7a2a' : '#4ad8ff');
+    txt(QT ? 'ALERTA: QUENTE' : 'FRIO OK', 110, 52, 22, QT ? '#ff7a2a' : '#8af08a'); g.restore(); }
+  { const s = 0.62, [x, y] = P(XR, 60, s); g.save(); g.translate(x - 60, y); g.transform(1, -0.42, 0, 1, 0, 0);   // o logo BOI BOM pintado na parede
+    for (const d of [-1, 1]) {   // chifres curtos e grossos virados pra cima, e as orelhas
+      g.beginPath(); g.moveTo(-170 + d * 60, -190); g.quadraticCurveTo(-170 + d * 150, -200, -170 + d * 140, -270); g.quadraticCurveTo(-170 + d * 120, -215, -170 + d * 40, -168); g.closePath();
+      g.fillStyle = '#fff7e8'; g.fill(); contorno(6, '#c0392b');
+      g.beginPath(); g.ellipse(-170 + d * 118, -150, 40, 18, d * 0.4, 0, 7); g.fillStyle = '#c0392b'; g.fill(); contorno(6, '#fff7e8'); }
+    g.beginPath(); g.moveTo(-250, -200); g.quadraticCurveTo(-170, -230, -90, -200); g.quadraticCurveTo(-80, -110, -120, -60); g.quadraticCurveTo(-170, -40, -220, -60); g.quadraticCurveTo(-260, -110, -250, -200); g.closePath();
+    g.fillStyle = '#c0392b'; g.fill(); contorno(10, '#fff7e8');   // a cara (larga em cima, fina no focinho)
+    g.fillStyle = '#f2b8a8'; g.beginPath(); g.ellipse(-170, -78, 52, 28, 0, 0, 7); g.fill(); g.fillStyle = TR; g.beginPath(); g.arc(-188, -78, 7, 0, 7); g.arc(-152, -78, 7, 0, 7); g.fill();
+    g.fillStyle = '#fff7e8'; g.beginPath(); g.arc(-205, -150, 14, 0, 7); g.arc(-135, -150, 14, 0, 7); g.fill(); g.fillStyle = TR; g.beginPath(); g.arc(-202, -148, 7, 0, 7); g.arc(-138, -148, 7, 0, 7); g.fill();
+    txt('BOI BOM', -170, 10, 110, '#c0392b', 'center', 14, '#fff7e8'); txt('CARNES · RESENDE-RJ', -170, 90, 34, '#c0392b', 'center', 8, '#fff7e8');
+    g.restore(); }
+  // a moldura da porta de trás (aço) e a cortina de tiras de PVC empurrada pros lados
+  g.lineWidth = 26; g.strokeStyle = '#4a5260'; g.strokeRect(px0 - 6, py0 - 6, px1 - px0 + 12, py1 - py0 + 12);
+  g.lineWidth = 8; g.strokeStyle = TR; g.strokeRect(px0 - 20, py0 - 20, px1 - px0 + 40, py1 - py0 + 40);
+  for (let k = 0; k < 7; k++) for (const lado of [0, 1]) { const x = lado ? px1 - 30 - k * 22 : px0 + 8 + k * 22, inc = (lado ? 1 : -1) * (14 + k * 6);
+    g.fillStyle = 'rgba(200,235,255,0.28)'; g.beginPath(); g.moveTo(x, py0); g.lineTo(x + 20, py0); g.lineTo(x + 20 + inc, py1 - 8); g.lineTo(x + inc, py1 - 8); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 2; g.stroke(); }
+  // o buraco da porta (lá fora aparece pela camada "fora")
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.fillRect(px0, py0, px1 - px0, py1 - py0);
+  g.globalCompositeOperation = 'source-over';
+  rr(px0 - 4, py1 - 16, px1 - px0 + 8, 22, 3, '#6a6e78', 4);   // a soleira (placa niveladora de aço) com a faixa zebrada
+  g.save(); g.beginPath(); g.rect(px0, py1 - 12, px1 - px0, 10); g.clip(); for (let x = px0 - 20; x < px1; x += 34) { g.fillStyle = '#e8c21a'; g.beginPath(); g.moveTo(x, py1 - 2); g.lineTo(x + 16, py1 - 12); g.lineTo(x + 32, py1 - 12); g.lineTo(x + 16, py1 - 2); g.fill(); } g.restore();
+  if (QT) {   // derretendo: gotas no chão e poças
+    seed = 5; for (let i = 0; i < 40; i++) { const s = 0.3 + rnd() * 0.6, X = XL + rnd() * (XR - XL), [x, y] = P(X, YB, s); g.fillStyle = 'rgba(255,220,180,0.35)'; g.beginPath(); g.ellipse(x, y, 90 * s, 14 * s, 0, 0, 7); g.fill(); }
+  }
+}
+// ===================== CARNES (bem perto da câmera) =====================
+function carnes() {
+  seed = 41;
+  for (const [x, y, s] of [[820, -560, 1.05], [2780, -600, 1.0], [560, -420, 0.9]]) carcaca(x, y, s, !QT);
+  g.fillStyle = QT ? 'rgba(80,50,40,0.9)' : 'rgba(70,90,110,0.95)'; g.fillRect(0, 0, W, 24);
+  gelinhos([[0, 24], [W, 24]], 120, 110);
+}
+// ===================== NÉVOA gelada no chão =====================
+function nevoa() {
+  seed = 77;
+  for (let i = 0; i < 90; i++) { const x = rnd() * W, y = 1120 + rnd() * 380, r = 120 + rnd() * 220;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, QT ? 'rgba(255,240,220,0.20)' : 'rgba(220,240,255,0.28)'); gr.addColorStop(1, 'rgba(220,240,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * 1.8, r * 0.5, 0, 0, 7); g.fill(); }
+}
+if (pinta('fora')) { seed = 3; fora(); }
+if (CAM === 'bau') bau();
+if (CAM === 'tudo') {   // o baú é desenhado separado (o buraco da porta não pode apagar a doca) e colado por cima
+  const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const g0 = g; g = c2.getContext('2d'); bau(); g = g0; g.drawImage(c2, 0, 0); }
+if (CAM === 'tudo') { seed = 41; carnes(); nevoa(); }
+if (CAM === 'carnes') carnes();
+if (CAM === 'nevoa') nevoa();
+window.png = () => c.toDataURL('image/png'); window.pronto = true;
+</script></body></html>

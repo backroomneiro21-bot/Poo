@@ -752,6 +752,7 @@ js({'songs': [['Rapidinho', 'toninho-qfc', [242, 168, 29]], ['Ao Vivo', 'kaique-
 
 # ---------------- música 4: "Saudade" (Mari) — em cima do bitrem na Serra das Araras (abre a Semana 2 "Dutra") ----------------
 exec(open(os.path.join(AQUI, 'bloco_saudade.py')).read())
+exec(open(os.path.join(AQUI, 'bloco_frigideira.py')).read())
 
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
@@ -781,5 +782,9 @@ Kaique::turma::Canta a melodia do Pico (MIDI da 2Hot) com a chromatic de fala de
 Saudade (musica 4, Semana 2)
 Mari (voz)::turma::Chromatic de fala da Mari: palavras dela do episodio 3 ("Cambio", "Dutra", "Rainha", "Segura", "Brasil", "Saudade") e as falas no radio PX::https://github.com/backroomneiro21-bot/Poo::1F6F4A
 Voz do BF com slides::bfchromatic::A mesma Better BF Chromatic, agora sem processar, com slides e bends so em alguns momentos::https://gamebanana.com/tools/19489::31B0D1
+
+Frigideira (musica 5, Semana 2)
+Vo Zefa (voz)::turma::Chromatic de VOGAIS da Vo Zefa (a, e, i, o, u recortadas de falas dela dos episodios 2 e 3) e as falas inteiras ("Sai pra la, COISA RUIM!")::https://github.com/backroomneiro21-bot/Poo::2F8FD0
+A frigideira::turma::O "PA!" da serie (som da frigideira de ferro da Vo)::https://github.com/backroomneiro21-bot/Poo::E8551E
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

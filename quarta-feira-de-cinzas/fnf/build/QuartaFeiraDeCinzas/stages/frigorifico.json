@@ -1,0 +1,47 @@
+{
+	"directory": "",
+	"defaultZoom": 0.8,
+	"stageUI": "",
+	"isPixelStage": false,
+	"boyfriend": [
+		796,
+		156
+	],
+	"girlfriend": [
+		264,
+		69
+	],
+	"opponent": [
+		-20,
+		148
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		0,
+		60
+	],
+	"camera_opponent": [
+		0,
+		60
+	],
+	"camera_girlfriend": [
+		0,
+		60
+	],
+	"camera_speed": 1,
+	"preload": {
+		"images/qfc/frig_fora_frio": 1,
+		"images/qfc/frig_fora_quente": 1,
+		"images/qfc/frig_bau_frio": 1,
+		"images/qfc/frig_bau_quente": 1,
+		"images/qfc/frig_carnes_frio": 1,
+		"images/qfc/frig_carnes_quente": 1,
+		"images/qfc/frig_nevoa_frio": 1,
+		"images/qfc/frig_nevoa_quente": 1
+	},
+	"_editorMeta": {
+		"dad": "zefa-qfc",
+		"boyfriend": "bf-qfc",
+		"gf": "gf-qfc"
+	}
+}
