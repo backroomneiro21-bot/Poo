@@ -21,14 +21,16 @@ R = {}
 for tag, _, _ in MODOS:
     J = json.load(open(os.path.join(AQ, f'build/cover_2hot_{tag}/notas_{tag}.json'))); N = J['notas']
     v = np.ascontiguousarray(sf.read(os.path.join(AQ, f'build/cover_2hot_{tag}/Voices-{parte(tag)}.wav'))[0][:, 0], dtype=np.float64); pico = REF[parte(tag)]
-    f0, tt = pw.harvest(v, sr, f0_floor=55, f0_ceil=600, frame_period=5)   # harvest: o dio perde nota curtinha isolada
+    f0, tt = pw.harvest(v, sr, f0_floor=55, f0_ceil=800, frame_period=5)   # harvest: o dio perde nota curtinha isolada
+    f0d, _ = pw.dio(v, sr, f0_floor=55, f0_ceil=800, frame_period=5); f0d = pw.stonemask(v, f0d, tt, sr)   # 2º detector
     err, dt, dtp = [], [], []
     for n in N:
         a, b = n['t'] + 0.02, n['t'] + n['dur'] - 0.01
-        sel = (tt >= a) & (tt <= b) & (f0 > 0)
-        if n['dur'] >= 0.07 and sel.sum() >= 3:
-            c = 1200 * np.log2(np.median(f0[sel]) / (440 * 2 ** ((n['alvo'] - 69) / 12))); c = (c + 600) % 1200 - 600   # oitava errada do detector não conta
-            err.append(abs(c))
+        cs = []
+        for F in (f0, f0d):   # dois detectores: vale o que não se confundiu (salto de oitava, nota vizinha entrando)
+            sel = (tt >= a) & (tt <= b) & (F > 0)
+            if sel.sum() >= 3: c = 1200 * np.log2(np.median(F[sel]) / (440 * 2 ** ((n['alvo'] - 69) / 12))); cs.append(abs((c + 600) % 1200 - 600))
+        if n['dur'] >= 0.07 and cs: err.append(min(cs))
         if n['dur'] >= 0.09: dt.append(forte(v, n['t']) * 1000); dtp.append(forte(pico, n['t']) * 1000)
     ts = np.array([n['t'] for n in N]); jn = max(np.arange(0, ts.max(), 0.5), key=lambda a: ((ts > a) & (ts < a + 5.7)).sum())
     R[tag] = dict(jan=(jn, jn + 5.7), N=N, v=v, f0=f0, tt=tt, err=np.array(err), dt=np.array(dt), dtp=np.array(dtp))
@@ -36,7 +38,9 @@ for tag, _, _ in MODOS:
 
 jan = (15.6, 21.3)
 fig, ax = plt.subplots(3, 2, figsize=(22, 13), gridspec_kw=dict(height_ratios=[1.2, 0.7, 0.8]), facecolor='#fff6e0')
-fig.suptitle('2Hot — cover com a SUA voz: notas exatas do Pico.mid, 2 oitavas abaixo (na sua região), nos dois modos' if len(sys.argv) <= 2 else '2Hot — dueto no modo vogais: notas exatas do Pico.mid e do Darnell.mid, na região de cada voz', fontsize=15)
+TIT = {'dueto': '2Hot — dueto no modo vogais: notas exatas do Pico.mid e do Darnell.mid, na região de cada voz',
+       'trevor': '2Hot — cover com o TREVOR: notas exatas do Pico.mid, 1 oitava abaixo (na região dele), nos dois modos'}
+fig.suptitle('2Hot — cover com a SUA voz: notas exatas do Pico.mid, 2 oitavas abaixo (na sua região), nos dois modos' if len(sys.argv) <= 2 else TIT.get(sys.argv[1], f'2Hot — cover {sys.argv[1]}'), fontsize=15)
 for k, (tag, tit, cor) in enumerate(MODOS):
     r = R[tag]; A = ax[0, k]; a, b = r['jan'] if len(sys.argv) > 2 else jan
     for n in r['N']:

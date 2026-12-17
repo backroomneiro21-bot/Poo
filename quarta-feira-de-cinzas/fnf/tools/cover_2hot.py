@@ -23,6 +23,8 @@ SR = 44100
 # o MIDI do Pico vai de C#4 a D6 (61–86); duas oitavas abaixo fica C#2–D4, a região da voz do Toninho
 # (ele fala em torno de D#3); a melodia é a mesma, nota por nota, só na oitava dele
 OITAVA = int(os.environ.get('OITAVA', -24))
+AMAX = float(os.environ.get('AMAX', 0.03)); AMAX_SIL = os.environ.get('AMAX_SIL', '').split(',')   # AMAX só nessas palavras (ex.: AMAX_SIL=fala05)
+KF = float(os.environ.get('KF', 0.06))   # quanto do sobe-e-desce da fala fica no cover (KF=0.03 pra fala que começa bem abaixo, tipo "Hello")
 # PISO/TETO: dobra de oitava a nota que cair fora da voz (o Darnell repete C#/D em 4 oitavas: 61/62, 73/74, 85/86, 97/98)
 PISO = int(os.environ.get('PISO', 0)); TETO = int(os.environ.get('TETO', 200))
 # ALINHA=1: confere no som pronto onde caiu a parte forte de cada palavra e acerta a posição (usado a partir do Kaíque)
@@ -68,7 +70,9 @@ if __name__ == '__main__':
     SIL = {}
     import glob
     for f in sorted(glob.glob(os.path.join(AQ, 'chromatic', 'fontes', *(['vogais'] if VG else []), f'{VOZ}_*.wav'))):
-        s = os.path.basename(f)[len(VOZ) + 1:-4]; a, sr = sf.read(f); SIL[s] = (Fala if (s.startswith('fala') or VG) else Silaba)(a, sr, s)
+        s = os.path.basename(f)[len(VOZ) + 1:-4]
+        if s in os.environ.get('EXCLUI', '').split(','): continue   # EXCLUI=fala08: palavra que desafina no cover (voz rouca) fica só na chromatic
+        a, sr = sf.read(f); SIL[s] = (Fala if (s.startswith('fala') or VG) else Silaba)(a, sr, s)
     NAT = {s: SIL[s].midi for s in SIL}
     teclas = sorted({a['midi'] for a in ATO})
     from collections import Counter as _C
@@ -125,17 +129,20 @@ if __name__ == '__main__':
         # a consoante entra um pouquinho antes da batida e a vogal cai em cima da nota (como um cantor faz)
         pre_s = pre * (0.7 if curta else 0.5); dur = n['dur'] + pre_s  # termina junto com a sílaba do Pico
         if VG: y = sil.canta(alvo, dur, k=0.0, rel_ms=min(30, n['dur'] * 250) if not bd else 60, formante=0, bend=cvb, vib=12 if bd == 'sobecai' else (0 if bd else 10))   # vogal: reta (nota curta pega o começo da vogal, que sobe/desce sozinho) e o timbre não acompanha o tom
-        elif isinstance(sil, Fala): y = sil.canta(alvo, dur, k=0.06, rel_ms=min(30, n['dur'] * 250) if not bd else 60, bend=cvb, vib=10 if (not bd or bd == 'sobecai') else 0)   # a palavra como foi dita, afinada (no cover, quase reta)
+        elif isinstance(sil, Fala): y = sil.canta(alvo, dur, k=KF, rel_ms=min(30, n['dur'] * 250) if not bd else 60, bend=cvb, vib=10 if (not bd or bd == 'sobecai') else 0)   # a palavra como foi dita, afinada (no cover, quase reta)
         else: y = sil.canta(alvo, dur, formante=0, ataque_ms=15 if curta else 35, rel_ms=min(30, n['dur'] * 250))
         if isinstance(sil, Fala) and ALINHA and len(y) > (pre_s + 0.08) * SR:
             # depois da síntese a parte forte pode sair uns ms depois do lead (ou bem depois, quando a sílaba forte é a
             # segunda, tipo "um miLHÃO"): mede no som pronto onde ela ficou e põe esse ponto exatamente na batida
-            w = y[:int((pre_s + 0.15) * SR)]; e = np.sqrt(np.convolve(w ** 2, np.ones(88) / 88, 'same'))
-            d_ = float(np.clip(np.argmax(e > 0.5 * e.max()) / SR - pre_s, -0.03, 0.03))  # no máximo 30 ms de ajuste
+            am = AMAX if (s in AMAX_SIL or AMAX_SIL == ['']) else 0.03
+            w = y[:int((pre_s + max(0.15, am + 0.08)) * SR)]; e = np.sqrt(np.convolve(w ** 2, np.ones(88) / 88, 'same'))
+            d_ = float(np.clip(np.argmax(e > 0.5 * e.max()) / SR - pre_s, -am, am))  # no máximo 30 ms de ajuste (AMAX=0.07 pra palavra de 2 sílabas com a 1ª fraca, tipo "heLLO")
+            d_ = min(d_, max(0.0, (len(y) / SR - pre_s - 0.05) / 2))   # nota curtinha: sobra pelo menos 50 ms depois da batida (o ajuste corta o mesmo tanto do fim)
             pre_s += d_; k_ = int(abs(d_) * SR)
             if k_: y = y[:len(y) - k_].copy(); y[-min(441, len(y)):] *= np.linspace(1, 0, min(441, len(y)))  # o fim continua junto com o do Pico
         g = 0.15 / (np.sqrt(np.mean(y[int(pre_s * SR):] ** 2)) + 1e-6); g = min(g, 0.6 / (np.abs(y).max() + 1e-9))  # sem estourar em nota curtinha
         y = y * g * (n['vel'] / 100)
+        assert np.all(np.isfinite(y)), ('nota quebrada', n['t'], s)
         poe(y, n['t'], pre_s)
     for a in so_fala:
         s = sorted(NAT)[teclas.index(a['midi']) % len(NAT)]; sil = SIL[s]; pre = min(sil.v0, int(80 / FP)) * FP / 1000

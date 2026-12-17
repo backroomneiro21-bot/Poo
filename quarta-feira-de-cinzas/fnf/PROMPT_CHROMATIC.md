@@ -187,11 +187,17 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
    - `Voices-Player.wav` (a voz nova);
    - `Voices-Opponent.wav` e `Inst.wav` originais da música;
    - uma mixagem completa em MP3.
-9. **Dueto (uma voz no Pico e outra no Darnell):**
+9. **Voz de personagem que fala agudo (ex.: Trevor, tom natural D4):** use `OITAVA=-12` (não −24). Comando que ficou bom: `ALINHA=1 AMAX=0.07 AMAX_SIL=fala05 VOZ=trevor OITAVA=-12 EXCLUI=fala08 KF=0.03 python3 tools/cover_2hot.py`.
+   - `EXCLUI=falaNN`: tira do cover a palavra de voz rouca que desafina nas notas graves (no Trevor, "Name" dava 70 cents de erro). Ela continua na chromatic.
+   - `KF=0.03`: guarda menos do sobe-e-desce da fala. Serve para palavra que começa bem abaixo do resto ("He↗llo").
+   - `AMAX=0.07` com `AMAX_SIL=fala05`: deixa o ALINHA mover até 70 ms **só** nas palavras de duas sílabas em que a forte é a segunda ("heLLO"). Se aplicar em todas, palavras como "TREvor" passam do ponto.
+   - O ALINHA nunca pode deixar menos de 50 ms de som depois da batida (nota curtinha). Se deixar, a conta do volume divide por zero e a voz inteira vira um apito no volume máximo. O código já trava isso e para com erro se uma nota sair quebrada.
+   - Na conferência do cover, meça com os **dois** detectores e fique com o que não se confundiu: o `harvest` às vezes pega a nota seguinte, que já começa a entrar ("He" antes da batida).
+10. **Dueto (uma voz no Pico e outra no Darnell):**
    - Faça cada parte separada: `VOZ=amigo MODO=vogais OITAVA=-24 python3 tools/cover_2hot.py` (Pico) e `VOZ=eu MODO=vogais PARTE=darnell OITAVA=-24 PISO=37 TETO=62 python3 tools/cover_2hot.py` (Darnell). Use `ALINHA=1` nos dois.
    - Junte com `python3 tools/dueto_2hot.py <parte_pico> <parte_darnell> <nome>`. Cada voz nova entra no mesmo volume (RMS) da voz original que ela substitui.
    - Confira as duas partes: `python3 tools/figura_cover_2hot_eu.py dueto <tag>:'título' <tag>:'título'`.
-10. Para colocar no Psych Engine:
+11. Para colocar no Psych Engine:
    - copie os charts originais trocando `song` e `player1`;
    - crie o personagem jogável (sprites virados para o oponente, com LEFT/RIGHT trocados se espelhar);
    - faça os quadros de erro em roxo e um game over pelo `script.lua` da música;
