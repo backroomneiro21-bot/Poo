@@ -126,7 +126,7 @@ class Fala:
         self.v = v; self.m = m; self.midi = float(np.median(miolo))
         idx = np.where(v)[0]; self.v0, self.v1 = int(idx[0]), int(idx[-1])
 
-    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1):
+    def canta(self, midi, dur=None, k=0.12, rel_ms=30, bend=None, prox=None, vib=10, formante=0.1, formante_fixo=0.0):
         """a fala afinada em `midi`; dur=None mantém a duração natural; dur maior estica só a vogal do meio.
         v2 (2026): a vogal esticada é interpolada quadro a quadro (sem "degrau"/zumbido de quadro repetido),
         vibrato leve só no fim das notas longas, formantes acompanham um pouco (10%) quando o tom vai longe
@@ -165,6 +165,7 @@ class Fala:
             c = c + vib * np.sin(2 * np.pi * 5.2 * tt) * np.clip((tt - 0.35) / 0.2, 0, 1)
         f0 = np.where(v, hz(midi) * 2 ** (c / 1200), 0.0)
         fs = float(np.clip((midi - self.midi) * formante, -1.2, 1.2)) if formante else 0
+        fs += formante_fixo   # formante_fixo < 0: timbre mais "encorpado" (trato vocal maior), pra voz que saiu fina de grito
         if abs(fs) > 0.05:
             kf = 2 ** (fs / 12); nb = sp.shape[1]; src = np.clip(np.arange(nb) / kf, 0, nb - 1)
             sp = np.array([np.interp(src, np.arange(nb), r) for r in sp])

@@ -39,6 +39,7 @@ for tag, _, _ in MODOS:
 jan = (15.6, 21.3)
 fig, ax = plt.subplots(3, 2, figsize=(22, 13), gridspec_kw=dict(height_ratios=[1.2, 0.7, 0.8]), facecolor='#fff6e0')
 TIT = {'dueto': '2Hot — dueto no modo vogais: notas exatas do Pico.mid e do Darnell.mid, na região de cada voz',
+       'trevor_grave': '2Hot — Trevor no modo vogais: antes (fina, notas até D5) × agora (1 oitava abaixo, até D4, timbre encorpado)',
        'trevor': '2Hot — cover com o TREVOR: notas exatas do Pico.mid, 1 oitava abaixo (na região dele), nos dois modos'}
 fig.suptitle('2Hot — cover com a SUA voz: notas exatas do Pico.mid, 2 oitavas abaixo (na sua região), nos dois modos' if len(sys.argv) <= 2 else TIT.get(sys.argv[1], f'2Hot — cover {sys.argv[1]}'), fontsize=15)
 for k, (tag, tit, cor) in enumerate(MODOS):
@@ -46,8 +47,9 @@ for k, (tag, tit, cor) in enumerate(MODOS):
     for n in r['N']:
         if a < n['t'] < b: A.add_patch(plt.Rectangle((n['t'], n['alvo'] - 0.4), n['dur'], 0.8, color='#9cd'))
     s = (r['tt'] > a) & (r['tt'] < b); mm = np.where(r['f0'][s] > 0, 69 + 12 * np.log2(np.maximum(r['f0'][s], 1) / 440), np.nan)
-    A.plot(r['tt'][s], mm, '.', color='k', ms=1.5); A.set_xlim(a, b); A.set_ylim(34, 66); A.grid(alpha=.3)
-    A.set_yticks(range(36, 66, 4)); A.set_yticklabels([nm[i % 12] + str(i // 12 - 1) for i in range(36, 66, 4)])
+    A.plot(r['tt'][s], mm, '.', color='k', ms=1.5); A.set_xlim(a, b); A.grid(alpha=.3)
+    topo = max(66, max(n['alvo'] for n in r['N']) + 3); A.set_ylim(34, topo)   # mostra até a nota mais aguda do cover
+    A.set_yticks(range(36, topo, 4)); A.set_yticklabels([nm[i % 12] + str(i // 12 - 1) for i in range(36, topo, 4)])
     A.set_title(f'{tit}: faixa azul = nota do MIDI, pontos = tom medido · afinação mediana {np.median(r["err"]):.1f} cents (p90 {np.percentile(r["err"], 90):.1f})', fontsize=11)
     A = ax[1, k]; A.hist(r['err'], bins=np.arange(0, 60, 2.5), color=cor); A.axvline(10, color='k', ls='--'); A.set_xlabel('erro de afinação por nota (cents)')
     A.set_title(f'{len(r["err"])} notas medidas · {100 * np.mean(r["err"] <= 10):.0f}% até 10 cents', fontsize=11); A.grid(alpha=.3)
