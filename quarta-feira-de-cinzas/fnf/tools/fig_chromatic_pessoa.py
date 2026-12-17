@@ -35,8 +35,9 @@ for d in sorted(glob.glob(f'chromatic/{nome}/fala*')):
         y, _ = sf.read(f'{d}/{nome}_{s}_{nome_nota(m).replace("#", "s")}.wav'); c, _, _, _ = tom(y, m)
         if np.isfinite(c): xs.append(m); ys.append(m + c / 100); err.append(abs(c))
     ax.plot(xs, ys, 'o', ms=4, alpha=.8, label=s.replace('fala', 'f'))
-ax.plot(list(rng), list(rng), 'k-', alpha=.4); ax.grid(alpha=.3); ax.legend(ncol=10, fontsize=8); ax.set_xlabel('nota pedida (MIDI)'); ax.set_ylabel('nota medida')
-ax.set_title(f'MODO FALA: {len(glob.glob(f"chromatic/{nome}/fala*"))} palavras × {len(rng)} notas ({nome_nota(lo)}–{nome_nota(hi)}) · erro mediano {np.median(err):.1f} cents · p90 {np.percentile(err, 90):.1f}', fontsize=13)
+ax.plot(list(rng), list(rng), 'k-', alpha=.4); ax.grid(alpha=.3); err and ax.legend(ncol=10, fontsize=8); ax.set_xlabel('nota pedida (MIDI)'); ax.set_ylabel('nota medida')
+if not err: ax.text(0.5, 0.5, 'só modo vogais (sem palavras gravadas)', ha='center', fontsize=20, transform=ax.transAxes); ax.set_title('MODO FALA: —', fontsize=13)
+else: ax.set_title(f'MODO FALA: {len(glob.glob(f"chromatic/{nome}/fala*"))} palavras × {len(rng)} notas ({nome_nota(lo)}–{nome_nota(hi)}) · erro mediano {np.median(err):.1f} cents · p90 {np.percentile(err, 90):.1f}', fontsize=13)
 # 2) modo vogais: afinação + voz contínua + volume sem engasgo
 ax = fig.add_subplot(gs[1, :2]); err = []; vz_min = 1; eng = []; CONF = np.zeros((5, 5), int); curvas = {}
 for vg in 'aeiou':

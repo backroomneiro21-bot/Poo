@@ -1,0 +1,33 @@
+{
+ "vogal_a": {
+  "vogal": "a",
+  "arquivo": "voice-message.ogg",
+  "de": 0.45,
+  "ate": 3.35
+ },
+ "vogal_e": {
+  "vogal": "e",
+  "arquivo": "voice-message.ogg",
+  "de": 3.6,
+  "ate": 6.05
+ },
+ "vogal_i": {
+  "vogal": "i",
+  "arquivo": "voice-message.ogg",
+  "de": 6.35,
+  "ate": 7.35
+ },
+ "vogal_o": {
+  "vogal": "o",
+  "arquivo": "voice-message.ogg",
+  "de": 17.7,
+  "ate": 19.85
+ },
+ "vogal_u": {
+  "vogal": "u",
+  "arquivo": "voice-message.ogg",
+  "de": 20.1,
+  "ate": 20.95
+ },
+ "nota": "vogais seguradas num trecho contínuo; o \"o\" tinha 2 versões (9.3–11.1 s subindo de tom e 17.6–19.9 s estável): ficou a estável"
+}

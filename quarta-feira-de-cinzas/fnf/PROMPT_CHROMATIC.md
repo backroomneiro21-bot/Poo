@@ -28,6 +28,29 @@ Você vai fazer uma **chromatic scale de FNF** (Friday Night Funkin') para o per
 4. Salve cada palavra como `<personagem>_falaNN.wav` e anote de onde veio cada uma (tempo no vídeo).
 5. Se o YouTube bloquear o download, **não tente burlar**. Peça para eu mandar o arquivo por outro link, como o MEGA.
 
+## Passo 1b: chromatic de uma pessoa de verdade (a voz do usuário ou de um amigo)
+
+Faça só com a voz de quem pediu, ou de alguém que deu o OK. Peça uma gravação feita assim:
+
+- Gravador normal do celular (o áudio do WhatsApp também serve), num lugar silencioso, a uns dois palmos da boca, sem filtro nem efeito, sem gritar e sem sussurrar.
+- **Palavras (modo fala):** 10 a 15 palavras curtas, cada uma 2 ou 3 vezes, com 1 s de silêncio entre elas, num tom reto e firme (não pode ser tom de pergunta).
+  - As melhores começam com b, m, v, n ou d e terminam em vogal aberta (ex.: Bora, Vai, Mano, Olha, Agora, Não, Sim, Ei, Beleza, Demais).
+  - Evite começar com s, x ou ch: o chiado atrapalha.
+- **Vogais (modo vogais):** a, e, i, o, u seguradas por uns 2 s cada, no tom normal da pessoa.
+
+Como separar a gravação:
+
+1. Converta para mono 44,1 kHz e ache os trechos com voz pelo volume (janelas de 5 ms, emendando silêncios menores que 80 ms).
+2. Descubra a palavra de cada trecho com o `faster-whisper` (modelo `medium`, `language='pt'`, decodificando o áudio pelo ffmpeg), **um trecho por vez**. Com o arquivo inteiro, os tempos saem errados.
+3. Se a palavra veio repetida, fique com a mais limpa. **Descarte a que estourou** (amostras em ±1,0).
+4. **Vogal segurada o Whisper não reconhece.** Descubra qual é pelo timbre: formantes F1/F2 (LPC) e espectrograma.
+   - Valores aproximados: a ≈ 700/1250 Hz, e ≈ 500/1900, i ≈ 300/2300 (o F2 alto aparece fraco), o ≈ 450/950, u ≈ 300/800.
+   - Se a pessoa emendou as vogais sem parar, corte dentro de cada uma, longe da passagem de uma para outra, com fade de 10 ms.
+   - Se gravou a mesma vogal duas vezes, fique com a de tom mais firme.
+5. Salve as palavras em `chromatic/fontes/<nome>_falaNN.wav` e as vogais em `chromatic/fontes/vogais/<nome>_<vogal>.wav`, e anote de onde veio cada uma em `<nome>_origem.json`.
+6. **Extensão:** centralize a escala no tom natural da pessoa. Voz grave (a mediana do tom fica entre C3 e G3): **C2–C5** (MIDI 36–72). Voz aguda: C3–C6.
+   - Avise que as pontas (os 3 semitons de baixo e o que passa de ~1 oitava acima do tom natural) soam menos naturais.
+
 ## Passo 2: preparar cada palavra (análise)
 
 Faça isto para cada palavra:
@@ -58,9 +81,13 @@ Faça isto para cada palavra:
 
 - `f0_novo = freq(nota) × 2^(k × desvio / 12)`, onde `desvio` é o contorno natural menos a referência, limitado a ±2,5 semitons.
   - Use `k = 0,12` na escala e `k = 0,06` no cover. Assim sobra um pouquinho da entonação da fala e não fica robótico.
+  - **Pessoa que fala com o tom caindo muito no fim da palavra** ("Bora↘"): use `k = 0,06` também na escala (`K=0.06 python3 tools/escala_personagem.py ...`). Com 0,12, o erro passou de 10 cents (12,6); com 0,06, ficou em 6,9.
 - Quadros **sem voz continuam sem voz** (f0 = 0). As consoantes e a respiração ficam como foram ditas.
 - Sintetize com o `sp` e o `ap` **originais** de cada quadro (`pyworld.synthesize`).
-- Se a nota for **mais longa** que a palavra, estique **só o trecho estável da vogal** (de 40% a 75% da parte com voz), repetindo os quadros devagar. Se for mais curta, corte o final.
+- Se a nota for **mais longa** que a palavra, estique **só o trecho estável da vogal** (de 40% a 75% da parte com voz), andando devagar pelos quadros **com interpolação entre um quadro e o próximo** (nada de repetir quadro, que dá "degrau" e zumbido). Se for mais curta, corte o final.
+- Na vogal esticada, alise o timbre no tempo (envelope: média de 5 quadros; aperiodicidade: 7 quadros). Isso tira o chiado que treme.
+- Nota longa (> 0,45 s): vibrato leve de ±10 cents a 5,2 Hz, que só entra depois de 0,35 s.
+- Formantes: no **modo fala**, acompanham 10% do quanto o tom se afastou da fala (no máximo ±1,2 semitom). No **modo vogais, 0%** (veja abaixo).
 - Faça um fade-out de 30 ms no fim e um fade-in de 3 ms no começo.
 - Ao gerar a escala, normalize cada nota em 0,8.
 
@@ -75,6 +102,9 @@ Faça isto para cada palavra:
 - **Verifique:**
   - Meça o tom do miolo de cada nota: mediana ≤ 10 cents e p90 ≤ 40 cents.
   - Acima de ~880 Hz o `harvest` erra. Confira essas notas pelo pico do espectro.
+  - Use **dois detectores** (`harvest` e `dio`+`stonemask`, com piso = nota/2,5). Cada um às vezes erra a oitava numa nota aguda; quando discordam, vale o que não deu salto absurdo. Se só um detector disser que a nota está fora, ela não está.
+  - Na voz pronta do cover, meça com `harvest`: o `dio` perde nota curtinha isolada e diz que não tem voz.
+  - Conferência pronta: `python3 tools/fig_chromatic_pessoa.py <nome> <de> <até>` (afinação dos dois modos, teste das vogais, tom ao longo da nota e espectrograma).
   - Confira que não tem clique: nenhum salto grande entre amostras.
 
 ## Modo vogais (quando eu pedir chromatic com "a, e, i, o, u")
@@ -82,7 +112,8 @@ Faça isto para cada palavra:
 Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça isso: uma pasta por vogal, cada nota sendo o personagem cantando só aquela vogal. Use a **mesma análise dos passos 2 e 3**, com estas mudanças:
 
 1. **De onde tirar cada vogal:**
-   - Ache, nas falas limpas do personagem, palavras em que a vogal (a, e, i, o, u) aparece **longa e clara**, como em "nããão", "siiim", "ooi", "tuuudo".
+   - Se a pessoa gravou as vogais seguradas (Passo 1b), use essa gravação: é a melhor fonte.
+   - Se não, ache nas falas limpas do personagem palavras em que a vogal (a, e, i, o, u) aparece **longa e clara**, como em "nããão", "siiim", "ooi", "tuuudo".
    - Recorte **só a vogal**, de dentro de **um único trecho contínuo** de voz. **Nunca cole pedaços com buraco no meio.**
    - Pegue de 2 a 3 versões de cada vogal e escolha a mais limpa e estável.
 2. **Corte:**
@@ -97,12 +128,14 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
    - Pode pôr um vibrato bem leve só depois de ~0,4 s (±15 cents, uns 5,5 Hz), se ficar parado demais.
 5. **Arquivos:**
    - Nomes: `<personagem>_a_<Nota>.wav`, `<personagem>_e_<Nota>.wav`, e assim por diante, numa pasta por vogal.
-   - Faça uma escala de C3 a C6 por vogal, mais o MP3 completo e o ZIP.
+   - Faça uma escala por vogal (C3–C6, ou C2–C5 para voz grave), mais o MP3 completo e o ZIP. Comando: `python3 tools/escala_vogais.py <nome> <de> <até>` (notas de 0,7 s).
 6. **Verificação:**
    - Tom: mediana ≤ 10 cents.
    - Sem chiado: o espectrograma tem que mostrar harmônicos limpos.
    - Sem clique e sem "engasgo" (queda de volume no meio).
    - Ouça cada vogal: tem que dar pra reconhecer qual é (a, e, i, o ou u) em todas as notas.
+   - Teste automático: compare o timbre de cada nota (cepstro do envelope do WORLD até 5 kHz, coeficientes 1–15) com o das 5 vogais gravadas. **Todas as notas têm que ficar mais parecidas com a vogal certa.**
+   - "Engasgo" é o volume cair e **voltar** no meio da nota. A nota ir terminando mais fraca no fim não conta.
 7. **Lições já testadas (código: `tools/escala_vogais.py`):**
    - **Não** deixe o timbre acompanhar o tom no modo vogais (`formante=0`). Com 10%, o "o" agudo virava "a" e o "a" grave virava "o".
    - Se a vogal gravada vai ficando fraca no fim, suba o volume devagar no miolo (no máximo +6 dB), para a nota segurada não sumir.
@@ -116,23 +149,32 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
 
 1. **Use as notas EXATAS da música.** Se eu mandar os MIDIs (ex.: `Pico.mid` com as notas e `Pico_atonals.mid` com as falas sem tom), use **eles**, e não uma estimativa tirada do áudio, que erra.
    - O MIDI de atonals diz **qual sample** tocar, não o tom.
-2. Mude de oitava se precisar, para caber na voz natural do personagem (por exemplo, −12 semitons).
-3. Para cada nota:
+2. Mude de oitava para a **mediana da melodia cair no tom natural da voz** (ex.: o Pico tem mediana D5; para uma voz em D3, use −24). Depois de mudar, confira a nota mais grave e a mais aguda.
+   - Se o MIDI repete as mesmas notas em várias oitavas (o Darnell canta só C#/D em 61/62, 73/74, 85/86 e 97/98), **dobre a oitava** de quem ficar fora da voz (`PISO`/`TETO`, ex.: 37 e 62), em vez de baixar tudo em bloco: senão parte fica grave ou aguda demais.
+3. **Modo vogais no cover** (`MODO=vogais`):
+   - A vogal fica **reta** (`k = 0`). A nota curta usa só o começo da vogal, que costuma subir ou descer sozinho, e com k > 0 desafina uns 12 cents.
+   - Use `formante = 0`.
+   - Escolha da vogal: ordene as teclas do atonal pela frequência de uso. A mais usada vai para "a", depois "o", "e", "i" e "u", e assim em diante. Nota longa (≥ 0,2 s) fica com "a" ou "o". Se mapear a tecla pela posição, a fala mais comum do cantor pode cair no "i" e o cover vira "iiii".
+4. Para cada nota (modo fala):
    - Escolha entre as 3 palavras cujo tom natural fica mais perto da nota, para mexer pouco no tom.
    - Use a tecla do atonal para variar entre elas.
-4. **Duração:** cada nota vai até onde a voz original da música cai 18 dB abaixo do pico, sem passar do começo da próxima nota.
-5. **Tempo (o mais importante):**
+5. **Duração:** cada nota vai até onde a voz original da música cai 18 dB abaixo do pico, sem passar do começo da próxima nota.
+6. **Tempo (o mais importante):**
    - Comece cada sample `lead` segundos **antes** da nota, para a parte forte cair exatamente na batida.
    - Meça o atraso da parte forte em relação à nota. Tem que dar perto de 0 ms, igual à voz original (±5 ms).
    - Se ficar atrasado (a síntese pode empurrar a parte forte uns ms, e em palavras como "um miLHÃO" a sílaba forte é a segunda), meça no som **já sintetizado** de cada nota onde caiu a parte forte (50% do volume máximo nos primeiros ~150 ms) e mova a nota para esse ponto cair na batida. Ajuste no máximo 30 ms e corte o mesmo tanto do fim, para a nota terminar no mesmo lugar. Não faça isso em notas muito curtas (o som é curto demais pra medir). No código: `ALINHA=1` no `cover_2hot.py`.
-6. **Volume:**
+7. **Volume:**
    - Ganho de cada nota = `min(0,15 / rms, 0,6 / pico)`. Esse teto evita estouro e clique em nota curta.
    - Na mixagem final: passa-alta em 60 Hz, `tanh` leve, eco bem baixo (0,07) e normalização em 0,8.
-7. Gere:
+8. Gere:
    - `Voices-Player.wav` (a voz nova);
    - `Voices-Opponent.wav` e `Inst.wav` originais da música;
    - uma mixagem completa em MP3.
-8. Para colocar no Psych Engine:
+9. **Dueto (uma voz no Pico e outra no Darnell):**
+   - Faça cada parte separada: `VOZ=amigo MODO=vogais OITAVA=-24 python3 tools/cover_2hot.py` (Pico) e `VOZ=eu MODO=vogais PARTE=darnell OITAVA=-24 PISO=37 TETO=62 python3 tools/cover_2hot.py` (Darnell). Use `ALINHA=1` nos dois.
+   - Junte com `python3 tools/dueto_2hot.py <parte_pico> <parte_darnell> <nome>`. Cada voz nova entra no mesmo volume (RMS) da voz original que ela substitui.
+   - Confira as duas partes: `python3 tools/figura_cover_2hot_eu.py dueto <tag>:'título' <tag>:'título'`.
+10. Para colocar no Psych Engine:
    - copie os charts originais trocando `song` e `player1`;
    - crie o personagem jogável (sprites virados para o oponente, com LEFT/RIGHT trocados se espelhar);
    - faça os quadros de erro em roxo e um game over pelo `script.lua` da música;
@@ -141,7 +183,13 @@ Se eu pedir a chromatic **só com as vogais a, e, i, o, u, sem palavras**, faça
 
 ## Erros que NÃO pode repetir
 
-- Vogal sustentada sozinha: fica bugado e robótico.
+- Vogal sustentada esticada **no modo fala**: fica bugado e robótico. No modo vogais pode, mas só com a vogal de um trecho contínuo.
+- Formantes acompanhando o tom no modo vogais: o "o" agudo vira "a" e o "a" grave vira "o".
+- Vogal com `k > 0` no cover: as notas curtas desafinam uns 12 cents.
+- Mapear a vogal pela posição da tecla: a fala mais comum cai no "i" e o cover vira "iiii".
+- Baixar em bloco um MIDI que repete a nota em 4 oitavas: dobre a oitava de quem sai da voz.
+- Usar a gravação que estourou (amostras em ±1,0), ou o arquivo inteiro no Whisper para achar os tempos das palavras.
+- Achar que a nota desafinou só porque um detector deu erro de oitava: confira com dois.
 - Colar pedaços com buraco no meio: o WORLD "inventa" voz por cima e fica estranho.
 - `d4c` com o threshold padrão: marca voz como ruído e sai chiado.
 - Não cortar a entrada lenta da palavra: **a voz chega 40 a 110 ms depois da batida e parece atrasada**.
@@ -155,6 +203,7 @@ Mande:
 - a escala em MP3 e o ZIP com os WAVs;
 - o cover em MP3 e a voz sozinha em MP3;
 - um gráfico mostrando a voz nova alinhada com a original nas notas;
+- o gráfico de conferência da escala (afinação, teste das vogais, espectrograma);
 - se for no jogo, uma captura de tela e um vídeo MP4 jogando.
 
 Explique em português simples o que mudou.
