@@ -1,0 +1,4302 @@
+{
+ "song": "Uma Gota",
+ "notes": [
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     6000.0,
+     4,
+     0
+    ],
+    [
+     6281.25,
+     5,
+     0
+    ],
+    [
+     6375.0,
+     4,
+     0
+    ],
+    [
+     6562.5,
+     7,
+     0
+    ],
+    [
+     6750.0,
+     7,
+     0
+    ],
+    [
+     6937.5,
+     6,
+     0
+    ],
+    [
+     7125.0,
+     5,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     7500.0,
+     7,
+     0
+    ],
+    [
+     7781.25,
+     6,
+     0
+    ],
+    [
+     7875.0,
+     7,
+     0
+    ],
+    [
+     8062.5,
+     4,
+     0
+    ],
+    [
+     8250.0,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     9000.0,
+     3,
+     0
+    ],
+    [
+     9281.25,
+     3,
+     0
+    ],
+    [
+     9375.0,
+     2,
+     0
+    ],
+    [
+     9562.5,
+     2,
+     0
+    ],
+    [
+     9750.0,
+     0,
+     0
+    ],
+    [
+     9937.5,
+     1,
+     0
+    ],
+    [
+     10125.0,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     10500.0,
+     3,
+     0
+    ],
+    [
+     10781.25,
+     2,
+     0
+    ],
+    [
+     10875.0,
+     3,
+     0
+    ],
+    [
+     11062.5,
+     1,
+     0
+    ],
+    [
+     11250.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     12000.0,
+     4,
+     0
+    ],
+    [
+     12281.25,
+     5,
+     0
+    ],
+    [
+     12375.0,
+     4,
+     0
+    ],
+    [
+     12562.5,
+     7,
+     0
+    ],
+    [
+     12750.0,
+     7,
+     0
+    ],
+    [
+     12937.5,
+     6,
+     0
+    ],
+    [
+     13125.0,
+     5,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     13500.0,
+     7,
+     0
+    ],
+    [
+     13781.25,
+     6,
+     0
+    ],
+    [
+     13875.0,
+     7,
+     0
+    ],
+    [
+     14062.5,
+     4,
+     0
+    ],
+    [
+     14250.0,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     15000.0,
+     3,
+     0
+    ],
+    [
+     15281.25,
+     3,
+     0
+    ],
+    [
+     15375.0,
+     2,
+     0
+    ],
+    [
+     15562.5,
+     2,
+     0
+    ],
+    [
+     15750.0,
+     0,
+     0
+    ],
+    [
+     15937.5,
+     1,
+     0
+    ],
+    [
+     16125.0,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     16500.0,
+     3,
+     0
+    ],
+    [
+     16781.25,
+     2,
+     0
+    ],
+    [
+     16875.0,
+     3,
+     0
+    ],
+    [
+     17062.5,
+     1,
+     0
+    ],
+    [
+     17250.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     18000.0,
+     4,
+     0
+    ],
+    [
+     18187.5,
+     4,
+     0
+    ],
+    [
+     18375.0,
+     4,
+     0
+    ],
+    [
+     18562.5,
+     7,
+     0
+    ],
+    [
+     18750.0,
+     6,
+     0
+    ],
+    [
+     18937.5,
+     5,
+     0
+    ],
+    [
+     19125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     19500.0,
+     0,
+     0
+    ],
+    [
+     19687.5,
+     0,
+     0
+    ],
+    [
+     19875.0,
+     0,
+     0
+    ],
+    [
+     20062.5,
+     3,
+     0
+    ],
+    [
+     20250.0,
+     2,
+     0
+    ],
+    [
+     20437.5,
+     1,
+     0
+    ],
+    [
+     20625.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     24000.0,
+     4,
+     70.312
+    ],
+    [
+     24187.5,
+     5,
+     0
+    ],
+    [
+     24375.0,
+     7,
+     257.812
+    ],
+    [
+     24750.0,
+     6,
+     0
+    ],
+    [
+     24937.5,
+     5,
+     0
+    ],
+    [
+     25125.0,
+     4,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     25500.0,
+     4,
+     0
+    ],
+    [
+     25687.5,
+     5,
+     0
+    ],
+    [
+     25875.0,
+     7,
+     0
+    ],
+    [
+     26250.0,
+     6,
+     0
+    ],
+    [
+     26437.5,
+     5,
+     0
+    ],
+    [
+     26625.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     27000.0,
+     0,
+     164.062
+    ],
+    [
+     27281.25,
+     1,
+     164.062
+    ],
+    [
+     27562.5,
+     3,
+     0
+    ],
+    [
+     27750.0,
+     2,
+     0
+    ],
+    [
+     27937.5,
+     1,
+     0
+    ],
+    [
+     28125.0,
+     0,
+     257.812
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     28500.0,
+     3,
+     0
+    ],
+    [
+     28781.25,
+     2,
+     0
+    ],
+    [
+     28875.0,
+     3,
+     0
+    ],
+    [
+     29062.5,
+     0,
+     0
+    ],
+    [
+     29250.0,
+     2,
+     0
+    ],
+    [
+     29343.75,
+     3,
+     164.062,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     30000.0,
+     4,
+     0
+    ],
+    [
+     30187.5,
+     5,
+     70.312
+    ],
+    [
+     30375.0,
+     7,
+     0
+    ],
+    [
+     30750.0,
+     6,
+     0
+    ],
+    [
+     30937.5,
+     5,
+     0
+    ],
+    [
+     31125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     31500.0,
+     4,
+     0
+    ],
+    [
+     31687.5,
+     5,
+     0
+    ],
+    [
+     31875.0,
+     7,
+     0
+    ],
+    [
+     32250.0,
+     6,
+     0
+    ],
+    [
+     32437.5,
+     5,
+     0
+    ],
+    [
+     32625.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     33000.0,
+     0,
+     0
+    ],
+    [
+     33281.25,
+     1,
+     0
+    ],
+    [
+     33375.0,
+     0,
+     0
+    ],
+    [
+     33562.5,
+     3,
+     0
+    ],
+    [
+     33750.0,
+     2,
+     0
+    ],
+    [
+     33937.5,
+     1,
+     0
+    ],
+    [
+     34125.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     34500.0,
+     3,
+     0
+    ],
+    [
+     34781.25,
+     2,
+     0
+    ],
+    [
+     34875.0,
+     3,
+     0
+    ],
+    [
+     35062.5,
+     0,
+     0
+    ],
+    [
+     35250.0,
+     2,
+     0
+    ],
+    [
+     35343.75,
+     3,
+     164.062,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     36000.0,
+     4,
+     0
+    ],
+    [
+     36187.5,
+     6,
+     0
+    ],
+    [
+     36375.0,
+     7,
+     0
+    ],
+    [
+     36562.5,
+     6,
+     0
+    ],
+    [
+     36750.0,
+     4,
+     0
+    ],
+    [
+     36937.5,
+     6,
+     0
+    ],
+    [
+     37125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     37500.0,
+     2,
+     0
+    ],
+    [
+     37687.5,
+     1,
+     0
+    ],
+    [
+     37875.0,
+     0,
+     0
+    ],
+    [
+     38062.5,
+     1,
+     0
+    ],
+    [
+     38250.0,
+     2,
+     0
+    ],
+    [
+     38437.5,
+     2,
+     0
+    ],
+    [
+     38625.0,
+     3,
+     257.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     39000.0,
+     6,
+     0
+    ],
+    [
+     39187.5,
+     6,
+     0
+    ],
+    [
+     39375.0,
+     5,
+     0
+    ],
+    [
+     39562.5,
+     4,
+     0
+    ],
+    [
+     39750.0,
+     5,
+     0
+    ],
+    [
+     39937.5,
+     6,
+     0
+    ],
+    [
+     40125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     40500.0,
+     0,
+     0
+    ],
+    [
+     40687.5,
+     1,
+     0
+    ],
+    [
+     40875.0,
+     2,
+     0
+    ],
+    [
+     41062.5,
+     3,
+     0
+    ],
+    [
+     41250.0,
+     2,
+     0
+    ],
+    [
+     41437.5,
+     1,
+     0
+    ],
+    [
+     41625.0,
+     0,
+     257.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     42000.0,
+     4,
+     0
+    ],
+    [
+     42187.5,
+     6,
+     0
+    ],
+    [
+     42375.0,
+     7,
+     0
+    ],
+    [
+     42562.5,
+     6,
+     0
+    ],
+    [
+     42750.0,
+     4,
+     0
+    ],
+    [
+     42937.5,
+     6,
+     0
+    ],
+    [
+     43125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     43500.0,
+     2,
+     0
+    ],
+    [
+     43687.5,
+     1,
+     0
+    ],
+    [
+     43875.0,
+     0,
+     0
+    ],
+    [
+     44062.5,
+     1,
+     0
+    ],
+    [
+     44250.0,
+     2,
+     0
+    ],
+    [
+     44437.5,
+     2,
+     0
+    ],
+    [
+     44625.0,
+     3,
+     257.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     45000.0,
+     6,
+     0
+    ],
+    [
+     45187.5,
+     6,
+     0
+    ],
+    [
+     45375.0,
+     5,
+     0
+    ],
+    [
+     45562.5,
+     4,
+     0
+    ],
+    [
+     45750.0,
+     5,
+     0
+    ],
+    [
+     45937.5,
+     6,
+     0
+    ],
+    [
+     46125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     46500.0,
+     0,
+     0
+    ],
+    [
+     46687.5,
+     1,
+     0
+    ],
+    [
+     46875.0,
+     2,
+     0
+    ],
+    [
+     47062.5,
+     3,
+     0
+    ],
+    [
+     47250.0,
+     2,
+     0
+    ],
+    [
+     47437.5,
+     1,
+     0
+    ],
+    [
+     47625.0,
+     0,
+     257.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     51375.0,
+     0,
+     257.812
+    ],
+    [
+     51750.0,
+     2,
+     0
+    ],
+    [
+     51937.5,
+     3,
+     445.312
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     52500.0,
+     3,
+     445.312
+    ],
+    [
+     53062.5,
+     2,
+     0
+    ],
+    [
+     53250.0,
+     0,
+     632.812
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     54000.0,
+     4,
+     445.312
+    ],
+    [
+     54562.5,
+     6,
+     0
+    ],
+    [
+     54750.0,
+     7,
+     632.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     55500.0,
+     3,
+     445.312
+    ],
+    [
+     56062.5,
+     2,
+     0
+    ],
+    [
+     56250.0,
+     0,
+     632.812
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     57000.0,
+     4,
+     0
+    ],
+    [
+     57187.5,
+     5,
+     0
+    ],
+    [
+     57375.0,
+     7,
+     0
+    ],
+    [
+     57750.0,
+     6,
+     0
+    ],
+    [
+     57937.5,
+     5,
+     0
+    ],
+    [
+     58125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     58500.0,
+     4,
+     0
+    ],
+    [
+     58687.5,
+     5,
+     0
+    ],
+    [
+     58875.0,
+     7,
+     0
+    ],
+    [
+     59250.0,
+     6,
+     0
+    ],
+    [
+     59437.5,
+     5,
+     0
+    ],
+    [
+     59625.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     60000.0,
+     0,
+     0
+    ],
+    [
+     60281.25,
+     1,
+     0
+    ],
+    [
+     60375.0,
+     0,
+     0
+    ],
+    [
+     60562.5,
+     3,
+     0
+    ],
+    [
+     60750.0,
+     2,
+     0
+    ],
+    [
+     60937.5,
+     1,
+     0
+    ],
+    [
+     61125.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     61500.0,
+     3,
+     0
+    ],
+    [
+     61781.25,
+     2,
+     0
+    ],
+    [
+     61875.0,
+     3,
+     0
+    ],
+    [
+     62062.5,
+     0,
+     0
+    ],
+    [
+     62250.0,
+     2,
+     0
+    ],
+    [
+     62343.75,
+     3,
+     164.062,
+     "Gota"
+    ],
+    [
+     62625.0,
+     2,
+     0
+    ],
+    [
+     62812.5,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     63000.0,
+     4,
+     0
+    ],
+    [
+     63187.5,
+     5,
+     0
+    ],
+    [
+     63375.0,
+     7,
+     0
+    ],
+    [
+     63750.0,
+     6,
+     0
+    ],
+    [
+     63937.5,
+     5,
+     0
+    ],
+    [
+     64125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     64500.0,
+     4,
+     0
+    ],
+    [
+     64687.5,
+     5,
+     0
+    ],
+    [
+     64875.0,
+     7,
+     0
+    ],
+    [
+     65250.0,
+     6,
+     0
+    ],
+    [
+     65437.5,
+     5,
+     0
+    ],
+    [
+     65625.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     66000.0,
+     0,
+     0
+    ],
+    [
+     66281.25,
+     1,
+     0
+    ],
+    [
+     66375.0,
+     0,
+     0
+    ],
+    [
+     66562.5,
+     3,
+     0
+    ],
+    [
+     66750.0,
+     2,
+     0
+    ],
+    [
+     66937.5,
+     1,
+     0
+    ],
+    [
+     67125.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     67500.0,
+     3,
+     0
+    ],
+    [
+     67781.25,
+     2,
+     0
+    ],
+    [
+     67875.0,
+     3,
+     0
+    ],
+    [
+     68062.5,
+     0,
+     0
+    ],
+    [
+     68250.0,
+     2,
+     0
+    ],
+    [
+     68343.75,
+     3,
+     164.062,
+     "Gota"
+    ],
+    [
+     68625.0,
+     2,
+     0
+    ],
+    [
+     68812.5,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     69000.0,
+     4,
+     0
+    ],
+    [
+     69281.25,
+     5,
+     0
+    ],
+    [
+     69375.0,
+     4,
+     0
+    ],
+    [
+     69562.5,
+     7,
+     0
+    ],
+    [
+     69750.0,
+     7,
+     0
+    ],
+    [
+     69937.5,
+     6,
+     0
+    ],
+    [
+     70125.0,
+     5,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     70500.0,
+     3,
+     0
+    ],
+    [
+     70781.25,
+     2,
+     0
+    ],
+    [
+     70875.0,
+     3,
+     0
+    ],
+    [
+     71062.5,
+     0,
+     0
+    ],
+    [
+     71250.0,
+     3,
+     0
+    ],
+    [
+     71343.75,
+     2,
+     164.062,
+     "Gota"
+    ],
+    [
+     71625.0,
+     3,
+     0
+    ],
+    [
+     71812.5,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     72000.0,
+     7,
+     0
+    ],
+    [
+     72281.25,
+     6,
+     0
+    ],
+    [
+     72375.0,
+     7,
+     0
+    ],
+    [
+     72562.5,
+     4,
+     0
+    ],
+    [
+     72750.0,
+     6,
+     0
+    ],
+    [
+     72937.5,
+     7,
+     0
+    ],
+    [
+     73125.0,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     73500.0,
+     3,
+     0,
+     "Gota"
+    ],
+    [
+     73781.25,
+     2,
+     0
+    ],
+    [
+     73875.0,
+     3,
+     0
+    ],
+    [
+     74062.5,
+     2,
+     0
+    ],
+    [
+     74250.0,
+     1,
+     0
+    ],
+    [
+     74625.0,
+     1,
+     0
+    ],
+    [
+     74812.5,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     75000.0,
+     4,
+     0
+    ],
+    [
+     75187.5,
+     6,
+     0
+    ],
+    [
+     75375.0,
+     7,
+     0
+    ],
+    [
+     75562.5,
+     6,
+     0
+    ],
+    [
+     75750.0,
+     4,
+     0
+    ],
+    [
+     75937.5,
+     6,
+     0
+    ],
+    [
+     76125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     76500.0,
+     0,
+     0
+    ],
+    [
+     76687.5,
+     1,
+     0
+    ],
+    [
+     76875.0,
+     2,
+     0
+    ],
+    [
+     77062.5,
+     3,
+     0
+    ],
+    [
+     77250.0,
+     2,
+     0
+    ],
+    [
+     77437.5,
+     1,
+     0
+    ],
+    [
+     77625.0,
+     0,
+     257.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     78000.0,
+     4,
+     0
+    ],
+    [
+     78187.5,
+     6,
+     0
+    ],
+    [
+     78375.0,
+     7,
+     0
+    ],
+    [
+     78562.5,
+     6,
+     0
+    ],
+    [
+     78750.0,
+     4,
+     0
+    ],
+    [
+     78937.5,
+     6,
+     0
+    ],
+    [
+     79125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     79500.0,
+     0,
+     0,
+     "Gota"
+    ],
+    [
+     79687.5,
+     1,
+     0
+    ],
+    [
+     79875.0,
+     2,
+     0
+    ],
+    [
+     80062.5,
+     3,
+     0
+    ],
+    [
+     80250.0,
+     2,
+     0
+    ],
+    [
+     80437.5,
+     1,
+     0
+    ],
+    [
+     80625.0,
+     0,
+     257.812
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     81000.0,
+     4,
+     0
+    ],
+    [
+     81187.5,
+     6,
+     0
+    ],
+    [
+     81375.0,
+     7,
+     0
+    ],
+    [
+     81562.5,
+     6,
+     0
+    ],
+    [
+     81750.0,
+     4,
+     0
+    ],
+    [
+     81937.5,
+     6,
+     0
+    ],
+    [
+     82125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     82500.0,
+     0,
+     0
+    ],
+    [
+     82687.5,
+     1,
+     0
+    ],
+    [
+     82875.0,
+     2,
+     0
+    ],
+    [
+     83062.5,
+     3,
+     0
+    ],
+    [
+     83250.0,
+     2,
+     0
+    ],
+    [
+     83437.5,
+     1,
+     0
+    ],
+    [
+     83625.0,
+     0,
+     257.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     84000.0,
+     4,
+     0
+    ],
+    [
+     84187.5,
+     6,
+     0
+    ],
+    [
+     84375.0,
+     7,
+     0
+    ],
+    [
+     84562.5,
+     6,
+     0
+    ],
+    [
+     84750.0,
+     4,
+     0
+    ],
+    [
+     84937.5,
+     6,
+     0
+    ],
+    [
+     85125.0,
+     7,
+     257.812
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     85500.0,
+     0,
+     0,
+     "Gota"
+    ],
+    [
+     85687.5,
+     1,
+     0
+    ],
+    [
+     85875.0,
+     2,
+     0
+    ],
+    [
+     86062.5,
+     3,
+     0
+    ],
+    [
+     86250.0,
+     2,
+     0
+    ],
+    [
+     86437.5,
+     1,
+     0
+    ],
+    [
+     86625.0,
+     0,
+     257.812
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     87000.0,
+     4,
+     0
+    ],
+    [
+     87187.5,
+     5,
+     0
+    ],
+    [
+     87375.0,
+     7,
+     0
+    ],
+    [
+     87750.0,
+     6,
+     0
+    ],
+    [
+     87937.5,
+     5,
+     0
+    ],
+    [
+     88125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     88500.0,
+     0,
+     0
+    ],
+    [
+     88687.5,
+     1,
+     0
+    ],
+    [
+     88875.0,
+     3,
+     0
+    ],
+    [
+     89250.0,
+     2,
+     0
+    ],
+    [
+     89437.5,
+     1,
+     0
+    ],
+    [
+     89625.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     90000.0,
+     4,
+     0
+    ],
+    [
+     90281.25,
+     5,
+     0
+    ],
+    [
+     90375.0,
+     4,
+     0
+    ],
+    [
+     90562.5,
+     7,
+     0
+    ],
+    [
+     90750.0,
+     6,
+     0
+    ],
+    [
+     90937.5,
+     5,
+     0
+    ],
+    [
+     91125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     91500.0,
+     3,
+     0
+    ],
+    [
+     91781.25,
+     2,
+     0
+    ],
+    [
+     91875.0,
+     3,
+     0
+    ],
+    [
+     92062.5,
+     0,
+     0
+    ],
+    [
+     92250.0,
+     2,
+     0
+    ],
+    [
+     92343.75,
+     3,
+     164.062,
+     "Gota"
+    ],
+    [
+     92625.0,
+     2,
+     0
+    ],
+    [
+     92812.5,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     93000.0,
+     4,
+     0
+    ],
+    [
+     93187.5,
+     5,
+     0
+    ],
+    [
+     93375.0,
+     7,
+     0
+    ],
+    [
+     93750.0,
+     6,
+     0
+    ],
+    [
+     93937.5,
+     5,
+     0
+    ],
+    [
+     94125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     94500.0,
+     0,
+     0
+    ],
+    [
+     94687.5,
+     1,
+     0
+    ],
+    [
+     94875.0,
+     3,
+     0
+    ],
+    [
+     95250.0,
+     2,
+     0
+    ],
+    [
+     95437.5,
+     1,
+     0
+    ],
+    [
+     95625.0,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     96000.0,
+     4,
+     0
+    ],
+    [
+     96281.25,
+     5,
+     0
+    ],
+    [
+     96375.0,
+     4,
+     0
+    ],
+    [
+     96562.5,
+     7,
+     0
+    ],
+    [
+     96750.0,
+     6,
+     0
+    ],
+    [
+     96937.5,
+     5,
+     0
+    ],
+    [
+     97125.0,
+     4,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     97500.0,
+     3,
+     0
+    ],
+    [
+     97781.25,
+     2,
+     0
+    ],
+    [
+     97875.0,
+     3,
+     0
+    ],
+    [
+     98062.5,
+     0,
+     0
+    ],
+    [
+     98250.0,
+     2,
+     0
+    ],
+    [
+     98343.75,
+     3,
+     164.062,
+     "Gota"
+    ],
+    [
+     98625.0,
+     2,
+     0
+    ],
+    [
+     98812.5,
+     0,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     99000.0,
+     4,
+     0
+    ],
+    [
+     99281.25,
+     5,
+     0
+    ],
+    [
+     99375.0,
+     4,
+     0
+    ],
+    [
+     99562.5,
+     6,
+     0
+    ],
+    [
+     99750.0,
+     7,
+     0
+    ],
+    [
+     100125.0,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     100500.0,
+     0,
+     0,
+     "Gota"
+    ],
+    [
+     100781.25,
+     1,
+     0
+    ],
+    [
+     100875.0,
+     0,
+     0
+    ],
+    [
+     101062.5,
+     2,
+     0
+    ],
+    [
+     101250.0,
+     3,
+     0
+    ],
+    [
+     101625.0,
+     2,
+     0
+    ],
+    [
+     101812.5,
+     2,
+     70.312
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     102000.0,
+     4,
+     0
+    ],
+    [
+     102281.25,
+     5,
+     0
+    ],
+    [
+     102375.0,
+     4,
+     0
+    ],
+    [
+     102562.5,
+     6,
+     0
+    ],
+    [
+     102750.0,
+     7,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     103500.0,
+     0,
+     0
+    ],
+    [
+     103781.25,
+     2,
+     0
+    ],
+    [
+     103875.0,
+     3,
+     0
+    ],
+    [
+     104062.5,
+     3,
+     0
+    ],
+    [
+     104250.0,
+     2,
+     0
+    ],
+    [
+     104437.5,
+     0,
+     0
+    ],
+    [
+     104625.0,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     105000.0,
+     4,
+     0
+    ],
+    [
+     105281.25,
+     5,
+     0
+    ],
+    [
+     105375.0,
+     4,
+     0
+    ],
+    [
+     105562.5,
+     6,
+     0
+    ],
+    [
+     105750.0,
+     7,
+     0
+    ],
+    [
+     106125.0,
+     6,
+     0
+    ]
+   ],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     106500.0,
+     0,
+     0
+    ],
+    [
+     106781.25,
+     1,
+     0
+    ],
+    [
+     106875.0,
+     0,
+     0
+    ],
+    [
+     107062.5,
+     2,
+     0
+    ],
+    [
+     107250.0,
+     3,
+     0
+    ],
+    [
+     107625.0,
+     2,
+     0
+    ],
+    [
+     107812.5,
+     2,
+     0
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     108000.0,
+     3,
+     632.812
+    ],
+    [
+     108750.0,
+     2,
+     257.812
+    ],
+    [
+     109125.0,
+     0,
+     257.812
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [
+    [
+     109500.0,
+     2,
+     1382.812,
+     "Gota"
+    ]
+   ],
+   "mustHitSection": true,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  },
+  {
+   "sectionBeats": 4,
+   "sectionNotes": [],
+   "mustHitSection": false,
+   "gfSection": false,
+   "altAnim": false
+  }
+ ],
+ "events": [
+  [
+   0,
+   [
+    [
+     "Nevoa",
+     "0.15",
+     ""
+    ]
+   ]
+  ],
+  [
+   188,
+   [
+    [
+     "Fala",
+     "Seis graus. Sete. O gelo virou agua.",
+     "5.9"
+    ]
+   ]
+  ],
+  [
+   1500,
+   [
+    [
+     "Sinos",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   6000,
+   [
+    [
+     "Nevoa",
+     "0.3",
+     ""
+    ]
+   ]
+  ],
+  [
+   18000,
+   [
+    [
+     "Nevoa",
+     "0.45",
+     ""
+    ]
+   ]
+  ],
+  [
+   21188,
+   [
+    [
+     "Fala",
+     "Nesse calor, eles nao andam...",
+     "2.8"
+    ]
+   ]
+  ],
+  [
+   23438,
+   [
+    [
+     "Fala",
+     "Eles CORREM.",
+     "1.73"
+    ]
+   ]
+  ],
+  [
+   24000,
+   [
+    [
+     "Nevoa",
+     "0.55",
+     ""
+    ]
+   ]
+  ],
+  [
+   24000.0,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   24000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   24750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   25500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   26250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   27000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   27750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   28500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   29250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   30000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   30750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   31500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   32250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   33000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   33750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   34500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   35250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   35906.25,
+   [
+    [
+     "Hey!",
+     "",
+     "0.8"
+    ]
+   ]
+  ],
+  [
+   36000,
+   [
+    [
+     "Nevoa",
+     "0.75",
+     ""
+    ]
+   ]
+  ],
+  [
+   48000,
+   [
+    [
+     "Nevoa",
+     "0.35",
+     ""
+    ]
+   ]
+  ],
+  [
+   48000,
+   [
+    [
+     "Fala",
+     "E doenca tem remedio... e o remedio ta aqui.",
+     "3.96"
+    ]
+   ]
+  ],
+  [
+   48000.0,
+   [
+    [
+     "Set GF Speed",
+     "2",
+     ""
+    ]
+   ]
+  ],
+  [
+   55500,
+   [
+    [
+     "Sinos",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   57000,
+   [
+    [
+     "Nevoa",
+     "0.65",
+     ""
+    ]
+   ]
+  ],
+  [
+   57000.0,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   57000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   57000.0,
+   [
+    [
+     "Set GF Speed",
+     "1",
+     ""
+    ]
+   ]
+  ],
+  [
+   57750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   58500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   59250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   60000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   60750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   61500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   62250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   63000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   63750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   64500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   65250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   66000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   66750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   67500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   68250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   69000,
+   [
+    [
+     "Nevoa",
+     "0.9",
+     ""
+    ]
+   ]
+  ],
+  [
+   69000,
+   [
+    [
+     "Nuvem",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   69000.0,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   69000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   69000.0,
+   [
+    [
+     "Screen Shake",
+     "0.4, 0.006",
+     "0.4, 0.004"
+    ]
+   ]
+  ],
+  [
+   69375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   69750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   70125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   70500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   70875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   71250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   71625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   72000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   72375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   72750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   73125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   73500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   73875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   74250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   74625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   75000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   75375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   75750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   76125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   76500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   76875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   77250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   77625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   78000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   78375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   78750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   79125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   79500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   79875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   80250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   80625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   81000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   81375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   81750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   82125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   82500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   82875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   83250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   83625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   84000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   84375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   84750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   85125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   85500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   85875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   86250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   86625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   87000,
+   [
+    [
+     "Nevoa",
+     "0.6",
+     ""
+    ]
+   ]
+  ],
+  [
+   87000.0,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   87000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   87375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   87750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   88125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   88500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   88875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   89250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   89625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   90000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   90375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   90750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   91125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   91500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   91875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   92250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   92625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   93000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   93375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   93750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   94125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   94500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   94875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   95250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   95625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   96000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   96375.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   96750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   97125.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   97500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   97875.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   98250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   98625.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.012",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   99000,
+   [
+    [
+     "Nevoa",
+     "0.0",
+     ""
+    ]
+   ]
+  ],
+  [
+   99000,
+   [
+    [
+     "Arco",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   99000.0,
+   [
+    [
+     "Hey!",
+     "GF",
+     "0.6"
+    ]
+   ]
+  ],
+  [
+   99000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   99750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   100500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   101250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   102000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   102750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   103500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   104250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   105000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   105750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   106500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   107250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   108000.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   108750.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   109500.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   110250.0,
+   [
+    [
+     "Add Camera Zoom",
+     "0.02",
+     "0.03"
+    ]
+   ]
+  ],
+  [
+   110906.25,
+   [
+    [
+     "Hey!",
+     "",
+     "0.8"
+    ]
+   ]
+  ],
+  [
+   111000,
+   [
+    [
+     "Nevoa",
+     "0.0",
+     ""
+    ]
+   ]
+  ],
+  [
+   111000,
+   [
+    [
+     "Sinos",
+     "",
+     ""
+    ]
+   ]
+  ],
+  [
+   111562,
+   [
+    [
+     "Fala",
+     "Agora o Brasil inteiro sabe que a cura ta num isopor de acai.",
+     "4.95"
+    ]
+   ]
+  ]
+ ],
+ "bpm": 160,
+ "needsVoices": true,
+ "speed": 2.7,
+ "offset": 0,
+ "player1": "bf-qfc",
+ "player2": "helena-qfc",
+ "gfVersion": "gf-qfc",
+ "stage": "passarela",
+ "format": "psych_v1",
+ "artist": "Quarta-Feira de Cinzas",
+ "charter": "QFC",
+ "generatedBy": "tools/chart_umagota.py"
+}

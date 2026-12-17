@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#222}</style></head><body>
+<script type="module">
+// Cenário da "Uma Gota": em cima da PASSARELA DA FÉ, no Santuário de Aparecida (Ep. 6 "Aparecida"), domingo 11h, 39 °C.
+// A turma está na passarela (elevada). Atrás do guarda-corpo de vidro, lá embaixo, a esplanada com as barracas, o muro de
+// ônibus de romaria e a horda; no horizonte, a Basílica de tijolo (cúpula e torre dos sinos) e a Serra.
+// Feito em CAMADAS:  ?camada=ceu|basilica|esplanada|passarela|nevoa|arco|tudo  &luz=sol|cura
+//   ceu       = céu de meio-dia (sol a pino, calorão) — o jogo rola bem pouco
+//   basilica  = a Basílica, a torre dos sinos, a serra e a cidade no horizonte
+//   esplanada = o chão da esplanada lá embaixo, com barracas, ônibus e a horda ao longe (os zumbis de perto são sprites do jogo)
+//   passarela = o piso da passarela, o guarda-corpo de vidro, os postes e as bandeirinhas (onde a turma pisa)
+//   nevoa     = a nuvem da cura (o esguicho de neblina do extintor), por cima da esplanada
+//   arco      = o arco-íris
+// "cura": depois da névoa (luz mais fresca, céu limpo, chão molhado).
+// 3300x1500, pés em y=1245 (igual aos outros palcos). Horizonte em y=640.
+await document.fonts.load('40px Lilita');
+const Q = new URLSearchParams(location.search), CAM = Q.get('camada') || 'tudo', CURA = Q.get('luz') === 'cura';
+const W = 3300, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c);
+let g = c.getContext('2d'); const TR = '#1c1a24';
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (x0, y0, x1, y1, cs) => { const gr = g.createLinearGradient(x0, y0, x1, y1); cs.forEach((k, i) => gr.addColorStop(i / (cs.length - 1), k)); return gr; };
+const contorno = (lw = 6, cor = TR) => { g.lineWidth = lw; g.strokeStyle = cor; g.lineJoin = 'round'; g.stroke(); };
+const rr = (x, y, w, h, r, cor, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); if (lw) contorno(lw); };
+const txt = (s, x, y, px, cor, al = 'center', borda = 0, bc = TR) => { g.font = `${px}px Lilita`; g.textAlign = al; g.textBaseline = 'middle';
+  if (borda) { g.lineWidth = borda; g.strokeStyle = bc; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = cor; g.fillText(s, x, y); };
+const poly = (pts, cor, lw = 0) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); if (cor) { g.fillStyle = cor; g.fill(); } if (lw) contorno(lw); };
+const brilho = (x, y, r, cor) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, cor); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const pinta = (k) => CAM === k || CAM === 'tudo';
+const HZ = 640, VX = 1650;   // horizonte e ponto de fuga
+const alt = (y) => 0.37 * (y - HZ);   // altura de uma pessoa na esplanada, com o pé em y (a passarela é uns 3 m acima do chão)
+
+// ===================== CÉU =====================
+function nuvemCeu(x, y, s, a) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  for (const [dx, dy, r] of [[-120, 10, 70], [-50, -30, 95], [50, -20, 85], [130, 15, 60], [0, 20, 80]]) {
+    g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(dx, dy, r, 0, 7); g.fill(); }
+  g.fillStyle = `rgba(190,210,235,${a * 0.5})`; g.beginPath(); g.ellipse(0, 55, 190, 28, 0, 0, 7); g.fill(); g.restore(); }
+function ceu() {
+  g.fillStyle = lin(0, 0, 0, 760, CURA ? ['#5aa7e4', '#9fd0f2', '#e6f5ff'] : ['#4d9ad8', '#9cc9ea', '#fff0c2']); g.fillRect(0, 0, W, H);
+  brilho(2660, 230, CURA ? 520 : 820, CURA ? 'rgba(255,255,240,0.75)' : 'rgba(255,248,210,0.98)');
+  g.fillStyle = '#fffdf0'; g.beginPath(); g.arc(2660, 230, 78, 0, 7); g.fill();
+  seed = 9; for (let i = 0; i < 7; i++) nuvemCeu(200 + rnd() * 2900, 120 + rnd() * 300, 0.5 + rnd() * 0.7, CURA ? 0.9 : 0.75);
+  if (!CURA) { g.fillStyle = lin(0, 480, 0, 760, ['rgba(255,225,160,0)', 'rgba(255,215,150,0.55)']); g.fillRect(0, 480, W, 280); }   // o mormaço
+}
+// ===================== BASÍLICA, torre, serra e cidade =====================
+function tijolos(x0, y0, x1, y1, cor) { g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip(); g.strokeStyle = cor; g.lineWidth = 1.5;
+  for (let y = y0; y < y1; y += 9) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); for (let x = x0 + ((y / 9) % 2) * 9; x < x1; x += 18) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 9); g.stroke(); } } g.restore(); }
+function janelaArco(x, y, w, h, cor) { g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath(); g.fillStyle = cor; g.fill(); }
+function basilica() {
+  const TJ = CURA ? '#b8583c' : '#c0583a', TJe = CURA ? '#94452f' : '#9c4630', PD = '#efe3c9', SOMB = 'rgba(60,20,20,0.18)';
+  // a serra (Mantiqueira) e a cidade no horizonte
+  g.fillStyle = CURA ? '#9db8d4' : '#b3b9cc'; g.beginPath(); g.moveTo(0, HZ);
+  for (let x = 0; x <= W; x += 60) g.lineTo(x, 520 + 40 * Math.sin(x / 260) + 25 * Math.sin(x / 97 + 1)); g.lineTo(W, HZ); g.closePath(); g.fill();
+  g.fillStyle = CURA ? '#86a3be' : '#a0a6ba'; g.beginPath(); g.moveTo(0, HZ); for (let x = 0; x <= W; x += 50) g.lineTo(x, 575 + 25 * Math.sin(x / 180 + 2)); g.lineTo(W, HZ); g.closePath(); g.fill();
+  seed = 21; for (let x = 0; x < W; x += 34 + rnd() * 30) { const h = 18 + rnd() * 34; g.fillStyle = ['#e8dccb', '#d9c4a8', '#f0e6d8', '#c9b49a'][Math.floor(rnd() * 4)]; g.fillRect(x, HZ - h, 30 + rnd() * 20, h); }
+  for (let x = 0; x < W; x += 40 + rnd() * 50) { g.fillStyle = CURA ? '#4f8a4a' : '#5a8a44'; g.beginPath(); g.arc(x, HZ - 8, 14 + rnd() * 16, 0, 7); g.fill(); }
+  // a BASÍLICA (tijolo, planta em cruz): as naves, o frontão, o tambor, a cúpula e a lanterna com a cruz
+  const cx = 1500;
+  for (const [x0, x1, yT] of [[1020, 1300, 500], [1700, 1980, 500], [1250, 1750, 440]]) {
+    g.fillStyle = TJ; g.fillRect(x0, yT, x1 - x0, HZ - yT); tijolos(x0, yT, x1, HZ, TJe);
+    g.fillStyle = PD; g.fillRect(x0 - 6, yT - 10, x1 - x0 + 12, 14); g.fillRect(x0 - 6, HZ - 30, x1 - x0 + 12, 30);
+    for (let x = x0 + 26; x < x1 - 40; x += 58) { janelaArco(x, yT + 30, 30, 70, PD); janelaArco(x + 5, yT + 38, 20, 58, '#3a2a40'); }
+    g.lineWidth = 4; g.strokeStyle = TR; g.strokeRect(x0, yT - 10, x1 - x0, HZ - yT + 10); }
+  poly([[1240, 440], [cx, 350], [1760, 440]], TJ, 4); poly([[1290, 432], [cx, 368], [1710, 432]], PD, 0); poly([[1330, 426], [cx, 384], [1670, 426]], TJ, 0);
+  g.beginPath(); g.arc(cx, 405, 16, 0, 7); g.fillStyle = PD; g.fill(); contorno(3);
+  rr(cx - 70, 545, 140, 95, 6, '#5a3a2a', 4); janelaArco(cx - 55, 555, 110, 85, '#3a2620');   // a porta principal
+  // tambor e cúpula
+  g.fillStyle = TJ; g.fillRect(cx - 150, 245, 300, 110); tijolos(cx - 150, 245, cx + 150, 355, TJe);
+  for (let x = cx - 140; x < cx + 140; x += 40) { g.fillStyle = PD; g.fillRect(x, 248, 10, 104); janelaArco(x + 14, 268, 20, 60, '#3a2a40'); }
+  g.fillStyle = PD; g.fillRect(cx - 160, 236, 320, 14); g.fillRect(cx - 160, 350, 320, 10); g.lineWidth = 4; g.strokeStyle = TR; g.strokeRect(cx - 150, 236, 300, 124);
+  g.beginPath(); g.ellipse(cx, 236, 150, 150, 0, Math.PI, 0); g.closePath(); g.fillStyle = lin(cx - 150, 0, cx + 150, 0, CURA ? ['#a94e36', '#c86a48', '#8e3e2a'] : ['#b5533a', '#d8794f', '#93412c']); g.fill(); contorno(5);
+  g.save(); g.beginPath(); g.ellipse(cx, 236, 150, 150, 0, Math.PI, 0); g.clip(); g.strokeStyle = 'rgba(40,10,10,0.35)'; g.lineWidth = 4;
+  for (let k = -3; k <= 3; k++) { g.beginPath(); g.ellipse(cx, 236, Math.abs(k) * 50 + 0.1, 150, 0, Math.PI, 0); g.stroke(); } g.restore();
+  g.fillStyle = PD; g.fillRect(cx - 24, 52, 48, 38); g.lineWidth = 3; g.strokeStyle = TR; g.strokeRect(cx - 24, 52, 48, 38);
+  g.beginPath(); g.ellipse(cx, 52, 26, 22, 0, Math.PI, 0); g.fillStyle = TJ; g.fill(); contorno(3);
+  g.fillStyle = '#e8c21a'; g.fillRect(cx - 4, -2, 8, 34); g.fillRect(cx - 14, 8, 28, 7);
+  g.fillStyle = SOMB; g.beginPath(); g.ellipse(cx + 40, 236, 110, 150, 0, Math.PI * 1.5, 0); g.lineTo(cx + 40, 236); g.fill();
+  // a TORRE dos sinos (alta, de tijolo, com a sineira e a agulha)
+  const tx = 2330;
+  g.fillStyle = TJ; g.fillRect(tx - 62, 230, 124, HZ - 230); tijolos(tx - 62, 230, tx + 62, HZ, TJe); g.lineWidth = 4; g.strokeStyle = TR; g.strokeRect(tx - 62, 230, 124, HZ - 230);
+  for (let y = 300; y < 600; y += 90) { g.fillStyle = PD; g.fillRect(tx - 66, y, 132, 10); janelaArco(tx - 12, y + 22, 24, 50, '#3a2a40'); }
+  g.fillStyle = PD; g.fillRect(tx - 74, 120, 148, 112); g.lineWidth = 4; g.strokeStyle = TR; g.strokeRect(tx - 74, 120, 148, 112);
+  for (const dx of [-52, 8]) { janelaArco(tx + dx, 136, 44, 86, '#2a2030'); g.fillStyle = '#c9952a'; g.beginPath(); g.moveTo(tx + dx + 8, 200); g.quadraticCurveTo(tx + dx + 22, 150, tx + dx + 36, 200); g.closePath(); g.fill(); contorno(2); }   // os sinos
+  poly([[tx - 80, 120], [tx, -40], [tx + 80, 120]], TJe, 4); g.fillStyle = '#e8c21a'; g.fillRect(tx - 4, -90, 8, 56); g.fillRect(tx - 16, -76, 32, 7);
+}
+// ===================== ESPLANADA lá embaixo =====================
+function barraca(x, y, s, cor) {   // barraca de camping (iglu) vista de cima/de lado
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.ellipse(0, 0, 70, 50, 0, Math.PI, 0); g.closePath(); g.fillStyle = cor; g.fill(); contorno(5);
+  g.beginPath(); g.moveTo(-70, 0); g.quadraticCurveTo(0, -95, 70, 0); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 5; g.stroke();
+  g.beginPath(); g.moveTo(-14, 0); g.lineTo(0, -32); g.lineTo(14, 0); g.closePath(); g.fillStyle = 'rgba(30,20,30,0.55)'; g.fill(); g.restore(); }
+function tenda(x, y, s, cor) {   // tenda de lona (gazebo) branca/listrada
+  g.save(); g.translate(x, y); g.scale(s, s);
+  poly([[-90, -60], [0, -110], [90, -60]], cor, 5); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(-90, -60, 180, 16); g.strokeStyle = TR; g.lineWidth = 4; g.strokeRect(-90, -60, 180, 16);
+  g.fillStyle = '#555'; g.fillRect(-86, -44, 8, 44); g.fillRect(78, -44, 8, 44); g.restore(); }
+function onibus(x, y, s, cor) {   // ônibus de romaria (o muro)
+  g.save(); g.translate(x, y); g.scale(s, s); rr(-150, -110, 300, 100, 14, cor, 6);
+  g.fillStyle = '#2a3a4a'; g.fillRect(-140, -98, 280, 34); for (let k = -140; k < 140; k += 40) { g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(k, -98, 3, 34); }
+  g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillRect(-150, -52, 300, 10); for (const k of [-100, 100]) { g.beginPath(); g.arc(k, -10, 18, 0, 7); g.fillStyle = TR; g.fill(); } g.restore(); }
+function zumbiLonge(x, y, h, cor) {   // silhueta de zumbi na esplanada (curvado, braços pra frente)
+  const s = h / 230; g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = cor; g.strokeStyle = cor; g.lineCap = 'round';
+  g.beginPath(); g.ellipse(14, -200, 28, 30, 0, 0, 7); g.fill(); g.beginPath(); g.roundRect(-26, -172, 54, 96, 16); g.fill();
+  g.lineWidth = 15; g.beginPath(); g.moveTo(-10, -80); g.lineTo(-18, 0); g.moveTo(12, -80); g.lineTo(20, 0); g.moveTo(20, -150); g.lineTo(80, -140); g.moveTo(-10, -150); g.lineTo(50, -128); g.stroke(); g.restore(); }
+function folia(x, y, h, cor) {   // folião curado, em pé, com os braços pra cima
+  const s = h / 230; g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#f0c8a0'; g.strokeStyle = cor; g.lineCap = 'round';
+  g.beginPath(); g.arc(0, -205, 26, 0, 7); g.fill(); g.fillStyle = cor; g.beginPath(); g.roundRect(-26, -176, 52, 96, 16); g.fill();
+  g.lineWidth = 15; g.beginPath(); g.moveTo(-12, -80); g.lineTo(-16, 0); g.moveTo(12, -80); g.lineTo(16, 0); g.moveTo(22, -160); g.lineTo(50, -240); g.moveTo(-22, -160); g.lineTo(-50, -240); g.stroke(); g.restore(); }
+function esplanada() {
+  g.fillStyle = lin(0, HZ, 0, 1300, CURA ? ['#d9d6cc', '#c9c2b0', '#b5aa94'] : ['#efdcb6', '#dcc596', '#c9ac78']); g.fillRect(0, HZ, W, H - HZ);
+  g.strokeStyle = CURA ? 'rgba(80,80,90,0.18)' : 'rgba(110,80,40,0.18)'; g.lineWidth = 2;   // o piso de pedra em perspectiva
+  for (let k = 1; k < 26; k++) { const y = HZ + 6 * k * k; if (y > H) break; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let X = -6000; X <= 9000; X += 300) { g.beginPath(); g.moveTo(VX + (X - VX) * 0.02, HZ); g.lineTo(X, H); g.stroke(); }
+  seed = 33;   // o muro de ônibus de romaria no fundo
+  for (let x = -60; x < W + 200; x += 190) onibus(x, HZ + 34, 0.62, ['#f2f2f2', '#e6c228', '#3a7ac8', '#e8e8e0', '#c83a2a', '#2f9a5a'][Math.floor(rnd() * 6)]);
+  // os postes de luz da esplanada
+  for (const x of [380, 1180, 2140, 3020]) { const y = 780; g.fillStyle = '#4a4e58'; g.fillRect(x - 5, y - 210, 10, 210); g.fillRect(x - 40, y - 214, 80, 10); for (const d of [-36, 26]) rr(x + d, y - 228, 18, 16, 3, '#f4f0d8', 2); }
+  // a horda ao longe (silhuetas) e as barracas (abrigados) — o que estiver perto vira sprite no jogo
+  const fileiras = [[700, 0.36], [770, 0.48], [860, 0.62], [960, 0.78], [1060, 0.95]];
+  for (const [y, s] of fileiras) for (let x = -80 + rnd() * 200; x < W + 100; x += 260 + rnd() * 240) {
+    if (rnd() < 0.55) barraca(x, y, s, ['#3a7ac8', '#e8742a', '#2f9a5a', '#c83a2a', '#e6c228', '#8a4ac8', '#2ab0b0'][Math.floor(rnd() * 7)]);
+    else tenda(x, y, s, ['#ffffff', '#3a7ac8', '#e8e8e0'][Math.floor(rnd() * 3)]); }
+  const CORES = ['#e8742a', '#3a7ac8', '#e6c228', '#c83a8a', '#2f9a5a', '#ffffff', '#8a4ac8'];
+  for (let i = 0; i < 190; i++) { const y = 672 + rnd() * rnd() * 300, x = rnd() * W, h = alt(y) * (0.9 + rnd() * 0.2), k = Math.floor(rnd() * 7);
+    if (CURA) folia(x, y, h, CORES[k]); else zumbiLonge(x, y, h, 'rgba(70,100,60,0.85)'); }
+  // a sombra da passarela no chão da esplanada
+  g.fillStyle = 'rgba(40,30,60,0.22)'; g.fillRect(0, 1040, W, 160);
+  if (CURA) { seed = 8; for (let i = 0; i < 60; i++) { const y = 700 + rnd() * 400, x = rnd() * W; g.fillStyle = 'rgba(200,230,255,0.35)'; g.beginPath(); g.ellipse(x, y, 60 * (y - HZ) / 400, 8 * (y - HZ) / 400, 0, 0, 7); g.fill(); } }   // chão molhado da névoa
+}
+// ===================== PASSARELA (onde a turma pisa) =====================
+function passarela() {
+  const YP = 1100;   // a borda de trás do piso (onde fica o guarda-corpo)
+  // o piso: granito claro, juntas em perspectiva
+  g.fillStyle = lin(0, YP, 0, H, CURA ? ['#dfe3e6', '#c9cfd4', '#b4bcc4'] : ['#f2ead8', '#ddd0b4', '#c8b894']); g.fillRect(0, YP, W, H - YP);
+  g.strokeStyle = 'rgba(60,50,40,0.22)'; g.lineWidth = 3;
+  for (const y of [1135, 1185, 1255, 1350, 1480]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let X = -4000; X <= 8000; X += 360) { g.beginPath(); g.moveTo(VX + (X - VX) * (YP - HZ) / (H - HZ), YP); g.lineTo(X, H); g.stroke(); }
+  if (CURA) { seed = 4; for (let i = 0; i < 26; i++) { const x = rnd() * W, y = 1150 + rnd() * 330; g.fillStyle = 'rgba(160,200,235,0.35)'; g.beginPath(); g.ellipse(x, y, 70 + rnd() * 90, 10 + rnd() * 8, 0, 0, 7); g.fill(); } }
+  else { g.fillStyle = 'rgba(255,240,200,0.25)'; g.fillRect(0, YP, W, 60); }
+  g.fillStyle = '#9a9488'; g.fillRect(0, YP - 8, W, 16); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, YP + 8, W, 10);   // a mureta da borda
+  // o guarda-corpo: vidro + montantes brancos + corrimão de inox
+  const YT = 880;
+  g.fillStyle = CURA ? 'rgba(200,230,250,0.20)' : 'rgba(210,235,250,0.16)'; g.fillRect(0, YT + 18, W, YP - YT - 18);
+  g.save(); g.globalCompositeOperation = 'lighter'; for (let x = -200; x < W; x += 240) { g.fillStyle = 'rgba(255,255,255,0.10)'; poly([[x, YP - 8], [x + 70, YP - 8], [x + 190, YT + 18], [x + 120, YT + 18]], 'rgba(255,255,255,0.10)'); } g.restore();
+  for (let x = 40; x < W; x += 240) { rr(x - 9, YT, 18, YP - YT, 4, '#f4f4f2', 4); rr(x - 15, YP - 22, 30, 18, 3, '#c8c8c4', 3); }
+  g.fillStyle = '#b8bcc4'; g.fillRect(0, YT + 140, W, 6);
+  g.beginPath(); g.roundRect(-20, YT - 10, W + 40, 26, 13); g.fillStyle = lin(0, YT - 10, 0, YT + 16, ['#ffffff', '#c9ced6', '#8a909a']); g.fill(); contorno(5);
+  // a placa da passarela
+  rr(420, YT + 34, 360, 74, 10, '#1d4f9a', 5); txt('PASSARELA DA FÉ', 600, YT + 64, 40, '#fff'); txt('SANTUÁRIO · APARECIDA', 600, YT + 94, 18, '#cfe0ff');
+  // o isopor de AÇAÍ da Dra. Helena (a cura tá aí dentro) e a caixa de tubos
+  rr(600, 1160, 190, 110, 12, '#6a2a7a', 6); rr(590, 1140, 210, 30, 10, '#7f3a90', 6); txt('AÇAÍ', 695, 1218, 46, '#fff', 'center', 6, '#3a1240');
+  rr(804, 1196, 96, 70, 8, '#e8eef2', 5); for (let k = 0; k < 4; k++) { rr(814 + k * 21, 1160, 14, 50, 6, k % 2 ? '#7ad0ff' : '#b8f0ff', 3); }
+  // os extintores do Baltazar (a neblina)
+  for (const x of [2780, 2850]) { rr(x - 24, 1130, 48, 130, 18, '#d42a2a', 6); rr(x - 12, 1104, 24, 30, 6, '#333', 4); g.fillStyle = '#fff'; g.fillRect(x - 18, 1170, 36, 26); txt('H₂O', x, 1184, 16, '#d42a2a'); }
+  // os postes (ferro, lanterna) e as bandeirinhas azuis e brancas
+  const postes = [250, 3050];
+  for (const x of postes) { rr(x - 14, 360, 28, YP - 360, 8, '#2e3a36', 4); rr(x - 34, YP - 60, 68, 60, 6, '#2e3a36', 4); rr(x - 40, 300, 80, 70, 14, CURA ? '#f4f0d8' : '#fff6cc', 5);
+    poly([[x - 48, 300], [x, 262], [x + 48, 300]], '#2e3a36', 4); g.fillStyle = '#2e3a36'; g.fillRect(x - 30, 368, 60, 8); }
+  for (const [a, b, yA, fl] of [[-300, 250, 300, 120], [250, 3050, 300, 230], [3050, 3700, 300, 130]]) {
+    g.strokeStyle = '#3a3a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(a, yA); g.quadraticCurveTo((a + b) / 2, yA + fl * 2, b, yA); g.stroke();
+    let k = 0; for (let t = 0.02; t < 0.99; t += 0.03, k = (k + 1) % 3) { const x = a + (b - a) * t, y = (1 - t) * (1 - t) * yA + 2 * (1 - t) * t * (yA + fl * 2) + t * t * yA;
+      poly([[x - 14, y], [x + 14, y], [x, y + 34]], ['#1d6fd0', '#ffffff', '#e6c228'][k], 2); } }
+}
+// ===================== NÉVOA da cura (sobre a esplanada) =====================
+function nevoa() {
+  seed = 77;
+  for (let i = 0; i < 150; i++) { const x = rnd() * W, y = 640 + rnd() * 520, r = 110 + rnd() * 240;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(245,250,255,0.42)'); gr.addColorStop(1, 'rgba(240,248,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * 1.7, r * 0.6, 0, 0, 7); g.fill(); }
+}
+// ===================== ARCO-ÍRIS =====================
+function arco() {   // o arco-íris nasce na neblina sobre a esplanada (o sol do meio-dia na nuvem do extintor), na frente da Basílica
+  const cx = 1800, cy = 1150, R = 740, bw = 30, cores = ['#ff3b3b', '#ff8a1f', '#ffe33a', '#4ad24a', '#3aa0ff', '#4a5aff', '#a24aff'];
+  g.save(); g.filter = 'blur(6px)'; g.globalAlpha = 0.7;
+  cores.forEach((cor, i) => { g.beginPath(); g.arc(cx, cy, R - i * bw, Math.PI, 0); g.lineWidth = bw + 2; g.strokeStyle = cor; g.stroke(); });
+  g.restore();
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = lin(0, 880, 0, 1100, ['rgba(0,0,0,0)', 'rgba(0,0,0,1)']); g.fillRect(0, 880, W, 220); g.fillRect(0, 1100, W, 400);
+  g.globalCompositeOperation = 'source-over';
+}
+if (pinta('ceu')) ceu();
+if (pinta('basilica')) basilica();
+if (pinta('esplanada')) esplanada();
+if (CAM === 'arco' || (CAM === 'tudo' && CURA)) arco();
+if (CAM === 'nevoa' || (CAM === 'tudo' && Q.get('nevoa'))) nevoa();
+if (pinta('passarela')) passarela();
+window.png = () => c.toDataURL('image/png'); window.pronto = true;
+</script></body></html>

@@ -753,6 +753,7 @@ js({'songs': [['Rapidinho', 'toninho-qfc', [242, 168, 29]], ['Ao Vivo', 'kaique-
 # ---------------- música 4: "Saudade" (Mari) — em cima do bitrem na Serra das Araras (abre a Semana 2 "Dutra") ----------------
 exec(open(os.path.join(AQUI, 'bloco_saudade.py')).read())
 exec(open(os.path.join(AQUI, 'bloco_frigideira.py')).read())
+exec(open(os.path.join(AQUI, 'bloco_umagota.py')).read())
 
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
@@ -786,5 +787,9 @@ Voz do BF com slides::bfchromatic::A mesma Better BF Chromatic, agora sem proces
 Frigideira (musica 5, Semana 2)
 Vo Zefa (voz)::turma::Chromatic de VOGAIS da Vo Zefa (a, e, i, o, u recortadas de falas dela dos episodios 2 e 3) e as falas inteiras ("Sai pra la, COISA RUIM!")::https://github.com/backroomneiro21-bot/Poo::2F8FD0
 A frigideira::turma::O "PA!" da serie (som da frigideira de ferro da Vo)::https://github.com/backroomneiro21-bot/Poo::E8551E
+
+Uma Gota (musica 6, Semana 2)
+Dra. Helena (voz)::turma::Chromatic de PALAVRAS da Dra. Helena ("gelo", "agua", "cura", "remedio", "tempo", "Agora", "Brasil") e as falas inteiras dela (Ep. 2 e 3)::https://github.com/backroomneiro21-bot/Poo::C76B8F
+Sgt. Baltazar::turma::"Nunca se sabe quando vai precisar de uma nuvem." (Ep. 3) - o esguicho de neblina do extintor::https://github.com/backroomneiro21-bot/Poo::C0392B
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

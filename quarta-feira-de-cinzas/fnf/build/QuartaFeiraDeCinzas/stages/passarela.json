@@ -1,0 +1,49 @@
+{
+	"directory": "",
+	"defaultZoom": 0.8,
+	"stageUI": "",
+	"isPixelStage": false,
+	"boyfriend": [
+		796,
+		156
+	],
+	"girlfriend": [
+		264,
+		69
+	],
+	"opponent": [
+		-20,
+		148
+	],
+	"hide_girlfriend": false,
+	"camera_boyfriend": [
+		0,
+		60
+	],
+	"camera_opponent": [
+		0,
+		60
+	],
+	"camera_girlfriend": [
+		0,
+		60
+	],
+	"camera_speed": 1,
+	"preload": {
+		"images/qfc/gota_ceu_sol": 1,
+		"images/qfc/gota_ceu_cura": 1,
+		"images/qfc/gota_basilica_sol": 1,
+		"images/qfc/gota_basilica_cura": 1,
+		"images/qfc/gota_esplanada_sol": 1,
+		"images/qfc/gota_esplanada_cura": 1,
+		"images/qfc/gota_passarela_sol": 1,
+		"images/qfc/gota_passarela_cura": 1,
+		"images/qfc/gota_nevoa_sol": 1,
+		"images/qfc/gota_arco_sol": 1
+	},
+	"_editorMeta": {
+		"dad": "helena-qfc",
+		"boyfriend": "bf-qfc",
+		"gf": "gf-qfc"
+	}
+}
