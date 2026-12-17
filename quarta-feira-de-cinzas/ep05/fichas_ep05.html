@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden;background:#f3e9d6}
+.top{position:absolute;left:40px;top:22px;display:flex;align-items:center;gap:18px} h1{font-family:Lilita;font-weight:400;font-size:62px;margin:0;line-height:1}
+.selo{font-family:Lilita;font-size:24px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg)}
+.sub{position:absolute;left:40px;top:92px;font-size:22px;font-weight:800}
+.hud{position:absolute;right:40px;top:26px;display:flex;gap:10px}
+.hud span{font-family:Lilita;font-size:26px;background:#2b1f1c;color:#ffd23a;border-radius:12px;padding:4px 14px}.hud span.g{color:#8fd8ff}
+.grid{position:absolute;left:40px;top:136px;width:1840px;height:910px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:16px}
+.c{position:relative;border:5px solid #2b1f1c;border-radius:22px;overflow:hidden;background:#fff}
+.c canvas{position:absolute;left:0;top:0}
+.n{position:absolute;left:14px;top:8px;font-family:Lilita;font-size:30px;line-height:1}
+.st{position:absolute;left:12px;right:10px;top:44px;font-family:Lilita;font-size:16px;line-height:1.15;background:#2b1f1c;color:#fff;border-radius:9px;padding:1px 10px}
+.tx{position:absolute;left:168px;right:12px;top:78px;font-size:15px;line-height:1.25}
+.tx b{font-family:Lilita;font-weight:400;font-size:16.5px;display:block;margin-top:6px}
+.tx p{margin:0}
+.c.morto{background:#3a2440;color:#f3e9d6}.c.morto .st{background:#f3e9d6;color:#3a2440}.c.morto .n{color:#ffd23a}
+.cruz{position:absolute;right:14px;top:6px;font-family:Lilita;font-size:34px;color:#ffd23a}
+.novo{position:absolute;right:12px;top:12px;font-family:Lilita;font-size:16px;color:#fff;background:#e0242a;border:3px solid #2b1f1c;border-radius:10px;padding:0 8px;transform:rotate(4deg)}
+.novo.v{background:#5b2a86}
+
+.regras{background:#2b1f1c;color:#f3e9d6;padding:16px 18px}.regras h2{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:28px;margin:0 0 10px;line-height:1}
+.regras .r{border:3px solid #ffd23a;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:15px;line-height:1.25}.regras .r b{font-family:Lilita;font-weight:400;color:#ffd23a;font-size:17px;display:block}
+.regras .r.neg{border-color:#e0242a}.regras .r.neg b{color:#ff7a6a}
+</style></head><body>
+<div class="top"><h1>O ELENCO DEPOIS DO EP. 5</h1><span class="selo">FRIGIDEIRA DE FERRO</span></div>
+<div class="sub">Fichas atualizadas: como cada um sai da doca do Shopping Resende, o que mudou e o que leva para o Ep. 6. A Vó Zefa não vai junto.</div>
+<div class="hud"><span>KM 141 / 402</span><span class="g">GELO 16:30</span><span>DOMINGO 05h20</span><span style="color:#ff7a6a">⏱ 10:00</span></div>
+<div class="grid" id="g"></div>
+<script type="module">
+import { drawChar3, CAST, lagrimas, juntaExtras } from '/engine3d/chars.js';
+import { FICHAS } from '/temporada/personagens/fichas_t1.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const EX = { kaique3b: { ...CAST.kaique3, hat: 'bike', hatCol: '#7ed957' }, zefa3L: { ...CAST.zefa3, hat: null, hairStyle: 'bun', hair: '#e8e4dc' }, toninho3L: { ...CAST.toninho3, lencoBolsa: true } };
+Object.assign(CAST, EX);
+const BALT_D = { fuligem: 0.5, mordida: ['bracoD'], sangue: [{ onde: 'bracoD', k: 1, grande: true }, { onde: 'maoD', k: 0.9 }], rasgado: ['bracoD'], palidez: 0.25, suor: 0.6 };
+const L = [
+  { id: 'toninho', st: 'Leva o lenço da Vó na bolsa', o: { cast: 'toninho3L', expr: 'holdtears', dano: { suor: 0.5, acai: 1 }, view: 'tres' },
+    ep: 'Teve a ideia da caixinha de som no baú frigorífico. Ficou do lado da Vó até o fim, ouvindo a receita da tapioca.',
+    agora: 'Amarrou o lenço azul na alça da bolsa do Rapidinho, junto da cura. "Entrega, meu filho." A entrega agora é dela também.' },
+  { id: 'kaique', st: 'Herdou a frigideira · live encerrada', o: { cast: 'kaique3b', expr: 'holdtears', R: 'holdUp', propR: 'pan', dano: { suor: 0.4 } },
+    ep: 'Transmitiu a luta da Vó para 3,1 milhões. Contou o segredo do coração dela chorando: "Eu comprei o remédio, eu COMPREI!"',
+    agora: 'Desligou a live porque ela pediu ("Chat... valeu."). Pegou a frigideira de ferro do chão e não solta mais.' },
+  { id: 'baltazar', st: 'MORDIDO · o cronômetro corre', o: { expr: 'effort', dano: BALT_D },
+    ep: 'Trancou a horda no baú (−2 °C): "Isso vai pro relatório." Segurou a porta corta-fogo e abriu caminho no três.',
+    agora: 'Mordido no antebraço direito pulando na carroceria. Na cabine, tirou o relógio e ligou o cronômetro: "...Dez minutos."' },
+  { id: 'helena', st: 'Mediu o pulso da Vó', o: { expr: 'sad', dano: { sujo: 0.5 }, tears: 0.4 },
+    ep: 'Sabia o ponto fraco deles: "Abaixo de doze graus, eles travam." Foi ela quem pôs dois dedos no pescoço da Vó.',
+    agora: 'Tem a amostra, um paciente mordido no banco de trás e menos de dez minutos. O Butantan nunca esteve tão longe.' },
+  { id: 'mari', st: 'Trouxe a Saudade · BÔÔÔM!', o: { expr: 'determined', L: 'hip' },
+    ep: 'Atravessou o estacionamento tomado, buscou a Saudade e encostou de ré na doca 2: "Pediram um transporte?"',
+    agora: '"TODO MUNDO PRO CAMINHÃO!" Arrancou com o Baltazar sangrando na carroceria. KM 141 de 402.' },
+  { id: 'zefa', morto: true, st: '✝ Morreu segurando a porta', o: { cast: 'zefa3L', expr: 'gentle', dano: { palidez: 1, farinha: 0.5 } },
+    ep: 'Segurou sozinha o Corredor C com a frigideira, ao vivo. Depois segurou a porta corta-fogo com as costas.',
+    agora: 'Não foi mordida: o coração parou. "Meu coração é velho, menino. Mas é grande. Cabe todo mundo." Josefa Bezerra, 71 anos.' },
+];
+const G = document.getElementById('g');
+for (const p of L) {
+  const F = FICHAS.find((f) => f.id === p.id); const c = document.createElement('div'); c.className = 'c' + (p.morto ? ' morto' : ''); if (!p.morto) c.style.background = F.fundo;
+  c.innerHTML = `<div class="n" style="${p.morto ? '' : `color:${F.cor};-webkit-text-stroke:0`}">${F.nome}</div><div class="st">${p.st}</div>${p.morto ? '<div class="cruz">✝</div>' : ''}${p.id === 'baltazar' ? '<div class="novo">⏱ 10:00</div>' : ''}
+    <div class="tx"><b>NO EP. 5</b><p>${p.ep}</p><b>AGORA</b><p>${p.agora}</p></div>`;
+  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 440; c.appendChild(cv); G.appendChild(c);
+  const g = cv.getContext('2d'); const o = CAST[p.o.cast || F.cast]; const op = { ...p.o }; delete op.cast;
+  if (op.tears) { op.after = juntaExtras(lagrimas(op.tears)); delete op.tears; }
+  const k = o.kid || o.mini ? 0.46 : 0.37; g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.ellipse(76, 432, 62, 9, 0, 0, 6.3); g.fill();
+  g.save(); g.translate(76, 432); g.scale(k, k); drawChar3(g, o, op); g.restore();
+}
+const R = document.createElement('div'); R.className = 'c regras';
+R.innerHTML = `<h2>O QUE O EP. 5 ENSINOU</h2><div class="r"><b>REGRA Nº 3 · O FRIO</b>Abaixo de 12 °C eles travam. No baú do BOI BOM (−2 °C), congelaram em pé.</div>
+<div class="r"><b>REGRA Nº 2 · O SOM</b>Eles seguem o som mais alto. A marchinha da caixinha levou todos para o frio.</div>
+<div class="r neg"><b>REGRA Nº 1 · DEZ MINUTOS</b>Mordido vira em dez minutos. O Baltazar foi mordido às 05h20.</div>`;
+G.appendChild(R);
+const M = document.createElement('div'); M.className = 'c regras'; M.style.background = '#3a2440';
+M.innerHTML = `<h2>O QUE A VÓ DEIXOU</h2><div class="r"><b>A FRIGIDEIRA DE FERRO</b>4 kg. Agora nos braços do Kaíque.</div><div class="r"><b>O LENÇO AZUL</b>Amarrado na alça da bolsa do Rapidinho, junto da cura.</div>
+<div class="r"><b>A RECEITA</b>"A tapioca é goma, sal... e paciência."</div><div class="r neg"><b>PRÓXIMO: EP. 6 · APARECIDA</b>Uma vela por ela na Basílica. E o cronômetro do Baltazar correndo.</div>`;
+G.appendChild(M);
+window.ready = true;
+</script></body></html>

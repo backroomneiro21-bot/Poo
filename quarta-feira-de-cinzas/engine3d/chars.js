@@ -1040,6 +1040,8 @@ export const rickBody3 = (g, o, opts = {}) => {
   alcas(g, b, o, view);
   dobras(g, b, o, view);
   danoCorpo(g, b, o, d, Rn, view);
+  if (o.cordao && !back) { const cx0 = b.cx + (tq ? BW * 0.12 : side ? BW * 0.3 : 0), wc = side ? 18 : 44; const ch = qc([cx0 - wc, b.y0 + 2], [cx0, b.y0 + 120], [cx0 + wc, b.y0 + 2]); // cordão de ouro (Ep. 5)
+    line(g, ch, 13, FC); line(g, ch, 8, "#f5c63a"); for (let i = 1; i < ch.length - 1; i += 2) ell(g, ch[i][0], ch[i][1], 3, 3, "#fff3b0", 0); ell(g, cx0, b.y0 + 64, 17, 17, "#f5c63a", 4); ell(g, cx0 - 4, b.y0 + 59, 5, 5, "#fff6c8", 0); }
   const shg = g.createLinearGradient(-BW * 1.2, 0, BW * 1.2, 0);
   if (tq || side) { shg.addColorStop(0, "rgba(30,15,40,0.30)"); shg.addColorStop(0.35, "rgba(0,0,0,0)"); shg.addColorStop(0.8, "rgba(255,255,255,0.06)"); shg.addColorStop(1, "rgba(30,15,40,0.12)"); }
   else { shg.addColorStop(0, "rgba(255,255,255,0.10)"); shg.addColorStop(0.55, "rgba(0,0,0,0)"); shg.addColorStop(1, "rgba(30,15,40,0.22)"); }

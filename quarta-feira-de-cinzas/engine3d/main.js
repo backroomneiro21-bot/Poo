@@ -87,10 +87,11 @@ class Card {
     this.t.needsUpdate = true;
   }
 }
-const SHT = new Map(); const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
+const SHT = new Map(); let shtFrame = 0; const SHT_MAX = 500; const cards = []; /* SHT: texturas compartilhadas da multidão, com limite: as que não foram usadas no quadro atual saem do cache */ const getCard = (i) => cards[i] || (cards[i] = new Card());
 const _v = new THREE.Vector3();
 const keyOf = (a) => a.key || ((a.v3 ? '3|' : '') + a.c + JSON.stringify(a.o || {}, (k, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : typeof v === 'function' ? undefined : v)) + (a.tears ? Math.round(a.tears * 20) : '') + (a.blush ? Math.round(a.blush * 20) : ''));
 function drawActors(list, tint) {
+  shtFrame++; if (SHT.size > SHT_MAX) for (const [k, t] of SHT) { if (t.userData.usado < shtFrame - 1) { t.dispose(); SHT.delete(k); } if (SHT.size <= SHT_MAX * 0.6) break; }
   cards.forEach((c) => { c.mesh.visible = c.blob.visible = false; });
   list.forEach((a, i) => {
     const c = getCard(i), s = a.s || 1, y = a.y || 0;
@@ -102,6 +103,7 @@ function drawActors(list, tint) {
       const k = keyOf(a) + '|' + tier; let t = SHT.get(k);
       if (!t) { const cv = document.createElement('canvas'); const [w, h] = TIERS[tier]; cv.width = w; cv.height = h; const g = cv.getContext('2d'), kk = w / UW; g.setTransform(kk, 0, 0, kk, -UX0 * kk, -UY0 * kk);
         if (a.draw) a.draw(g); else drawA(g, a); t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; SHT.set(k, t); }
+      t.userData.usado = shtFrame;
       if (c.mat.map !== t) { c.mat.map = t; c.mesh.userData.nd.uniforms.map.value = t; c.mesh.customDepthMaterial.map = t; } c.key = '';
     } else {
       if (c.mat.map !== c.t) { c.mat.map = c.t; c.mesh.userData.nd.uniforms.map.value = c.t; c.mesh.customDepthMaterial.map = c.t; }

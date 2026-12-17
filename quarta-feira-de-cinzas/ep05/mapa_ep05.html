@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#241a33;color:#fff;font-family:Nunito}
+.top{position:absolute;left:40px;top:22px} h1{font-family:Lilita;font-weight:400;font-size:64px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #120818}
+.sub{font-size:22px;font-weight:800;opacity:.9;margin-top:4px}
+.serie{position:absolute;right:40px;top:26px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;opacity:.9}.serie b{display:block;font-size:36px;font-weight:400;color:#fff}
+#linha{position:absolute;left:40px;top:128px;width:1840px;height:200px;background:rgba(255,255,255,.06);border:4px solid #120818;border-radius:20px}
+.grid{position:absolute;left:40px;top:346px;width:1840px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cena{display:flex;gap:12px;background:#fff;color:#2b1f1c;border:5px solid #120818;border-radius:18px;height:228px;padding:10px;position:relative;overflow:hidden}
+.cena img{width:300px;height:169px;object-fit:cover;border:4px solid #120818;border-radius:12px;flex:none}
+.cena .n{position:absolute;left:16px;top:146px;font-family:Lilita;font-size:26px;color:#fff;background:#120818;border-radius:10px;padding:0 10px}
+.cena h3{font-family:Lilita;font-weight:400;font-size:28px;margin:0 0 2px;line-height:1}
+.cena .onde{font-size:15.5px;font-weight:800;opacity:.7;margin-bottom:5px;line-height:1.15}
+.cena p{margin:0;font-size:16.5px;line-height:1.2}
+.cena .tom{position:absolute;left:12px;bottom:8px;font-family:Lilita;font-size:17px;padding:1px 10px;border-radius:9px;border:3px solid #120818}
+.cena .tempo{position:absolute;left:150px;bottom:9px;font-family:Lilita;font-size:17px;opacity:.75}
+</style></head><body>
+<div class="top"><h1>MAPA DO EPISÓDIO 5 · "FRIGIDEIRA DE FERRO"</h1><div class="sub">Shopping Resende, domingo 04h20 → 05h20 · KM 140 → 141 de 402 · gelo da cura: 17h20 → 16h30 · 4:51 de episódio, 45 planos, 9 cenas</div></div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>
+<canvas id="linha" width="1840" height="200"></canvas>
+<div class="grid" id="g"></div>
+<script type="module">
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const TOM = { 'TERROR + HUMOR': '#ffb347', 'CORAÇÃO': '#ff6fb5', 'AÇÃO + COMÉDIA': '#5fe06a', 'DRAMA': '#7ad8ff', 'ESPERTEZA + TENSÃO': '#ffe07a', 'AÇÃO': '#ff8a3d', 'LUTO': '#9a7cff', 'TERROR + SANGUE → GANCHO': '#e0344a' };
+const C = [
+  { t: [0, 23.8], f: 457, nome: 'Bom dia, meus filhos', onde: 'Corredor C · 05h00 · a horda vem', tom: 'TERROR + HUMOR', txt: 'A Vó amarra o lenço, arregaça a manga e gira a frigideira de ferro. Sozinha contra a horda do shopping: "Quem acordou cedo pra apanhar?" PÁ!' },
+  { t: [23.8, 70.9], f: 1988, nome: 'Quarenta minutos antes', onde: 'Átrio em pânico · quiosque CAPINHA & CIA · 04h20', tom: 'CORAÇÃO', txt: 'A horda entrou. Mari vai buscar a Saudade: "Me esperem na doca." A Vó fica: "Leva a câmera. Mostra pro mundo que vó também luta."' },
+  { t: [70.9, 113.0], f: 2909, nome: 'A frigideira', onde: 'Corredor C · ao vivo para 3 milhões', tom: 'AÇÃO + COMÉDIA', txt: 'Forró, ditado e frigideirada: o VIP do cordão, o do capacete, o da selfie. Kaíque chora na live: "Ela não é minha vó. Mas é." O chat: "A VÓ TÁ LUTANDO!"' },
+  { t: [113.0, 120.7], f: 3516, nome: 'Coração velho', onde: 'Corredor C · encostada na vitrine', tom: 'DRAMA', txt: 'Sem plateia, a Vó respira fundo, põe a mão no peito e pede baixinho: "Aguenta, coração velho. Aguenta só mais um pouquinho."' },
+  { t: [120.7, 150.2], f: 4288, nome: 'Abaixo de doze graus', onde: 'Doca de carga · baú frigorífico BOI BOM · −2 °C', tom: 'ESPERTEZA + TENSÃO', txt: 'Helena: "Abaixo de doze graus, eles travam." Toninho: "A caixinha de som!" A marchinha leva os zumbis para o baú, o frio congela, Baltazar tranca: "Isso vai pro relatório."' },
+  { t: [150.2, 169.7], f: 5033, nome: 'Pediram um transporte?', onde: 'Doca 2 · supermercado · porta corta-fogo', tom: 'AÇÃO', txt: 'A Saudade encosta na doca: BÔÔÔM! "Cadê a Vó?" Ela vem correndo pelo supermercado e fecha a porta: "Vai! Carrega esse caminhão!"' },
+  { t: [169.7, 211.3], f: 5636, nome: 'A porta', onde: 'Porta corta-fogo · do lado de dentro da doca', tom: 'LUTO', txt: 'A porta bate como um coração. A Vó escorrega até o chão: "Meu coração é velho, menino. Mas é grande." "Desliga isso aí... e olha pra vó." LIVE ENCERRADA.' },
+  { t: [211.3, 250.7], f: 6633, nome: 'A tapioca', onde: 'Doca · 05h10', tom: 'LUTO', txt: '"A tapioca é goma, sal... e paciência." "Encontrei vocês na doca." "Entrega, meu filho. E come direito." A frigideira cai. O lenço vai para a bolsa do Rapidinho.' },
+  { t: [250.7, 291.0], f: 7930, nome: 'Dez minutos', onde: 'Doca 2 · pátio · cabine da Saudade · KM 141', tom: 'TERROR + SANGUE → GANCHO', txt: '"No três!" A porta explode. Baltazar pula na carroceria e é mordido no braço. CRAC! Na cabine, tira o relógio e liga o cronômetro: "...Dez minutos."' },
+];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const g = document.getElementById('g');
+C.forEach((c, i) => { const d = document.createElement('div'); d.className = 'cena';
+  d.innerHTML = `<img src="/ep05/amostras/mapa/f${String(c.f).padStart(5, '0')}.jpg"><span class="n">${i + 1}</span><div><h3>${c.nome}</h3><div class="onde">${c.onde}</div><p>${c.txt}</p></div>
+  <span class="tom" style="background:${TOM[c.tom]}">${c.tom}</span><span class="tempo" style="left:auto;right:14px">${mmss(c.t[0])}–${mmss(c.t[1])}</span>`; g.appendChild(d); });
+const cv = document.getElementById('linha'), x = cv.getContext('2d'), T = 291.0, X0 = 150, X1 = 1810, px = (t) => X0 + (t / T) * (X1 - X0);
+x.font = '20px Lilita'; x.textBaseline = 'middle';
+C.forEach((c, i) => { const a = px(c.t[0]), b = px(c.t[1]); x.fillStyle = TOM[c.tom]; x.fillRect(a, 150, b - a, 34); x.strokeStyle = '#120818'; x.lineWidth = 3; x.strokeRect(a, 150, b - a, 34);
+  x.fillStyle = '#120818'; x.textAlign = 'center'; if (b - a > 26) x.fillText(String(i + 1), (a + b) / 2, 168); });
+x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('CENAS', 18, 168);
+const curvas = [['EMOÇÃO', '#ff6fb5', [0.45, 0.75, 0.55, 0.85, 0.3, 0.6, 1.0, 1.0, 0.85]], ['HUMOR', '#ffd23a', [0.65, 0.35, 0.95, 0.15, 0.7, 0.35, 0.05, 0.12, 0.05]], ['AÇÃO', '#ff8a3d', [0.5, 0.55, 1.0, 0.1, 0.5, 0.9, 0.25, 0.03, 1.0]]];
+curvas.forEach(([nome, cor, v], k) => { const pts = C.map((c, i) => [px((c.t[0] + c.t[1]) / 2), 135 - v[i] * 110]);
+  x.beginPath(); x.moveTo(px(0), pts[0][1]); pts.forEach((p, i) => { if (i === 0) return x.lineTo(...p); const q = pts[i - 1]; const mx = (q[0] + p[0]) / 2; x.bezierCurveTo(mx, q[1], mx, p[1], p[0], p[1]); }); x.lineTo(px(T), pts[8][1]);
+  x.lineWidth = 6; x.strokeStyle = cor; x.stroke(); x.fillStyle = cor; x.fillText(nome, 18, 34 + k * 34); });
+[0, 60, 120, 180, 240, 291.0].forEach((s) => { x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '16px Lilita'; x.textAlign = 'center'; x.fillText(mmss(s), px(s), 194); });
+const FIM = [-1e9, -1e9, -1e9];
+[[13.4, '"Bom dia, meus filhos."'], [18.2, 'PÁ!', 1], [34.3, '"A Saudade eu busco."'], [53.4, '"Eu fico com a senhora!"', 1], [76.4, '"...frigideira apanha!"'], [87.3, '3 milhões ao vivo', 1], [115.4, '"Aguenta, coração velho."'], [130.1, 'a caixinha', 1], [146.7, '"...relatório."'], [155.5, '"Cadê a Vó?"', 1], [166.4, '"Carrega esse caminhão!"'], [194.7, '"Cabe todo mundo."', 1], [208.5, 'LIVE ENCERRADA'], [225.2, '"Entrega, meu filho."', 1], [230.4, 'a frigideira cai'], [238, 'o lenço', 1], [255.9, '"No três!"'], [264.3, 'a mordida', 1], [280.5, '10:00']].forEach(([s, t]) => { x.font = '15px Lilita'; const w = x.measureText(t).width, cx = px(s), a = cx - w / 2 - 4, b = cx + w / 2 + 4; let k = FIM.findIndex((f) => a > f + 6); if (k < 0) k = FIM.indexOf(Math.min(...FIM)); FIM[k] = b; const y = 12 + k * 24;
+  x.fillStyle = 'rgba(36,26,51,.88)'; x.fillRect(a, y - 10, b - a, 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(t, cx, y + 1); x.fillRect(cx - 1, y + 10, 2, 6); });
+await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+window.ready = true;
+</script></body></html>

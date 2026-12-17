@@ -71,8 +71,8 @@ export const FICHAS = [
     expr: ['stern', 'determined', 'effort', 'shock', 'worried', 'holdtears', 'cry', 'smile', 'zumbiQuieto'], exprZ: ['zumbiQuieto'], exprNomes: { zumbiQuieto: 'folião (10 min)' },
     hero: { expr: 'stern', R: 'holdUp', propR: 'axe' }, objetos: [['axe', 'machado'], ['extintor', 'extintor 10 L'], ['giz', 'giz do plano'], ['capacete', 'capacete da Jussara']],
     evo: [{ st: 'Protocolo no fim do mundo', expr: 'stern' }, { st: '"Eu volto pra te buscar."', expr: 'holdtears', dano: { sujo: 0.2 } }, { st: 'Sem diesel na Dutra', expr: 'determined', dano: { fuligem: 0.8 } },
-      { st: 'Desconfia do Valdo', expr: 'stern', R: 'cross', dano: { fuligem: 0.5 } }, { st: 'Mordido no antebraço', expr: 'effort', dano: { fuligem: 0.4, suor: 0.7, mordida: ['bracoE'] } },
-      { st: 'Primeiro curado do Brasil', expr: 'smile', R: 'holdUp', propR: 'extintor', dano: { curativo: ['bracoE'], curado: true } }, { st: 'Mergulha no Tietê pelo Kaíque', expr: 'effort', dano: { lodo: 1, molhado: 1 } },
+      { st: 'Desconfia do Valdo', expr: 'stern', R: 'cross', dano: { fuligem: 0.5 } }, { st: 'Mordido no antebraço', expr: 'effort', dano: { fuligem: 0.4, suor: 0.7, mordida: ['bracoD'], sangue: [{ onde: 'bracoD', k: 1 }] } },
+      { st: 'Primeiro curado do Brasil', expr: 'smile', R: 'holdUp', propR: 'extintor', dano: { curativo: ['bracoD'], curado: true } }, { st: 'Mergulha no Tietê pelo Kaíque', expr: 'effort', dano: { lodo: 1, molhado: 1 } },
       { st: '"Eu disse que voltava."', expr: 'smile', tears: 0.4 }] },
 
   { id: 'kaique', cast: 'kaique2', castCostas: 'kaique2', selo: 'ELENCO', nome: 'Kaíque', completo: 'Kaíque Ferreira, o "KaíqueGamer"', idade: '12 anos', origem: 'Rua do Bloco, zona norte do Rio', altura: '1,48 m', eps: 'Eps. 1–8',

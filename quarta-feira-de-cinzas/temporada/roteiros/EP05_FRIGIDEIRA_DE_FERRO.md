@@ -150,3 +150,16 @@ A doca está cheia de foliões: funcionários de bota de borracha e clientes de 
 | **Som** | PÁ da frigideira com um timbre diferente a cada golpe; marchinha abafada no baú; a porta batendo como coração; silêncio total na morte da Vó; o bip do cronômetro |
 | **Música** | Forró acelerado na luta (zabumba, triângulo, sanfona); sanfona sozinha e lenta na morte da Vó; nada no fim, só o motor |
 | **Planos-chave** | (1) a Vó de costas no corredor com a luz rosa; (2) cinco golpes, cinco ditados; (3) os foliões congelando no baú; (4) a nuvem de farinha atrás da Vó; (5) a Vó escorregando pela porta; (6) LIVE ENCERRADA; (7) o lenço amarrado na bolsa; (8) a mordida; (9) o cronômetro |
+
+---
+
+## Versão final produzida
+| Item | Como ficou no episódio |
+|---|---|
+| **Duração** | 4:51 · 45 planos · 9 cenas (mapa em `ep05/mapa_ep05.png`) |
+| **Falas** | As 40 falas gravadas em ElevenLabs v4 valem como texto final (algumas mais curtas que o roteiro, ex.: "Entrada tomada. Estacionamento tomado." e "Corredor é comigo. Trinta anos de feira: ninguém passa por mim sem pagar.") |
+| **Gelo** | 17:20 no Corredor C (05h00) → 16:30 na cabine (05h20) |
+| **Baltazar** | Mordido no antebraço **direito** pulando na carroceria; o zumbi da doca leva um chute ("POU!") |
+| **Toninho** | Suado e com a mancha de açaí; o lenço da Vó fica amarrado na alça da bolsa do Rapidinho (`toninho3L`) |
+| **Kaíque** | De capacete verde de bike durante todo o episódio (`kaique3b`); pega a frigideira quando ela cai da mão da Vó |
+| **Música** | Forró da frigideira (zabumba, triângulo e sanfona em Sol mixolídio, 136 bpm) · sanfona solo em Lá menor, 56 bpm, na despedida · fanfarra curta quando a Saudade encosta · marchinha fina na caixinha e abafada dentro do baú |
