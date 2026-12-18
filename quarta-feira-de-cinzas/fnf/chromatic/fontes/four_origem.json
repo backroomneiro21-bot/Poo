@@ -1,0 +1,131 @@
+{
+ "fala01": {
+  "palavra": "now",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_1107.90.wav",
+  "de": 2.52,
+  "ate": 2.84,
+  "tom": 62.7,
+  "whisper_ouviu": "NOW!"
+ },
+ "fala02": {
+  "palavra": "go",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_957.72.wav",
+  "de": 4.62,
+  "ate": 4.82,
+  "tom": 60.1,
+  "whisper_ouviu": "Go"
+ },
+ "fala03": {
+  "palavra": "party",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_957.72.wav",
+  "de": 3.754,
+  "ate": 4.144,
+  "tom": 57.5,
+  "whisper_ouviu": "Party."
+ },
+ "fala04": {
+  "palavra": "one",
+  "arquivo": "fnf/fontes/four_bfb/bfb27_48.56.wav",
+  "de": 0.61,
+  "ate": 0.91,
+  "tom": 63.0,
+  "whisper_ouviu": "One"
+ },
+ "fala05": {
+  "palavra": "Lollipop",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_1202.24.wav",
+  "de": 1.08,
+  "ate": 1.73,
+  "tom": 63.5,
+  "whisper_ouviu": "Lollipop!"
+ },
+ "fala06": {
+  "palavra": "never",
+  "arquivo": "fnf/fontes/four_bfb/bfb30_22.62.wav",
+  "de": 5.06,
+  "ate": 5.36,
+  "tom": 69.0,
+  "whisper_ouviu": "Never"
+ },
+ "fala07": {
+  "palavra": "time",
+  "arquivo": "fnf/fontes/four_bfb/bfb28_327.70.wav",
+  "de": 1.065,
+  "ate": 1.414,
+  "tom": 60.8,
+  "whisper_ouviu": "Time"
+ },
+ "fala08": {
+  "palavra": "yellow",
+  "arquivo": "fnf/fontes/four_bfb/bfb30_2163.24.wav",
+  "de": 3.14,
+  "ate": 3.64,
+  "tom": 61.9,
+  "whisper_ouviu": "YELLOW"
+ },
+ "fala09": {
+  "palavra": "me",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_954.76.wav",
+  "de": 3.29,
+  "ate": 3.58,
+  "tom": 54.2,
+  "whisper_ouviu": "me"
+ },
+ "fala10": {
+  "palavra": "you",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_368.69.wav",
+  "de": 1.21,
+  "ate": 1.4,
+  "tom": 52.8,
+  "whisper_ouviu": "You"
+ },
+ "fala11": {
+  "palavra": "game",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_368.69.wav",
+  "de": 2.34,
+  "ate": 2.66,
+  "tom": 58.0,
+  "whisper_ouviu": "game"
+ },
+ "fala12": {
+  "palavra": "away",
+  "arquivo": "fnf/fontes/four_bfb/bfb30_1152.54.wav",
+  "de": 2.37,
+  "ate": 2.66,
+  "tom": 59.3,
+  "whisper_ouviu": "Away"
+ },
+ "fala13": {
+  "palavra": "okay",
+  "arquivo": "fnf/fontes/four_bfb/bfb26_294.90.wav",
+  "de": 1.03,
+  "ate": 1.48,
+  "tom": 61.1,
+  "whisper_ouviu": "Okay?"
+ },
+ "fala14": {
+  "palavra": "immunity",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_454.09.wav",
+  "de": 3.39,
+  "ate": 3.89,
+  "tom": 67.7,
+  "whisper_ouviu": "immunity"
+ },
+ "fala15": {
+  "palavra": "two",
+  "arquivo": "fnf/fontes/four_bfb/bfb26_505.56.wav",
+  "de": 2.09,
+  "ate": 2.42,
+  "tom": 73.0,
+  "whisper_ouviu": "too"
+ },
+ "fala16": {
+  "palavra": "be",
+  "arquivo": "fnf/fontes/four_bfb/bfb30_35.40.wav",
+  "de": 1.14,
+  "ate": 1.36,
+  "tom": 71.3,
+  "whisper_ouviu": "Be"
+ },
+ "reprovadas": []
+}

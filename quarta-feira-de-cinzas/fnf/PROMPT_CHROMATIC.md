@@ -29,7 +29,7 @@ Você vai fazer uma **chromatic scale de FNF** (Friday Night Funkin') para o per
    - **Recorte com `tools/recorta_palavras.py <nome> <palavras.json>`** (tempos do whisper como ponto de partida): cada ponta do corte vai pra **emenda mais silenciosa** perto do tempo do whisper; o fim vai até 40 ms depois do último trecho forte (−30 dB do pico), sem cauda de respiração.
    - **Confira de ouvido com o whisper:** ele escuta a palavra recortada **sozinha** e tem que ouvir a mesma palavra (no máximo 1 letra a mais ou a menos). "gelo virou" (pegou a vizinha), "Curat-" (pegou o "t" do "tá") e "" (comeu o "á" de "água") = corte errado. Se a emenda automática errar, ache o corte exato no espectrograma e marque `"exato"` no JSON.
    - **Não use fala sussurrada ou rouca**: falas geradas com `[whispers]`/`[softly]`/`[sinister]` no ElevenLabs saem quase sem tom (o "Achei o meu produto" do Valdo deu 4% de voz no harvest) e o "morreu" rouco (creaky) da Helena também não serve.
-5. Se o YouTube bloquear o download, **não tente burlar**. Peça para eu mandar o arquivo por outro link, como o MEGA.
+5. Se o YouTube bloquear o download ("Sign in to confirm you're not a bot"), **não tente burlar**, nem por site que baixa do YouTube. Procure o mesmo episódio num acervo público (o BFB inteiro está no archive.org, item `the-BFB-series`) ou peça para eu mandar o arquivo por outro link, como o MEGA.
 
 ## Passo 1b: chromatic de uma pessoa de verdade (a voz do usuário ou de um amigo)
 
@@ -53,6 +53,26 @@ Como separar a gravação:
 5. Salve as palavras em `chromatic/fontes/<nome>_falaNN.wav` e as vogais em `chromatic/fontes/vogais/<nome>_<vogal>.wav`, e anote de onde veio cada uma em `<nome>_origem.json`.
 6. **Extensão:** centralize a escala no tom natural da pessoa. Voz grave (a mediana do tom fica entre C3 e G3): **C2–C5** (MIDI 36–72). Voz aguda: C3–C6.
    - Avise que as pontas (os 3 semitons de baixo e o que passa de ~1 oitava acima do tom natural) soam menos naturais.
+
+## Passo 1c: personagem de desenho com música por trás (ex.: Four, do BFB 21 em diante)
+
+Quando só existem os episódios (muitos personagens falando e música quase sempre por baixo), use `tools/voz_de_episodio/` (passos numerados no começo de cada arquivo; rode com `python3 -I`, porque lê arquivo baixado):
+
+1. `baixa.py`: baixa os episódios pedidos ("do 21 em diante" = BFB 21–30) e tira o áudio.
+2. `tela.py`: onde o personagem aparece grande na tela, pela cor dele (o azul do Four é RGB 49,123,205; 2 quadros por segundo).
+   - Fundo da mesma cor dá alarme falso (BFB 28 e 29 tinham céu/parede azul). Quem decide é a voz (próximo passo).
+3. `trechos.py`: transcreve (whisper `small`, `language='en'`, tempo por palavra) só os trechos com o personagem na tela.
+4. `identifica.py`: impressão de voz (resemblyzer) de cada frase.
+   - 1ª referência: falas conferidas no vídeo de um episódio antigo (BFB 2).
+   - 2ª passada: a referência vira a média das frases dos próprios episódios pedidos, com ele na tela e voz parecida. A voz muda um pouco entre temporadas.
+   - Corte: parecença ≥ 0,89. Em 0,89 ainda passou 1 fala de outro personagem ("Flower"). Para a escolha final, use ≥ 0,90 **e confira cada palavra escolhida no quadro do vídeo** (quem está na tela, de boca mexendo).
+5. `separa.py`: tira a música de cada frase com o **demucs** (`htdemucs`, faixa `vocals`). A música que sobra fica, na mediana, 15 dB abaixo da voz.
+6. `candidatas.py` → escolha as palavras → `recorta_palavras.py` com `LINGUA=en`.
+   - Palavra homófona: escreva `"two|too"` no JSON (o whisper escolhe a grafia sozinho).
+   - Palavra curta colada na vizinha em fala rápida ("you go"): a emenda mais silenciosa encolhe o corte. O script volta pros tempos do whisper quando o corte fica menor que 60% do original.
+   - Se o whisper reprovar: `busca_corte.py` testa até 3 ocorrências da palavra, andando começo e fim de 30 em 30 ms, **com o mesmo acabamento do `recorta_palavras.py`** (sem isso, o "you" aparado virava "Yeah"). Use os tempos achados como `"exato"`.
+7. Vogais: `tools/four_vogais_candidatos.json` + `escolhe_vogais.py` (mesmo filtro: ≥ 0,90 e personagem na tela).
+8. `ficha_voz.py`: ficha com episódio e minuto de cada palavra e vogal, quem falou e quanto de música saiu. **Sem quadro do desenho**: o episódio, os quadros e a voz separada ficam só locais (`fontes/four_bfb/`, `chromatic/four*/` no `.gitignore`).
 
 ## Passo 2: preparar cada palavra (análise)
 
@@ -222,6 +242,12 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
      - Fala: `ALINHA=1 VOZ=valdo OITAVA=-12 KF=0.03 EXCLUI=fala04 python3 tools/cover_2hot.py`. Com `KF=0.06`, "querido" e "lindo" ficavam 10–15 cents fora o tempo todo, e o "TUDO!" gritado (rouco) chegava a 130 cents. Com `KF=0.03` e sem o "tudo" no cover: 99% das notas até 10 cents (mediana 1,3). Tom mediano D4 com o mesmo brilho da fala original (2,27 kHz contra 2,29 kHz): não fica fino.
      - Vogais: `ALINHA=1 VOZ=valdo MODO=vogais OITAVA=-24 PISO=43 python3 tools/cover_2hot.py`. As vogais dele vêm da fala calma (A#2–D3), então não precisa de `FFIX`.
      - Conferência: `python3 tools/figura_cover_2hot_eu.py valdo valdo:'MODO FALA' valdo_vogais:'MODO VOGAIS'`.
+   - **Four (BFB, fala em torno de C4):** 16 palavras, chromatic C3–C6 (`escala_personagem.py four 48 84`, `escala_vogais.py four 48 84`).
+     - Fala: `ALINHA=1 VOZ=four OITAVA=-12 KF=0.03 python3 tools/cover_2hot.py`.
+     - Vogais: `ALINHA=1 VOZ=four MODO=vogais OITAVA=-12 python3 tools/cover_2hot.py`. As vogais dele vêm da fala calma (A#3–D#4), então `-12` (mediana D4) e não `-24`.
+     - Resultado: 99% das notas até 10 cents nos dois modos. Brilho da fala cantada igual ao da fala original (3,4 kHz contra 3,5 kHz).
+     - Tempo: o histograma "voz nova − Pico" mostra notas a ±60 ms **nos mesmos lugares nos dois modos**. É onde o próprio Pico canta fora da nota do MIDI, e não erro da voz nova. Confira medindo a parte forte direto contra a nota do MIDI (no Four: mediana −2 ms, nenhuma nota atrasada).
+     - Vídeo do cover (sem jogo): `python3 tools/video_cover_voz.py four 'título'`. Mostra o espectro em notas da voz, a palavra de cada nota e a onda da música.
 10. **Dueto (uma voz no Pico e outra no Darnell):**
    - Faça cada parte separada: `VOZ=amigo MODO=vogais OITAVA=-24 python3 tools/cover_2hot.py` (Pico) e `VOZ=eu MODO=vogais PARTE=darnell OITAVA=-24 PISO=37 TETO=62 python3 tools/cover_2hot.py` (Darnell). Use `ALINHA=1` nos dois.
    - Junte com `python3 tools/dueto_2hot.py <parte_pico> <parte_darnell> <nome>`. Cada voz nova entra no mesmo volume (RMS) da voz original que ela substitui.
@@ -351,6 +377,11 @@ Quando a música original tem um momento especial no ritmo, faça igual com o no
 - Volume do "h" pela média do HA: no pulso que cresce devagar, o "h" fica alto e a parte forte sai adiantada. Use o pico.
 - Medir a afinação de um som curto com sopro (como o HA) com `harvest`/`dio`: use autocorrelação.
 - Gerar fala nova pra risada ou grito quando já existe uma gravada: gasta crédito à toa.
+- Tirar palavra de episódio com música por trás sem separar a voz (demucs): a música entra na chromatic e o WORLD canta o acorde junto.
+- Confiar só na impressão de voz no limite (0,89): o "Flower" era de outro personagem. Confira no quadro do vídeo.
+- Procurar corte novo sem o mesmo acabamento do `recorta_palavras.py`: o corte que passou na busca reprova depois.
+- Reprovar palavra homófona ("two" ouvido como "too"): use `"two|too"`.
+- Tentar baixar do YouTube por site "downloader" quando ele pede login: não burle. Use um acervo público ou peça o arquivo.
 
 ## Entrega
 
@@ -361,6 +392,8 @@ Mande:
 - o gráfico de conferência da escala (afinação, teste das vogais, espectrograma);
 - no cover com vários cantores, a conferência com uma coluna por cantor (afinação e tempo);
 - na risada (ou outro som especial), o espectrograma do original × o nosso, a tabela de cada HA e um MP3 só com esses trechos;
-- se for no jogo, uma captura de tela e um vídeo MP4 jogando (com o momento especial em câmera lenta, se tiver).
+- se for no jogo, uma captura de tela e um vídeo MP4 jogando (com o momento especial em câmera lenta, se tiver);
+- se o cover não for pro jogo, um vídeo MP4 de cada modo (`tools/video_cover_voz.py`);
+- voz tirada de episódio: a ficha da voz (`ficha_voz.py`), com o episódio e o minuto de cada palavra.
 
 Explique em português simples o que mudou.

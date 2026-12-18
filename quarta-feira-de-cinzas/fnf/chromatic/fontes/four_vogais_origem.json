@@ -1,0 +1,64 @@
+{
+ "a": {
+  "de_onde": "not",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_1343.42.wav",
+  "de": 3.39,
+  "ate": 3.575,
+  "tom": "A#3",
+  "engasgo_teste_dB": 1.4,
+  "F1": 1309,
+  "F2": 1470
+ },
+ "e": {
+  "de_onde": "get",
+  "arquivo": "fnf/fontes/four_bfb/bfb21_371.12.wav",
+  "de": 1.26,
+  "ate": 1.4,
+  "tom": "C4",
+  "engasgo_teste_dB": 1.9,
+  "F1": 934,
+  "F2": 2382
+ },
+ "i": {
+  "de_onde": "be",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_546.32.wav",
+  "de": 2.72,
+  "ate": 2.905,
+  "tom": "D#4",
+  "engasgo_teste_dB": 2.0,
+  "F1": 530,
+  "F2": 2701
+ },
+ "o": {
+  "de_onde": "oh",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_957.72.wav",
+  "de": 6.41,
+  "ate": 6.685,
+  "tom": "D#4",
+  "engasgo_teste_dB": 1.6,
+  "F1": 633,
+  "F2": 1204
+ },
+ "u": {
+  "de_onde": "woody",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_365.18.wav",
+  "de": 4.12,
+  "ate": 4.365,
+  "tom": "C4",
+  "engasgo_teste_dB": 2.8,
+  "F1": 517,
+  "F2": 1336
+ },
+ "distancias_entre_vogais": {
+  "a-e": 38.6,
+  "a-i": 62.6,
+  "a-o": 45.1,
+  "a-u": 37.9,
+  "e-i": 41.1,
+  "e-o": 59.1,
+  "e-u": 44.8,
+  "i-o": 72.7,
+  "i-u": 52.2,
+  "o-u": 30.7
+ }
+}

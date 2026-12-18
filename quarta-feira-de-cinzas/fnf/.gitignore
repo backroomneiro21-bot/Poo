@@ -16,3 +16,8 @@ chromatic/trevor_vogais/
 # Triple Trouble (música secreta): o que é baixado do GameBanana fica só local (tools/baixa_triple_trouble.py baixa de novo)
 fontes/triple_trouble/
 build/cover_tt/*.wav
+
+# Four (BFB): áudio dos episódios 21–30 (archive.org) e a voz separada da música (demucs) só local
+fontes/four_bfb/
+chromatic/four/
+chromatic/four_vogais/

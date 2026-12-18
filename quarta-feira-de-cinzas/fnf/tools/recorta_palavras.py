@@ -1,5 +1,7 @@
 # recorta as palavras de um personagem (modo fala/palavras) das falas da série, com cortes conferidos
 #   python3 tools/recorta_palavras.py <nome> <palavras.json>
+#   LINGUA=en: o whisper confere em inglês (personagem que fala inglês, ex.: Four)
+#   homófona: escreva "two|too" (o nome é a 1ª; o whisper pode ouvir qualquer uma, ele escolhe a grafia sozinho)
 # palavras.json: [["ep02/vozes_v4/h04.mp3", 5.84, 6.60, "remédio"], ...]  (tempos aproximados: os do whisper)
 #   5º campo "exato": tempos já conferidos no espectrograma (não procura a emenda; só tira o silêncio das pontas)
 # Para cada palavra:
@@ -32,13 +34,14 @@ W = WhisperModel('medium', device='cpu', compute_type='int8')
 def ouve(y):
     from scipy.signal import resample_poly
     z = resample_poly(np.r_[np.zeros(int(0.3 * SR)), y, np.zeros(int(0.3 * SR))], 16000, SR).astype(np.float32)
-    seg, _ = W.transcribe(z, language='pt', beam_size=5, condition_on_previous_text=False, vad_filter=False)
+    seg, _ = W.transcribe(z, language=os.environ.get('LINGUA', 'pt'), beam_size=5, condition_on_previous_text=False, vad_filter=False)
     return ' '.join(s.text.strip() for s in seg).strip()
 for f in glob.glob(os.path.join(F, f'{nome}_fala*.wav')): os.remove(f)
 orig, res = {}, []
 for item in lista:
     arq, a, b, pal = item[:4]; exato = len(item) > 4 and item[4] == 'exato'
     x = le(arq); a2 = a if exato else (emenda(x, a) if a > 0.02 else 0.0); b2 = b if exato else emenda(x, b)
+    if b2 - a2 < 0.6 * (b - a): a2, b2 = a, b   # palavra curta colada na vizinha: a emenda encolheu o corte ("you go" do Four) -> tempos do whisper
     y = x[int(a2 * SR):int(b2 * SR)]
     # começo: 10 ms antes do 1º som (-38 dB do pico); fim: 40 ms depois do último trecho forte (-30 dB): sem cauda de respiração
     h = int(0.005 * SR); e = rms(y, h); on = np.where(e > e.max() * 10 ** (-38 / 20))[0]; fim = np.where(e > e.max() * 10 ** (-30 / 20))[0]
@@ -47,8 +50,9 @@ for item in lista:
     f0, tt = pw.harvest(np.ascontiguousarray(y), SR, f0_floor=70, f0_ceil=800, frame_period=5); f0 = pw.stonemask(np.ascontiguousarray(y), f0, tt, SR)
     v = f0[f0 > 0]; midi = float(np.median(69 + 12 * np.log2(v / 440))) if len(v) else np.nan
     # whisper tem que ouvir A MESMA palavra: no máx. 1 letra a mais ou a menos ("gelo virou" e "Curat" reprovam)
-    ouviu = ouve(y); o_, p_ = sem(ouviu), sem(pal)
-    ok = (p_ in o_ and len(o_) <= len(p_) + 1) or (o_ in p_ and len(o_) >= len(p_) - 1 and len(o_) >= 2)
+    # palavra com som igual (homófona): "two|too" -> o nome é a 1ª, o whisper pode ouvir qualquer uma
+    alts = pal.split('|'); pal = alts[0]; ouviu = ouve(y); o_ = sem(ouviu)
+    ok = any((p_ in o_ and len(o_) <= len(p_) + 1) or (o_ in p_ and len(o_) >= len(p_) - 1 and len(o_) >= 2) for p_ in map(sem, alts))
     ok = ok and np.abs(y).max() < 0.99 and (f0 > 0).mean() > 0.3
     r = dict(palavra=pal, arquivo=arq, de=round(a2 + s / SR, 3), ate=round(a2 + t / SR, 3), dur=round(len(y) / SR, 3),
              tom=round(midi, 1), voz=round(float((f0 > 0).mean()), 2), whisper_ouviu=ouviu, aprovada=bool(ok), y=y)
@@ -64,7 +68,10 @@ json.dump(orig, open(os.path.join(F, f'{nome}_origem.json'), 'w'), indent=1, ens
 # prancha dos cortes
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 nc = 5; nl = (len(res) + nc - 1) // nc
-fig, ax = plt.subplots(nl * 2, nc, figsize=(4.4 * nc, 3.6 * nl), facecolor='#fff6e0', gridspec_kw=dict(height_ratios=[1, 2.2] * nl, hspace=0.05), squeeze=False)
+# 3 faixas por linha: espaço pro título, onda e espectrograma (sem o título de uma linha cair no espectrograma da de cima)
+fig, ax3 = plt.subplots(nl * 3, nc, figsize=(4.4 * nc, 4.2 * nl), facecolor='#fff6e0', gridspec_kw=dict(height_ratios=[0.75, 1, 2.2] * nl, hspace=0.05), squeeze=False)
+for a_ in ax3[0::3].flat: a_.axis('off')
+ax = np.array([r for i in range(nl) for r in (ax3[3 * i + 1], ax3[3 * i + 2])])   # linhas: onda, espectrograma, onda, ...
 for i in range(nl * nc):
     A, B = ax[2 * (i // nc), i % nc], ax[2 * (i // nc) + 1, i % nc]
     if i >= len(res): A.axis('off'); B.axis('off'); continue
@@ -72,8 +79,7 @@ for i in range(nl * nc):
     A.plot(tt, y, color=cor, lw=0.6); A.set_xlim(0, tt[-1]); A.set_yticks([]); A.set_xticks([])
     A.set_title(f"{'fala%02d · ' % (sum(q['aprovada'] for q in res[:i + 1])) if r['aprovada'] else 'reprovada · '}\"{r['palavra']}\"  {r['dur']:.2f} s\nwhisper ouviu: \"{r['whisper_ouviu']}\"",
                 fontsize=11, color=cor, weight='bold')
-    B.specgram(y, NFFT=1024, Fs=SR, noverlap=896, cmap='magma', vmin=-120); B.set_ylim(0, 5000); B.set_yticks([0, 2000, 4000]); B.set_xlabel('s', fontsize=8)
-fig.suptitle(f'{nome}: palavras recortadas das falas da série (corte na emenda mais silenciosa; verde = whisper reconheceu a palavra sozinha)', fontsize=15)
-for r in range(nl): [a_.set_position(a_.get_position().translated(0, -0.012)) for a_ in ax[2 * r]]   # aproxima a onda do espectrograma
-plt.subplots_adjust(left=0.03, right=0.99, top=0.9, bottom=0.05); plt.savefig(os.path.join(AQ, 'conceito', 'pranchas', f'{nome}_palavras_cortes.png'), dpi=60, facecolor=fig.get_facecolor())
+    B.specgram(y, NFFT=1024, Fs=SR, noverlap=896, cmap='magma', vmin=-120); B.set_ylim(0, 5000); B.set_yticks([0, 2000, 4000])
+fig.suptitle(f'{nome}: palavras recortadas das falas da série (corte na emenda mais silenciosa; verde = whisper reconheceu a palavra sozinha; tempo em segundos)', fontsize=15)
+plt.subplots_adjust(left=0.03, right=0.99, top=0.93, bottom=0.04); plt.savefig(os.path.join(AQ, 'conceito', 'pranchas', f'{nome}_palavras_cortes.png'), dpi=60, facecolor=fig.get_facecolor())
 print('ok:', n, 'palavras aprovadas de', len(res))
