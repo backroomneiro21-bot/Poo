@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#160a0e}</style></head><body>
+<canvas id="c"></canvas>
+<script type="module">
+// prancha de poses da Triple Trouble (turma .exe, BF nervoso, BF de costas, GF com medo)
+import { EXE } from './anims_exe.js';
+import { desenhaPose } from './desenha.js';
+await document.fonts.load('30px Lilita');
+const q = new URLSearchParams(location.search), so = q.get('so'), quadro = +(q.get('i') ?? 3);
+const lista = so ? EXE.filter((c) => so.split(',').includes(c.nome)) : EXE;
+const CW = 300, CH = 330, cols = 6; const c = document.getElementById('c'); c.width = CW * cols + 40; c.height = lista.length * (CH + 40) + 20; const g = c.getContext('2d');
+g.fillStyle = '#160a0e'; g.fillRect(0, 0, c.width, c.height);
+lista.forEach((ch, r) => { const nomes = Object.keys(ch.anims).filter((k) => !/miss/.test(k) || ch.nome === 'bf-costas').slice(0, cols);
+  g.fillStyle = '#e8c9cf'; g.font = '26px Lilita'; g.fillText(ch.nome, 20, r * (CH + 40) + 34);
+  nomes.forEach((an, k) => { const A = ch.anims[an], i = Math.min(A.n - 1, quadro); const cv = document.createElement('canvas'); cv.width = ch.quadro[0]; cv.height = ch.quadro[1]; const cg = cv.getContext('2d');
+    desenhaPose(cg, ch, A.f(i), ch.origem[0], ch.origem[1]); const s = Math.min((CW - 10) / cv.width, (CH - 30) / cv.height);
+    const x = 20 + k * CW, y = r * (CH + 40) + 44; g.fillStyle = '#2a1418'; g.fillRect(x, y, CW - 10, CH - 4); g.drawImage(cv, x + (CW - 10 - cv.width * s) / 2, y + CH - 30 - cv.height * s, cv.width * s, cv.height * s);
+    g.fillStyle = '#c99'; g.font = '18px Lilita'; g.fillText(an, x + 8, y + CH - 10); }); });
+window.pronto = true;
+</script></body></html>

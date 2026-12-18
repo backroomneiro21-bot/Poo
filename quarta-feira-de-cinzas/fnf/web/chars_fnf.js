@@ -82,14 +82,16 @@ const RMOUTH = {
     P(g, [...top, ...bot]); fillLine(g, FC, 0); g.save(); P(g, [...top, ...bot]); g.clip(); g.fillStyle = "#fff"; for (let i = -2; i <= 2; i++) g.fillRect(x + i * 12 - 5, y - 10, 10, 13); ell(g, x + 4, y + 34, 18, 10, "#d8566a", 0); g.restore(); P(g, [...top, ...bot]); fillLine(g, null, 6, FC); },
 };
 const face = (g, cx, cy, expr, look = 0, o = {}) => {
-  const F = FACES[expr] ?? FACES.neutral, ey = cy - 10, ex = 27, lx = look * 8;
+  let F = FACES[expr] ?? FACES.neutral; const ey = cy - 10, ex = 27, lx = look * 8;
+  if (o.nervoso) F = { ...F, brows: [[-13, 5, 4], [-13, 5, 4]], sweat: true, eyes: F.eyes.map((e) => (e === "dot" ? "nervo" : e)), mouth: NERVO_BOCA[F.mouth] ?? F.mouth };
   [-1, 1].forEach((s, i) => {
     const ek = o.blink && !['dash', 'happy', 'chev', 'wink'].includes(F.eyes[i]) ? 'dash' : F.eyes[i];
     EYES[ek](g, cx + s * ex + lx, ey, s);
-    if (!o.noBrows) { const [di, dout, arch] = F.brows[i], by = ey - 38, a = [cx + s * 12 + lx, by + di], b = [cx + s * 46 + lx, by + dout];
+    if (!o.noBrows) { const [di, dout, arch] = F.brows[i], nv = o.nervoso, by = ey - (nv ? 25 : 38), a = [cx + s * (nv ? 10 : 12) + lx, by + di * (nv ? 0.7 : 1)], b = [cx + s * (nv ? 38 : 46) + lx, by + dout * (nv ? 0.7 : 1)];
       line(g, qc(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - arch], b), 7.5, o.browCol ?? FC); }
   });
-  if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
+  if (F.sweat && o.nervoso) for (const [x, y, k] of [[cx + 66, cy - 22, 1.25], [cx - 68, cy + 2, 1], [cx + 54, cy + 30, 0.7]]) { P(g, [[x, y - 16 * k], [x - 9 * k, y + 2 * k], ...qc([x - 9 * k, y + 2 * k], [x, y + 16 * k], [x + 9 * k, y + 2 * k], 6)]); fillLine(g, "#8fd0f5", 3.2, FC); ell(g, x - 3 * k, y - 1 * k, 2.4 * k, 3.2 * k, "#ffffff", 0); }
+  else if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
   const mx = cx + lx * 0.6, my = cy + 28;
   if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
   RMOUTH[o.talk ? ((typeof TALKM !== 'undefined' && TALKM[F.mouth]) ? TALKM[F.mouth][o.talk > 0.5 ? 1 : 0] : (o.talk > 0.5 ? 'o' : 'small')) : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
@@ -977,7 +979,7 @@ export const rickBody3 = (g, o, opts = {}) => {
   const d = { ...(o.dano || {}), ...(opts.dano || {}) }, Rn = rng(hashStr(o.name ?? "x") + (opts.seed ?? 0));
   const D = DIM(o), BW = D.BW * V, BH = D.BH, LL = D.LL, kid = !!o.kid;
   const bodyBot = pose === "sit" ? 0 : -LL, bodyTop = bodyBot - BH, hcy = bodyTop - 62, hcx = side ? 14 : tq ? 6 : 0;
-  const limb = 24 * weight * (o.mini ? 0.86 : 1), legCol = LIMB;
+  const limb = 24 * weight * (o.mini ? 0.86 : 1), legCol = o.limbCol ?? LIMB;
   const b = { cx: 0, x0: -BW, x1: BW, y0: bodyTop, y1: bodyBot, w: 2 * BW, h: BH };
   const geo = { b, hcx, hcy, mao: {}, cot: {}, joe: {}, pe: {} };
   // pernas
@@ -1017,10 +1019,10 @@ export const rickBody3 = (g, o, opts = {}) => {
     if (ps && typeof ps === "object") { const P0 = (ARM[ps.a] ?? ARM.hang)(s), P1 = (ARM[ps.b] ?? ARM.hang)(s), t = ps.t; return P0.map((p, i) => [p[0] + (P1[i][0] - p[0]) * t, p[1] + (P1[i][1] - p[1]) * t]); } return (ARM[ps] ?? ARM.hang)(s); };
   const pname = (p) => (p && typeof p === "object" ? (p.sa != null ? (p.name ?? "free") : (p.t < 0.5 ? p.a : p.b)) : p);
   const isFront = (s, p) => { if (back) return false; if (side) return s > 0; if (tq && s > 0) return true; return (p && typeof p === "object" && p.front) || front.has(pname(p)); };
-  const drawArm = (s, ps0, prop) => { const [a, k, h] = armPts(s, ps0), ps = pname(ps0), col = (side || tq) && s < 0 ? mulc(LIMB, 0.8) : LIMB;
+  const drawArm = (s, ps0, prop) => { const [a, k, h] = armPts(s, ps0), ps = pname(ps0), LB = o.limbCol ?? LIMB, col = (side || tq) && s < 0 ? mulc(LB, 0.8) : LB;
     limbStroke(g, qc(a, k, h, 10), limb, limb * 0.9, col); geo.mao[s] = h; geo.cot[s] = k;
     if (prop && PROPS[prop]) PROPS[prop](g, h[0], h[1]);
-    ell(g, h[0], h[1], 16 * weight, 16 * weight, col, 3.5); const sg = side ? 1 : s;
+    ell(g, h[0], h[1], 16 * weight, 16 * weight, col, 3.5); const sg = side ? 1 : s; if (o.garras) garras(g, k, h, o);
     if (ps === "open") for (let i = -1; i <= 1; i++) line(g, [[h[0], h[1]], [h[0] + sg * 10 + i * 8, h[1] - 18 + Math.abs(i) * 4]], 6, LIMB);
     if (ps === "point") line(g, [[h[0], h[1]], [h[0] + sg * 22, h[1] - 3]], 7, FC);
     if (ps === "thumb") line(g, [[h[0], h[1]], [h[0] + sg * 4, h[1] - 22]], 7, FC);
@@ -1039,7 +1041,7 @@ export const rickBody3 = (g, o, opts = {}) => {
   else fo(g, b, o);
   alcas(g, b, o, view);
   dobras(g, b, o, view);
-  danoCorpo(g, b, o, d, Rn, view);
+  limpo(g, () => danoCorpo(g, b, o, d, Rn, view)); if (o.exe && EXE_CORPO[o.exe]) limpo(g, () => EXE_CORPO[o.exe](g, b, o, Rn, view));
   const shg = g.createLinearGradient(-BW * 1.2, 0, BW * 1.2, 0);
   if (tq || side) { shg.addColorStop(0, "rgba(30,15,40,0.30)"); shg.addColorStop(0.35, "rgba(0,0,0,0)"); shg.addColorStop(0.8, "rgba(255,255,255,0.06)"); shg.addColorStop(1, "rgba(30,15,40,0.12)"); }
   else { shg.addColorStop(0, "rgba(255,255,255,0.10)"); shg.addColorStop(0.55, "rgba(0,0,0,0)"); shg.addColorStop(1, "rgba(30,15,40,0.22)"); }
@@ -1050,21 +1052,25 @@ export const rickBody3 = (g, o, opts = {}) => {
   if (o.saia) saiaBaiana(g, o, opts);
   if (back && HAIR_COSTAS_FRENTE[o.hairStyle] && !(o.hat === "veu")) { /* rabo e marias caem nas costas: desenhados depois da cabeça */ }
   [[-1, L, propL], [1, R, propR]].forEach(([s, p, pr]) => { if (isFront(s, p)) drawArm(s, p, pr); });
-  danoMembros(g, geo, d, Rn, limb);
+  limpo(g, () => danoMembros(g, geo, d, Rn, limb));
   // cabeça
   g.save(); if (headTilt) { g.translate(hcx, hcy + 90); g.rotate(headTilt * D2R); g.translate(-hcx, -(hcy + 90)); }
   const hp = sup(hcx, hcy, side ? 98 : 102, 95, 2.05, 2.25, 80);
-  softShade(g, hp, hcx + (tq ? 10 : side ? 16 : 0), hcy, 100, HEAD, HEAD_SH); inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
+  const pintaCab = () => softShade(g, hp, hcx + (tq ? 10 : side ? 16 : 0), hcy, 100, o.headCol ?? HEAD, o.headSh ?? HEAD_SH); if (o.headCol) limpo(g, pintaCab); else pintaCab(); inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
   if (o.zombie) zumbiMarks3(g, o, hcx, hcy, hp, view);
   const fdx = tq ? 30 : 0;
   if (o.beard && !back) { const bc = o.beard, bk = o.beardK ?? 1, top = hcy + 62 - (1 - bk) * 20, bx = hcx + (side ? 40 : fdx), sx = (side ? 0.55 : tq ? 0.9 : 1) * bk;
     const bp = [[-72, -18], ...qc([-72, -18], [-92, 70], [-40, 104]), ...qc([-40, 104], [-20, 92], [0, 118]), ...qc([0, 118], [20, 92], [40, 104]), ...qc([40, 104], [92, 70], [72, -18]), ...qc([72, -18], [0, 20], [-72, -18])].map(([x, y]) => [bx + x * sx, top + y * bk]);
     softShade(g, bp, bx, top + 40, 90, bc, mulc(bc, 0.82)); inkRing(g, bp, 9 * weight, 0.3, Math.PI * 0.5, FC); for (const dx of [-36, -12, 12, 36]) line(g, qc([bx + dx * sx, top + 34 * bk], [bx + dx * 1.15 * sx, top + 62 * bk], [bx + dx * 0.9 * sx, top + 88 * bk]), 3, mulc(bc, 0.78)); }
   if (!back) { if (side) faceLado(g, hcx, hcy, expr, o, opts, hp);
-    else { g.save(); g.translate(hcx + fdx, hcy - 8); g.scale(1.2 * (tq ? 0.84 : 1), 1.2); g.translate(-hcx, -(hcy - 8)); face(g, hcx, hcy, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, browCol: o.beard && o.hairStyle === "bald" ? "#9a958c" : LINE }); g.restore(); }
+    else if (o.exe && EXE_ROSTO[o.exe]) { const X = EXE_ROSTO[o.exe], tf = () => { g.translate(hcx + fdx, hcy - 8); g.scale(1.2 * (tq ? 0.84 : 1), 1.2); g.translate(-hcx, -(hcy - 8)); };
+      limpo(g, () => { g.save(); P(g, hp); g.clip(); tf(); X.dentro(g, hcx, hcy, opts, o, Rn); g.restore(); });
+      inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
+      if (X.fora) limpo(g, () => { g.save(); tf(); X.fora(g, hcx, hcy, opts, o, Rn); g.restore(); }); }
+    else { g.save(); g.translate(hcx + fdx, hcy - 8); g.scale(1.2 * (tq ? 0.84 : 1), 1.2); g.translate(-hcx, -(hcy - 8)); face(g, hcx, hcy, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, nervoso: o.nervoso, browCol: o.beard && o.hairStyle === "bald" ? "#9a958c" : LINE }); g.restore(); }
     if (o.palito) palito(g, hcx + fdx + (side ? 70 : 0), hcy + 30, 1);
     if (opts.after) opts.after(g, hcx + fdx, hcy, o); }
-  danoCabeca(g, hcx, hcy, d, Rn, view, hp);
+  limpo(g, () => danoCabeca(g, hcx, hcy, d, Rn, view, hp));
   if (side && o.glasses) { const gx = hcx + 60; line(g, [[gx - 14, hcy + 2], [hcx - 30, hcy - 6]], 4); if (o.glasses === "escuro") { P(g, [[gx - 16, hcy - 8], [gx + 22, hcy - 8], [gx + 18, hcy + 22], [gx - 12, hcy + 22]]); fillLine(g, "#111216", 4); } else ell(g, gx + 2, hcy + 8, 16, 19, o.glasses === "aviator" ? "#2a2f3a" : "rgba(255,255,255,0.25)", 4); }
   if (!back && !side && o.glasses) { g.save(); g.translate(hcx + fdx, 0); if (tq) g.scale(0.9, 1);
     if (o.glasses === "escuro") { for (const s of [-1, 1]) { P(g, [[s * 4, hcy - 6], [s * 58, hcy - 8], [s * 54, hcy + 22], [s * 12, hcy + 24]]); fillLine(g, "#111216", 4); line(g, [[s * 46, hcy - 2], [s * 32, hcy + 6]], 3, "rgba(255,255,255,0.45)"); } line(g, [[-6, hcy - 4], [6, hcy - 4]], 4); if (!side) for (const s of [-1, 1]) line(g, [[s * 56, hcy - 4], [s * 100, hcy - 10]], 4); }
@@ -1234,7 +1240,9 @@ Object.assign(CAST, {
   duda: { name: "Duda", outfit: "lantejoula", top: "#e0242a", hairStyle: "curly", hair: "#2a1a14", pants: "#e0242a", shoes: "#c01e24", tiara: true, brinco: "#f2c14e" },
 });
 // desenha um personagem do mod. opts.mic = { lado: 1|-1, tipo, arm: {sa,ea}, rot } -> microfone desenhado na mão (por cima), qualquer pose
-export const drawFNF = (g, o, opts = {}) => { const after = opts.after, m = opts.mic; const op = { ...opts };
+export const drawFNF = (g, o, opts = {}) => { const f0 = g.filter; if (o.exeFiltro) { FILTRO.limpo = f0; FILTRO.ativo = true; g.filter = (f0 && f0 !== "none" ? f0 + " " : "") + o.exeFiltro; }
+  try { if (o.costasCine) return bfCostas(g, o, opts); return drawFNF0(g, o, opts); } finally { if (o.exeFiltro) { g.filter = f0; FILTRO.ativo = false; } } };
+const drawFNF0 = (g, o, opts = {}) => { const after = opts.after, m = opts.mic; const op = { ...opts };
   if (m) { const s = m.lado ?? 1, arm = { front: true, ...(m.arm ?? { sa: 62, ea: 140 }) }; if (s > 0) { op.R = arm; op.propR = null; } else { op.L = arm; op.propL = null; } }
   const geo = rickBody3(g, o, { ...op, after: (gg, cx, cy, oo) => {
     if (o.brinco) for (const s of [-1, 1]) { ell(gg, cx + s * 98, cy + 30, 9, 9, o.brinco, 3); ell(gg, cx + s * 98, cy + 52, 7, 12, o.brinco, 3); }
@@ -1270,3 +1278,177 @@ export const pilhaCaixas = (g, x, y, pulse = 0) => { const k = 1 + pulse * 0.03;
   g.save(); g.font = "bold 34px Lilita, sans-serif"; g.textAlign = "center"; g.lineWidth = 8; g.strokeStyle = FC; g.fillStyle = "#f5d23a"; g.strokeText("BLOCO DO ÚLTIMO DIA", x, y - 22); g.fillText("BLOCO DO ÚLTIMO DIA", x, y - 22); g.restore();
   return y - 380 * k; // altura do assento
 };
+
+// =====================================================================================================
+// TRIPLE TROUBLE (música secreta): o pesadelo de Quarta-Feira de Cinzas do BF — a turma em versão ".exe"
+// Cada um com um jeito próprio de estar "errado" (nada de rosto genérico):
+//  · Toninho.exe — roxo-escuro, órbitas pretas em amêndoa com pupila vermelha acesa, sorriso enorme de dentes
+//    afiados que vai de bochecha a bochecha, garras com sangue, cicatriz costurada no peito, mordida no braço.
+//  · Kaíque.exe — tudo cinza (morto), um olho é um buraco preto costurado que sangra, o outro é vermelho e aceso,
+//    boca costurada que rasga quando ele canta, headset quebrado.
+//  · Vó Zefa.exe — vermelho-sangue, olhos pretos em gota escorrendo e boca de grito esticada pra baixo
+//    (quase sem dentes), frigideira ensanguentada.
+//  · Coach Valdo.exe — metade da cara é caveira trincada, dentes podres amarelos, terno rasgado em trapos.
+//  · BF — normal, mas nervoso: sobrancelha preocupada, suor, sorriso amarelo de dente travado.
+// =====================================================================================================
+const FILTRO = { ativo: false, limpo: "none" };
+const limpo = (g, fn) => { if (!FILTRO.ativo) return fn(); const f = g.filter; g.filter = FILTRO.limpo; try { fn(); } finally { g.filter = f; } };
+const PRETO = "#070306", PRETO_S = "#0d0508";
+const brilhoVermelho = (g, x, y, r, col = "#ff2a2a") => { g.save(); g.shadowColor = col; g.shadowBlur = r * 4; ell(g, x, y, r, r, col, 0); g.shadowBlur = r * 2; ell(g, x, y, r * 0.8, r * 0.8, col, 0); g.restore(); ell(g, x - r * 0.3, y - r * 0.35, r * 0.32, r * 0.32, "#ffe0e0", 0); };
+const sombraOlho = (g, x, y, r, a = 0.5) => { const gr = g.createRadialGradient(x, y, r * 0.3, x, y, r); gr.addColorStop(0, `rgba(30,0,25,${a})`); gr.addColorStop(1, "rgba(30,0,25,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+const pontos = (g, pts, col = "#e8e0ea", n = 6, w = 9) => { line(g, pts, 4, FC); for (let i = 1; i <= n; i++) { const t = i / (n + 1), k = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1))), a = pts[k], b = pts[k + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * w, ny = dx / l * w;
+  line(g, [[a[0] - nx, a[1] - ny], [a[0] + nx, a[1] + ny]], 4.4, FC); line(g, [[a[0] - nx, a[1] - ny], [a[0] + nx, a[1] + ny]], 2, col); } };
+const dentesSerra = (g, curva, alt, para, col = "#f1ece0", passo = 2) => { for (let i = passo; i < curva.length - passo; i += passo) { const a = curva[i - 1], b = curva[i + 1], m = curva[i]; P(g, [a, b, [m[0], m[1] + para * alt]]); fillLine(g, col, 2, FC); } };
+// garras (Toninho.exe): três unhas compridas saindo da mão, na direção do antebraço, com ponta de sangue
+const garras = (g, k, h, o) => { const dx = h[0] - k[0], dy = h[1] - k[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+  limpo(g, () => { for (const j of [-1, 0, 1]) { const b0 = [h[0] + ux * 10 + nx * j * 10, h[1] + uy * 10 + ny * j * 10], a = j * 0.42, cx = Math.cos(a), sx = Math.sin(a), vx = ux * cx - uy * sx, vy = ux * sx + uy * cx;
+    const tip = [b0[0] + vx * 30 - nx * 6, b0[1] + vy * 30 - ny * 6], mid = [b0[0] + vx * 18 + nx * 4, b0[1] + vy * 18 + ny * 4];
+    line(g, qc(b0, mid, tip, 8), 8, FC); line(g, qc(b0, mid, tip, 8), 4, "#ece4f0"); ell(g, tip[0], tip[1], 3.4, 3.4, SANGUE_B, 1.4); }
+    escorrido(g, h[0] + ux * 6, h[1] + uy * 6 + 4, 14, 2.6); }); };
+
+// ---------- BF nervoso ----------
+EYES.nervo = (g, x, y) => { ell(g, x, y + 1, 8.5, 12, FC, 0); ell(g, x - 2.6, y - 4, 2.6, 3.2, "#ffffff", 0); };
+RMOUTH.grinNervoso = (g, x, y) => { const top = qc([x - 40, y - 2], [x, y + 8], [x + 40, y - 2], 16), bot = qc([x + 40, y - 2], [x, y + 36], [x - 40, y - 2], 16);
+  P(g, [...top, ...bot]); fillLine(g, "#ffffff", 0); g.save(); P(g, [...top, ...bot]); g.clip(); line(g, qc([x - 40, y + 10], [x, y + 20], [x + 40, y + 10]), 3, FC); for (let i = -2; i <= 2; i++) line(g, [[x + i * 13, y - 6], [x + i * 13 + 1, y + 34]], 2.6, FC); g.restore();
+  const w = []; for (let i = 0; i <= 16; i++) { const p = top[i]; w.push([p[0], p[1] + 1.6 * Math.sin(i * 2.1)]); } line(g, w, 5.5, FC); line(g, bot, 5.5, FC); };
+const NERVO_BOCA = { grin: "grinNervoso", smile: "grinNervoso", smirk: "squiggle", flat: "squiggle" };
+TALKM.grinNervoso = ["grinNervoso", "open"];
+
+// ---------- rostos .exe (unidades do rosto: cabeça ~85 de raio; (cx, cy) = centro da cabeça) ----------
+const EXE_ROSTO = {
+  toninho: {
+    dentro: (g, cx, cy, op, o, R) => { const t = op.talk ?? 0, ab = t > 0 ? 0.3 + 0.7 * t : 0, fecha = op.expr === "grin" && !t;
+      for (const s of [-1, 1]) sombraOlho(g, cx + s * 30, cy - 16, 48, 0.55);
+      for (const s of [-1, 1]) { const ini = [cx + s * 5, cy - 6], fim = [cx + s * 58, cy - 32];
+        P(g, [ini, ...qc(ini, [cx + s * 22, cy - 42], fim, 12), ...qc(fim, [cx + s * 40, cy + 8], ini, 12)]); fillLine(g, PRETO, 4.5, FC);
+        brilhoVermelho(g, cx + s * 29, cy - 17, 4.4); }
+      escorrido(g, cx - 30, cy - 2, 44, 3.4, PRETO_S); escorrido(g, cx - 42, cy - 6, 20, 2.4, PRETO_S); escorrido(g, cx + 33, cy - 3, 26, 3, PRETO_S);
+      for (const s of [-1, 1]) line(g, [[cx + s * 2, cy - 30], [cx + s * 60, cy - 54]], 7.5, FC);
+      const L = 76, top = qc([cx - L, cy - 4], [cx, cy + 34], [cx + L, cy - 4], 26), fundo = cy + (fecha ? 46 : 62 + ab * 52), bot = qc([cx + L, cy - 4], [cx, fundo], [cx - L, cy - 4], 26);
+      P(g, [...top, ...bot]); fillLine(g, "#1a0306", 0);
+      g.save(); P(g, [...top, ...bot]); g.clip(); if (ab > 0.3) ell(g, cx + 8, cy + 34 + ab * 26, 26, 12, "#7d1f2c", 0); line(g, top, 7, "#7a1020"); line(g, bot, 6, "#7a1020");
+      dentesSerra(g, top, fecha ? 18 : 15, 1); dentesSerra(g, bot, fecha ? 18 : 13, -1); g.restore();
+      P(g, [...top, ...bot]); fillLine(g, null, 5.5, FC);
+      for (const s of [-1, 1]) line(g, qc([cx + s * (L + 2), cy - 16], [cx + s * (L + 10), cy - 2], [cx + s * (L - 2), cy + 12]), 4, FC);
+      pontos(g, [[cx + 46, cy + 50], [cx + 64, cy + 34], [cx + 78, cy + 30]], "#cfc3dc", 3, 6); },
+    fora: (g, cx, cy, op) => { const t = op.talk ?? 0; escorrido(g, cx - 66, cy + 8, 26 + 20 * t, 3.2); escorrido(g, cx + 62, cy + 10, 42, 3.8); escorrido(g, cx + 14, cy + 70 + 30 * t, 22, 3); },
+  },
+  kaique: {
+    dentro: (g, cx, cy, op, o, R) => { const t = op.talk ?? 0, yE = cy - 12;
+      sombraOlho(g, cx - 28, yE, 44, 0.6); sombraOlho(g, cx + 28, yE, 40, 0.35);
+      blobPath(g, cx - 28, yE, 22, rng(77), 1.1, 11); g.fillStyle = PRETO; g.fill(); g.lineWidth = 4.5; g.strokeStyle = FC; g.stroke();
+      for (const k of [-1, 0, 1]) { const x = cx - 28 + k * 12; line(g, [[x - 5, yE - 30], [x + 5, yE - 16]], 2.6, "#5a5a5a"); line(g, [[x + 5, yE - 30], [x - 5, yE - 16]], 2.6, "#5a5a5a"); }
+      escorrido(g, cx - 34, yE + 14, 64, 4.4, SANGUE_B); escorrido(g, cx - 20, yE + 16, 38, 3.2, SANGUE); escorrido(g, cx - 44, yE + 10, 22, 2.6, SANGUE);
+      g.save(); g.shadowColor = "#ff1010"; g.shadowBlur = 26; ell(g, cx + 28, yE, 22, 22, "#c8101c", 0); g.restore(); ell(g, cx + 28, yE, 22, 22, "#c8101c", 5);
+      ell(g, cx + 28, yE, 13, 13, "#e8262f", 0); ell(g, cx + 29, yE + 1, 8, 8, PRETO, 0); ell(g, cx + 21, yE - 8, 4.4, 3.4, "#ffd6d6", 0);
+      line(g, qc([cx + 8, yE + 26], [cx + 28, yE + 34], [cx + 50, yE + 24]), 3, "rgba(40,40,40,0.6)");
+      line(g, [[cx - 10, cy - 46], [cx - 50, cy - 36]], 6.5, FC); line(g, qc([cx + 10, cy - 52], [cx + 34, cy - 64], [cx + 54, cy - 50]), 6.5, FC);
+      const my = cy + 32, w = 30, gap = t > 0 ? 4 + 18 * t : 0;
+      if (gap) { P(g, [...qc([cx - w, my], [cx, my - gap * 1.2], [cx + w, my], 12), ...qc([cx + w, my], [cx, my + gap * 1.6], [cx - w, my], 12)]); fillLine(g, "#120306", 4, FC); ell(g, cx + 4, my + gap * 0.5, 10, gap * 0.35, "#5c1a22", 0); }
+      else line(g, qc([cx - w, my], [cx, my + 4], [cx + w, my]), 5, FC);
+      for (let i = -3; i <= 3; i++) { const x = cx + i * 9.5, up = gap * 0.6, dn = gap * 0.8;
+        if (gap && Math.abs(i) < 2) { line(g, [[x - 3, my - 10 - up], [x + 1, my - 3 - up]], 2.6, "#3a3a3a"); line(g, [[x + 1, my + 3 + dn], [x - 2, my + 10 + dn]], 2.6, "#3a3a3a"); continue; }
+        line(g, [[x - 4, my - 9], [x + 4, my + 9]], 2.8, "#3a3a3a"); line(g, [[x + 4, my - 9], [x - 4, my + 9]], 2.8, "#3a3a3a"); }
+      for (const [i, l] of [[-2, 14], [-1, 26], [0, 18], [1, 30], [2, 12]]) escorrido(g, cx + i * 11, my + 8 + gap * 0.8, l + 10 * t, 2.8, i % 2 ? SANGUE_B : SANGUE);
+      line(g, [[cx + 70, cy - 64], [cx + 58, cy - 50], [cx + 66, cy - 42], [cx + 52, cy - 30]], 3.4, FC); },
+    fora: (g, cx, cy, op) => { escorrido(g, cx - 34, cy + 66, 30, 3.6, SANGUE_B); escorrido(g, cx + 6, cy + 74, 18 + 16 * (op.talk ?? 0), 3); },
+  },
+  zefa: {
+    dentro: (g, cx, cy, op, o, R) => { const t = op.talk ?? 0, ab = op.expr === "grin" && !t ? 0.55 : 0.75 + 0.25 * t;
+      for (const s of [-1, 1]) { line(g, qc([cx + s * 54, cy - 34], [cx + s * 66, cy + 22], [cx + s * 44, cy + 74]), 4, "rgba(70,20,20,0.55)"); line(g, qc([cx + s * 40, cy + 2], [cx + s * 46, cy + 36], [cx + s * 32, cy + 70]), 3, "rgba(70,20,20,0.4)"); }
+      for (const s of [-1, 1]) { sombraOlho(g, cx + s * 28, cy - 18, 46, 0.6);
+        const top = [cx + s * 20, cy - 50], bot = [cx + s * 30, cy + 18];
+        P(g, [top, ...qc(top, [cx + s * 56, cy - 40], bot, 14), ...qc(bot, [cx + s * 4, cy - 14], top, 14)]); fillLine(g, PRETO, 4.5, FC);
+        escorrido(g, cx + s * 30, cy + 12, 30 + (s > 0 ? 18 : 4), 3.8, PRETO_S);
+        for (let k = 0; k < 3; k++) line(g, [[cx + s * 56, cy - 30 + k * 10], [cx + s * 70, cy - 36 + k * 12]], 2.4, "rgba(70,20,20,0.55)"); }
+      const rx = 22 + 8 * ab, ry = 26 + 22 * ab, my = cy + 26 + ry, boca = sup(cx, my, rx, ry, 2.1, 1.7, 48);
+      P(g, boca); fillLine(g, PRETO, 0);
+      g.save(); P(g, boca); g.clip(); ell(g, cx, my + ry * 0.75, rx * 0.7, ry * 0.4, "#3a0a10", 0);
+      P(g, [[cx - 14, my - ry - 2], [cx - 4, my - ry - 2], [cx - 5, my - ry + 13], [cx - 13, my - ry + 11]]); fillLine(g, "#efe6cc", 2, FC);
+      P(g, [[cx + 8, my - ry - 2], [cx + 16, my - ry - 2], [cx + 15, my - ry + 8], [cx + 9, my - ry + 10]]); fillLine(g, "#d8c48a", 2, FC);
+      P(g, [[cx - 2, my + ry + 2], [cx + 7, my + ry + 2], [cx + 6, my + ry - 9], [cx - 1, my + ry - 8]]); fillLine(g, "#d8c48a", 2, FC); g.restore();
+      P(g, boca); fillLine(g, null, 5.5, FC); line(g, qc([cx - rx + 4, my - ry * 0.6], [cx, my - ry - 6], [cx + rx - 4, my - ry * 0.6]), 3, "#6a1a20");
+      escorrido(g, cx - rx + 2, my - ry * 0.2, 22, 3); escorrido(g, cx + rx - 4, my, 30, 3.4); },
+    fora: (g, cx, cy, op) => { escorrido(g, cx - 6, cy + 76, 26 + 14 * (op.talk ?? 0), 4); },
+  },
+  valdo: {
+    dentro: (g, cx, cy, op, o, R) => { const t = op.talk ?? 0, ab = t > 0 ? 0.35 + 0.65 * t : 0.2;
+      const R2 = rng(91), borda = []; for (let i = 0; i <= 16; i++) borda.push([cx + 6 + (i % 2 ? 9 : -7) * (0.6 + R2() * 0.6) - i * 0.6, cy - 96 + i * 12]);
+      const cav = [...borda, [cx + 130, cy + 100], [cx + 130, cy - 100]];
+      const gr = g.createLinearGradient(cx, cy - 80, cx + 90, cy + 80); gr.addColorStop(0, "#f8f2e0"); gr.addColorStop(1, "#cfc2a0"); P(g, cav); g.fillStyle = gr; g.fill(); g.save(); P(g, cav); g.clip(); sombraOlho(g, cx + 50, cy + 30, 34, 0.28); sombraOlho(g, cx + 70, cy - 50, 30, 0.18); line(g, qc([cx + 18, cy + 12], [cx + 52, cy + 2], [cx + 84, cy + 14]), 3, "rgba(90,70,40,0.45)"); g.restore();
+      for (const [x0, y0, pts] of [[cx + 58, cy - 72, [[-10, 18], [4, 30], [-8, 44]]], [cx + 74, cy + 8, [[-14, 8], [-6, 22], [-20, 30]]], [cx + 40, cy - 46, [[12, 10], [6, 22]]]]) { const pp = [[x0, y0]]; let x = x0, y = y0; for (const [a, b] of pts) pp.push([x0 + a, y0 + b]); line(g, pp, 3, FC); }
+      sombraOlho(g, cx + 32, cy - 14, 40, 0.5); blobPath(g, cx + 32, cy - 14, 22, rng(33), 1.05, 10); g.fillStyle = PRETO; g.fill(); g.lineWidth = 4; g.strokeStyle = FC; g.stroke(); brilhoVermelho(g, cx + 34, cy - 12, 4);
+      P(g, [[cx + 8, cy + 2], [cx + 20, cy + 6], [cx + 16, cy + 22], [cx + 10, cy + 18]]); fillLine(g, PRETO, 2.4, FC);
+      line(g, borda, 10, "#5e1019"); line(g, borda, 4, "#b8323e"); for (let i = 2; i < borda.length - 2; i += 3) { const [x, y] = borda[i]; P(g, [[x - 2, y - 6], [x - 14, y + 4], [x - 4, y + 10]]); fillLine(g, o.headCol ?? HEAD, 2, FC); }
+      sombraOlho(g, cx - 28, cy - 12, 40, 0.5); ell(g, cx - 28, cy - 12, 15, 18, PRETO, 4); brilhoVermelho(g, cx - 27, cy - 10, 3.6);
+      escorrido(g, cx - 30, cy + 4, 34, 3.2, PRETO_S); escorrido(g, cx - 18, cy + 4, 20, 2.4, SANGUE_B);
+      line(g, [[cx - 8, cy - 40], [cx - 56, cy - 54]], 7.5, FC);
+      const top = qc([cx - 58, cy + 18], [cx, cy + 36], [cx + 64, cy + 14], 22), fundo = cy + 54 + ab * 46, bot = qc([cx + 64, cy + 14], [cx + 6, fundo + 14], [cx - 58, cy + 18], 22);
+      P(g, [...top, ...bot]); fillLine(g, "#1d0507", 0);
+      g.save(); P(g, [...top, ...bot]); g.clip(); ell(g, cx + 4, fundo - 6, 24, 11, "#9a5a5f", 0);
+      const cores = ["#d9c36a", "#bfa046", "#8c7330", "#cdb35a"], falta = new Set([3, 7, 12]);
+      for (let i = 1; i < top.length - 1; i += 2) { if (falta.has(i)) continue; const [x, y] = top[i]; const h = 12 + ((i * 7) % 6); P(g, [[x - 5.5, y - 4], [x + 5.5, y - 4], [x + 5, y + h], [x - 4.5, y + h - 2]]); fillLine(g, cores[i % 4], 2, FC); }
+      for (let i = 3; i < bot.length - 3; i += 2) { if (i === 9 || i === 15) continue; const [x, y] = bot[i]; const h = 9 + ((i * 5) % 5); P(g, [[x - 5, y + 4], [x + 5, y + 4], [x + 4, y - h], [x - 4, y - h + 2]]); fillLine(g, cores[(i + 1) % 4], 2, FC); }
+      g.restore(); P(g, [...top, ...bot]); fillLine(g, null, 5, FC);
+      P(g, [[cx - 30, fundo + 12], [cx - 6, fundo + 14], [cx - 14, fundo + 34], [cx - 20, fundo + 26], [cx - 26, fundo + 36]]); fillLine(g, "#1d1714", 3, FC); },
+    fora: (g, cx, cy, op) => { escorrido(g, cx + 6, cy + 72, 40, 4); escorrido(g, cx + 44, cy + 62, 22, 3); },
+  },
+};
+// ---------- marcas no corpo (por dentro do recorte do corpo) ----------
+const EXE_CORPO = {
+  toninho: (g, b) => { pontos(g, [[b.cx - 50, b.y0 + 40], [b.cx - 20, b.y0 + 80], [b.cx + 10, b.y0 + 96], [b.cx + 46, b.y0 + 140]], "#e6dcea", 6, 10); },
+  kaique: (g, b) => { pontos(g, [[b.cx + 40, b.y0 + 30], [b.cx + 20, b.y0 + 70], [b.cx + 34, b.y0 + 110]], "#bdbdbd", 4, 8); },
+  zefa: (g, b, o, R) => { for (const [x, y, r] of [[-30, 50, 12], [36, 120, 9], [-10, 160, 14]]) mancha(g, b.cx + x, b.y0 + y, r, R, SANGUE, SANGUE_B, 2); },
+  valdo: (g, b, o, R) => { const y0 = b.y1 - 64, pts = [[b.x0 - 30, b.y1 + 30]]; for (let x = b.x0 - 30, i = 0; x <= b.x1 + 30; x += 14, i++) pts.push([x, y0 + (i % 2 ? 0 : 26 + (i * 13) % 18)]); pts.push([b.x1 + 30, b.y1 + 30]);
+    P(g, pts); fillLine(g, "rgba(20,10,24,0.92)", 0); line(g, pts.slice(1, -1), 3, FC);
+    for (const [x, y] of [[-44, 30], [40, 90]]) { const q = []; for (let i = 0; i < 9; i++) q.push([b.cx + x + (i % 2 ? 10 : -10), b.y0 + y + i * 9]); line(g, q, 3, FC); } },
+};
+PROPS.panSangue = (g, x, y) => { PROPS.pan(g, x, y); limpo(g, () => { const R = rng(5); mancha(g, x - 14, y - 66, 20, R); mancha(g, x + 14, y - 44, 11, R); escorrido(g, x - 30, y - 34, 26, 3.6); escorrido(g, x + 4, y - 24, 40, 4.2); for (let i = 0; i < 5; i++) ell(g, x - 40 + R() * 60, y - 100 + R() * 30, 3 + R() * 3, 3 + R() * 3, SANGUE, 1.4); }); };
+Object.assign(CAST, {
+  toninhoExe: { ...CAST.toninho3, name: "Toninho.exe", exe: "toninho", hatCol: "#3a2266", bag: "#2c1a4d", top: "#4a2d7a", pants: "#1c1733", nuca: "#120c1c", headCol: "#ddd3e6", headSh: "#9283a8", limbCol: "#2a1c2c", garras: true, shoes: "#1a1220",
+    exeFiltro: "saturate(0.9) brightness(0.96)", dano: { sangue: [{ onde: "peito", k: 1.1, grande: true }, { onde: "barra", k: 0.8 }], rasgado: ["barriga"], mordida: ["bracoE"] } },
+  kaiqueExe: { ...CAST.kaique3, name: "Kaíque.exe", exe: "kaique", headCol: "#c4c4c4", headSh: "#7c7c7c", exeFiltro: "grayscale(1) contrast(1.12) brightness(0.9)", dano: { sangue: [{ onde: "gola", k: 0.9 }, { onde: "maoE", k: 0.9 }], rasgado: ["ombroD", "barra"] } },
+  zefaExe: { ...CAST.zefa3, name: "Vó Zefa.exe", exe: "zefa", hatCol: "#5a1016", top: "#6e1a1e", headCol: "#ead5c6", headSh: "#a88078", limbCol: "#2e1a18", exeFiltro: "sepia(0.35) saturate(1.35) brightness(0.84)", dano: { sangue: [{ onde: "maoE", k: 1 }], rasgado: ["ladoE"], mordida: ["bracoD"] } },
+  valdoExe: { ...CAST.valdo3, name: "Coach Valdo.exe", exe: "valdo", top: "#3d1f52", headCol: "#d9bfb4", headSh: "#93766e", exeFiltro: "saturate(0.7) brightness(0.92)", dano: { sangue: [{ onde: "gola", k: 1.1, grande: true }, { onde: "barriga", k: 0.8 }], rasgado: ["peito", "ombroE"] } },
+  bfNervoso: { ...CAST.bf, name: "Boyfriend", nervoso: true, dano: { suor: 0.8, palidez: 0.35 } },
+  bfCostas: { ...CAST.bf, name: "Boyfriend (de costas)", costasCine: true },
+});
+
+// ---------- BF de costas, por cima do ombro (plano de cinema da parte do Toninho.exe) ----------
+// origem (0, 0) = centro da borda de baixo do quadro (o corpo sai cortado pela borda da tela)
+// op: { rot, dy, sq, cab: [dx, dy, giro], R: [cotovelo x, y, mão x, y], L: [...], micRot, suor (0..1), gotas (fase), tint }
+export const bfCostas = (g, o, op = {}) => { const hc = o.hair ?? "#35b6dc", cc = o.hatCol ?? "#e0303a", TEE = "#f7f5f0";
+  // mesmas medidas do BF de frente (criança: cabeça 100, corpo 62 x 170), só que visto por trás e cortado na cintura
+  g.save(); g.translate(0, op.dy ?? 0); if (op.rot) { g.translate(0, 40); g.rotate(op.rot); g.translate(0, -40); } const sq = op.sq ?? 0; if (sq) g.scale(1 + sq * 0.6, 1 - sq);
+  const BW = 62, bodyBot = 46, bodyTop = bodyBot - 170, [cdx, cdy, giro] = op.cab ?? [0, 0, 0], hx = cdx, hy = bodyTop - 62 + cdy, limb = 24;
+  const R = op.R ?? [118, -128, 92, -206], L = op.L ?? [-84, -60, -82, 10], SH = (s) => [s * (BW - 8), bodyTop + 52];
+  // cabelo espetado dos lados (o mesmo de frente) fica atrás de tudo
+  g.save(); g.translate(hx, hy); g.rotate(giro ?? 0); g.scale(-1, 1); HAIR_BEHIND.bfHair(g, 0, 0, o); g.restore();
+  // braços, mão e microfone (a mão do microfone aparece do lado da cabeça)
+  for (const [s, A] of [[1, R], [-1, L]]) { const sh = SH(s); limbStroke(g, qc(sh, [A[0], A[1]], [A[2], A[3]], 12), limb, limb * 0.9, LIMB); }
+  g.save(); g.translate(R[2], R[3]); g.rotate(op.micRot ?? -0.45); g.scale(1.25, 1.25); PROPS.microfone(g, 0, -26); g.restore(); ell(g, R[2], R[3], 17, 17, LIMB, 3.5); line(g, [[R[2] - 13, R[3] - 6], [R[2] - 4, R[3] - 10]], 6, FC);
+  ell(g, L[2], L[3], 16, 16, LIMB, 3.5);
+  // costas: a mesma pílula do corpo, camiseta branca lisa atrás
+  const bcy = (bodyTop + bodyBot) / 2, pill = sup(0, bcy, BW, 85, 2.2, 2.5).map(([x, y]) => [x * (1 + 0.13 * (y - bcy) / 85), y]);
+  g.save(); P(g, pill); g.clip(); g.fillStyle = TEE; g.fillRect(-BW * 1.5, bodyTop - 10, BW * 3, 200);
+  line(g, qc([-BW - 10, bodyTop + 34], [0, bodyTop + 46], [BW + 10, bodyTop + 30]), 2.6, "#cfc8bb"); line(g, qc([4, bodyTop + 14], [0, bodyTop + 90], [6, bodyBot]), 2.4, "rgba(40,20,30,0.16)");
+  if (op.suor) { ell(g, -6, bodyTop + 70, 22 * op.suor, 32 * op.suor, "rgba(110,140,165,0.16)", 0); }
+  const shg = g.createLinearGradient(-BW * 1.2, 0, BW * 1.2, 0); shg.addColorStop(0, "rgba(255,255,255,0.10)"); shg.addColorStop(0.55, "rgba(0,0,0,0)"); shg.addColorStop(1, "rgba(30,15,40,0.22)"); g.fillStyle = shg; g.fillRect(-BW * 1.5, bodyTop - 10, BW * 3, 200);
+  g.restore(); inkRing(g, pill, 11, 0.35, Math.PI * 0.5, FC);
+  if (op.Lfrente) { const sh = SH(-1); limbStroke(g, qc(sh, [L[0], L[1]], [L[2], L[3]], 12), limb, limb * 0.9, LIMB); ell(g, L[2], L[3], 16, 16, LIMB, 3.5); if (op.punho) line(g, [[L[2] + 12, L[3] - 8], [L[2] + 4, L[3] - 16]], 6, FC); }
+  // cabeça por trás: o boné virado pra trás mostra a aba azul pra câmera; o cabelo ciano cobre a nuca
+  g.save(); g.translate(hx, hy); g.rotate(giro ?? 0);
+  const cab = sup(0, 0, 102, 95, 2.05, 2.25, 80); softShade(g, cab, 0, 0, 100, HEAD, HEAD_SH); inkRing(g, cab, 12, 0.35, Math.PI * 0.5, FC);
+  const cabelo = [[-106, -40], [106, -40]]; const N = 12; for (let i = 0; i <= N; i++) { const a = (-8 + i * 196 / N) * D2R, r = i % 2 ? 92 : 112; cabelo.push([Math.cos(a) * r * 1.02, Math.sin(a) * r * 0.9 + 2]); }
+  softShade(g, cabelo, 0, -20, 120, hc, mulc(hc, 0.62)); inkRing(g, cabelo, 8, 0.3, Math.PI * 0.5, FC);
+  for (const dx of [-54, -20, 16, 50]) line(g, qc([dx * 0.6, -30], [dx * 1.05, 20], [dx * 1.2, 66]), 3, mulc(hc, 0.66)); line(g, qc([-64, -16], [-36, -26], [-8, -22]), 5, "rgba(255,255,255,0.35)");
+  const cy = -24, dome = [[-104, cy - 30], ...qc([-104, cy - 30], [-112, cy - 150], [0, cy - 146]), ...qc([0, cy - 146], [112, cy - 150], [104, cy - 30])];
+  softShade(g, dome, 0, cy - 100, 110, cc, mulc(cc, 0.7)); inkRing(g, dome, 9, 0.3, Math.PI * 0.5, FC);
+  for (const dx of [-50, 0, 50]) line(g, qc([0, cy - 146], [dx * 0.9, cy - 110], [dx * 1.5, cy - 34]), 3, mulc(cc, 0.62)); ell(g, 0, cy - 146, 9, 6, mulc(cc, 0.85), 3.5); line(g, qc([-60, cy - 120], [-20, cy - 136], [20, cy - 134]), 7, "rgba(255,255,255,0.35)");
+  const aba = [...qc([-106, cy - 32], [0, cy - 12], [106, cy - 32], 16), ...qc([106, cy - 32], [112, cy + 6], [64, cy + 16], 10), ...qc([64, cy + 16], [0, cy + 28], [-64, cy + 16], 12), ...qc([-64, cy + 16], [-112, cy + 6], [-106, cy - 32], 10)];
+  softShade(g, aba, 0, cy, 100, "#2d4fa8", "#1d3478"); inkRing(g, aba, 7, 0.3, Math.PI * 0.5, FC); line(g, qc([-88, cy - 22], [0, cy - 2], [88, cy - 22]), 2.6, "rgba(255,255,255,0.28)");
+  // gotas de suor pulando da cabeça (nervoso)
+  if (op.suor) { const f = op.gotas ?? 0; for (const [x, y, vx, k, d] of [[-106, 10, -1, 1, 0], [110, -16, 1, 0.85, 0.45], [-90, -70, -1, 0.75, 0.7]]) { const u = (f + d) % 1; if (u > 0.8) continue; const gx = x + vx * u * 50, gy = y - 24 * Math.sin(u * Math.PI) + u * 36;
+    P(g, [[gx, gy - 14 * k], [gx - 8 * k, gy + 2 * k], ...qc([gx - 8 * k, gy + 2 * k], [gx, gy + 14 * k], [gx + 8 * k, gy + 2 * k], 6)]); fillLine(g, "#8fd0f5", 3, FC); ell(g, gx - 2.6 * k, gy - 1, 2.2 * k, 3 * k, "#fff", 0); } }
+  g.restore();
+  g.restore(); };

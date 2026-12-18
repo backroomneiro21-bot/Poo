@@ -1,0 +1,2 @@
+Liga (1) ou desliga (0) o plano de cinema do Toninho.exe:
+BF de costas, câmera parada, faixas pretas.

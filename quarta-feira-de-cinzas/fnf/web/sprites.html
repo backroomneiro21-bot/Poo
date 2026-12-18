@@ -3,7 +3,8 @@
 <script type="module">
 import { TODOS as TODOS0 } from './anims.js';
 import { VIP } from './anims_vip.js';
-const TODOS = [...TODOS0, ...VIP];
+import { EXE } from './anims_exe.js';
+const TODOS = [...TODOS0, ...VIP, ...EXE];
 import { desenhaPose } from './desenha.js';
 await document.fonts.load('30px Lilita');
 // gera a sprite sheet (formato Sparrow, igual ao do FNF/Psych Engine) de um personagem

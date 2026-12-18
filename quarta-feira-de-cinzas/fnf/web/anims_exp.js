@@ -266,3 +266,4 @@ export const VALDO = pers(CAST.valdo3, 'valdo-qfc', [201, 162, 58], 0.7, 'micCoa
 
 export const EXP = [KAIQUE, BALTAZAR, MARI, ZEFA, HELENA, VALDO];
 export const ESPECIAL = { 'kaique-qfc': 'gg', 'baltazar-qfc': 'relatorio', 'mari-qfc': 'buzinaco', 'zefa-qfc': 'pa', 'helena-qfc': 'gota', 'valdo-qfc': 'spray' };
+export { pers, KF, ease, saida, linear, passa, degrau };

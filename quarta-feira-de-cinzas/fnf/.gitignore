@@ -13,3 +13,6 @@ chromatic/amigo_vogais/
 chromatic/eu_slides/
 chromatic/trevor/
 chromatic/trevor_vogais/
+# Triple Trouble (música secreta): o que é baixado do GameBanana fica só local (tools/baixa_triple_trouble.py baixa de novo)
+fontes/triple_trouble/
+build/cover_tt/*.wav

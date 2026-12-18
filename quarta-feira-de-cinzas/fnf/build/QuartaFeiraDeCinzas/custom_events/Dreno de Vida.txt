@@ -1,0 +1,2 @@
+Cada nota do oponente tira vida do BF (nunca mata).
+Valor 1: força (0.5 = fraco, 1 = forte). Valor 2: não usado.

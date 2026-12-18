@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#140709}</style></head><body>
+<canvas id="c" width="1600" height="720"></canvas>
+<script type="module">
+// vídeo das animações .exe lado a lado: cada um faz idle → LEFT → DOWN → UP → RIGHT (18 quadros cada, 24 fps), pra ver que ninguém se mexe igual
+import { TONINHO_EXE, KAIQUE_EXE, ZEFA_EXE, VALDO_EXE, BF_COSTAS } from './anims_exe.js';
+import { desenhaPose } from './desenha.js';
+await document.fonts.load('30px Lilita');
+const L = [[TONINHO_EXE, 'TONINHO.EXE', 'predador em stop-motion'], [KAIQUE_EXE, 'KAÍQUE.EXE', 'boneco quebrado que flutua'], [ZEFA_EXE, 'VÓ ZEFA.EXE', 'treme e golpeia pesado'],
+  [VALDO_EXE, 'COACH VALDO.EXE', 'palestrante agachado'], [BF_COSTAS, 'BF (de costas)', 'plano de cinema']];
+// escala fixa por personagem: a altura do idle vira ~420 px (o movimento fica do tamanho certo, relativo a ele)
+const ESC = new Map(L.map(([ch]) => { const cv = document.createElement('canvas'); cv.width = ch.quadro[0]; cv.height = ch.quadro[1]; const cg = cv.getContext('2d');
+  desenhaPose(cg, ch, ch.anims.idle.f(0), ch.origem[0], ch.origem[1]); const d = cg.getImageData(0, 0, cv.width, cv.height).data; let y0 = cv.height;
+  for (let y = 0; y < cv.height && y0 === cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 10) { y0 = y; break; }
+  return [ch, (ch === BF_COSTAS ? 270 : 330) / (ch.origem[1] - y0)]; }));
+const SEQ = ['idle', 'singLEFT', 'singDOWN', 'singUP', 'singRIGHT'], SEG = 18, c = document.getElementById('c'), g = c.getContext('2d');
+window.desenha = (t) => {
+  const gr = g.createLinearGradient(0, 0, 0, 720); gr.addColorStop(0, '#3a0d12'); gr.addColorStop(1, '#0d0405'); g.fillStyle = gr; g.fillRect(0, 0, 1600, 720);
+  const s = Math.floor(t / SEG) % SEQ.length, i = t % SEG, an = SEQ[s];
+  L.forEach(([ch, nome, jeito], k) => { const A = ch.anims[an], f = Math.min(i, A.n - 1); const cv = document.createElement('canvas'); cv.width = ch.quadro[0]; cv.height = ch.quadro[1];
+    desenhaPose(cv.getContext('2d'), ch, A.f(f), ch.origem[0], ch.origem[1]); const W = 310, sc = ESC.get(ch);
+    const x = 10 + k * 318; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x, 90, W, 560);
+    g.save(); g.beginPath(); g.rect(x, 90, W, 560); g.clip(); const pe = ch === BF_COSTAS ? 650 : 630; g.drawImage(cv, x + W / 2 - ch.origem[0] * sc, pe - ch.origem[1] * sc, cv.width * sc, cv.height * sc); g.restore();
+    g.fillStyle = '#ff5a5a'; g.font = '30px Lilita'; g.textAlign = 'center'; g.fillText(nome, x + W / 2, 50); g.fillStyle = '#e8c9cf'; g.font = '19px Lilita'; g.fillText(jeito, x + W / 2, 78);
+    g.fillStyle = '#ffd0d0'; g.font = '24px Lilita'; g.fillText(an === 'idle' ? 'IDLE' : an.replace('sing', ''), x + W / 2, 690); });
+  g.textAlign = 'left'; g.fillStyle = '#7a2a30'; g.font = '16px Lilita'; g.fillText('Triple Trouble · Quarta-Feira de Cinzas · 24 fps', 12, 714);
+};
+window.desenha(0); window.pronto = true;
+</script></body></html>

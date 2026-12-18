@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quarta-Feira de Cinzas FNF mod -->
+<TextureAtlas imagePath="menu_bf-nervoso.png">
+	<SubTexture name="M bf-nervoso idle0000" x="1006" y="795" width="160" height="239" frameX="-14" frameY="-41" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0001" x="1168" y="795" width="160" height="239" frameX="-14" frameY="-41" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0002" x="342" y="795" width="157" height="248" frameX="-17" frameY="-32" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0003" x="501" y="795" width="157" height="248" frameX="-17" frameY="-32" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0004" x="1014" y="535" width="154" height="256" frameX="-17" frameY="-24" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0005" x="1170" y="535" width="154" height="256" frameX="-17" frameY="-24" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0006" x="0" y="272" width="151" height="261" frameX="-19" frameY="-19" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0007" x="153" y="272" width="151" height="261" frameX="-19" frameY="-19" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0008" x="306" y="272" width="152" height="258" frameX="-17" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0009" x="460" y="272" width="152" height="258" frameX="-17" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0010" x="614" y="272" width="152" height="258" frameX="-18" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0011" x="768" y="272" width="152" height="258" frameX="-18" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0012" x="922" y="272" width="152" height="258" frameX="-17" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso idle0013" x="1076" y="272" width="152" height="258" frameX="-17" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0000" x="660" y="0" width="165" height="264" frameX="-4" frameY="-13" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0001" x="827" y="0" width="165" height="264" frameX="-4" frameY="-13" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0002" x="0" y="0" width="163" height="270" frameX="-4" frameY="0" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0003" x="165" y="0" width="163" height="270" frameX="-4" frameY="0" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0004" x="330" y="0" width="163" height="269" frameX="-5" frameY="-3" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0005" x="495" y="0" width="163" height="269" frameX="-5" frameY="-3" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0006" x="994" y="0" width="167" height="263" frameX="-2" frameY="-15" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0007" x="1163" y="0" width="167" height="263" frameX="-2" frameY="-15" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0008" x="0" y="1051" width="173" height="238" frameX="0" frameY="-42" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0009" x="175" y="1051" width="173" height="238" frameX="0" frameY="-42" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0010" x="660" y="795" width="171" height="248" frameX="-1" frameY="-32" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0011" x="833" y="795" width="171" height="248" frameX="-1" frameY="-32" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0012" x="0" y="795" width="169" height="254" frameX="-1" frameY="-26" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0013" x="171" y="795" width="169" height="254" frameX="-1" frameY="-26" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0014" x="0" y="535" width="167" height="258" frameX="-3" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0015" x="169" y="535" width="167" height="258" frameX="-3" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0016" x="338" y="535" width="167" height="258" frameX="-3" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0017" x="507" y="535" width="167" height="258" frameX="-3" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0018" x="676" y="535" width="167" height="258" frameX="-3" frameY="-22" frameWidth="174" frameHeight="280"/>
+	<SubTexture name="M bf-nervoso hey0019" x="845" y="535" width="167" height="258" frameX="-3" frameY="-22" frameWidth="174" frameHeight="280"/>
+</TextureAtlas>

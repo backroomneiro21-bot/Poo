@@ -787,6 +787,8 @@ exec(open(os.path.join(AQUI, 'bloco_frigideira.py')).read())
 exec(open(os.path.join(AQUI, 'bloco_umagota.py')).read())
 # ---------------- música 7: "Zona VIP" (Coach Valdo) — a FINAL, no shopping cercado pela horda ----------------
 exec(open(os.path.join(AQUI, 'bloco_zonavip.py')).read())
+# ---------------- MÚSICA SECRETA: "Triple Trouble" (a turma .exe) — desbloqueia depois de zerar a Semana Final ----------------
+exec(open(os.path.join(AQUI, 'bloco_triple.py')).read())
 
 # ---------------- créditos ----------------
 txt('''Quarta-Feira de Cinzas
@@ -832,5 +834,11 @@ Zona VIP (musica 7, a final)
 Coach Valdo (voz)::turma::Chromatic de VOGAIS do Coach Valdo (sorteada) e as falas dele ("Bem-vindo a Zona VIP!", "Pix! Pix! Pix-Pix!")::https://github.com/backroomneiro21-bot/Poo::E8B83A
 Turma machucada::turma::Toninho, Kaique, Baltazar, Vo Zefa, Mari e Dra. Helena na plateia do palco, enfaixados depois da Dutra::https://github.com/backroomneiro21-bot/Poo::F2A81D
 Brutus::turma::O seguranca do shopping ("Nove mil, novecentos e noventa e nove. Por cabeca.")::https://github.com/backroomneiro21-bot/Poo::5A5A6A
+
+Triple Trouble (musica secreta)
+Equipe do VS Sonic.exe::exe::Musica Triple Trouble original (MarStarBro, UpTaunt, Vania e Madzilla); instrumental original::https://gamebanana.com/mods/344767::7A0E16
+AudreyTheStarlight::exe::Port da Triple Trouble pro Psych Engine: o chart e as trocas de personagem vem dele::https://gamebanana.com/mods/344767::7A0E16
+HowToAvenge101::exe::MIDI da Triple Trouble (pra covers): as notas que a turma canta::https://gamebanana.com/tools/7838::7A0E16
+A turma .exe::turma::Kaique, Toninho, Vo Zefa e Coach Valdo cantando com as chromatics deles; visual .exe feito pro mod::https://github.com/backroomneiro21-bot/Poo::7A0E16
 ''', 'data', 'credits.txt')
 print('mod montado em', MOD)

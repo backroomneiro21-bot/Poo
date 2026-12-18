@@ -1,0 +1,12 @@
+{
+	"image": "menu_toninho-exe",
+	"scale": 1,
+	"position": [
+		-44,
+		-24
+	],
+	"idle_anim": "M toninho-exe idle",
+	"confirm_anim": "M toninho-exe risada",
+	"flipX": false,
+	"antialiasing": true
+}

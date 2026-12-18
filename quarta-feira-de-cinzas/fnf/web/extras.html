@@ -2,7 +2,9 @@
 <script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
 <script type="module">
 // extras do mod: ícones da barra de vida, logo da tela de título, "aperte enter", título da semana
-import { TODOS, PLATEIA } from './anims.js';
+import { TODOS as TODOS0, PLATEIA } from './anims.js';
+import { EXE } from './anims_exe.js';
+const TODOS = [...TODOS0, ...EXE];
 import { desenhaPose } from './desenha.js';
 await document.fonts.load('30px Lilita');
 const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };

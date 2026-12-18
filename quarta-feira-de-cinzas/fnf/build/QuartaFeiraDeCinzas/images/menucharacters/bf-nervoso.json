@@ -1,0 +1,12 @@
+{
+	"image": "menu_bf-nervoso",
+	"scale": 1,
+	"position": [
+		-73,
+		-74
+	],
+	"idle_anim": "M bf-nervoso idle",
+	"confirm_anim": "M bf-nervoso hey",
+	"flipX": false,
+	"antialiasing": true
+}

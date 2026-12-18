@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,sans-serif;color:#efe4e4;background:#140709;overflow:hidden;width:1600px;height:900px}
+.top{height:88px;display:flex;align-items:center;gap:18px;padding:0 30px;color:#fff;border-bottom:4px solid #000}.top h1{font:54px Lilita;margin:0;text-shadow:4px 4px 0 #000;letter-spacing:1px}
+.top .tag{font:21px Lilita;background:#000;padding:6px 14px;border-radius:12px;color:#ff4d4d}.top .mod{margin-left:auto;font:20px Lilita;opacity:.95;text-align:right}
+canvas{display:block}.cx{border:3px solid #000;border-radius:12px;position:relative;overflow:hidden;box-shadow:0 0 0 2px #5a1418}
+.rot{font:14px Lilita;color:#ff9a9a;text-align:center;margin-top:2px;line-height:1.05}
+h2{font:21px Lilita;margin:4px 0 2px;color:#ff5252}h3{font:18px Lilita;margin:2px 0 1px;color:#ff7a7a}p{margin:1px 0 5px}
+.info{font-size:14.2px;line-height:1.24}.info b{color:#ffb3b3}.info div{margin-bottom:5px}
+.pal{display:flex;gap:5px;margin-top:4px}.pal span{width:38px;height:24px;border:2px solid #000;border-radius:6px}
+</style></head><body><div id="W"></div>
+<script type="importmap">{"imports":{"three":"/engine3d/lib/three.module.js"}}</script>
+<script type="module">
+import { CAST, drawFNF, headCenterY3, alturaChar } from '../web/chars_fnf.js';
+import { desenhaPose } from '../web/desenha.js';
+import { TONINHO_EXE, KAIQUE_EXE, ZEFA_EXE, VALDO_EXE, BF_NERVOSO, BF_COSTAS, GF_MEDO } from '../web/anims_exe.js';
+import { TONINHO, BF, GF } from '../web/anims.js';
+import { KAIQUE, ZEFA, VALDO } from '../web/anims_exp.js';
+await document.fonts.load('30px Lilita'); await document.fonts.load('20px Nunito');
+const Q = new URLSearchParams(location.search), PG = Q.get('p') || 'toninho', W = document.getElementById('W');
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
+const topo = (cor, titulo, tag, dir) => W.appendChild(el(`<div class="top" style="background:${cor}"><h1>${titulo}</h1>${tag ? `<span class="tag">${tag}</span>` : ''}<span class="mod">${dir || 'ficha de personagem · música secreta<br>Triple Trouble (visual .exe)'}</span></div>`));
+const fundoEscuro = (g, w, h, claro) => { const gr = g.createRadialGradient(w / 2, h * 0.55, 10, w / 2, h * 0.55, Math.max(w, h) * 0.75);
+  gr.addColorStop(0, claro ? '#f3ece6' : '#4a1418'); gr.addColorStop(1, claro ? '#cfc4bc' : '#0d0405'); g.fillStyle = gr; g.fillRect(0, 0, w, h); };
+// um quadro de animação: pés em (w/2, h-pe); a escala sai da altura do personagem (alvo = fração da altura do quadro)
+const fr = (ch, an, i, w, h, alvo = 1.0, pe = 10, claro = false, kFixo = null) => { const c = cv(w, h), g = c.getContext('2d'); fundoEscuro(g, w, h, claro);
+  const A = ch.anims[an]; let k = kFixo ?? (h * alvo) / (alturaChar(ch.obj) * 1.06);
+  if (kFixo) { desenhaPose(g, ch, A.f(Math.min(i, A.n - 1)), w / 2, h - pe, k); return c; }
+  // desenha num rascunho grande, acha o contorno e encaixa no quadro (centralizado, sem cortar)
+  const R = 4, t = cv(w * R, h * 2), tg = t.getContext('2d'); desenhaPose(tg, ch, A.f(Math.min(i, A.n - 1)), w * R / 2, h * 2 - pe * 2, k);
+  const d = tg.getImageData(0, 0, t.width, t.height).data; let x0 = t.width, y0 = t.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < t.height; y += 2) for (let x = 0; x < t.width; x += 2) if (d[(y * t.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const bw = x1 - x0 + 4, bh = y1 - y0 + 4, f = Math.min(1, (w - 8) / bw, (h - pe - 6) / bh);
+  g.drawImage(t, x0 - 2, y0 - 2, bw, bh, (w - bw * f) / 2, h - pe - bh * f, bw * f, bh * f); return c; };
+const quadro = (pai, c, rot, css = '') => { const d = el(`<div style="${css}"><div class="cx"></div><div class="rot">${rot}</div></div>`); d.firstElementChild.appendChild(c); pai.appendChild(d); return d; };
+const cabeca = (o, p, r, claro) => { const c = cv(2 * r, 2 * r), g = c.getContext('2d'); fundoEscuro(g, 2 * r, 2 * r, claro);
+  const k = r / 150, hy = headCenterY3(o); g.save(); g.translate(r, r - hy * k + 8 * k); g.scale(k, k); drawFNF(g, o, p); g.restore(); return c; };
+const linha = (pai, css = '') => { const d = el(`<div style="display:flex;gap:8px;${css}"></div>`); pai.appendChild(d); return d; };
+const infos = (pai, lista, css = '') => { const d = el(`<div class="info" style="${css}"></div>`); lista.forEach(([k, v]) => d.appendChild(el(`<div><b>${k}:</b> ${v}</div>`))); pai.appendChild(d); return d; };
+const paleta = (pai, cores) => { const d = el('<div class="pal"></div>'); cores.forEach((c) => d.appendChild(el(`<span style="background:${c}"></span>`))); pai.appendChild(d); };
+
+// ---- ficha de um da turma .exe: grande + antes/depois + 5 poses + sequência de uma animação + rosto + texto ----
+const FICHA = {
+  toninho: { ch: TONINHO_EXE, antes: TONINHO, cor: '#3a1f63', nome: 'TONINHO.EXE', tag: 'o "Sonic.exe" da música',
+    voz: 'chromatic de PALAVRAS do Toninho (sílabas da série) nas notas do Sonic.exe do MIDI. Conferência: mediana 0,4 cents, 91% das notas a até 10 cents, parte forte a 0 ms da nota.',
+    seq: ['singRIGHT', 'RIGHT: golpe de garra por cima'], extra: ['risada', 'RISADA (apagão final)'],
+    paleta: ['#3a2266', '#4a2d7a', '#ddd3e6', '#2a1c2c', '#c8102e', '#000'],
+    mexe: 'stop-motion de predador: trava, estala a cabeça de uma vez (sem meio-termo), as garras abrem e fecham devagar. É o único que olha pra câmera.',
+    info: [['Nome', 'Toninho.exe, o Toninho do pesadelo (Antônio Carlos da Silva, 23 anos)'],
+      ['Papel', 'aparece 3 vezes (1:47, 3:58 e de 6:47 até o fim) e sempre em <b>plano de cinema</b>: de frente pra câmera, o BF de costas na frente. Canta as partes do Sonic.exe com a chromatic de palavras dele.'],
+      ['Personalidade', 'não fala mais de entrega nem de açaí. Ri baixo, estala a cabeça e caça. O sorriso ficou grande demais pro rosto.'],
+      ['História', 'no pesadelo, o Toninho nunca saiu do último bloco: a música acabou, a Quarta-Feira chegou e ele continuou dançando sozinho na Rua da Folia até virar outra coisa.'],
+      ['Habilidades', 'garras; prende a câmera nele (o plano de cinema); o dreno de vida dele é o mais forte (1.0 a 1.2); ri no apagão vermelho do fim.'],
+      ['Relações', 'o rival-amigo do BF na Rapidinho virou o caçador dele. Puxa os outros três pro pesadelo.'],
+      ['Visual', 'boné e mochila roxos, pele cinza-lilás, olhos pretos com pupila vermelha que brilha, lágrimas pretas, dentes afiados, pontos nas bochechas, cicatriz costurada no peito, mordida no braço.']] },
+  kaique: { ch: KAIQUE_EXE, antes: KAIQUE, cor: '#3a3a3a', nome: 'KAÍQUE.EXE', tag: 'o "Tails" da música',
+    voz: 'chromatic de FALA do Kaíque (palavras dele) nas notas do Tails. Conferência: mediana 2,1 cents, 96% a até 10 cents, tempo −5 ms.',
+    seq: ['singDOWN', 'DOWN: despenca, cabeça pendurada'], extra: ['singUP', 'UP: sobe flutuando'],
+    paleta: ['#c4c4c4', '#7c7c7c', '#2b2b2b', '#e01818', '#000', '#5a5a5a'],
+    mexe: 'boneco quebrado: flutua (a sombra fica no chão), a cabeça cai de lado e dá tiques, o braço esquerdo fica mole e balança. Nada de pulinho de gamer.',
+    info: [['Nome', 'Kaíque.exe (Kaíque Ferreira, o "KaíqueGamer", 12 anos)'],
+      ['Papel', 'abre a música (0:00 a 1:47) na varanda da live, em Niterói. Canta as partes do Tails com a chromatic de fala dele.'],
+      ['Personalidade', 'o menino que falava com o chat o tempo todo agora fica calado. A boca costurada só rasga quando ele canta.'],
+      ['História', 'no pesadelo, a live nunca acabou: o chat parou de responder e ele continuou transmitindo pra ninguém. Na tela, só "SEM SINAL".'],
+      ['Habilidades', 'flutua; a cabeça estala pro lado da seta; o dreno de vida dele é o mais fraco (0.5).'],
+      ['Relações', 'o mais novo da turma e protegido da Vó Zefa; no pesadelo os dois dividem a mesma música.'],
+      ['Visual', 'todo sem cor (cinza), olho esquerdo um buraco preto sangrando com pontos em X, olho direito vermelho brilhando, boca costurada, rachadura na cabeça, fones e moletom "KG".']] },
+  zefa: { ch: ZEFA_EXE, antes: ZEFA, cor: '#5a1016', nome: 'VÓ ZEFA.EXE', tag: 'o "Knuckles" da música',
+    voz: 'chromatic de VOGAIS da Vó Zefa (a, e, i, o, u) nas notas do Knuckles. Conferência: mediana 0,5 cents, 100% a até 10 cents, tempo 0 ms.',
+    seq: ['singUP', 'UP: joga a cabeça pra trás e grita'], extra: ['singRIGHT', 'RIGHT: avança com a frigideira'],
+    paleta: ['#5a1016', '#6e1a1e', '#ead5c6', '#2e1a18', '#000', '#8a0000'],
+    mexe: 'treme sem parar (todo quadro), balança nos calcanhares e arrasta a frigideira. Os golpes são pesados: chute, pisão, grito, estocada.',
+    info: [['Nome', 'Vó Zefa.exe (Josefa Bezerra, 71 anos)'],
+      ['Papel', 'de 2:13 a 3:58, no frigorífico. Canta as partes do Knuckles com a chromatic de VOGAIS dela (a, e, i, o, u).'],
+      ['Personalidade', 'a avó que adotava todo mundo não reconhece mais ninguém. Só repete que "a frigideira tá com fome".'],
+      ['História', 'no pesadelo, ela ficou trancada no caminhão frigorífico da Dutra. O frio parou, mas ela não.'],
+      ['Habilidades', 'a frigideira ensanguentada; o grito (UP); dreno de vida médio (0.5).'],
+      ['Relações', 'avó de todo mundo; protegia o Kaíque e implicava com o Baltazar. Aqui ela não protege ninguém.'],
+      ['Visual', 'rosto esticado com dobras, olhos pretos compridos escorrendo, boca de grito vertical com 2 ou 3 dentes, lenço e vestido vinho manchados, frigideira com sangue.']] },
+  valdo: { ch: VALDO_EXE, antes: VALDO, cor: '#2c1440', nome: 'COACH VALDO.EXE', tag: 'o "Eggman" da música',
+    voz: 'chromatic de FALA do Coach Valdo nas notas do Eggman. Conferência: mediana 1,2 cents, 99% a até 10 cents, tempo −7 ms.',
+    seq: ['singLEFT', 'LEFT: aponta "VOCÊ!"'], extra: ['singUP', 'UP: pulo de "UHUU" com braços em V'],
+    paleta: ['#3d1f52', '#d9bfb4', '#f8f2e0', '#cfc2a0', '#c9a23a', '#000'],
+    mexe: 'agachado de pernas abertas, se abraça e balança, a cabeça tomba como de boneco. Quando canta, vira o palestrante do palco: aponta, faz reverência, pula, gargalha.',
+    info: [['Nome', 'Coach Valdo.exe (Valdomiro Peixoto, 45 anos)'],
+      ['Papel', 'de 4:51 a 6:47, no shopping da Zona VIP, com marcas de mão no vidro. Canta as partes do Eggman com a chromatic de fala dele.'],
+      ['Personalidade', 'continua vendendo: "o preço agora é a sua alma". O sorriso de vendedor apodreceu.'],
+      ['História', 'no pesadelo, a horda entrou no shopping e ele não fugiu de helicóptero: ficou no palco, falando pra uma plateia que não existe mais.'],
+      ['Habilidades', 'o microfone de coach; aponta pro jogador; dreno de vida forte (0.7).'],
+      ['Relações', 'o chefão da Zona VIP; a turma toda desconfiava dele. Aqui ele aparece no "pisca-pisca" junto com os outros.'],
+      ['Visual', 'metade do rosto é caveira (osso, rachaduras, órbita com pupila vermelha); a outra metade, pele com olho preto sangrando; dentes amarelos podres com falhas; meio cavanhaque; blazer roxo rasgado.']] },
+};
+if (FICHA[PG]) {
+  const F = FICHA[PG], ch = F.ch; topo(F.cor, F.nome, F.tag);
+  const corpo = linha(W, 'padding:10px 16px 0;gap:14px');
+  // esquerda: grande + antes/depois
+  const esq = el('<div style="width:420px;flex:none"></div>'); corpo.appendChild(esq);
+  quadro(esq, fr(ch, 'idle', 0, 414, 560, 0.95, 14), 'COMO ESTÁ AGORA (idle)');
+  const ad = linha(esq, 'margin-top:6px');
+  quadro(ad, fr(F.antes, 'idle', 0, 124, 176, 0.95, 8, true), 'ANTES (série)');
+  quadro(ad, fr(ch, 'idle', 0, 124, 176, 0.95, 8), 'DEPOIS (.exe)');
+  quadro(ad, cabeca(ch.obj, { expr: 'grin', talk: 1, ...(ch.anims.idle.f(0).op || {}), semMic: true }, 76), 'CANTANDO');
+  // meio: 5 poses + sequência
+  const meio = el('<div style="width:560px;flex:none"></div>'); corpo.appendChild(meio);
+  meio.appendChild(el('<h2>Poses (24 fps, cada um com o seu jeito)</h2>'));
+  const ps = linha(meio, 'gap:6px');
+  [['idle', 'IDLE'], ['singLEFT', 'LEFT'], ['singDOWN', 'DOWN'], ['singUP', 'UP'], ['singRIGHT', 'RIGHT']].forEach(([a, r]) => quadro(ps, fr(ch, a, a === 'idle' ? 6 : 4, 100, 168, 1.0, 8), r));
+  meio.appendChild(el(`<h2>${F.seq[1]}</h2>`));
+  const sq = linha(meio, 'gap:4px'); [0, 2, 4, 6, 9, 12].forEach((i) => quadro(sq, fr(ch, F.seq[0], i, 82, 136, 1.0, 6), 'quadro ' + i));
+  meio.appendChild(el(`<h2>${F.extra[1]}</h2>`));
+  const sx = linha(meio, 'gap:4px'); const n = ch.anims[F.extra[0]].n; [0, 0.2, 0.4, 0.6, 0.8, 0.95].forEach((u) => quadro(sx, fr(ch, F.extra[0], Math.round(u * (n - 1)), 82, 136, 1.0, 6), 'quadro ' + Math.round(u * (n - 1))));
+  meio.appendChild(el(`<div class="info" style="margin-top:6px"><b>Como se mexe:</b> ${F.mexe}</div>`));
+  // direita: texto + paleta
+  const dir = el('<div style="flex:1;min-width:0"></div>'); corpo.appendChild(dir);
+  dir.appendChild(el('<h2>Quem é</h2>')); infos(dir, F.info);
+  dir.appendChild(el('<h3>Cores</h3>')); paleta(dir, F.paleta);
+  dir.appendChild(el(`<div class="info" style="margin-top:10px"><b>Voz na Triple Trouble:</b> ${F.voz}</div>`));
+  dir.appendChild(el('<h3 style="margin-top:8px">Ícones da barra de vida (normal | perdendo)</h3>'));
+  dir.appendChild(el(`<div style="display:flex;gap:6px"><img src="../build/extras/icon_${ch.nome}_0.png" style="width:120px;background:#2a1014;border:3px solid #000;border-radius:10px"><img src="../build/extras/icon_${ch.nome}_1.png" style="width:120px;background:#2a1014;border:3px solid #000;border-radius:10px"></div>`));
+}
+
+// ---- BF: nervoso (lado) e de costas (plano de cinema) ----
+if (PG === 'bf') {
+  topo('#1b5f7a', 'BOYFRIEND (NERVOSO)', 'o jogador', 'ficha de personagem · atualizado<br>Triple Trouble');
+  const corpo = linha(W, 'padding:10px 16px 0;gap:14px');
+  const esq = el('<div style="width:330px;flex:none"></div>'); corpo.appendChild(esq);
+  quadro(esq, fr(BF_NERVOSO, 'idle', 0, 330, 430, 0.84, 12), 'NERVOSO (de lado)');
+  const ad = linha(esq, 'margin-top:6px'); quadro(ad, fr(BF, 'idle', 0, 104, 150, 0.84, 6, true), 'ANTES');
+  quadro(ad, cabeca(CAST.bfNervoso, { expr: 'grin' }, 52), 'SORRISO TRAVADO'); quadro(ad, cabeca(CAST.bfNervoso, { expr: 'worried' }, 52), 'PERDENDO');
+  const meio = el('<div style="width:584px;flex:none"></div>'); corpo.appendChild(meio);
+  meio.appendChild(el('<h2>De lado (Kaíque, Vó Zefa, Valdo)</h2>'));
+  const ps = linha(meio, 'gap:6px'); [['singLEFT', 'LEFT'], ['singDOWN', 'DOWN'], ['singUP', 'UP'], ['singRIGHT', 'RIGHT'], ['singLEFTmiss', 'ERRO']].forEach(([a, r]) => quadro(ps, fr(BF_NERVOSO, a, 4, 106, 150, 0.84, 6), r));
+  meio.appendChild(el('<h2>De costas: o plano de cinema (Toninho.exe)</h2>'));
+  const pc = linha(meio, 'gap:6px'); [['idle', 'IDLE'], ['singLEFT', 'LEFT'], ['singDOWN', 'DOWN'], ['singUP', 'UP'], ['singRIGHT', 'RIGHT']].forEach(([a, r]) => quadro(pc, fr(BF_COSTAS, a, 4, 106, 120, 0, 0, false, 0.3), r));
+  const pc2 = linha(meio, 'gap:6px;margin-top:6px'); quadro(pc2, fr(BF_COSTAS, 'idle', 0, 270, 250, 0, 0, false, 0.66), 'POR CIMA DO OMBRO');
+  quadro(pc2, fr(BF_COSTAS, 'singUPmiss', 4, 270, 250, 0, 0, false, 0.66), 'ERRO (fica roxo)');
+  const dir = el('<div style="flex:1;min-width:0"></div>'); corpo.appendChild(dir);
+  dir.appendChild(el('<h2>Quem é</h2>'));
+  infos(dir, [['Nome', 'Boyfriend, o "BF" (no mod: bf-nervoso e bf-costas)'], ['Idade', 'não revelada (jovem adulto)'],
+    ['Papel', 'o jogador. Na Triple Trouble, canta as partes do Boyfriend do MIDI com a voz dele de sempre.'],
+    ['Personalidade', 'o BF <b>sempre sorri</b>, e aqui também, só que é um sorriso travado de dentes cerrados. Sobrancelhas preocupadas, suor e uma tremidinha no idle.'],
+    ['História', 'depois da Zona VIP, ele dormiu na volta pra casa e sonhou com a Quarta-Feira de Cinzas: a cidade coberta de cinza e os amigos voltando "errados".'],
+    ['No plano de cinema', 'quando é o Toninho.exe, o BF aparece <b>de costas, grande, no canto de baixo à direita</b>, cortado pela tela: a gente vê o boné virado (aba azul), o cabelo azul e o microfone. Cada seta é uma pose diferente de costas.'],
+    ['Relações', 'namorado da GF; amigo da turma inteira, que agora está contra ele.']]);
+  dir.appendChild(el('<h3>Cores</h3>')); paleta(dir, ['#31b0d1', '#e8343a', '#2c48a8', '#ffffff', '#dfe8ec', '#7ec8ff']);
+  dir.appendChild(el('<h3 style="margin-top:8px">No jogo: o plano de cinema</h3>'));
+  dir.appendChild(el('<img src="pranchas/triple_trouble_cinema.png" style="width:560px;border:3px solid #000;border-radius:10px;display:block">'));
+  dir.appendChild(el(`<div style="display:flex;gap:6px;margin-top:6px;align-items:center"><img src="../build/extras/icon_bf-nervoso_0.png" style="width:90px;background:#2a1014;border:3px solid #000;border-radius:10px"><img src="../build/extras/icon_bf-nervoso_1.png" style="width:90px;background:#2a1014;border:3px solid #000;border-radius:10px"><div class="info">ícones da barra de vida<br>(normal | perdendo)</div></div>`));
+}
+
+// ---- GF com medo ----
+if (PG === 'gf') {
+  topo('#7a1f1a', 'GIRLFRIEND (COM MEDO)', 'a torcida', 'ficha de personagem · atualizado<br>Triple Trouble');
+  const corpo = linha(W, 'padding:10px 16px 0;gap:14px');
+  const esq = el('<div style="width:520px;flex:none"></div>'); corpo.appendChild(esq);
+  quadro(esq, fr(GF_MEDO, 'danceLeft', 0, 520, 430, 0.8, 12), 'COM MEDO (dançando tremendo)');
+  const ad = linha(esq, 'margin-top:6px'); quadro(ad, fr(GF, 'danceLeft', 0, 170, 150, 0.8, 6, true), 'ANTES'); quadro(ad, fr(GF_MEDO, 'sad', 4, 170, 150, 0.8, 6), 'SAD (combo quebrado)');
+  const meio = el('<div style="width:420px;flex:none"></div>'); corpo.appendChild(meio);
+  meio.appendChild(el('<h2>A dança</h2>'));
+  const ps = linha(meio, 'gap:6px;flex-wrap:wrap'); [0, 4, 8, 12].forEach((i) => quadro(ps, fr(GF_MEDO, 'danceLeft', i, 200, 150, 0.8, 6), 'danceLeft ' + i));
+  [0, 6].forEach((i) => quadro(ps, fr(GF_MEDO, 'danceRight', i, 200, 150, 0.8, 6), 'danceRight ' + i));
+  const dir = el('<div style="flex:1;min-width:0"></div>'); corpo.appendChild(dir);
+  dir.appendChild(el('<h2>Quem é</h2>'));
+  infos(dir, [['Nome', 'Girlfriend, a "GF" (no mod: gf-medo)'], ['Idade', 'não revelada (jovem adulta)'],
+    ['Papel', 'a torcida: em cima das caixas de som, no meio do palco, nas partes do Kaíque, da Vó Zefa e do Valdo.'],
+    ['Personalidade', 'corajosa nas outras músicas; aqui ela continua dançando pra não deixar o BF sozinho, mas com os olhos arregalados.'],
+    ['Visual', 'a mesma GF, pálida e suando, expressão de susto em todos os quadros.'],
+    ['No plano de cinema', 'some: fica só o BF e o Toninho.exe na tela.'],
+    ['Relações', 'namorada do BF; amiga da turma.']]);
+  dir.appendChild(el('<h3>Cores</h3>')); paleta(dir, ['#a8352a', '#c4352d', '#2b1a14', '#fde2d3', '#4b4b5a', '#7ec8ff']);
+}
+
+// ---- a história: enredo, linha do tempo da música, lugares, mecânicas ----
+if (PG === 'historia') {
+  topo('#6a0d14', 'TRIPLE TROUBLE', 'música secreta', 'desenvolvimento da história<br>o pesadelo de Quarta-Feira de Cinzas');
+  const corpo = el('<div style="padding:10px 22px 0"></div>'); W.appendChild(corpo);
+  corpo.appendChild(el(`<div class="info" style="font-size:16px;line-height:1.3"><b>Enredo:</b> depois da Zona VIP, a turma salva e o Valdo longe, o BF dorme no ônibus de volta... e sonha.
+    No sonho é <b>Quarta-Feira de Cinzas</b> de verdade: tudo coberto de cinza, céu vermelho, sangue escorrendo de cima. Um por um, os amigos voltam "errados" e cantam contra ele
+    a música que ele ouviu num celular antes de dormir: a <b>Triple Trouble</b>. O Kaíque na live sem sinal, o Toninho que nunca saiu do bloco, a Vó Zefa no frigorífico,
+    o Valdo no palco do shopping. No fim, um apagão vermelho, a risada do Toninho... e o BF acorda (ou não).</div>`));
+  corpo.appendChild(el('<h2 style="margin-top:8px">Linha do tempo da música (8:27)</h2>'));
+  const T = 507, larg = 1550;
+  const SEG = [[0, 106.85, 'KAÍQUE.EXE', 'varanda da live', '#6a6a6a'], [106.85, 133.15, 'TONINHO.EXE', 'cinema', '#4a2d7a'], [133.15, 238.36, 'VÓ ZEFA.EXE', 'frigorífico', '#8a1a22'],
+    [238.36, 290.14, 'TONINHO.EXE', 'cinema', '#4a2d7a'], [290.14, 290.96, '', '', '#ff2020'], [290.96, 406.62, 'COACH VALDO.EXE', 'shopping', '#5a3a14'], [406.62, T, 'TONINHO.EXE', 'cinema até o fim', '#4a2d7a']];
+  const barra = el(`<div style="position:relative;height:74px;width:${larg}px;border:3px solid #000;border-radius:10px;overflow:hidden"></div>`); corpo.appendChild(barra);
+  SEG.forEach(([a, b, n, l, c]) => barra.appendChild(el(`<div style="position:absolute;left:${a / T * larg}px;width:${(b - a) / T * larg}px;top:0;bottom:0;background:${c};border-right:2px solid #000;
+    font:15px Lilita;color:#fff;padding:6px;line-height:1.1;overflow:hidden">${n}<br><span style="font:12px Nunito;opacity:.9">${l}</span></div>`)));
+  const mm = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const marcas = el(`<div style="position:relative;height:40px;width:${larg}px;font:13px Lilita;color:#ffb3b3"></div>`); corpo.appendChild(marcas);
+  [[0, 'início'], [106.85, 'plano de cinema'], [133.15, ''], [238.36, 'cinema'], [290.14, 'PISCA-PISCA (os 3)'], [406.62, 'cinema final'], [499.15, 'APAGÃO VERMELHO']].forEach(([s, t], i) =>
+    marcas.appendChild(el(`<div style="position:absolute;left:${Math.min(s / T * larg, larg - 120)}px;top:${i % 2 ? 18 : 0}px">▲ ${mm(s)} ${t}</div>`)));
+  corpo.appendChild(el('<h2>Os lugares (os cenários da série, em cinzas)</h2>'));
+  const L = linha(corpo, 'gap:10px');
+  [['tt_varanda', 'Varanda da live (Kaíque.exe): a tela do chat virou "SEM SINAL", lua vermelha.'], ['tt_frigorifico', 'Frigorífico (Vó Zefa.exe): carnes pingando, poça no corredor.'],
+   ['tt_shopping', 'Shopping da Zona VIP (Valdo.exe): marcas de mão de sangue no vidro, a horda lá fora.'], ['tt_cine', 'Rua da Folia de perto (Toninho.exe): desfocada, lua vermelha atrás dele.']].forEach(([f, t]) => {
+    const d = el(`<div style="width:378px"><img src="../build/QuartaFeiraDeCinzas/images/qfc/${f}.png" style="width:378px;height:${f === 'tt_cine' ? 172 : 172}px;object-fit:cover;border:3px solid #000;border-radius:10px;display:block"><div class="info" style="font-size:13px;margin-top:2px">${t}</div></div>`); L.appendChild(d); });
+  const B2 = linha(corpo, 'gap:24px;margin-top:6px');
+  infos(B2, [['Dreno de Vida', 'cada nota da turma puxa um pouco da vida do BF (nunca mata). Mais forte no Difícil; mais forte ainda nas partes do Toninho.'],
+    ['Notas Cinza', 'pretas com borda vermelha: NÃO aperta (perde vida e a tela chia).'], ['Notas Confete', 'douradas: o confete que sobrou do Carnaval. Acertou = recupera vida (contador na tela).']], 'width:760px');
+  infos(B2, [['Plano de cinema', 'BF de costas, grande, Toninho de frente pra câmera, faixas pretas, câmera parada, brasas subindo.'],
+    ['Como desbloquear', 'é escondida: aparece no Story Mode e no Freeplay depois de zerar a <b>Semana Final (Zona VIP)</b> no Story Mode.'],
+    ['Música', 'Triple Trouble (VS Sonic.exe), cantada pela turma com as chromatics de cada um a partir do MIDI de HowToAvenge101.']], 'width:740px');
+}
+window.pronto = true;
+</script></body></html>
