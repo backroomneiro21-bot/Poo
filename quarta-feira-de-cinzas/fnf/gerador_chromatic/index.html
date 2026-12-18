@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de chromatic scale</title>
+<meta name="claude:search" content="Aplicativo que transforma uma gravação de voz em chromatic scale: acha as palavras ou vogais, muda o tom para cada nota de C3 a C6 mantendo o timbre, confere a afinação e exporta WAV, MP3 e ZIP. Tem modo fala, modo vogais, slides, teclado para tocar as notas e teste de cover com MIDI. Parecido com os geradores de chromatic de mods de Friday Night Funkin'.">
+<meta name="theme-color" content="#7a2e8e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9fd,#141118);--card:light-dark(#ffffff,#1e1924);--ink:light-dark(#1b1520,#f3eef7);--mut:light-dark(#62586b,#b4a9bd);
+--line:light-dark(#e4dcea,#352d3d);--roxo:#7a2e8e;--roxo2:light-dark(#efe2f3,#3a2343);
+--esq:#c24b99;--baixo:#00a8c8;--cima:#12a32a;--dir:#e8393f;--ok:#12a32a;--meh:#d98b00;--ruim:#e8393f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+header{background:var(--roxo);color:#fff;padding:18px 16px 0}
+.topo{max-width:1240px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800}
+.sub{margin:6px 0 0;color:#f0dcf5;max-width:62ch}
+.setas{display:flex;gap:8px;margin-left:auto}
+.setas svg{width:46px;height:46px}
+nav{max-width:1240px;margin:14px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:transparent;color:#f0dcf5;border:0;border-radius:10px 10px 0 0;padding:12px 16px;font:600 16px Rubik,system-ui,sans-serif;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--baixo);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+section[hidden]{display:none}
+h2{font-size:26px;line-height:1.1;margin:8px 0 12px}
+h3{font-size:18px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+button,.btn{font:600 16px Rubik,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button.pri{background:var(--roxo);border-color:var(--roxo);color:#fff}
+button.gde{font-size:18px;padding:14px 22px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:block}
+.campo{display:grid;gap:4px;margin:0 0 12px}
+.campo span{font-weight:600}
+.campo small,.dica{color:var(--mut);font-size:14px}
+input[type=text],input[type=number],select{font:16px Rubik,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--roxo);min-height:32px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--roxo);vertical-align:middle}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.chk input{flex:none;margin-top:2px}
+.solta{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+.solta.sobre{border-color:var(--roxo);background:var(--roxo2)}
+canvas{display:block;width:100%;border-radius:10px;background:light-dark(#f4eff7,#0f0c12);touch-action:none}
+#onda{height:150px}#zoom{height:170px}#perfil{height:170px}#conf{height:220px}
+.segs{display:grid;gap:8px}
+.seg{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.seg.sel{border-color:var(--roxo);box-shadow:0 0 0 2px var(--roxo2)}
+.seg .cor{width:14px;height:40px;border-radius:5px}
+.seg .meio{display:grid;gap:6px}
+.seg .meio .linha{gap:6px}
+.seg input[type=text]{min-height:38px;padding:6px 10px;max-width:220px}
+.seg select{min-height:38px;padding:6px;width:auto}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--roxo2);color:var(--ink)}
+.tag.ok{background:light-dark(#dcf3df,#17361c)}.tag.aviso{background:light-dark(#ffeccc,#46330f)}.tag.ruim{background:light-dark(#ffdcdd,#4a1a1c)}
+.barra{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--roxo);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+.nums{display:flex;flex-wrap:wrap;gap:22px}
+.num b{display:block;font-size:30px;line-height:1.1}
+.num span{color:var(--mut);font-size:14px}
+.teclado{position:relative;height:150px;display:flex;user-select:none;-webkit-user-select:none;touch-action:none;overflow-x:auto}
+.tecla{flex:0 0 40px;height:150px;border:1px solid #2a2230;border-radius:0 0 8px 8px;background:#fff;color:#333;display:flex;align-items:flex-end;justify-content:center;font-size:12px;padding-bottom:6px;cursor:pointer}
+.tecla.preta{flex:0 0 26px;margin:0 -13px;height:92px;background:#1b1520;color:#ddd;z-index:2;position:relative}
+.tecla.on{background:var(--esq)!important;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.guia h3{margin-top:22px}
+.guia li{margin:4px 0}
+.aviso-caixa{border-left:5px solid var(--meh);background:light-dark(#fff6e5,#2e2412);padding:10px 14px;border-radius:8px;margin:10px 0}
+.msg{min-height:24px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.mat td,.mat th{text-align:center}
+@media(max-width:600px){.seg{grid-template-columns:auto minmax(0,1fr)}.seg .cor{display:none}.seg .acoes{grid-column:1/-1}.setas{display:none}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topo">
+  <div>
+   <h1>Gerador de chromatic scale</h1>
+   <p class="sub">Mande a voz, escolha as palavras ou as vogais, e ele canta cada nota de C3 a C6 com o mesmo timbre. Tudo roda no seu aparelho, sem internet.</p>
+  </div>
+  <div class="setas" aria-hidden="true">
+   <svg viewBox="0 0 40 40"><path d="M4 20 20 4v10h16v12H20v10z" fill="#c24b99" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+   <svg viewBox="0 0 40 40"><path d="M20 36 4 20h10V4h12v16h10z" fill="#00c8e8" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+   <svg viewBox="0 0 40 40"><path d="M20 4l16 16H26v16H14V20H4z" fill="#12fa05" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+   <svg viewBox="0 0 40 40"><path d="M36 20 20 36V26H4V14h16V4z" fill="#f9393f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+  </div>
+ </div>
+ <nav role="tablist" id="abas">
+  <button role="tab" data-aba="voz" aria-selected="true">1. Voz</button>
+  <button role="tab" data-aba="recortes">2. Recortes</button>
+  <button role="tab" data-aba="ajustes">3. Ajustes</button>
+  <button role="tab" data-aba="gerar">4. Gerar e baixar</button>
+  <button role="tab" data-aba="tocar">5. Tocar</button>
+  <button role="tab" data-aba="cover">6. Cover com MIDI</button>
+  <button role="tab" data-aba="guia">Guia</button>
+ </nav>
+</header>
+<main>
+
+<section id="voz">
+ <div class="grade">
+  <div class="card">
+   <h2>Mande a voz</h2>
+   <div class="solta" id="solta">
+    <p><b>Arraste o áudio ou o vídeo aqui</b><br><span class="dica">WAV, MP3, OGG, M4A, MP4, WEBM. Pode mandar vários: eles entram um depois do outro.</span></p>
+    <div class="linha" style="justify-content:center">
+     <label class="btn pri" for="arq">Escolher arquivos</label>
+     <input id="arq" type="file" accept="audio/*,video/*,.wav,.mp3,.ogg,.m4a,.mp4,.webm,.flac,.aac" multiple hidden>
+     <label class="btn" for="arqCel">Gravar com o celular</label>
+     <input id="arqCel" type="file" accept="audio/*" capture hidden>
+    </div>
+   </div>
+   <div class="linha" style="margin-top:12px">
+    <button id="btGravar">Gravar aqui (microfone)</button>
+    <button id="btExemplo">Usar voz de robô de exemplo</button>
+   </div>
+   <p class="msg" id="msgVoz" role="status"></p>
+  </div>
+  <div class="card">
+   <h2>Como gravar bem</h2>
+   <ul>
+    <li>Gravador normal do celular (áudio do WhatsApp serve), lugar silencioso, a dois palmos da boca. Sem filtro, sem gritar e sem sussurrar.</li>
+    <li><b>Modo fala:</b> 10 a 15 palavras curtas, cada uma 2 ou 3 vezes, com 1 s de silêncio entre elas, num tom reto (não pode ser tom de pergunta).</li>
+    <li>As melhores começam com b, m, v, n ou d e terminam em vogal aberta: Bora, Vai, Mano, Olha, Agora, Não, Sim, Ei, Beleza, Demais. Evite começar com s, x ou ch.</li>
+    <li>Prefira palavra de uma sílaba ou com a parte forte no começo. Palavra com silêncio no meio ("o..kay") vira gaguejo.</li>
+    <li><b>Modo vogais:</b> a, e, i, o, u seguradas por uns 2 s cada, no seu tom normal.</li>
+    <li>Só faça chromatic da voz de quem pediu ou deu o OK.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="card">
+  <h2>A gravação</h2>
+  <canvas id="onda" aria-label="Forma de onda da gravação com os trechos achados"></canvas>
+  <div class="linha" style="margin-top:10px">
+   <button id="btTocarTudo" disabled>Ouvir tudo</button>
+   <button id="btLimpar" disabled>Apagar a gravação</button>
+   <span class="dica" id="infoVoz"></span>
+  </div>
+ </div>
+</section>
+
+<section id="recortes" hidden>
+ <div class="card">
+  <h2>Achar os trechos</h2>
+  <div class="grade">
+   <label class="campo"><span>Isso é…</span>
+    <select id="tipoPadrao"><option value="fala">Palavras (modo fala)</option><option value="vogal">Vogais a, e, i, o, u (modo vogais)</option></select>
+    <small>Dá pra trocar trecho por trecho depois. Pode misturar os dois.</small></label>
+   <label class="campo"><span>Sensibilidade: <b id="vLimiar"></b> dB</span><input id="limiar" type="range" min="-60" max="-15" step="1" value="-35"><small>Volume mínimo pra contar como voz (em relação ao pico).</small></label>
+   <label class="campo"><span>Emendar silêncios menores que <b id="vGap"></b> ms</span><input id="gap" type="range" min="20" max="400" step="10" value="80"></label>
+   <label class="campo"><span>Trecho mínimo: <b id="vMin"></b> ms</span><input id="minDur" type="range" min="50" max="600" step="10" value="120"></label>
+  </div>
+  <label class="chk"><input id="dividir" type="checkbox"><span><b>Separar palavras coladas</b> pelo vale de volume entre elas<br><small class="dica">Use quando a pessoa falou rápido, sem pausa.</small></span></label>
+  <div class="linha"><button class="pri" id="btDetectar" disabled>Achar trechos</button><button id="btVogalAuto" disabled>Descobrir qual vogal é cada trecho</button><span class="msg" id="msgRec" role="status"></span></div>
+ </div>
+ <div class="card">
+  <h2>Trecho escolhido</h2>
+  <p class="dica">Arraste as bordas roxas pra acertar o começo e o fim. A linha vermelha é onde a chromatic vai começar (18 ms antes da parte forte) e a verde é a parte forte.</p>
+  <canvas id="zoom" aria-label="Zoom do trecho escolhido"></canvas>
+  <div class="linha" style="margin-top:10px">
+   <button id="btOuvirSeg" disabled>Ouvir o trecho</button>
+   <button id="btOuvirCorte" disabled>Ouvir como entra na chromatic</button>
+   <button id="btNota" disabled>Ouvir em C4</button>
+   <button id="btApagarSeg" disabled>Tirar este trecho</button>
+   <button id="btNovoSeg" disabled>Novo trecho aqui</button>
+  </div>
+  <p class="msg" id="infoSeg"></p>
+ </div>
+ <div class="card">
+  <h2>Trechos (<span id="nSegs">0</span>)</h2>
+  <p class="dica">Marque quais entram. Os avisos vêm das regras que já testei: estouro, pouca voz, buraco no meio, demora pra chegar na parte forte e tom de pergunta.</p>
+  <div class="segs" id="listaSegs"></div>
+ </div>
+ <div class="card">
+  <h2>Como é essa voz</h2>
+  <canvas id="perfil" aria-label="Histograma do tom da voz"></canvas>
+  <p id="perfilTxt" class="dica"></p>
+  <div class="linha"><button id="btFaixa" disabled>Usar a extensão sugerida</button></div>
+ </div>
+</section>
+
+<section id="ajustes" hidden>
+ <div class="grade">
+  <div class="card">
+   <h2>Notas e nomes</h2>
+   <label class="campo"><span>Nome do personagem</span><input id="nome" type="text" value="voz" autocomplete="off"></label>
+   <div class="grade" style="gap:10px">
+    <label class="campo"><span>De</span><select id="de"></select></label>
+    <label class="campo"><span>Até</span><select id="ate"></select></label>
+   </div>
+   <small class="dica">Padrão C3–C6 (37 notas). Voz grave (tom mediano entre C3 e G3): C2–C5.</small>
+   <label class="campo" style="margin-top:10px"><span>Sustenido no nome do arquivo</span>
+    <select id="nomeNota"><option value="s">Cs4 (com s, padrão)</option><option value="#">C#4</option><option value="midi">61 (número MIDI)</option></select></label>
+   <label class="campo"><span>Formato extra</span><select id="mp3"><option value="1">MP3 da escala completa também</option><option value="0">Só WAV</option></select></label>
+  </div>
+  <div class="card">
+   <h2>Modo fala (palavras)</h2>
+   <label class="campo"><span>Quanto guarda da entonação da fala (k): <b id="vK"></b></span><input id="k" type="range" min="0" max="0.4" step="0.01" value="0.12"><small>0,12 na escala. Use 0,06 se a pessoa fala com o tom caindo no fim. 0 = robótico.</small></label>
+   <label class="chk"><input id="kAuto" type="checkbox" checked><span><b>k adaptativo</b>: se a palavra cai ou sobe muito no fim, o k diminui sozinho pra sobra não passar de 8 cents.</span></label>
+   <label class="campo"><span>Timbre acompanha o tom: <b id="vForm"></b>%</span><input id="formSeg" type="range" min="0" max="30" step="1" value="10"><small>10% (no máximo ±1,2 semitom). Deixa nota aguda menos "esquilo" e grave menos "monstro".</small></label>
+   <label class="campo"><span>Duração da nota</span><select id="durFala"><option value="0">Natural (a palavra inteira)</option><option value="0.5">0,5 s</option><option value="0.7">0,7 s</option><option value="1">1 s</option></select><small>Nota mais longa estica só o miolo da vogal mais forte, devagar.</small></label>
+  </div>
+  <div class="card">
+   <h2>Modo vogais</h2>
+   <label class="campo"><span>Duração da nota: <b id="vDurV"></b> s</span><input id="durVogal" type="range" min="0.3" max="2" step="0.05" value="0.7"></label>
+   <label class="campo"><span>Entonação guardada (k): <b id="vKV"></b></span><input id="kVogal" type="range" min="0" max="0.3" step="0.01" value="0.1"><small>0,08 a 0,12. O timbre NÃO acompanha o tom aqui (senão o "o" agudo vira "a").</small></label>
+   <label class="chk"><input id="nivela" type="checkbox" checked><span><b>Nivelar o volume</b> do miolo (até +6 dB) se a vogal gravada vai sumindo.</span></label>
+  </div>
+  <div class="card">
+   <h2>Timbre, vibrato e corte</h2>
+   <label class="campo"><span>Timbre fixo: <b id="vFfix"></b> semitom</span><input id="ffix" type="range" min="-3" max="3" step="0.25" value="0"><small>Negativo = mais encorpado (voz "fina"? tente −1). Positivo = mais leve. Passar de ±1,5 troca vogal.</small></label>
+   <label class="campo"><span>Vibrato: <b id="vVib"></b> cents</span><input id="vib" type="range" min="0" max="40" step="1" value="10"><small>Só em nota longa. Fala: ±10 a 5,2 Hz depois de 0,35 s. Vogais usam +5 cents a 5,5 Hz depois de 0,4 s.</small></label>
+   <label class="campo"><span>Deixar antes da parte forte: <b id="vLead"></b> ms</span><input id="lead" type="range" min="0" max="60" step="1" value="18"><small>18 ms. Sem esse corte a voz chega 40 a 110 ms atrasada na batida.</small></label>
+   <label class="chk"><input id="afina" type="checkbox" checked><span><b>Afinação conferida</b> (mede o tom que saiu e corrige, 2 passadas)</span></label>
+   <label class="chk"><input id="passaAlta" type="checkbox" checked><span><b>Passa-alta em 60 Hz</b> na gravação (tira ronco)</span></label>
+  </div>
+  <div class="card">
+   <h2>Slides (efeito de deslizar)</h2>
+   <p class="dica">Notas de 1 s em 5 versões, pros trechos marcados com "slides" na lista. É tempero: use em refrão e fim de frase.</p>
+   <label class="chk"><input id="sl_sobe" type="checkbox" checked><span><b>sobe</b>: entra 3 semitons abaixo e chega na nota em 0,22 s</span></label>
+   <label class="chk"><input id="sl_cai" type="checkbox" checked><span><b>cai</b>: segura e cai 7 semitons nos últimos 0,3 s</span></label>
+   <label class="chk"><input id="sl_onda" type="checkbox" checked><span><b>onda</b>: sobe 2 semitons e volta no meio</span></label>
+   <label class="chk"><input id="sl_cima" type="checkbox" checked><span><b>slide_cima</b>: desliza 1 tom pra cima no meio e fica</span></label>
+   <label class="chk"><input id="sl_baixo" type="checkbox" checked><span><b>slide_baixo</b>: desliza 1 tom pra baixo no meio e fica</span></label>
+  </div>
+  <div class="card">
+   <h2>Volume</h2>
+   <label class="campo"><span>Pico de cada nota: <b id="vPico"></b></span><input id="pico" type="range" min="0.3" max="0.99" step="0.01" value="0.8"></label>
+   <label class="campo"><span>Fade-out: <b id="vFade"></b> ms</span><input id="fade" type="range" min="5" max="120" step="1" value="30"></label>
+   <label class="campo"><span>Silêncio entre notas na escala: <b id="vSil"></b> s</span><input id="silencio" type="range" min="0.05" max="1" step="0.05" value="0.15"></label>
+   <button id="btPadrao">Voltar tudo pro padrão</button>
+  </div>
+ </div>
+</section>
+
+<section id="gerar" hidden>
+ <div class="card">
+  <h2>Gerar a chromatic</h2>
+  <p id="resumoGerar" class="dica"></p>
+  <div class="linha"><button class="pri gde" id="btGerar" disabled>Gerar chromatic</button><button id="btParar" disabled>Parar</button></div>
+  <div class="barra" style="margin-top:14px"><i id="progresso"></i></div>
+  <p class="msg" id="msgGerar" role="status"></p>
+ </div>
+ <div class="card" id="cardConf" hidden>
+  <h2 id="tituloConf">Conferência</h2>
+  <div class="nums" id="nums"></div>
+  <h3>Erro de afinação de cada nota (cents)</h3>
+  <canvas id="conf" aria-label="Erro de afinação por nota"></canvas>
+  <p class="dica">Cada ponto é uma nota. Verde até 10 cents, laranja até 25, vermelho acima. Faixa cinza = fora da voz natural (soa menos natural).</p>
+  <div id="matriz"></div>
+  <details><summary>Tabela de todas as notas</summary><div class="scroll" id="tabela"></div></details>
+ </div>
+ <div class="card" id="cardBaixar" hidden>
+  <h2>Baixar</h2>
+  <div class="linha">
+   <button class="pri" id="btZip">ZIP com tudo</button>
+   <button id="btMp3">MP3 da escala completa</button>
+   <button id="btWav">WAV da escala completa</button>
+   <button id="btCsv">Conferência (CSV)</button>
+  </div>
+  <p class="msg" id="msgBaixar" role="status"></p>
+  <p class="dica">No ZIP: uma pasta por palavra ou vogal com um WAV por nota (<code>nome_fala01_Cs4.wav</code>, <code>nome_a_C4.wav</code>), a escala de cada uma, a escala completa, os slides, a conferência e um LEIA-ME.</p>
+ </div>
+</section>
+
+<section id="tocar" hidden>
+ <div class="card">
+  <h2>Tocar as notas</h2>
+  <div class="grade">
+   <label class="campo"><span>Som</span><select id="somTecla"></select></label>
+   <label class="campo"><span>Versão</span><select id="versaoTecla"><option value="">normal</option><option value="sobe">sobe</option><option value="cai">cai</option><option value="onda">onda</option><option value="slide_cima">slide_cima</option><option value="slide_baixo">slide_baixo</option></select></label>
+  </div>
+  <div class="teclado" id="teclado" aria-label="Teclado de piano"></div>
+  <p class="dica">No computador: teclas A W S E D F T G Y H U J K tocam uma oitava; Z e X trocam a oitava (agora começa em <b id="oitavaTxt">C4</b>).</p>
+  <div class="linha"><button id="btEscala">Tocar a escala</button><button id="btMelodia">Tocar melodia de teste</button><button id="btPararSom">Parar</button></div>
+ </div>
+</section>
+
+<section id="cover" hidden>
+ <div class="card">
+  <h2>Cover com MIDI</h2>
+  <p class="dica">Testa a voz numa música de verdade: cada nota do MIDI é cantada na nota exata, com a parte forte caindo em cima da batida. Gere a chromatic antes.</p>
+  <div class="grade">
+   <div>
+    <div class="linha"><label class="btn pri" for="arqMidi">Escolher MIDI (.mid)</label><input id="arqMidi" type="file" accept=".mid,.midi,audio/midi" hidden>
+    <label class="btn" for="arqInst">Instrumental (opcional)</label><input id="arqInst" type="file" accept="audio/*,video/*" hidden></div>
+    <p class="msg" id="msgMidi"></p>
+    <label class="campo"><span>Faixa com as notas</span><select id="faixa"></select></label>
+    <label class="campo"><span>Faixa de atonals (qual palavra tocar)</span><select id="faixaAt"><option value="-1">nenhuma (vai alternando)</option></select></label>
+   </div>
+   <div>
+    <label class="campo"><span>Modo</span><select id="modoCover"><option value="fala">Fala (palavras)</option><option value="vogal">Vogais</option></select></label>
+    <label class="campo"><span>Oitava: <b id="vOit"></b> semitons</span><input id="oitava" type="range" min="-36" max="24" step="12" value="0"><small>Faça a mediana da melodia cair no tom natural da voz.</small></label>
+    <div class="grade" style="gap:10px">
+     <label class="campo"><span>Piso</span><select id="piso"></select><small>Nota abaixo sobe 1 oitava</small></label>
+     <label class="campo"><span>Teto</span><select id="teto"></select><small>Nota acima desce 1 oitava</small></label>
+    </div>
+   </div>
+   <div>
+    <label class="campo"><span>Entonação no cover (k): <b id="vKC"></b></span><input id="kCover" type="range" min="0" max="0.2" step="0.01" value="0.06"><small>0,06 na fala, 0,03 se começa bem abaixo; vogais sempre 0.</small></label>
+    <label class="chk"><input id="alinha" type="checkbox" checked><span><b>Alinhar a parte forte</b> na batida (mede no som pronto, até 30 ms)</span></label>
+    <label class="chk"><input id="slideCover" type="checkbox"><span><b>Slide "cai"</b> na última nota longa de cada frase</span></label>
+    <label class="campo"><span>Atraso da voz: <b id="vAtraso"></b> ms</span><input id="atraso" type="range" min="-60" max="60" step="1" value="0"><small>Se o instrumental vem atrasado da grade, atrase a voz igual.</small></label>
+   </div>
+  </div>
+  <div class="linha"><button class="pri gde" id="btCover" disabled>Fazer cover</button><button id="btOuvirCover" disabled>Ouvir</button><button id="btBaixarCover" disabled>Baixar (ZIP)</button></div>
+  <div class="barra" style="margin-top:14px"><i id="progCover"></i></div>
+  <p class="msg" id="msgCover" role="status"></p>
+ </div>
+</section>
+
+<section id="guia" hidden>
+ <div class="card guia">
+  <h2>Tudo sobre chromatic scale (o método deste app)</h2>
+  <p>Chromatic scale é a voz de um personagem cantando todas as notas, uma por uma, pra usar em covers (como nos mods de Friday Night Funkin'). Aqui cada nota é uma <b>palavra inteira</b> (modo fala) ou uma <b>vogal segurada</b> (modo vogais), e só o tom muda: o timbre continua o da pessoa.</p>
+  <h3>O que o app faz em cada palavra</h3>
+  <ol>
+   <li><b>Corta a entrada lenta:</b> acha a parte forte (50% do volume máximo) e deixa só 18 ms antes dela, com fade-in de 3 ms. Sem isso a voz chega 40 a 110 ms atrasada.</li>
+   <li><b>Mede o tom</b> em duas passadas (larga, e depois de metade a dobro da mediana), tapa buracos falsos de até 60 ms, tira saltos de oitava (mais de 5 semitons da mediana) e alisa com mediana de 5 quadros.</li>
+   <li><b>Tom de referência</b> = mediana do miolo da parte com voz (20% a 80%).</li>
+   <li><b>Canta a nota:</b> tom novo = nota × 2^(k × desvio/12), com o desvio limitado a ±2,5 semitons. O que não tem voz (s, f, t, respiração) continua sem voz, como foi dito.</li>
+   <li><b>Muda o tom sem mudar o timbre</b> (TD-PSOLA: cada pulso da voz é copiado no ritmo da nota nova). O timbre só acompanha 10% do tom no modo fala e 0% no modo vogais.</li>
+   <li><b>Nota mais longa que a palavra:</b> estica só o miolo da vogal mais forte e parada, andando devagar, sem repetir pedaço. Mais curta: corta o fim.</li>
+   <li><b>Nota longa</b> (mais de 0,45 s): vibrato leve que só entra depois de 0,35 s.</li>
+   <li><b>Afinação conferida:</b> mede o tom que saiu e corrige (2 passadas). Fade-out de 30 ms e pico em 0,8.</li>
+  </ol>
+  <h3>Avisos dos trechos</h3>
+  <ul>
+   <li><b>estourou</b>: amostras batendo em ±1,0. Grave mais longe ou mais baixo.</li>
+   <li><b>pouca voz</b>: menos de 30% com tom (sussurro, chiado, só consoante). O app não tem o que cantar.</li>
+   <li><b>buraco no meio</b>: silêncio de mais de 40 ms dentro da palavra ("yel..low", "o..kay"). Em nota curta vira gaguejo.</li>
+   <li><b>demora</b>: leva mais de 60 ms pra chegar na parte forte ("i-MU-nity"). Em nota curta só sai o começo fraco.</li>
+   <li><b>tom de pergunta</b>: sobe muito no fim. Use k menor ou grave de novo com tom reto.</li>
+   <li><b>vogal com buraco</b>: no modo vogais a vogal tem que ser 100% com voz, de um trecho só.</li>
+  </ul>
+  <h3>Modo vogais</h3>
+  <ul>
+   <li>A vogal sai de UM trecho contínuo (nunca cole pedaços), sem a consoante de antes nem de depois.</li>
+   <li>O miolo estável (40% a 75%) é esticado devagar até a duração (0,7 s). Nada de loop com corte seco.</li>
+   <li>O timbre não acompanha o tom (senão o "o" agudo vira "a" e o "a" grave vira "o").</li>
+   <li>Conferência: cada nota tem que parecer mais com a vogal certa do que com as outras 4. O "u" muito agudo (acima de ~550 Hz) pode falhar: cantor de verdade também perde.</li>
+   <li>Valores de referência (F1/F2): a ≈ 700/1250 Hz, e ≈ 500/1900, i ≈ 300/2300, o ≈ 450/950, u ≈ 300/800. Voz de criança e de desenho fica uns 15–30% acima.</li>
+  </ul>
+  <h3>Extensão e "voz grossa" ou "fina"</h3>
+  <ul>
+   <li>Centralize a escala no tom natural: voz grave (mediana C3–G3) → C2–C5; voz aguda → C3–C6. A aba Recortes mostra o perfil da voz e sugere.</li>
+   <li>Nota bem abaixo do que a pessoa fala (abaixo dos 5% do perfil) soa "grossa", com cara de homem adulto. Bem acima dos gritos soa "fina".</li>
+   <li>No cover use o <b>piso</b> e o <b>teto</b> pra dobrar a oitava só das notas que saem da voz, em vez de baixar tudo junto.</li>
+   <li>Voz fina demais no modo vogais: timbre fixo −1 semitom deixa mais encorpado. Mais que −1,5 começa a trocar vogal.</li>
+  </ul>
+  <h3>Cover</h3>
+  <ul>
+   <li>Use as notas exatas do MIDI. O MIDI de atonals diz qual palavra tocar, não o tom.</li>
+   <li>Oitava: a mediana da melodia tem que cair no tom natural da voz.</li>
+   <li>Fala: entre as 3 palavras com tom natural mais perto da nota, a tecla do atonal escolhe qual. Vogais: a tecla mais usada vira "a", depois "o", "e", "i", "u"; nota longa (≥ 0,2 s) fica com "a" ou "o". Vogal no cover é reta (k = 0).</li>
+   <li>Tempo: o sample começa "lead" antes da nota, pra parte forte cair na batida. O app mede no som pronto e ajusta até 30 ms.</li>
+   <li>Volume: ganho = min(0,15 / rms, 0,6 / pico) × velocity/100. Mixagem: passa-alta 60 Hz, saturação leve, eco 0,07 e normalização em 0,8.</li>
+  </ul>
+  <h3>Erros que não pode repetir</h3>
+  <ul>
+   <li>Esticar vogal no modo fala com loop: fica robótico. Colar pedaços com buraco no meio.</li>
+   <li>Usar gravação estourada, sussurrada ou rouca.</li>
+   <li>Não cortar a entrada lenta (voz atrasada) ou tirar as notas do áudio quando existe MIDI.</li>
+   <li>Achar que a nota desafinou porque um detector errou a oitava: confira de ouvido.</li>
+   <li>Nota do cover abaixo da fala do personagem: fica "grossa".</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<script>
+/* ===================== DSP: análise e síntese da voz ===================== */
+const SR = 44100, FP = 0.005, UV = 220;
+const NOTAS = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const nomeNota = (m, modo) => modo === 'midi' ? String(m) : (modo === '#' ? NOTAS[m % 12] : NOTAS[m % 12].replace('#', 's')) + (Math.floor(m / 12) - 1);
+const notaTxt = m => NOTAS[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
+const hz2m = f => 69 + 12 * Math.log2(f / 440), m2hz = m => 440 * 2 ** ((m - 69) / 12);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+function mediana(a) { const b = Array.from(a).filter(v => Number.isFinite(v)).sort((p, q) => p - q); return b.length ? b[b.length >> 1] : NaN; }
+function pct(a, p) { const b = Array.from(a).filter(v => Number.isFinite(v)).sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(p / 100 * b.length))] : NaN; }
+
+function biquad(x, tipo, fc, q = 0.7071, sr = SR) {
+  const w = 2 * Math.PI * fc / sr, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q);
+  let b0, b1, b2; const a0 = 1 + al, a1 = -2 * c, a2 = 1 - al;
+  if (tipo === 'lp') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = b0; } else { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = b0; }
+  const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) { const v = (b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; }
+  return y;
+}
+function decim(x, f) { let y = x; const fc = SR / f * 0.45; y = biquad(biquad(y, 'lp', fc), 'lp', fc); const o = new Float32Array(Math.floor(y.length / f)); for (let i = 0; i < o.length; i++) o[i] = y[i * f]; return o; }
+
+// RMS em janelas de `win` s, um valor a cada `hop` s
+function rmsEnv(x, hop, win) {
+  const h = hop * SR, w = Math.max(1, Math.round(win * SR)), n = Math.floor(x.length / h) + 1, e = new Float32Array(n);
+  const cs = new Float64Array(x.length + 1); for (let i = 0; i < x.length; i++) cs[i + 1] = cs[i] + x[i] * x[i];
+  for (let i = 0; i < n; i++) { const c = Math.round(i * h), a = clamp(c - (w >> 1), 0, x.length), b = clamp(c + (w >> 1) + 1, 0, x.length); e[i] = b > a ? Math.sqrt((cs[b] - cs[a]) / (b - a)) : 0; }
+  return e;
+}
+
+// YIN (de Cheveigné & Kawahara) a 22,05 kHz, um quadro a cada 5 ms
+function yin(x, fmin, fmax, limiar = 0.15) {
+  const sr = SR / 2, z = decim(x, 2);
+  const tmin = Math.max(2, Math.floor(sr / fmax)), tmax = Math.ceil(sr / fmin), W = Math.max(Math.round(0.015 * sr), tmax + 2);
+  const pad = W + tmax, zp = new Float32Array(z.length + 2 * pad); zp.set(z, pad);
+  const n = Math.floor(x.length / (FP * SR)) + 1, f0 = new Float32Array(n), ap = new Float32Array(n).fill(1), d = new Float32Array(tmax + 2);
+  for (let i = 0; i < n; i++) {
+    const s = pad + Math.round(i * FP * sr) - (W >> 1);
+    let e = 0; for (let j = 0; j < W; j++) e += zp[s + j] * zp[s + j];
+    if (e < 1e-7) continue;
+    for (let t = 1; t <= tmax + 1; t++) { let acc = 0; for (let j = 0; j < W; j++) { const v = zp[s + j] - zp[s + j + t]; acc += v * v; } d[t] = acc; }
+    let soma = 0, best = -1; d[0] = 1;
+    const dn = new Float32Array(tmax + 2); dn[0] = 1;
+    for (let t = 1; t <= tmax + 1; t++) { soma += d[t]; dn[t] = soma > 0 ? d[t] * t / soma : 1; }
+    for (let t = tmin; t <= tmax; t++) if (dn[t] < limiar) { while (t + 1 <= tmax && dn[t + 1] < dn[t]) t++; best = t; break; }
+    if (best < 0) { let mv = 9; for (let t = tmin; t <= tmax; t++) if (dn[t] < mv) { mv = dn[t]; best = t; } }
+    const a = dn[best - 1], b = dn[best], c = dn[best + 1], den = a - 2 * b + c;
+    const tf = best + (den > 0 ? 0.5 * (a - c) / den : 0);
+    f0[i] = sr / tf; ap[i] = b;
+  }
+  return { f0, ap };
+}
+
+// tom com duas passadas + limpeza (buracos falsos, saltos de oitava, mediana de 5)
+function tom(y) {
+  const env = rmsEnv(y, FP, 0.025), mx = Math.max(...env, 1e-9);
+  const voz = (f, ap) => Array.from(f, (v, i) => (ap[i] < 0.45 && env[i] > mx * 0.03 && v > 0) ? v : 0);
+  let r = yin(y, 70, 1000); let f = voz(r.f0, r.ap);
+  const med = mediana(f.filter(v => v > 0));
+  if (Number.isFinite(med)) { r = yin(y, Math.max(50, med / 2), Math.min(1400, med * 2)); f = voz(r.f0, r.ap); }
+  const n = f.length; let m = f.map(v => v > 0 ? hz2m(v) : NaN);
+  // buracos falsos: até 60 ms sem voz, volume > 12% do máximo, entre dois trechos com voz
+  for (let i = 1; i < n; i++) if (!Number.isFinite(m[i]) && Number.isFinite(m[i - 1])) {
+    let j = i; while (j < n && !Number.isFinite(m[j])) j++;
+    if (j < n && (j - i) * FP <= 0.06) { let alto = true; for (let q = i; q < j; q++) if (env[q] < 0.12 * mx) alto = false; if (alto) for (let q = i; q < j; q++) m[q] = m[i - 1] + (m[j] - m[i - 1]) * (q - i + 1) / (j - i + 1); }
+    i = j;
+  }
+  const mm = mediana(m);
+  m = m.map(v => Number.isFinite(v) && Math.abs(v - mm) > 5 ? (Math.abs(v - 12 - mm) < 2 ? v - 12 : Math.abs(v + 12 - mm) < 2 ? v + 12 : mm) : v);
+  const s = m.map((v, i) => { if (!Number.isFinite(v)) return NaN; const w = []; for (let q = i - 2; q <= i + 2; q++) if (q >= 0 && q < n && Number.isFinite(m[q])) w.push(m[q]); w.sort((a, b) => a - b); return w[w.length >> 1]; });
+  return { midi: Float32Array.from(s), env, mx };
+}
+
+// marcas de pulso (pitch marks) pro TD-PSOLA
+function marcas(y, midi) {
+  const lp = biquad(biquad(y, 'lp', 900), 'lp', 900), N = y.length, M = [];
+  const fAt = s => { const i = Math.round(s / SR / FP); const v = i < midi.length ? midi[i] : NaN; return Number.isFinite(v) ? m2hz(v) : 0; };
+  const argmax = (a, b) => { a = clamp(Math.floor(a), 0, N - 1); b = clamp(Math.ceil(b), 0, N - 1); let k = a, v = -1e9; for (let i = a; i <= b; i++) if (lp[i] > v) { v = lp[i]; k = i; } return k; };
+  let t = 0;
+  while (t < N) {
+    const f = fAt(t), prev = M[M.length - 1];
+    if (f > 0) {
+      const T = SR / f; let q;
+      if (prev && prev.v && t - prev.p < 1.5 * T) { const c = prev.p + T; q = argmax(c - 0.2 * T, c + 0.2 * T); } else q = argmax(t, t + T);
+      if (prev && q <= prev.p + 0.5 * T) q = Math.round(prev.p + T);
+      if (q >= N) break;
+      M.push({ p: q, T, v: true }); t = q + T;
+    } else { const q = Math.round(t); M.push({ p: q, T: UV, v: false }); t = q + UV; }
+  }
+  return M;
+}
+
+// TD-PSOLA: mapa de tempo, tom de saída e timbre (formante) livres
+function psola(y, M, len, mapa, fOut, rOut) {
+  const out = new Float32Array(len + 4096), P = M.map(m => m.p);
+  const perto = ta => { let a = 0, b = P.length - 1; while (b - a > 1) { const c = (a + b) >> 1; if (P[c] < ta) a = c; else b = c; } return Math.abs(P[a] - ta) <= Math.abs(P[b] - ta) ? a : b; };
+  let ts = 0;
+  while (ts < len) {
+    const m = M[perto(mapa(ts))]; let passo, g = 1, r = 1;
+    if (m.v) { passo = SR / fOut(ts); g = Math.sqrt(clamp(passo / m.T, 0.25, 4)); r = rOut(ts); } else passo = m.T;
+    // nota bem acima da voz: grão mais curto (senão os grãos se anulam e o volume ondula)
+    const L = (m.v && passo < m.T ? Math.max(passo, m.T * 0.3) : m.T) / r, base = Math.floor(ts), fr = ts - base, h = Math.floor(L);
+    for (let j = -h; j <= h + 1; j++) {
+      const o = base + j; if (o < 0) continue;
+      const u = (j - fr) / L; if (u <= -1 || u >= 1) continue;
+      const s = m.p + (j - fr) * r, i0 = Math.floor(s); if (i0 < 0 || i0 + 1 >= y.length) continue;
+      out[o] += g * (0.5 + 0.5 * Math.cos(Math.PI * u)) * (y[i0] + (y[i0 + 1] - y[i0]) * (s - i0));
+    }
+    ts += Math.max(passo, 8);
+  }
+  return out.subarray(0, len);
+}
+
+// mede o tom do som pronto perto do esperado (diferença normalizada, ±1 semitom)
+function medeTom(x, alvo, a0 = 0.2, a1 = 0.8) {
+  const T0 = SR / m2hz(alvo), W = Math.round(Math.max(3 * T0, 0.02 * SR)), res = [];
+  const ini = Math.floor(x.length * a0), fim = Math.floor(x.length * a1) - W - Math.ceil(T0 * 1.07) - 2;
+  for (let s = ini; s < fim; s += Math.round(0.01 * SR)) {
+    let e0 = 0; for (let j = 0; j < W; j++) e0 += x[s + j] * x[s + j]; if (e0 < 1e-6) continue;
+    const t1 = Math.floor(T0 / 1.07), t2 = Math.ceil(T0 * 1.07), d = [];
+    for (let t = t1 - 1; t <= t2 + 1; t++) { let acc = 0, e1 = 0; for (let j = 0; j < W; j++) { const v = x[s + j] - x[s + j + t]; acc += v * v; e1 += x[s + j + t] * x[s + j + t]; } d.push(acc / (e0 + e1)); }
+    let k = 1; for (let q = 1; q < d.length - 1; q++) if (d[q] < d[k]) k = q;
+    if (d[k] > 0.25) continue;
+    const a = d[k - 1], b = d[k], c = d[k + 1], den = a - 2 * b + c, tf = t1 - 1 + k + (den > 0 ? 0.5 * (a - c) / den : 0);
+    res.push(hz2m(SR / tf));
+  }
+  return res;
+}
+
+// LPC: envelope, formantes F1/F2 e cepstro (pra reconhecer vogal)
+function lpc(x, ordem = 12) {
+  const sr = SR / 4, z = decim(x, 4), N = Math.round(0.03 * sr), quadros = [];
+  for (let s = 0; s + N < z.length; s += Math.round(0.01 * sr)) {
+    const w = new Float64Array(N); let e = 0;
+    for (let i = 0; i < N; i++) { const v = (z[s + i] - (i ? 0.97 * z[s + i - 1] : 0)) * (0.54 - 0.46 * Math.cos(2 * Math.PI * i / (N - 1))); w[i] = v; e += v * v; }
+    if (e < 1e-8) continue;
+    const r = new Float64Array(ordem + 1); for (let k = 0; k <= ordem; k++) { let a = 0; for (let i = k; i < N; i++) a += w[i] * w[i - k]; r[k] = a; }
+    r[0] *= 1.0001; let a = new Float64Array(ordem + 1); a[0] = 1; let err = r[0];
+    for (let i = 1; i <= ordem; i++) { let acc = r[i]; for (let j = 1; j < i; j++) acc += a[j] * r[i - j]; const k = -acc / err; const na = a.slice(); for (let j = 1; j < i; j++) na[j] = a[j] + k * a[i - j]; na[i] = k; a = na; err *= 1 - k * k; }
+    // envelope 1/|A| em 256 pontos até sr/2 e picos
+    const env = []; for (let q = 0; q < 256; q++) { const wq = Math.PI * q / 256; let re = 0, im = 0; for (let j = 0; j <= ordem; j++) { re += a[j] * Math.cos(wq * j); im -= a[j] * Math.sin(wq * j); } env.push(-10 * Math.log10(re * re + im * im)); }
+    const pk = []; for (let q = 2; q < 255; q++) if (env[q] > env[q - 1] && env[q] >= env[q + 1]) { const hz = q / 256 * sr / 2; if (hz > 200) pk.push(hz); }
+    const c = new Float64Array(16); for (let n = 1; n < 16; n++) { let acc = -(n <= ordem ? a[n] : 0); for (let k = 1; k < n; k++) acc -= (k / n) * c[k] * (n - k <= ordem ? a[n - k] : 0); c[n] = acc; }
+    quadros.push({ F1: pk[0], F2: pk[1], cep: Array.from(c.slice(1)) });
+  }
+  const F1 = mediana(quadros.map(q => q.F1)), F2 = mediana(quadros.map(q => q.F2));
+  const cep = Array.from({ length: 15 }, (_, i) => mediana(quadros.map(q => q.cep[i])));
+  return { F1, F2, cep };
+}
+const VREF = { a: [700, 1250], e: [500, 1900], i: [300, 2300], o: [450, 950], u: [300, 800] };
+
+// análise de um trecho (passo 2 do método)
+function analisa(xs, tipo, op) {
+  const e2 = rmsEnv(xs, 0.002, 0.004), mx = Math.max(...e2, 1e-9);
+  let on = e2.findIndex(v => v > 0.05 * mx), forte = e2.findIndex(v => v > 0.5 * mx);
+  on = Math.max(0, on); forte = Math.max(0, forte);
+  const corte = Math.max(on * 0.002, forte * 0.002 - op.lead / 1000), lead = forte * 0.002 - corte;
+  let y = xs.slice(Math.floor(corte * SR));
+  // fim natural: último ponto acima de 1% do pico + 20 ms
+  const e5 = rmsEnv(y, FP, 0.01), mx5 = Math.max(...e5, 1e-9); let fim = e5.length - 1; while (fim > 0 && e5[fim] < 0.01 * mx5) fim--;
+  y = y.slice(0, Math.min(y.length, Math.round((fim * FP + 0.02) * SR)));
+  for (let i = 0; i < Math.min(y.length, 0.003 * SR); i++) y[i] *= i / (0.003 * SR);
+  const T = tom(y), midi = T.midi, vz = Array.from(midi).filter(Number.isFinite).length / Math.max(1, midi.length);
+  const idx = []; midi.forEach((v, i) => { if (Number.isFinite(v)) idx.push(i); });
+  const miolo = idx.slice(Math.floor(idx.length * 0.2), Math.ceil(idx.length * 0.8)).map(i => midi[i]);
+  const ref = mediana(miolo);
+  // miolo estável: com voz, até 8 dB do pico, tom parado; a maior sequência
+  const db = Array.from(T.env, v => 20 * Math.log10(v / T.mx + 1e-9));
+  let bi = 0, bl = 0, ci = -1;
+  for (let i = 0; i <= midi.length; i++) {
+    const okq = i < midi.length && Number.isFinite(midi[i]) && db[i] > -10 && (i === 0 || !Number.isFinite(midi[i - 1]) || Math.abs(midi[i] - midi[i - 1]) < 1);
+    if (okq && ci < 0) ci = i; if (!okq && ci >= 0) { if (i - ci > bl) { bl = i - ci; bi = ci; } ci = -1; }
+  }
+  if (bl < 0.4 * idx.length && idx.length > 8) { bi = idx[Math.floor(idx.length * 0.2)]; bl = Math.max(2, idx[Math.floor(idx.length * 0.8)] - bi); }
+  const [pa, pb] = tipo === 'vogal' ? [0.4, 0.75] : [0.25, 0.75];
+  let c0 = bi + Math.floor(bl * pa), c1 = bi + Math.ceil(bl * pb);
+  if ((c1 - c0) * FP < 0.09) { c0 = bi; c1 = bi + bl; }
+  if (c1 <= c0) { c0 = Math.floor(midi.length * 0.4); c1 = Math.max(c0 + 2, Math.floor(midi.length * 0.6)); }
+  const refCore = mediana(Array.from(midi.slice(c0, c1)));
+  // avisos (regras do método)
+  const av = [];
+  let pico = 0; for (const v of xs) pico = Math.max(pico, Math.abs(v));
+  if (op.picoOrig >= 0.99) av.push(['ruim', 'estourou']);
+  if (vz < 0.3) av.push(['ruim', 'pouca voz']);
+  const d5 = Array.from(e5.slice(0, fim + 1), v => 20 * Math.log10(v / mx5 + 1e-9));
+  const i4 = d5.findIndex(v => v > -4), chega = i4 * 5;
+  let bur = 0; for (let j = Math.max(0, i4); j < d5.length; j++) if (d5[j] < -18) { let k = j; while (k < d5.length && d5[k] < -18) k++; if (k < d5.length && d5.slice(k).some(v => v > -8)) bur = Math.max(bur, (k - j) * 5); j = k; }
+  if (bur > 40) av.push(['aviso', `buraco de ${bur} ms no meio`]);
+  if (chega > 60) av.push(['aviso', `demora ${chega} ms pra chegar no forte`]);
+  if (tipo !== 'vogal' && idx.length > 10) { const u = idx.slice(Math.floor(idx.length * 0.6)).map(i => midi[i]); const sobe = mediana(u.slice(-4)) - mediana(u.slice(0, 4)); if (sobe > 2) av.push(['aviso', 'tom de pergunta']); }
+  const mid = Array.from(midi.slice(Math.floor(midi.length * 0.1), Math.ceil(midi.length * 0.9)));
+  if (tipo === 'vogal' && (mid.filter(Number.isFinite).length < 0.95 * mid.length || bur > 0)) av.push(['aviso', 'vogal com buraco']);
+  const fo = lpc(y.subarray(Math.round(c0 * FP * SR), Math.round(c1 * FP * SR)));
+  return { y, midi, ref, refCore, lead, marcas: marcas(y, midi), c0: Math.round(c0 * FP * SR), c1: Math.round(c1 * FP * SR), voz: vz, av, F1: fo.F1, F2: fo.F2, cep: fo.cep, dur: y.length / SR, cortei: corte };
+}
+
+const SLIDES = {
+  sobe: (t, L) => -300 * (1 - smooth(0, 0.22, t)),
+  cai: (t, L) => -700 * smooth(L - 0.3, L, t),
+  onda: (t, L) => 200 * (smooth(L * 0.3, L * 0.5, t) - smooth(L * 0.5, L * 0.7, t)),
+  slide_cima: (t, L) => 200 * smooth(L * 0.4, L * 0.6, t),
+  slide_baixo: (t, L) => -200 * smooth(L * 0.4, L * 0.6, t)
+};
+
+// canta uma nota (passo 3 do método)
+function canta(A, nota, o) {
+  const { tipo } = o, n0 = A.y.length;
+  const durS = o.dur ? Math.round(o.dur * SR) : n0;
+  const estica = durS > n0, extra = durS - n0, coreLen = A.c1 - A.c0, coreOut = coreLen + extra;
+  const mapa = !estica ? (ts => ts) : (ts => ts < A.c0 ? ts : ts < A.c0 + coreOut ? A.c0 + (ts - A.c0) * coreLen / coreOut : ts - extra);
+  const ref = estica && o.centra !== false ? A.refCore : A.ref;
+  let k = o.k;
+  if (o.kAuto && k > 0) { const dv = []; A.midi.forEach((v, i) => { if (Number.isFinite(v)) dv.push(Math.abs(clamp(v - ref, -2.5, 2.5))); }); const fimv = dv.slice(Math.floor(dv.length * 0.7)); const mxd = Math.max(0, ...fimv); if (mxd > 0 && k * mxd > 0.08) k = Math.max(0.02, 0.08 / mxd); }
+  const L = durS / SR;
+  const desvio = ts => { const ta = mapa(ts), i = clamp(Math.round(ta / SR / FP), 0, A.midi.length - 1); let v = A.midi[i]; if (!Number.isFinite(v)) { let a = i, b = i; while (a > 0 && !Number.isFinite(A.midi[a])) a--; while (b < A.midi.length - 1 && !Number.isFinite(A.midi[b])) b++; v = Number.isFinite(A.midi[a]) ? A.midi[a] : A.midi[b]; } return Number.isFinite(v) ? clamp(v - ref, -2.5, 2.5) : 0; };
+  const vibOn = L > 0.45 && o.vib > 0, vAfter = tipo === 'vogal' ? 0.4 : 0.35, vRate = tipo === 'vogal' ? 5.5 : 5.2;
+  const centsAt = ts => { const t = ts / SR; let c = 0; if (vibOn && t > vAfter) c += o.vib * Math.sin(2 * Math.PI * vRate * (t - vAfter)) * smooth(vAfter, vAfter + 0.15, t); if (o.bend) c += o.bend(t, L); return c; };
+  const formSt = o.ffix + clamp(o.form * (nota - ref), -1.2, 1.2);
+  const rOut = () => 2 ** (formSt / 12);
+  let corr = 0, x, erros = [];
+  const passadas = o.afina ? 3 : 1;
+  for (let p = 0; p < passadas; p++) {
+    const ultima = p === passadas - 1;
+    // o slide só entra na última passada: a afinação é medida na nota reta
+    const fOut = ts => m2hz(nota + k * desvio(ts) + (ultima || !o.bend ? centsAt(ts) : centsAt(ts) - o.bend(ts / SR, L)) / 100 + corr / 100);
+    x = psola(A.y, A.marcas, durS, mapa, fOut, rOut);
+    if (ultima) break;
+    const med = medeTom(x, nota);
+    if (med.length < 3) break;
+    const err = (mediana(med) - nota) * 100; if (Math.abs(err) < 1.5) break; corr -= err;
+  }
+  // nivela o miolo da vogal (até +6 dB)
+  if (tipo === 'vogal' && o.nivela) {
+    const e = rmsEnv(x, 0.01, 0.03), ref0 = e[Math.round((A.c0 / SR + 0.03) / 0.01)] || Math.max(...e);
+    const ini = Math.round(A.c0 / SR / 0.01), fimN = Math.round((A.c0 + coreOut) / SR / 0.01);
+    const g = new Float32Array(e.length).fill(1); for (let i = ini; i < Math.min(fimN, e.length); i++) g[i] = clamp(ref0 / (e[i] + 1e-9), 1, 2);
+    for (let i = 1; i < g.length; i++) g[i] = 0.9 * g[i - 1] + 0.1 * g[i];
+    for (let i = 0; i < x.length; i++) { const q = i / SR / 0.01, a = Math.floor(q); x[i] *= a + 1 < g.length ? g[a] + (g[a + 1] - g[a]) * (q - a) : g[g.length - 1]; }
+  }
+  return x;
+}
+function acabamento(x, fadeMs, pico) {
+  const fi = Math.round(0.003 * SR), fo = Math.min(x.length >> 1, Math.round(fadeMs / 1000 * SR));
+  for (let i = 0; i < Math.min(fi, x.length); i++) x[i] *= i / fi;
+  for (let i = 0; i < fo; i++) x[x.length - 1 - i] *= i / fo;
+  let p = 0; for (const v of x) p = Math.max(p, Math.abs(v)); if (p > 0 && pico) for (let i = 0; i < x.length; i++) x[i] *= pico / p;
+  return x;
+}
+// conferência de uma nota pronta
+function confere(x, nota, tipo) {
+  const med = medeTom(x, nota), err = med.length ? (mediana(med) - nota) * 100 : NaN;
+  const e = rmsEnv(x, 0.002, 0.004), mx = Math.max(...e, 1e-9), forte = e.findIndex(v => v > 0.5 * mx) * 2;
+  const e10 = Array.from(rmsEnv(x, 0.01, 0.02), v => 20 * Math.log10(v + 1e-9)), a = Math.floor(e10.length * 0.1), b = Math.floor(e10.length * 0.85);
+  let eng = 0; for (let j = a; j < b; j++) { let l = -200, r = -200; for (let q = a; q <= j; q++) l = Math.max(l, e10[q]); for (let q = j; q < b; q++) r = Math.max(r, e10[q]); eng = Math.max(eng, Math.min(l, r) - e10[j]); }
+  // clique = salto de 2ª diferença muito maior que o normal em volta (ruído de consoante não conta)
+  let clique = false; const d2 = new Float32Array(x.length); for (let i = 1; i < x.length - 1; i++) d2[i] = x[i + 1] - 2 * x[i] + x[i - 1];
+  const loc = rmsEnv(d2, 0.002, 0.006); for (let i = 1; i < x.length - 1 && !clique; i++) { const l = loc[Math.round(i / (0.002 * SR))] || 0; if (Math.abs(d2[i]) > 0.15 && Math.abs(d2[i]) > 7 * l) clique = true; }
+  const voz = med.length / Math.max(1, Math.floor((x.length * 0.6 - 0.02 * SR) / (0.01 * SR)));
+  return { err, forte, eng: tipo === 'vogal' ? eng : NaN, clique, voz: Math.min(1, voz) };
+}
+
+/* ===================== utilidades: WAV, ZIP, MIDI, decodificar ===================== */
+function wav(x, sr = SR) {
+  const n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const s = clamp(x[i], -1, 1); v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true); }
+  return new Uint8Array(b);
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(arqs) {
+  const enc = new TextEncoder(), partes = [], central = []; let off = 0;
+  for (const f of arqs) {
+    const nm = enc.encode(f.nome), crc = crc32(f.dados), sz = f.dados.length;
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(12, 33, true);
+    h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+    partes.push(new Uint8Array(h.buffer), nm, f.dados);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 33, true);
+    c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), nm); off += 30 + nm.length + sz;
+  }
+  const tam = central.reduce((s, u) => s + u.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, arqs.length, true); e.setUint16(10, arqs.length, true); e.setUint32(12, tam, true); e.setUint32(16, off, true);
+  return new Blob([...partes, ...central, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+function lerMidi(buf) {
+  const d = new DataView(buf); let p = 0;
+  const u32 = () => { const v = d.getUint32(p); p += 4; return v; }, u16 = () => { const v = d.getUint16(p); p += 2; return v; };
+  const vlq = () => { let v = 0, b; do { b = d.getUint8(p++); v = (v << 7) | (b & 127); } while (b & 128); return v; };
+  if (u32() !== 0x4d546864) throw new Error('não é um arquivo MIDI');
+  const hl = u32(), fmt = u16(), nt = u16(), div = u16(); p = 8 + hl;
+  const faixas = [], tempos = [{ tick: 0, us: 500000 }];
+  for (let t = 0; t < nt && p < d.byteLength; t++) {
+    if (u32() !== 0x4d54726b) break; const len = u32(), fim = p + len; let tick = 0, st = 0, nome = '';
+    const ab = {}, notas = [];
+    while (p < fim) {
+      tick += vlq(); let b = d.getUint8(p);
+      if (b & 128) { st = b; p++; } else if (!st) break;
+      const tp = st & 0xf0;
+      if (st === 0xff) { const tipo = d.getUint8(p++), l = vlq(); if (tipo === 0x51) tempos.push({ tick, us: (d.getUint8(p) << 16) | (d.getUint8(p + 1) << 8) | d.getUint8(p + 2) }); if (tipo === 3) nome = new TextDecoder().decode(new Uint8Array(buf, p, l)); p += l; st = 0; }
+      else if (st === 0xf0 || st === 0xf7) { p += vlq(); st = 0; }
+      else if (tp === 0x90 || tp === 0x80) { const n = d.getUint8(p), v = d.getUint8(p + 1); p += 2; const k = (st & 15) + ':' + n; if (tp === 0x90 && v > 0) { if (ab[k]) notas.push({ ...ab[k], fim: tick }); ab[k] = { ini: tick, n, vel: v }; } else if (ab[k]) { notas.push({ ...ab[k], fim: tick }); delete ab[k]; } }
+      else if (tp === 0xc0 || tp === 0xd0) p += 1; else p += 2;
+    }
+    p = fim; faixas.push({ nome: nome || `faixa ${t + 1}`, notas });
+  }
+  tempos.sort((a, b) => a.tick - b.tick);
+  const seg = tick => { let s = 0, t0 = 0, us = 500000; for (const tm of tempos) { if (tm.tick > tick) break; s += (tm.tick - t0) * us / div / 1e6; t0 = tm.tick; us = tm.us; } return s + (tick - t0) * us / div / 1e6; };
+  for (const f of faixas) { f.notas = f.notas.map(n => ({ t: seg(n.ini), dur: seg(n.fim) - seg(n.ini), midi: n.n, vel: n.vel })).sort((a, b) => a.t - b.t); }
+  return faixas.filter(f => f.notas.length);
+}
+let ctx = null;
+const ac = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+async function decodifica(arrayBuf) {
+  const b = await ac().decodeAudioData(arrayBuf.slice(0));
+  const off = new OfflineAudioContext(1, Math.ceil(b.duration * SR), SR), s = off.createBufferSource();
+  s.buffer = b; s.connect(off.destination); s.start(); const r = await off.startRendering();
+  return r.getChannelData(0).slice();
+}
+
+/* ===================== estado e interface ===================== */
+{
+const $ = id => document.getElementById(id);
+const COR = ['#c24b99', '#00a8c8', '#12a32a', '#e8393f'];
+const S = { x: null, picoOrig: 0, segs: [], sel: -1, cache: new Map(), res: null, parar: false, faixas: null, inst: null, cover: null, nid: 1 };
+const espera = () => new Promise(r => setTimeout(r, 0));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const msg = (id, t) => { $(id).textContent = t; };
+
+// abas
+const abas = [...document.querySelectorAll('#abas button')];
+function abre(nome) { abas.forEach(b => b.setAttribute('aria-selected', b.dataset.aba === nome)); document.querySelectorAll('main>section').forEach(s => s.hidden = s.id !== nome); if (nome === 'tocar') montaTeclado(); if (nome === 'gerar') resumoGerar(); if (nome === 'recortes') { desenhaZoom(); desenhaPerfil(); } }
+abas.forEach(b => b.onclick = () => abre(b.dataset.aba));
+
+// ajustes: rótulos, salvar no aparelho
+const IDS = ['tipoPadrao', 'limiar', 'gap', 'minDur', 'dividir', 'nome', 'de', 'ate', 'nomeNota', 'mp3', 'k', 'kAuto', 'formSeg', 'durFala', 'durVogal', 'kVogal', 'nivela', 'ffix', 'vib', 'lead', 'afina', 'passaAlta', 'sl_sobe', 'sl_cai', 'sl_onda', 'sl_cima', 'sl_baixo', 'pico', 'fade', 'silencio', 'modoCover', 'oitava', 'piso', 'teto', 'kCover', 'alinha', 'slideCover', 'atraso'];
+const ROT = { limiar: ['vLimiar', v => v], gap: ['vGap', v => v], minDur: ['vMin', v => v], k: ['vK', v => (+v).toFixed(2)], formSeg: ['vForm', v => v], durVogal: ['vDurV', v => (+v).toFixed(2)], kVogal: ['vKV', v => (+v).toFixed(2)], ffix: ['vFfix', v => (+v > 0 ? '+' : '') + (+v).toFixed(2)], vib: ['vVib', v => '±' + v], lead: ['vLead', v => v], pico: ['vPico', v => (+v).toFixed(2)], fade: ['vFade', v => v], silencio: ['vSil', v => (+v).toFixed(2)], oitava: ['vOit', v => (+v > 0 ? '+' : '') + v], kCover: ['vKC', v => (+v).toFixed(2)], atraso: ['vAtraso', v => v] };
+const notaOpts = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => `<option value="${a + i}">${notaTxt(a + i)}</option>`).join('');
+$('de').innerHTML = notaOpts(24, 96); $('ate').innerHTML = notaOpts(24, 96); $('piso').innerHTML = '<option value="0">nenhum</option>' + notaOpts(24, 96); $('teto').innerHTML = '<option value="200">nenhum</option>' + notaOpts(24, 96);
+$('de').value = 48; $('ate').value = 84;
+const PADRAO = {}; IDS.forEach(id => { const e = $(id); PADRAO[id] = e.type === 'checkbox' ? e.checked : e.value; });
+const val = id => { const e = $(id); return e.type === 'checkbox' ? e.checked : (e.type === 'range' || /^(de|ate|piso|teto|oitava|durFala|mp3)$/.test(id) ? +e.value : e.value); };
+const rotula = () => { for (const [id, [r, f]] of Object.entries(ROT)) $(r).textContent = f($(id).value); };
+function salva() { try { const o = {}; IDS.forEach(id => o[id] = $(id).type === 'checkbox' ? $(id).checked : $(id).value); localStorage.setItem('gerador_chromatic_ajustes', JSON.stringify(o)); } catch (e) { } }
+try { const o = JSON.parse(localStorage.getItem('gerador_chromatic_ajustes') || '{}'); for (const [id, v] of Object.entries(o)) if ($(id)) { if ($(id).type === 'checkbox') $(id).checked = v; else $(id).value = v; } } catch (e) { }
+IDS.forEach(id => $(id).addEventListener('input', () => { rotula(); salva(); if (/^(lead|passaAlta)$/.test(id)) S.cache.clear(); }));
+$('btPadrao').onclick = () => { IDS.forEach(id => { if ($(id).type === 'checkbox') $(id).checked = PADRAO[id]; else $(id).value = PADRAO[id]; }); S.cache.clear(); rotula(); salva(); };
+rotula();
+const op = () => ({ lead: val('lead'), picoOrig: S.picoOrig });
+
+// ===== entrada de áudio =====
+async function carrega(arquivos) {
+  msg('msgVoz', 'Lendo…'); const partes = [];
+  for (const f of arquivos) { try { partes.push(await decodifica(await f.arrayBuffer())); } catch (e) { msg('msgVoz', `Não consegui abrir "${f.name}". Tente WAV ou MP3.`); return; } }
+  junta(partes, arquivos.map(f => f.name).join(', '));
+}
+function junta(novas, nome, substitui) {
+  // cada arquivo novo: passa-alta e pico em 0,9; entra depois do que já tinha (os recortes de antes ficam)
+  if (substitui) { S.x = null; S.segs = []; S.cache.clear(); }
+  const sil = Math.round(0.6 * SR), velho = S.x ? S.x.length + sil : 0;
+  const proc = novas.map(p => { let pk = 0; for (const v of p) pk = Math.max(pk, Math.abs(v)); S.picoOrig = Math.max(substitui ? 0 : S.picoOrig, pk); let y = val('passaAlta') ? biquad(p, 'hp', 60) : p.slice(); pk = 0; for (const v of y) pk = Math.max(pk, Math.abs(v)); if (pk > 0) for (let i = 0; i < y.length; i++) y[i] *= 0.9 / pk; return y; });
+  const partes = S.x ? [S.x, ...proc] : proc, tot = partes.reduce((s, p) => s + p.length, 0) + sil * (partes.length - 1);
+  const x = new Float32Array(tot); let o = 0; partes.forEach((p, i) => { x.set(p, o); o += p.length + (i < partes.length - 1 ? sil : 0); });
+  S.x = x; S.res = null;
+  msg('msgVoz', `Pronto: ${nome}. Agora vá em "2. Recortes".`);
+  $('infoVoz').textContent = `${(x.length / SR).toFixed(1)} s · mono 44,1 kHz` + (S.picoOrig >= 0.99 ? ' · ATENÇÃO: a gravação estourou' : '');
+  ['btTocarTudo', 'btLimpar', 'btDetectar'].forEach(i => $(i).disabled = false);
+  detectar(velho);
+}
+$('arq').onchange = e => { if (e.target.files.length) carrega([...e.target.files]); e.target.value = ''; };
+$('arqCel').onchange = e => { if (e.target.files.length) carrega([...e.target.files]); e.target.value = ''; };
+const solta = $('solta');
+solta.addEventListener('dragover', e => { e.preventDefault(); solta.classList.add('sobre'); });
+solta.addEventListener('dragleave', () => solta.classList.remove('sobre'));
+solta.addEventListener('drop', e => { e.preventDefault(); solta.classList.remove('sobre'); if (e.dataTransfer.files.length) carrega([...e.dataTransfer.files]); });
+$('btLimpar').onclick = () => { S.x = null; S.segs = []; S.cache.clear(); S.sel = -1; S.res = null; ['btTocarTudo', 'btLimpar', 'btDetectar', 'btVogalAuto'].forEach(i => $(i).disabled = true); desenhaOnda(); listaSegs(); msg('msgVoz', 'Gravação apagada.'); $('infoVoz').textContent = ''; };
+let rec = null;
+$('btGravar').onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const ch = []; rec = new MediaRecorder(st); rec.ondataavailable = e => ch.push(e.data);
+    rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); rec = null; $('btGravar').textContent = 'Gravar aqui (microfone)'; const b = new Blob(ch); try { const x = await decodifica(await b.arrayBuffer()); junta([x], 'gravação do microfone'); } catch (e) { msg('msgVoz', 'Não consegui ler a gravação.'); } };
+    rec.start(); $('btGravar').textContent = 'Parar gravação'; msg('msgVoz', 'Gravando… fale as palavras com 1 s de silêncio entre elas.');
+  } catch (e) { msg('msgVoz', 'O microfone foi bloqueado aqui. Use "Gravar com o celular" (abre o gravador do aparelho) ou mande um arquivo.'); }
+};
+
+// voz de robô de exemplo (síntese por formantes): "ma, bê, vi, nó, du" e as vogais a e i o u
+$('btExemplo').onclick = () => {
+  const F = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [300, 2300, 3000], o: [570, 840, 2410], u: [330, 870, 2240] };
+  const pecas = [['m', 'a', 0.45], ['b', 'e', 0.42], ['v', 'i', 0.4], ['n', 'o', 0.45], ['d', 'u', 0.42], ['', 'a', 1.4], ['', 'e', 1.4], ['', 'i', 1.4], ['', 'o', 1.4], ['', 'u', 1.4]];
+  const partes = []; let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647 - 0.5;
+  pecas.forEach(([c, v, d], n) => {
+    const N = Math.round(d * SR), cons = c ? Math.round(0.07 * SR) : 0, src = new Float32Array(N + cons);
+    let fase = 0; const f0 = 175 + (n % 3) * 8;
+    for (let i = 0; i < src.length; i++) {
+      const t = i / SR, f = f0 * (1 + 0.04 * Math.sin(2 * Math.PI * 4.5 * t)) * (1 - 0.04 * t / d) * (1 + 0.003 * rnd());
+      fase += f / SR; if (fase >= 1) fase -= 1;
+      const g = fase < 0.4 ? 0.5 * (1 - Math.cos(Math.PI * fase / 0.4)) : fase < 0.56 ? Math.cos(Math.PI / 2 * (fase - 0.4) / 0.16) : 0;
+      src[i] = g + 0.02 * rnd();
+    }
+    let s = new Float32Array(src.length); for (let i = 1; i < s.length; i++) s[i] = src[i] - src[i - 1];
+    const res = (x, Fq, bw) => { const C = -Math.exp(-2 * Math.PI * bw / SR), B = 2 * Math.exp(-Math.PI * bw / SR) * Math.cos(2 * Math.PI * Fq / SR), A = 1 - B - C, y = new Float32Array(x.length); for (let i = 2; i < x.length; i++) y[i] = A * x[i] + B * y[i - 1] + C * y[i - 2]; return y; };
+    let y = s; const fv = F[v]; [[fv[0], 80], [fv[1], 100], [fv[2], 140], [3500, 200]].forEach(([q, bw]) => { y = res(y, q, bw); });
+    if (c) { let ym = res(res(s, c === 'm' || c === 'n' ? 260 : 300, 60), 1200, 200); for (let i = 0; i < cons; i++) { const w = i / cons; y[i] = ym[i] * (1 - w) * 0.6 + y[i] * w * w; } if (c === 'b' || c === 'd') for (let i = 0; i < cons * 0.7; i++) y[i] *= 0.15; }
+    const at = Math.round(0.03 * SR), rl = Math.round(0.08 * SR); for (let i = 0; i < y.length; i++) y[i] *= Math.min(1, i / at, (y.length - i) / rl);
+    partes.push(y);
+  });
+  let pk = 0; partes.forEach(p => { for (const v of p) pk = Math.max(pk, Math.abs(v)); }); partes.forEach(p => { for (let i = 0; i < p.length; i++) p[i] *= 0.8 / pk; });
+  junta(partes, 'voz de robô de exemplo (5 sílabas + a, e, i, o, u)', true);
+  // as 5 últimas são vogais
+  S.segs.forEach((s, i) => { if (i >= 5) { s.tipo = 'vogal'; s.nome = 'aeiou'[i - 5]; } else s.nome = ['ma', 'be', 'vi', 'no', 'du'][i] || s.nome; });
+  listaSegs();
+};
+
+// ===== detecção dos trechos =====
+function detectar(desde = 0) {
+  if (!S.x) return;
+  const e = rmsEnv(S.x, 0.005, 0.01), ref = pct(e, 99) || 1e-9, db = Array.from(e, v => 20 * Math.log10(v / ref + 1e-9));
+  const lim = val('limiar'), gap = val('gap') / 5, min = val('minDur') / 5;
+  let reg = []; let i0 = -1;
+  db.forEach((v, i) => { if (v > lim && i0 < 0) i0 = i; if ((v <= lim || i === db.length - 1) && i0 >= 0) { reg.push([i0, i]); i0 = -1; } });
+  const m = []; for (const r of reg) { if (m.length && r[0] - m[m.length - 1][1] < gap) m[m.length - 1][1] = r[1]; else m.push(r.slice()); }
+  reg = m.filter(r => r[1] - r[0] >= min);
+  if (val('dividir')) {
+    const sm = db.map((v, i) => { let s = 0, n = 0; for (let q = i - 2; q <= i + 2; q++) if (q >= 0 && q < db.length) { s += db[q]; n++; } return s / n; });
+    const out = []; for (const [a, b] of reg) { let ini = a; for (let i = a + 20; i < b - 20; i++) { if (sm[i] <= sm[i - 1] && sm[i] < sm[i + 1]) { let l = -99, r = -99; for (let q = Math.max(ini, i - 60); q < i; q++) l = Math.max(l, sm[q]); for (let q = i; q < Math.min(b, i + 60); q++) r = Math.max(r, sm[q]); if (Math.min(l, r) - sm[i] > 8 && i - ini >= 24) { out.push([ini, i]); ini = i; } } } out.push([ini, b]); } reg = out;
+  }
+  const tipo = val('tipoPadrao'), velhos = S.segs.filter(s => s.b <= desde);
+  if (!desde) S.cache.clear();
+  reg = reg.filter(([a]) => a * 0.005 * SR >= desde - 0.03 * SR);
+  const nf0 = velhos.filter(s => s.tipo === 'fala').length, nv0 = velhos.filter(s => s.tipo === 'vogal').length;
+  const novos = reg.map(([a, b], n) => ({ id: S.nid++, a: Math.max(0, Math.round((a * 0.005 - 0.03) * SR)), b: Math.min(S.x.length, Math.round((b * 0.005 + 0.03) * SR)), on: true, tipo, nome: tipo === 'vogal' ? ('aeiou'[n + nv0] || 'v' + (n + nv0 + 1)) : 'fala' + String(n + nf0 + 1).padStart(2, '0'), slides: false }));
+  S.segs = velhos.concat(novos); S.sel = novos.length ? velhos.length : (S.segs.length ? 0 : -1);
+  msg('msgRec', desde ? `${novos.length} trechos novos (${S.segs.length} no total).` : `${S.segs.length} trechos achados.`); $('btVogalAuto').disabled = !S.segs.length;
+  desenhaOnda(); listaSegs(); analisaTodos();
+}
+$('btDetectar').onclick = detectar;
+['limiar', 'gap', 'minDur', 'dividir'].forEach(id => $(id).addEventListener('change', () => S.x && detectar()));
+
+const chave = s => `${s.a}-${s.b}-${s.tipo}`;
+function an(s) { const k = chave(s); if (!S.cache.has(k)) { const A = analisa(S.x.slice(s.a, s.b), s.tipo, op()); S.cache.set(k, A); if (A.voz < 0.3 && !s.mexeu) { s.on = false; const c = document.querySelector(`.seg[data-i="${S.segs.indexOf(s)}"] input[data-f=on]`); if (c) c.checked = false; } } return S.cache.get(k); }
+let tAna = 0;
+async function analisaTodos() {
+  const meu = ++tAna;
+  for (const s of S.segs) { if (meu !== tAna) return; await espera(); an(s); atualizaSeg(s); }
+  desenhaPerfil(); resumoGerar();
+}
+$('btVogalAuto').onclick = () => {
+  const vs = S.segs.filter(s => s.on && s.tipo === 'vogal'); const alvo = vs.length ? vs : S.segs.filter(s => s.on);
+  let melhor = null; const V = Object.keys(VREF);
+  const perms = (a, k) => k === 0 ? [[]] : a.flatMap((v, i) => perms(a.filter((_, j) => j !== i), k - 1).map(p => [v, ...p]));
+  const P = alvo.length <= 5 ? perms(V, alvo.length) : null;
+  for (let esc = 0.85; esc <= 1.5; esc += 0.05) {
+    const D = alvo.map(s => { const A = an(s); return V.map(v => { const d = Math.hypot(Math.log(A.F1 / (VREF[v][0] * esc)), Math.log(A.F2 / (VREF[v][1] * esc))); return Number.isFinite(d) ? d : 1; }); });
+    let r, tot;
+    if (P) { let bp = null, bt = 1e9; for (const p of P) { const t = p.reduce((q, v, i) => q + D[i][V.indexOf(v)], 0); if (t < bt) { bt = t; bp = p; } } r = bp; tot = bt; }
+    else { r = D.map(d => V[d.indexOf(Math.min(...d))]); tot = D.reduce((q, d) => q + Math.min(...d), 0); }
+    if (!melhor || tot < melhor.tot) melhor = { tot, r, esc };
+  }
+  alvo.forEach((s, i) => { s.tipo = 'vogal'; s.nome = melhor.r[i]; });
+  msg('msgRec', `Vogais pelo timbre (F1/F2, escala ${melhor.esc.toFixed(2)}×). Confira de ouvido.`); listaSegs(); analisaTodos();
+};
+
+// ===== desenho da gravação e do zoom =====
+function prepCanvas(c) { const r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
+const tinta = () => getComputedStyle(document.body).color;
+function onda(g, x, a, b, w, h, cor) { g.fillStyle = cor; const n = b - a; for (let px = 0; px < w; px++) { const i0 = a + Math.floor(px / w * n), i1 = a + Math.floor((px + 1) / w * n); let lo = 0, hi = 0; for (let i = i0; i < Math.max(i1, i0 + 1) && i < x.length; i++) { if (x[i] < lo) lo = x[i]; if (x[i] > hi) hi = x[i]; } g.fillRect(px, h / 2 - hi * h / 2, 1, Math.max(1, (hi - lo) * h / 2)); } }
+function desenhaOnda() {
+  const [g, w, h] = prepCanvas($('onda'));
+  if (!S.x) { g.fillStyle = tinta(); g.font = '15px Rubik,sans-serif'; g.fillText('Nenhuma gravação ainda.', 12, h / 2); return; }
+  S.segs.forEach((s, i) => { g.fillStyle = COR[i % 4] + (s.on ? '40' : '14'); g.fillRect(s.a / S.x.length * w, 0, (s.b - s.a) / S.x.length * w, h); if (i === S.sel) { g.strokeStyle = '#7a2e8e'; g.lineWidth = 2; g.strokeRect(s.a / S.x.length * w, 1, (s.b - s.a) / S.x.length * w, h - 2); } });
+  onda(g, S.x, 0, S.x.length, w, h, tinta());
+  g.font = '12px Rubik,sans-serif'; S.segs.forEach((s, i) => { g.fillStyle = COR[i % 4]; g.fillText(s.nome, s.a / S.x.length * w + 2, 13); });
+}
+$('onda').addEventListener('pointerdown', e => { if (!S.x) return; const r = e.target.getBoundingClientRect(), smp = (e.clientX - r.left) / r.width * S.x.length; const i = S.segs.findIndex(s => smp >= s.a && smp <= s.b); if (i >= 0) { S.sel = i; desenhaOnda(); listaSegs(); desenhaZoom(); } });
+let zv = null, arrasta = null;
+function desenhaZoom() {
+  const c = $('zoom'), [g, w, h] = prepCanvas(c), s = S.segs[S.sel];
+  ['btOuvirSeg', 'btOuvirCorte', 'btNota', 'btApagarSeg'].forEach(i => $(i).disabled = !s); $('btNovoSeg').disabled = !S.x;
+  if (!s) { zv = null; g.fillStyle = tinta(); g.font = '15px Rubik,sans-serif'; g.fillText('Escolha um trecho na lista ou na gravação.', 12, h / 2); return; }
+  const pad = Math.round(0.25 * SR), a = Math.max(0, s.a - pad), b = Math.min(S.x.length, s.b + pad); zv = { a, b, w };
+  const X = v => (v - a) / (b - a) * w;
+  g.fillStyle = '#7a2e8e22'; g.fillRect(X(s.a), 0, X(s.b) - X(s.a), h);
+  onda(g, S.x, a, b, w, h, tinta());
+  const A = S.cache.get(chave(s));
+  if (A) { const c0 = s.a + A.cortei * SR, fo = c0 + A.lead * SR; g.fillStyle = '#e8393f'; g.fillRect(X(c0), 0, 2, h); g.fillStyle = '#12a32a'; g.fillRect(X(fo), 0, 2, h); }
+  g.fillStyle = '#7a2e8e'; [s.a, s.b].forEach(v => { g.fillRect(X(v) - 3, 0, 6, h); g.beginPath(); g.arc(X(v), h / 2, 11, 0, 7); g.fill(); });
+  $('infoSeg').textContent = `${s.nome} · ${((s.b - s.a) / SR).toFixed(2)} s` + (A ? ` · tom natural ${notaTxt(A.ref)} · ${Math.round(A.voz * 100)}% com voz` + (s.tipo === 'vogal' && Number.isFinite(A.F1) ? ` · F1/F2 ${Math.round(A.F1)}/${Math.round(A.F2)} Hz` : '') : '');
+}
+$('zoom').addEventListener('pointerdown', e => { const s = S.segs[S.sel]; if (!s || !zv) return; const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, X = v => (v - zv.a) / (zv.b - zv.a) * r.width; if (Math.abs(x - X(s.a)) < 24) arrasta = 'a'; else if (Math.abs(x - X(s.b)) < 24) arrasta = 'b'; if (arrasta) e.target.setPointerCapture(e.pointerId); });
+$('zoom').addEventListener('pointermove', e => { if (!arrasta) return; const s = S.segs[S.sel], r = e.target.getBoundingClientRect(), v = Math.round(zv.a + (e.clientX - r.left) / r.width * (zv.b - zv.a)); if (arrasta === 'a') s.a = clamp(v, 0, s.b - Math.round(0.05 * SR)); else s.b = clamp(v, s.a + Math.round(0.05 * SR), S.x.length); desenhaZoom(); });
+$('zoom').addEventListener('pointerup', () => { if (!arrasta) return; arrasta = null; const s = S.segs[S.sel]; an(s); desenhaZoom(); desenhaOnda(); atualizaSeg(s); desenhaPerfil(); });
+$('btNovoSeg').onclick = () => { if (!S.x) return; const c = S.segs[S.sel] ? S.segs[S.sel].b + Math.round(0.1 * SR) : 0; const s = { id: S.nid++, a: Math.min(c, S.x.length - SR * 0.3), b: Math.min(S.x.length, c + Math.round(0.4 * SR)), on: true, tipo: val('tipoPadrao'), nome: 'novo', slides: false }; S.segs.push(s); S.segs.sort((p, q) => p.a - q.a); S.sel = S.segs.indexOf(s); listaSegs(); desenhaOnda(); desenhaZoom(); };
+$('btApagarSeg').onclick = () => { if (S.sel < 0) return; S.segs.splice(S.sel, 1); S.sel = Math.min(S.sel, S.segs.length - 1); listaSegs(); desenhaOnda(); desenhaZoom(); desenhaPerfil(); };
+
+// ===== lista dos trechos =====
+function avisosHTML(s) { const A = S.cache.get(chave(s)); if (!A) return '<span class="tag">analisando…</span>'; const t = A.av.length ? A.av.map(([c, x]) => `<span class="tag ${c}">${esc(x)}</span>`).join(' ') : '<span class="tag ok">boa</span>'; return t + ` <span class="tag">${notaTxt(A.ref)}</span> <span class="tag">${A.dur.toFixed(2)} s</span>`; }
+function listaSegs() {
+  $('nSegs').textContent = S.segs.length;
+  $('listaSegs').innerHTML = S.segs.map((s, i) => `<div class="seg${i === S.sel ? ' sel' : ''}" data-i="${i}">
+   <input type="checkbox" aria-label="usar ${esc(s.nome)}" data-f="on" ${s.on ? 'checked' : ''}>
+   <span class="cor" style="background:${COR[i % 4]}"></span>
+   <div class="meio"><div class="linha"><input type="text" data-f="nome" value="${esc(s.nome)}" aria-label="nome do trecho"><select data-f="tipo" aria-label="tipo"><option value="fala"${s.tipo === 'fala' ? ' selected' : ''}>palavra</option><option value="vogal"${s.tipo === 'vogal' ? ' selected' : ''}>vogal</option></select>
+   <label class="linha" style="gap:6px"><input type="checkbox" data-f="slides" ${s.slides ? 'checked' : ''}>slides</label></div><div class="av" id="av${s.id}">${avisosHTML(s)}</div></div>
+   <div class="acoes linha"><button data-f="ouvir">Ouvir</button><button data-f="ver">Editar</button>${i < S.segs.length - 1 ? '<button data-f="juntar" title="juntar com o próximo">+ próximo</button>' : ''}</div></div>`).join('');
+}
+function atualizaSeg(s) { const e = $('av' + s.id); if (e) e.innerHTML = avisosHTML(s); if (S.segs[S.sel] === s) desenhaZoom(); }
+$('listaSegs').addEventListener('input', e => { const d = e.target.closest('.seg'); if (!d) return; const s = S.segs[+d.dataset.i], f = e.target.dataset.f; if (f === 'on' || f === 'slides') { s[f] = e.target.checked; s.mexeu = true; } else if (f === 'nome') s.nome = e.target.value.replace(/[\\/:*?"<>|]/g, '').slice(0, 30) || 'x'; else if (f === 'tipo') { s.tipo = e.target.value; an(s); atualizaSeg(s); } desenhaOnda(); resumoGerar(); });
+$('listaSegs').addEventListener('click', e => { const d = e.target.closest('.seg'), f = e.target.dataset.f; if (!d || !f) return; const i = +d.dataset.i; if (f === 'ouvir') toca(S.x.slice(S.segs[i].a, S.segs[i].b)); if (f === 'juntar') { const a = S.segs[i], b = S.segs[i + 1]; a.b = b.b; a.on = true; a.mexeu = false; S.segs.splice(i + 1, 1); S.sel = i; listaSegs(); desenhaOnda(); an(a); atualizaSeg(a); desenhaZoom(); desenhaPerfil(); resumoGerar(); return; }
+  if (f === 'ver') { S.sel = i; listaSegs(); desenhaOnda(); desenhaZoom(); $('zoom').scrollIntoView({ block: 'center' }); } });
+$('btOuvirSeg').onclick = () => { const s = S.segs[S.sel]; if (s) toca(S.x.slice(s.a, s.b)); };
+$('btOuvirCorte').onclick = () => { const s = S.segs[S.sel]; if (s) toca(an(s).y); };
+$('btNota').onclick = () => { const s = S.segs[S.sel]; if (s) toca(acabamento(canta(an(s), 60, opCanta(s.tipo)), val('fade'), val('pico'))); };
+
+// ===== perfil da voz =====
+let sugestao = null;
+function desenhaPerfil() {
+  const [g, w, h] = prepCanvas($('perfil')); const ms = [];
+  S.segs.forEach(s => { const A = S.cache.get(chave(s)); if (A && s.on) A.midi.forEach(v => { if (Number.isFinite(v)) ms.push(v); }); });
+  if (ms.length < 20) { g.fillStyle = tinta(); g.font = '15px Rubik,sans-serif'; g.fillText('Ache os trechos pra ver o tom da voz.', 12, h / 2); $('perfilTxt').textContent = ''; $('btFaixa').disabled = true; return; }
+  const lo = 28, hi = 96, bins = new Array(hi - lo).fill(0); ms.forEach(v => { const b = Math.round(v) - lo; if (b >= 0 && b < bins.length) bins[b]++; });
+  const mx = Math.max(...bins), bw = w / bins.length, P = [5, 25, 50, 75, 95].map(p => pct(ms, p));
+  g.fillStyle = '#7a2e8e18'; g.fillRect((P[1] - lo + 0.5) * bw, 0, (P[3] - P[1]) * bw, h - 18);
+  const de = val('de'), ate = val('ate'); g.fillStyle = '#00a8c833'; g.fillRect((de - lo) * bw, h - 18, (ate - de + 1) * bw, 6);
+  bins.forEach((v, i) => { g.fillStyle = '#7a2e8e'; const bh = v / mx * (h - 30); g.fillRect(i * bw + 1, h - 22 - bh, bw - 2, bh); });
+  g.fillStyle = tinta(); g.font = '11px Rubik,sans-serif'; for (let m = 36; m < hi; m += 12) g.fillText(notaTxt(m), (m - lo) * bw + 2, h - 2);
+  const grave = P[2] < 56, sd = grave ? 36 : 48;
+  sugestao = [sd, sd + 36];
+  $('perfilTxt').innerHTML = `Fala entre <b>${notaTxt(P[1])}</b> e <b>${notaTxt(P[3])}</b> (metade do tempo), mediana <b>${notaTxt(P[2])}</b>, quase nunca abaixo de ${notaTxt(P[0])} nem acima de ${notaTxt(P[4])}. Voz ${grave ? 'grave' : 'média/aguda'}: extensão sugerida <b>${notaTxt(sugestao[0])}–${notaTxt(sugestao[1])}</b>. No cover, use piso perto de ${notaTxt(P[1])} pra não ficar "grossa". A faixa azul embaixo é a extensão escolhida agora.`;
+  $('btFaixa').disabled = false;
+}
+$('btFaixa').onclick = () => { if (!sugestao) return; $('de').value = sugestao[0]; $('ate').value = sugestao[1]; salva(); desenhaPerfil(); msg('msgRec', `Extensão: ${notaTxt(sugestao[0])}–${notaTxt(sugestao[1])}.`); };
+
+// ===== geração =====
+const opCanta = tipo => tipo === 'vogal'
+  ? { tipo, k: val('kVogal'), kAuto: false, form: 0, ffix: val('ffix'), vib: val('vib') > 0 ? Math.min(15, val('vib') + 5) : 0, afina: val('afina'), dur: val('durVogal'), nivela: val('nivela') }
+  : { tipo, k: val('k'), kAuto: val('kAuto'), form: val('formSeg') / 100, ffix: val('ffix'), vib: val('vib'), afina: val('afina'), dur: val('durFala') || 0, nivela: false };
+function resumoGerar() {
+  const us = S.segs.filter(s => s.on), nf = us.filter(s => s.tipo === 'fala').length, nv = us.length - nf, de = val('de'), ate = val('ate'), nn = Math.max(0, ate - de + 1);
+  const nsl = us.filter(s => s.slides).length * nn * ['sl_sobe', 'sl_cai', 'sl_onda', 'sl_cima', 'sl_baixo'].filter(val).length;
+  $('resumoGerar').textContent = us.length ? `${nf} palavra(s) e ${nv} vogal(is) × ${nn} notas (${notaTxt(de)}–${notaTxt(ate)}) = ${us.length * nn} arquivos` + (nsl ? ` + ${nsl} slides.` : '.') : 'Primeiro mande a voz e ache os trechos.';
+  $('btGerar').disabled = !us.length || nn < 1;
+}
+$('btGerar').onclick = async () => {
+  const us = S.segs.filter(s => s.on), de = val('de'), ate = val('ate'), nome = (val('nome') || 'voz').replace(/[\\/:*?"<>|\s]+/g, '_');
+  const slides = [['sl_sobe', 'sobe'], ['sl_cai', 'cai'], ['sl_onda', 'onda'], ['sl_cima', 'slide_cima'], ['sl_baixo', 'slide_baixo']].filter(([i]) => val(i)).map(([, n]) => n);
+  S.parar = false; $('btGerar').disabled = true; $('btParar').disabled = false; $('cardConf').hidden = true; $('cardBaixar').hidden = true;
+  const tot = us.reduce((s, x) => s + (ate - de + 1) * (1 + (x.slides ? slides.length : 0)), 0); let feito = 0, t0 = performance.now();
+  const res = { nome, de, ate, itens: [], quando: new Date() };
+  let nf = 0;
+  for (const s of us) {
+    if (S.parar) break;
+    const A = an(s), o = opCanta(s.tipo), it = { nome: s.nome, tipo: s.tipo, ref: A.ref, cep: A.cep, notas: {}, slides: {}, conf: {} };
+    it.pasta = s.tipo === 'vogal' ? s.nome : `fala${String(++nf).padStart(2, '0')}_${s.nome}`;
+    it.prefixo = s.tipo === 'vogal' ? `${nome}_${s.nome}` : `${nome}_fala${String(nf).padStart(2, '0')}`;
+    for (let m = de; m <= ate; m++) {
+      if (S.parar) break;
+      const x = acabamento(canta(A, m, o), val('fade'), val('pico'));
+      it.notas[m] = x; it.conf[m] = confere(x, m, s.tipo);
+      if (s.tipo === 'vogal') it.conf[m].cep = lpc(x.subarray(Math.floor(x.length * 0.3), Math.floor(x.length * 0.7))).cep;
+      if (s.slides) for (const sl of slides) { it.slides[sl] = it.slides[sl] || {}; it.slides[sl][m] = acabamento(canta(A, m, { ...o, dur: 1, bend: SLIDES[sl] }), val('fade'), val('pico')); feito++; }
+      feito++; $('progresso').style.width = (feito / tot * 100) + '%';
+      const rest = (performance.now() - t0) / feito * (tot - feito) / 1000;
+      msg('msgGerar', `${s.nome}: ${notaTxt(m)} · ${feito}/${tot}` + (feito > 5 ? ` · falta uns ${Math.ceil(rest)} s` : ''));
+      await espera();
+    }
+    res.itens.push(it);
+  }
+  S.res = res; $('btGerar').disabled = false; $('btParar').disabled = true; if (!S.parar) $('progresso').style.width = '100%';
+  if (!res.itens.length) { msg('msgGerar', 'Parado.'); return; }
+  msg('msgGerar', S.parar ? 'Parado: o que já foi feito está abaixo.' : `Pronto em ${((performance.now() - t0) / 1000).toFixed(1)} s.`);
+  mostraConf(); montaTeclado(); $('cardBaixar').hidden = false; $('btCover').disabled = !S.faixas;
+};
+$('btParar').onclick = () => { S.parar = true; };
+
+function mostraConf() {
+  const R = S.res, errs = [], pts = []; let eng = NaN, clq = 0, forte = [];
+  R.itens.forEach((it, j) => Object.entries(it.conf).forEach(([m, c]) => { if (Number.isFinite(c.err)) { errs.push(Math.abs(c.err)); pts.push([+m, c.err, j]); } if (Number.isFinite(c.eng)) eng = Number.isFinite(eng) ? Math.max(eng, c.eng) : c.eng; clq += c.clique ? 1 : 0; forte.push(c.forte); }));
+  const ate10 = errs.filter(v => v <= 10).length / Math.max(1, errs.length) * 100;
+  $('cardConf').hidden = false;
+  $('nums').innerHTML = [[pct(errs, 50).toFixed(1) + ' cents', 'erro mediano de afinação'], [pct(errs, 90).toFixed(1) + ' cents', 'p90 (90% das notas abaixo disso)'], [ate10.toFixed(0) + '%', 'notas até 10 cents'], [mediana(forte).toFixed(0) + ' ms', 'parte forte depois do começo (alvo: ' + val('lead') + ')'], [Number.isFinite(eng) ? eng.toFixed(1) + ' dB' : '–', 'maior engasgo nas vogais (bom: até 4,5)'], [String(clq), 'notas com clique']].map(([b, s]) => `<div class="num"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  // gráfico
+  const [g, w, h] = prepCanvas($('conf')), de = R.de, ate = R.ate, X = m => 30 + (m - de) / Math.max(1, ate - de) * (w - 40), Y = c => h / 2 - clamp(c, -50, 50) / 50 * (h / 2 - 16);
+  const ms = []; S.segs.forEach(s => { const A = S.cache.get(chave(s)); if (A && s.on) A.midi.forEach(v => { if (Number.isFinite(v)) ms.push(v); }); });
+  const p5 = pct(ms, 5), p95 = pct(ms, 95);
+  g.fillStyle = '#88888822'; if (p5 > de) g.fillRect(X(de) - 6, 0, X(Math.min(p5, ate)) - X(de) + 6, h); if (p95 + 7 < ate) g.fillRect(X(p95 + 7), 0, X(ate) - X(p95 + 7) + 6, h);
+  g.strokeStyle = '#88888866'; [-10, 0, 10].forEach(c => { g.beginPath(); g.moveTo(26, Y(c)); g.lineTo(w, Y(c)); g.stroke(); });
+  g.fillStyle = tinta(); g.font = '11px Rubik,sans-serif'; [-50, -10, 0, 10, 50].forEach(c => g.fillText(String(c), 0, Y(c) + 4));
+  for (let m = de; m <= ate; m++) if (m % 12 === 0) g.fillText(notaTxt(m), X(m) - 8, h - 2);
+  pts.forEach(([m, c, j]) => { g.fillStyle = Math.abs(c) <= 10 ? '#12a32a' : Math.abs(c) <= 25 ? '#d98b00' : '#e8393f'; g.beginPath(); g.arc(X(m) + (j % 5 - 2) * 1.5, Y(c), 3.5, 0, 7); g.fill(); });
+  // matriz das vogais
+  const vs = R.itens.filter(i => i.tipo === 'vogal');
+  if (vs.length >= 2) {
+    const dist = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0)); let ok = 0, n = 0;
+    const M = vs.map(() => vs.map(() => 0)); vs.forEach((it, i) => Object.values(it.conf).forEach(c => { if (!c.cep) return; let b = 0, bd = 1e9; vs.forEach((v, j) => { const d = dist(c.cep, v.cep); if (d < bd) { bd = d; b = j; } }); M[i][b]++; n++; if (b === i) ok++; }));
+    $('matriz').innerHTML = `<h3>Dá pra reconhecer a vogal? ${ok}/${n} notas</h3><div class="scroll"><table class="mat"><tr><th>gerada \\ parece</th>${vs.map(v => `<th>${esc(v.nome)}</th>`).join('')}</tr>${M.map((r, i) => `<tr><th>${esc(vs[i].nome)}</th>${r.map((v, j) => `<td style="${i === j ? 'font-weight:800' : v ? 'color:#e8393f' : ''}">${v}</td>`).join('')}</tr>`).join('')}</table></div><p class="dica">Timbre de cada nota comparado com as vogais gravadas. O "u" bem agudo pode falhar: cantor de verdade também perde.</p>`;
+  } else $('matriz').innerHTML = '';
+  $('tabela').innerHTML = `<table class="stack"><thead><tr><th>trecho</th><th>nota</th><th>erro (cents)</th><th>parte forte (ms)</th><th>engasgo (dB)</th><th>voz no miolo</th></tr></thead><tbody>${R.itens.flatMap(it => Object.entries(it.conf).map(([m, c]) => `<tr><td>${esc(it.nome)}</td><td>${notaTxt(+m)}</td><td>${Number.isFinite(c.err) ? c.err.toFixed(1) : '–'}</td><td>${c.forte}</td><td>${Number.isFinite(c.eng) ? c.eng.toFixed(1) : '–'}</td><td>${Math.round(c.voz * 100)}%</td></tr>`)).join('')}</tbody></table>`;
+}
+
+// ===== escalas e downloads =====
+function escala(listas) { const sil = Math.round(val('silencio') * SR), tot = listas.reduce((s, x) => s + x.length + sil, 0), o = new Float32Array(tot); let p = 0; listas.forEach(x => { o.set(x, p); p += x.length + sil; }); return o; }
+function completa() { const R = S.res, l = []; R.itens.forEach((it, i) => { for (let m = R.de; m <= R.ate; m++) if (it.notas[m]) l.push(it.notas[m]); if (i < R.itens.length - 1) l.push(new Float32Array(Math.round(0.35 * SR))); }); return escala(l); }
+function csv() { const R = S.res, L = ['trecho;tipo;nota;midi;erro_cents;parte_forte_ms;engasgo_db;voz_pct;clique']; R.itens.forEach(it => Object.entries(it.conf).forEach(([m, c]) => L.push([it.nome, it.tipo, notaTxt(+m), m, Number.isFinite(c.err) ? c.err.toFixed(1) : '', c.forte, Number.isFinite(c.eng) ? c.eng.toFixed(1) : '', Math.round(c.voz * 100), c.clique ? 'sim' : 'nao'].join(';')))); return L.join('\n'); }
+let lame = null;
+function carregaLame() { if (lame) return lame; lame = new Promise((ok, erro) => { if (window.lamejs) return ok(window.lamejs); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js'; s.onload = () => window.lamejs ? ok(window.lamejs) : erro(); s.onerror = () => { lame = null; erro(new Error('sem internet pro MP3')); }; document.head.appendChild(s); }); return lame; }
+async function mp3(x) { const L = await carregaLame(), enc = new L.Mp3Encoder(1, SR, 192), i16 = new Int16Array(x.length); for (let i = 0; i < x.length; i++) { const s = clamp(x[i], -1, 1); i16[i] = s < 0 ? s * 32768 : s * 32767; } const out = []; for (let i = 0; i < i16.length; i += 1152) { const b = enc.encodeBuffer(i16.subarray(i, i + 1152)); if (b.length) out.push(new Uint8Array(b)); } const f = enc.flush(); if (f.length) out.push(new Uint8Array(f)); return new Blob(out, { type: 'audio/mpeg' }); }
+let dl = null; try { if (window.claude?.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => { }); } catch (e) { }
+async function salvar(blob, nome, alvo) {
+  if (dl) { try { await dl.save({ filename: nome, data: blob }); msg(alvo, `Salvo: ${nome}`); return; } catch (e) { if (e && e.code === 'declined') { msg(alvo, 'Cancelado.'); return; } if (e && e.code === 'rejected_extension') { msg(alvo, 'Aqui dentro do Claude esse formato não baixa: use o ZIP.'); return; } } }
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); msg(alvo, `Baixando ${nome}…`);
+}
+async function montaZip() {
+  const R = S.res, A = [], nn = val('nomeNota'), raiz = `${R.nome}_chromatic/`;
+  for (const it of R.itens) {
+    for (let m = R.de; m <= R.ate; m++) if (it.notas[m]) A.push({ nome: `${raiz}${it.pasta}/${it.prefixo}_${nomeNota(m, nn)}.wav`, dados: wav(it.notas[m]) });
+    A.push({ nome: `${raiz}escalas/${it.prefixo}_escala.wav`, dados: wav(escala(Object.values(it.notas))) });
+    for (const [sl, ns] of Object.entries(it.slides)) for (const [m, x] of Object.entries(ns)) A.push({ nome: `${raiz}slides/${it.pasta}/${it.prefixo}_${nomeNota(+m, nn)}_${sl}.wav`, dados: wav(x) });
+    await espera();
+  }
+  const c = completa(); A.push({ nome: `${raiz}${R.nome}_chromatic_completa.wav`, dados: wav(c) });
+  if (val('mp3')) { try { A.push({ nome: `${raiz}${R.nome}_chromatic_completa.mp3`, dados: new Uint8Array(await (await mp3(c)).arrayBuffer()) }); } catch (e) { } }
+  const enc = new TextEncoder(); A.push({ nome: `${raiz}conferencia.csv`, dados: enc.encode(csv()) });
+  A.push({ nome: `${raiz}LEIA-ME.txt`, dados: enc.encode(`Chromatic scale de ${R.nome}\nFeita no Gerador de chromatic scale em ${R.quando.toLocaleString('pt-BR')}.\n\nNotas: ${notaTxt(R.de)} a ${notaTxt(R.ate)}. Uma pasta por palavra (falaNN_nome) ou vogal.\nCada WAV começa ${val('lead')} ms antes da parte forte: no cover, comece o sample ${val('lead')} ms antes da nota pra ela cair na batida.\nescalas/: cada palavra/vogal tocando todas as notas. slides/: versões sobe, cai, onda, slide_cima, slide_baixo (1 s).\nconferencia.csv: erro de afinação (cents), parte forte (ms), engasgo (dB) de cada nota.\n\nAjustes: k=${val('k')} (fala), k=${val('kVogal')} (vogais), timbre acompanha ${val('formSeg')}% (fala) e 0% (vogais), timbre fixo ${val('ffix')} st, vibrato ±${val('vib')} cents, nota de vogal ${val('durVogal')} s.\nTrechos: ${R.itens.map(i => i.nome + ' (' + i.tipo + ', tom natural ' + notaTxt(i.ref) + ')').join(', ')}.\n`) });
+  return zip(A);
+}
+$('btZip').onclick = async () => { msg('msgBaixar', 'Montando o ZIP…'); salvar(await montaZip(), `${S.res.nome}_chromatic.zip`, 'msgBaixar'); };
+$('btWav').onclick = () => { const b = new Blob([wav(completa())], { type: 'audio/wav' }); if (dl) salvar(zip([{ nome: `${S.res.nome}_chromatic_completa.wav`, dados: wav(completa()) }]), `${S.res.nome}_chromatic_completa_wav.zip`, 'msgBaixar'); else salvar(b, `${S.res.nome}_chromatic_completa.wav`, 'msgBaixar'); };
+$('btMp3').onclick = async () => { msg('msgBaixar', 'Fazendo o MP3…'); try { salvar(await mp3(completa()), `${S.res.nome}_chromatic_completa.mp3`, 'msgBaixar'); } catch (e) { msg('msgBaixar', 'O MP3 precisa de internet na primeira vez. Use o WAV ou o ZIP.'); } };
+$('btCsv').onclick = () => salvar(new Blob([csv()], { type: 'text/csv' }), `${S.res.nome}_conferencia.csv`, 'msgBaixar');
+
+// ===== tocar =====
+let tocando = [];
+function toca(x, quando = 0) { const c = ac(), b = c.createBuffer(1, x.length, SR); b.copyToChannel(x instanceof Float32Array ? x : Float32Array.from(x), 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(c.currentTime + quando); tocando.push(s); s.onended = () => { tocando = tocando.filter(q => q !== s); }; return s; }
+const paraTudo = () => { tocando.forEach(s => { try { s.stop(); } catch (e) { } }); tocando = []; };
+$('btTocarTudo').onclick = () => S.x && toca(S.x);
+$('btPararSom').onclick = paraTudo;
+let oit = 60;
+function somDe(m, j) { const R = S.res; if (!R) return null; const sel = $('somTecla').value, ver = $('versaoTecla').value; const it = R.itens[sel === 'alt' ? (j || 0) % R.itens.length : +sel]; if (!it) return null; if (ver && it.slides[ver]) return it.slides[ver][m]; return it.notas[m]; }
+function montaTeclado() {
+  const R = S.res, t = $('teclado');
+  if (!R) { t.innerHTML = '<p class="dica">Gere a chromatic primeiro.</p>'; return; }
+  const atual = $('somTecla').value; $('somTecla').innerHTML = R.itens.map((it, i) => `<option value="${i}">${esc(it.nome)}</option>`).join('') + '<option value="alt">alternar todos</option>'; if (atual && $('somTecla').querySelector(`option[value="${atual}"]`)) $('somTecla').value = atual;
+  let h = ''; for (let m = R.de; m <= R.ate; m++) { const p = [1, 3, 6, 8, 10].includes(m % 12); h += `<div class="tecla${p ? ' preta' : ''}" data-m="${m}">${p ? '' : notaTxt(m)}</div>`; } t.innerHTML = h;
+}
+let nAlt = 0;
+function tecla(m) { const x = somDe(m, nAlt++); if (!x) return; toca(x); const k = document.querySelector(`.tecla[data-m="${m}"]`); if (k) { k.classList.add('on'); setTimeout(() => k.classList.remove('on'), 180); } }
+$('teclado').addEventListener('pointerdown', e => { const k = e.target.closest('.tecla'); if (k) { e.preventDefault(); tecla(+k.dataset.m); } });
+const MAPA = 'awsedftgyhujk';
+addEventListener('keydown', e => { if (e.repeat || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || $('tocar').hidden) return; const i = MAPA.indexOf(e.key.toLowerCase()); if (i >= 0) tecla(oit + i); if (e.key === 'z') oit -= 12; if (e.key === 'x') oit += 12; $('oitavaTxt').textContent = notaTxt(oit); });
+$('btEscala').onclick = () => { paraTudo(); const R = S.res; if (!R) return; let t = 0; for (let m = R.de; m <= R.ate; m++) { const x = somDe(m, m); if (x) { toca(x, t); t += Math.min(x.length / SR, 0.45) + 0.05; } } };
+$('btMelodia').onclick = () => { paraTudo(); const R = S.res; if (!R) return; const base = clamp(Math.round(mediana(R.itens.map(i => i.ref)) / 12) * 12, R.de, R.ate - 12); const mel = [[0, .25], [3, .25], [5, .25], [7, .5], [5, .25], [3, .25], [0, .5], [-2, .25], [0, .25], [3, .5], [7, .25], [10, .25], [12, .75]]; const bpm = 140; let t = 0; mel.forEach(([d, b], j) => { const m = clamp(base + d, R.de, R.ate), x = somDe(m, j); if (x) toca(x.subarray(0, Math.min(x.length, Math.round(b * 60 / bpm * 2 * SR))), Math.max(0, t - val('lead') / 1000)); t += b * 60 / bpm * 2; }); };
+
+// ===== cover com MIDI =====
+$('arqMidi').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { S.faixas = lerMidi(await f.arrayBuffer()); const op = S.faixas.map((fx, i) => `<option value="${i}">${esc(fx.nome)} (${fx.notas.length} notas)</option>`).join(''); $('faixa').innerHTML = op; $('faixaAt').innerHTML = '<option value="-1">nenhuma (vai alternando)</option>' + op; msg('msgMidi', `${f.name}: ${S.faixas.length} faixa(s) com notas.`); sugereOitava(); $('btCover').disabled = !S.res; } catch (err) { msg('msgMidi', 'Não consegui ler esse MIDI.'); } e.target.value = ''; };
+$('arqInst').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { S.inst = await decodifica(await f.arrayBuffer()); msg('msgMidi', `Instrumental: ${f.name} (${(S.inst.length / SR).toFixed(0)} s).`); } catch (err) { msg('msgMidi', 'Não consegui abrir o instrumental.'); } e.target.value = ''; };
+function sugereOitava() { if (!S.faixas) return; const N = S.faixas[+$('faixa').value || 0].notas, med = mediana(N.map(n => n.midi)); const ms = []; S.segs.forEach(s => { const A = S.cache.get(chave(s)); if (A && s.on) ms.push(A.ref); }); const voz = mediana(ms); if (Number.isFinite(voz)) { $('oitava').value = clamp(Math.round((voz - med) / 12) * 12, -36, 24); rotula(); msg('msgMidi', $('msgMidi').textContent + ` Mediana da melodia ${notaTxt(med)}, voz ${notaTxt(voz)}: oitava ${$('oitava').value}.`); } }
+$('faixa').onchange = sugereOitava;
+$('btCover').onclick = async () => {
+  const R = S.res; if (!R || !S.faixas) return;
+  const N = S.faixas[+$('faixa').value].notas, at = +$('faixaAt').value >= 0 ? S.faixas[+$('faixaAt').value].notas : null, modo = val('modoCover');
+  const its = R.itens.filter(i => i.tipo === modo); if (!its.length) { msg('msgCover', `A chromatic não tem ${modo === 'vogal' ? 'vogais' : 'palavras'}.`); return; }
+  const piso = val('piso'), teto = val('teto'), oi = val('oitava'), atr = val('atraso') / 1000, leadS = val('lead') / 1000;
+  const segPor = {}; S.segs.forEach(s => { if (s.on) segPor[s.nome + '|' + s.tipo] = s; });
+  const fim = Math.max(...N.map(n => n.t + n.dur)) + 1.5, out = new Float32Array(Math.ceil(fim * SR));
+  // atonal → ordem de uso (vogais) ou índice
+  let rank = null; if (at) { const c = {}; at.forEach(n => c[n.midi] = (c[n.midi] || 0) + 1); rank = Object.keys(c).sort((a, b) => c[b] - c[a]).map(Number); }
+  const atDe = n => { if (!at) return null; let b = null, bd = 0.06; for (const a of at) { const d = Math.abs(a.t - n.t); if (d < bd) { bd = d; b = a; } } return b; };
+  const ordemV = ['a', 'o', 'e', 'i', 'u'].filter(v => its.some(i => i.nome === v)); const vog = v => its.find(i => i.nome === v) || its[0];
+  let cont = 0, desl = [];
+  for (let j = 0; j < N.length; j++) {
+    const n = N[j]; let m = n.midi + oi; while (m < piso) m += 12; while (m > teto) m -= 12;
+    const prox = N[j + 1] ? N[j + 1].t : fim, dur = clamp(Math.min(Math.max(n.dur, 0.12), prox - n.t + 0.03), 0.08, 4);
+    let it; const a = atDe(n);
+    if (modo === 'vogal') { if (n.dur >= 0.2) it = vog(['a', 'o'][cont % 2]); else if (a && rank) it = vog(ordemV[rank.indexOf(a.midi) % ordemV.length] || 'a'); else it = vog(ordemV[cont % ordemV.length]); }
+    else { const perto = its.slice().sort((p, q) => Math.abs(p.ref - m) - Math.abs(q.ref - m)).slice(0, 3); it = perto[(a ? (rank ? rank.indexOf(a.midi) : a.midi) : cont) % perto.length]; }
+    cont++;
+    const s = segPor[it.nome + '|' + it.tipo]; if (!s) continue; const A = an(s);
+    const fimFrase = !N[j + 1] || N[j + 1].t - (n.t + n.dur) > 0.25;
+    const o = { ...opCanta(it.tipo), dur: dur + leadS, k: modo === 'vogal' ? 0 : val('kCover'), kAuto: modo !== 'vogal', vib: dur > 0.45 ? opCanta(it.tipo).vib : 0, bend: val('slideCover') && fimFrase && dur >= 0.4 ? SLIDES.cai : null };
+    let x = canta(A, m, o); x = acabamento(x, Math.min(30, dur * 300), 0);
+    let rms = 0, pk = 0; for (const v of x) { rms += v * v; pk = Math.max(pk, Math.abs(v)); } rms = Math.sqrt(rms / x.length);
+    const g = Math.min(0.15 / (rms + 1e-9), 0.6 / (pk + 1e-9)) * (n.vel / 100);
+    let ini = n.t - leadS + atr;
+    if (val('alinha') && dur > 0.1) { const e = rmsEnv(x.subarray(0, Math.min(x.length, Math.round(0.15 * SR))), 0.002, 0.004), mx = Math.max(...e), f = e.findIndex(v => v > 0.5 * mx) * 0.002; const d = clamp(f - leadS, -0.03, 0.03); ini -= d; desl.push(d * 1000); }
+    const p0 = Math.round(ini * SR); for (let i = 0; i < x.length; i++) { const q = p0 + i; if (q >= 0 && q < out.length) out[q] += x[i] * g; }
+    $('progCover').style.width = ((j + 1) / N.length * 100) + '%'; if (j % 8 === 0) { msg('msgCover', `Nota ${j + 1} de ${N.length}…`); await espera(); }
+  }
+  // mixagem: passa-alta 60 Hz, saturação leve, eco 0,07, normaliza 0,8
+  let v = biquad(out, 'hp', 60); for (let i = 0; i < v.length; i++) v[i] = Math.tanh(1.3 * v[i]) / Math.tanh(1.3);
+  const ec = Math.round(0.11 * SR); for (let i = v.length - 1; i >= ec; i--) v[i] += 0.07 * v[i - ec];
+  let pk = 0; for (const q of v) pk = Math.max(pk, Math.abs(q)); for (let i = 0; i < v.length; i++) v[i] *= 0.8 / (pk || 1);
+  let mix = v; if (S.inst) { mix = new Float32Array(Math.max(v.length, S.inst.length)); let pi = 0; for (const q of S.inst) pi = Math.max(pi, Math.abs(q)); for (let i = 0; i < S.inst.length; i++) mix[i] += S.inst[i] * 0.7 / (pi || 1); for (let i = 0; i < v.length; i++) mix[i] += v[i] * 0.75; let pm = 0; for (const q of mix) pm = Math.max(pm, Math.abs(q)); if (pm > 0.95) for (let i = 0; i < mix.length; i++) mix[i] *= 0.95 / pm; }
+  S.cover = { voz: v, mix };
+  msg('msgCover', `Pronto: ${N.length} notas` + (desl.length ? `, parte forte ajustada em mediana ${mediana(desl).toFixed(1)} ms.` : '.'));
+  $('btOuvirCover').disabled = false; $('btBaixarCover').disabled = false;
+};
+$('btOuvirCover').onclick = () => { paraTudo(); if (S.cover) toca(S.cover.mix); };
+$('btBaixarCover').onclick = () => { const n = S.res.nome; salvar(zip([{ nome: `${n}_cover/Voices-Player.wav`, dados: wav(S.cover.voz) }, { nome: `${n}_cover/${n}_cover_mix.wav`, dados: wav(S.cover.mix) }]), `${n}_cover.zip`, 'msgCover'); };
+
+// redesenhos
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { desenhaOnda(); if (!$('recortes').hidden) { desenhaZoom(); desenhaPerfil(); } if (S.res && !$('gerar').hidden) mostraConf(); }, 150); });
+desenhaOnda(); listaSegs(); resumoGerar();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
+window.GC = { S, analisa, canta, acabamento, confere, an, abre, detectar };
+}
+</script>
+</body>
+</html>

@@ -409,3 +409,9 @@ Mande:
 - voz tirada de episódio: a ficha da voz (`ficha_voz.py`), com o episódio e o minuto de cada palavra.
 
 Explique em português simples o que mudou.
+
+## App: Gerador de chromatic scale (`gerador_chromatic/`)
+
+Versão do método que roda no navegador (celular e computador, funciona sem internet depois de aberto uma vez): abra `gerador_chromatic/index.html`.
+Mande a voz, ele acha os trechos, você escolhe palavra ou vogal (com ou sem slides), ajusta as opções e gera a chromatic com conferência (afinação, parte forte, engasgo, clique, vogal reconhecida) e cover pelo MIDI.
+Tudo deste prompt está lá, nas abas Ajustes e Guia.
