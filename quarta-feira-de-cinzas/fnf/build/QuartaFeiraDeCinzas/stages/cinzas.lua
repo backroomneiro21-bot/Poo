@@ -11,6 +11,7 @@ local ESC = 1
 local ZC, CX, CY, BARRA = 0.85, 640, 360, 70
 local t = 0
 local N_CINZA = 34
+local zBase = nil
 
 local function img(tag, arq, x, y, cam, frente)
 	makeLuaSprite(tag, arq, x, y)
@@ -149,7 +150,17 @@ function onEvent(nome, v1, v2)
 	elseif nome == 'Change Character' and (v1 == 'dad' or v1 == '1' or v1 == 'opponent') then
 		fundo(v2); glitch(not (getSongPosition() > 289900 and getSongPosition() < 290900)); cartao(v2)
 	elseif nome == 'Plano de Cinema' then
-		if v1 == '1' then entraCine() else saiCine() end
+		if v1 == '1' then zBase = nil; entraCine() else saiCine() end
+	elseif nome == 'Degrau de Zoom' then   -- a câmera chega mais perto a cada "HA" (e volta no fim), como na risada do Eggman
+		if cine then return end
+		local k = tonumber(v1) or 0
+		if k > 0 then
+			if zBase == nil then zBase = getProperty('defaultCamZoom') end
+			local z = zBase + 0.07 * k
+			setProperty('defaultCamZoom', z); setProperty('camGame.zoom', z); cameraShake('game', 0.003 + 0.0015 * k, 0.12)
+		elseif zBase ~= nil then
+			setProperty('defaultCamZoom', zBase); zBase = nil
+		end
 	elseif nome == 'Luz de Cinzas' then   -- apagão: só os dois, em vermelho
 		local on = v1 == '1'
 		setProperty('apagao.alpha', on and 0.93 or 0)

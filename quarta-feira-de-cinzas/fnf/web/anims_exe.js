@@ -3,7 +3,7 @@
 //  · Toninho.exe — plano de cinema (3/4, de frente pra câmera): curvado, predador, garras abertas, cabeça que estala.
 //  · Kaíque.exe — duro, cabeça caída de lado, braço esquerdo mole; flutua no UP; tiques de cabeça.
 //  · Vó Zefa.exe — treme sem parar, frigideira ensanguentada, joga a cabeça pra trás gritando.
-//  · Coach Valdo.exe — agachado de pernas abertas, se abraça e balança; abre os braços como no palco.
+//  · Coach Valdo.exe — agachado de pernas abertas, se abraça e balança; abre os braços como no palco; gargalha no ritmo (HA! HA! HA! HA!).
 //  · BF — normal mas nervoso (suor, tremidinha); no plano de cinema aparece de costas, por cima do ombro.
 import { CAST } from './chars_fnf.js';
 import { BF, GF } from './anims.js';
@@ -90,7 +90,23 @@ export const VALDO_EXE = comGlitch(pers(CAST.valdoExe, 'valdo-exe', [61, 31, 82]
   singRIGHT: { n: 15, keys: [ // gargalhada: vai pra trás e pra direita segurando a barriga, microfone esticado
     [0, { ...VX, talk: 1, dx: 14, rot: 0.18, L: { sa: 30, ea: 110 }, R: { sa: 112, ea: 30 }, ht: -18, pe: [[-26, 0, -36, 0], [40, 0, 50, 10]] }],
     [14, { talk: 0.5, rot: 0.16 }]], extra: (i) => ({ dy: (i % 2 ? 4 : -2) }) },
-}, { amp: 1.4, vida: 1.3 }), { sing: [0] });
+  // RISADA (no lugar da risada do Eggman, passos 2888/3016/4040): "HA! HA! HA! HA!", um tranco por colcheia, no ritmo.
+  // O Lua toca risada1, risada2, risada1 e risadaFim, uma em cada nota: os ombros pulam e a cabeça vai pra um lado e pro outro,
+  // o microfone sobe; no último "HAAA" ele abre os braços lá em cima e desaba de volta, agachado, com a cabeça pendurada.
+  risada1: { n: 5, keys: [
+    [0, { ...VX, talk: 1, dx: -8, dy: 6, sq: -0.1, rot: -0.08, ht: -28, L: { sa: 132, ea: -20 }, Lf: false, R: { sa: 140, ea: 22 }, pe: [[-56, 0, -86, 24], [56, 0, 86, 24]] }],
+    [2, { talk: 0.9, dx: -5, dy: 20, sq: 0.02, rot: -0.05, ht: -18, L: { sa: 114, ea: -8 }, R: { sa: 124, ea: 30 } }, saida],
+    [4, { talk: 0.7, dx: -4, dy: 26, sq: 0.04, rot: -0.04, ht: -14, L: { sa: 106, ea: -4 }, R: { sa: 116, ea: 34 } }]] },
+  risada2: { n: 5, keys: [
+    [0, { ...VX, talk: 1, dx: 8, dy: 6, sq: -0.1, rot: 0.08, ht: 28, L: { sa: 140, ea: -26 }, Lf: false, R: { sa: 132, ea: 16 }, pe: [[-56, 0, -86, 24], [56, 0, 86, 24]] }],
+    [2, { talk: 0.9, dx: 5, dy: 20, sq: 0.02, rot: 0.05, ht: 18, L: { sa: 122, ea: -14 }, R: { sa: 116, ea: 24 } }, saida],
+    [4, { talk: 0.7, dx: 4, dy: 26, sq: 0.04, rot: 0.04, ht: 14, L: { sa: 114, ea: -10 }, R: { sa: 108, ea: 28 } }]] },
+  risadaFim: { n: 16, keys: [
+    [0, { ...VX, talk: 1, dy: -14, sq: -0.13, rot: 0, ht: -4, L: { sa: 138, ea: -30 }, Lf: false, R: { sa: 136, ea: 34 }, pe: [[-64, 0, -94, 30], [64, 0, 94, 30]] }],
+    [5, { dy: -18, sq: -0.14, L: { sa: 146, ea: -34 }, R: { sa: 144, ea: 38 } }],
+    [10, { talk: 0.5, dy: 42, sq: 0.09, rot: 0.06, ht: 36, L: { sa: 46, ea: 96 }, Lf: true, R: { sa: 40, ea: 112 }, pe: [[-56, 0, -86, 24], [56, 0, 86, 24]] }, saida],
+    [15, { talk: 0.3, dy: 36, sq: 0.07, rot: 0.04, ht: 30 }]], extra: (i) => (i < 9 ? { dx: (i % 2 ? 5 : -5) } : {}) },
+}, { amp: 1.4, vida: 1.3 }), { sing: [0], risadaFim: [0] });
 
 // ---------------- BF nervoso (de frente, nas partes normais) ----------------
 const treme = (f) => (i) => { const p = f(i); return { ...p, dx: (p.dx ?? 0) + ((i >> 1) % 2 ? 1.6 : -1.6) }; };

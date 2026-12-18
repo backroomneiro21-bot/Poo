@@ -79,20 +79,21 @@ const FICHA = {
       ['Relações', 'avó de todo mundo; protegia o Kaíque e implicava com o Baltazar. Aqui ela não protege ninguém.'],
       ['Visual', 'rosto esticado com dobras, olhos pretos compridos escorrendo, boca de grito vertical com 2 ou 3 dentes, lenço e vestido vinho manchados, frigideira com sangue.']] },
   valdo: { ch: VALDO_EXE, antes: VALDO, cor: '#2c1440', nome: 'COACH VALDO.EXE', tag: 'o "Eggman" da música',
-    voz: 'chromatic de FALA do Coach Valdo nas notas do Eggman. Conferência: mediana 1,2 cents, 99% a até 10 cents, tempo −7 ms.',
-    seq: ['singLEFT', 'LEFT: aponta "VOCÊ!"'], extra: ['singUP', 'UP: pulo de "UHUU" com braços em V'],
+    voz: 'chromatic de FALA do Coach Valdo nas notas do Eggman. Conferência: mediana 1,2 cents, 99% a até 10 cents, tempo −7 ms. <b>Risada:</b> nas 3 risadas do Eggman (4:56, 5:07 e 6:40) ele solta "HA! HA! HA! HA!" com a risada de verdade dele (a que já estava gravada), cada "HA" afinado na nota (até 6 cents) e em cima da batida (até 6 ms).',
+    seq: ['singLEFT', 'LEFT: aponta "VOCÊ!"'], dir: 'ficha de personagem · atualizado<br>a risada no lugar da do Eggman',
+    extra: ['risada', 'RISADA no ritmo: um tranco por colcheia', [['risada1', 0, 'HA!'], ['risada2', 0, 'HA!'], ['risada1', 0, 'HA!'], ['risadaFim', 0, 'HAAA!'], ['risadaFim', 5, 'treme'], ['risadaFim', 13, 'desaba']]],
     paleta: ['#3d1f52', '#d9bfb4', '#f8f2e0', '#cfc2a0', '#c9a23a', '#000'],
-    mexe: 'agachado de pernas abertas, se abraça e balança, a cabeça tomba como de boneco. Quando canta, vira o palestrante do palco: aponta, faz reverência, pula, gargalha.',
+    mexe: 'agachado de pernas abertas, se abraça e balança, a cabeça tomba como de boneco. Quando canta, vira o palestrante do palco: aponta, faz reverência, pula, gargalha. Na RISADA, cada "HA" é um tranco pra um lado (ombros sobem, microfone pro alto, queixo aberto); no último ele abre os braços em V, fica vermelho, treme e desaba agachado.',
     info: [['Nome', 'Coach Valdo.exe (Valdomiro Peixoto, 45 anos)'],
       ['Papel', 'de 4:51 a 6:47, no shopping da Zona VIP, com marcas de mão no vidro. Canta as partes do Eggman com a chromatic de fala dele.'],
       ['Personalidade', 'continua vendendo: "o preço agora é a sua alma". O sorriso de vendedor apodreceu.'],
       ['História', 'no pesadelo, a horda entrou no shopping e ele não fugiu de helicóptero: ficou no palco, falando pra uma plateia que não existe mais.'],
-      ['Habilidades', 'o microfone de coach; aponta pro jogador; dreno de vida forte (0.7).'],
+      ['Habilidades', 'o microfone de coach; aponta pro jogador; dreno de vida forte (0.7); a <b>RISADA</b>: 3 vezes na parte dele, "HA! HA! HA! HA!" no ritmo (como a do Eggman no original), com as setas dele vermelhas e a câmera chegando mais perto a cada "HA".'],
       ['Relações', 'o chefão da Zona VIP; a turma toda desconfiava dele. Aqui ele aparece no "pisca-pisca" junto com os outros.'],
       ['Visual', 'metade do rosto é caveira (osso, rachaduras, órbita com pupila vermelha); a outra metade, pele com olho preto sangrando; dentes amarelos podres com falhas; meio cavanhaque; blazer roxo rasgado.']] },
 };
 if (FICHA[PG]) {
-  const F = FICHA[PG], ch = F.ch; topo(F.cor, F.nome, F.tag);
+  const F = FICHA[PG], ch = F.ch; topo(F.cor, F.nome, F.tag, F.dir);
   const corpo = linha(W, 'padding:10px 16px 0;gap:14px');
   // esquerda: grande + antes/depois
   const esq = el('<div style="width:420px;flex:none"></div>'); corpo.appendChild(esq);
@@ -109,7 +110,9 @@ if (FICHA[PG]) {
   meio.appendChild(el(`<h2>${F.seq[1]}</h2>`));
   const sq = linha(meio, 'gap:4px'); [0, 2, 4, 6, 9, 12].forEach((i) => quadro(sq, fr(ch, F.seq[0], i, 82, 136, 1.0, 6), 'quadro ' + i));
   meio.appendChild(el(`<h2>${F.extra[1]}</h2>`));
-  const sx = linha(meio, 'gap:4px'); const n = ch.anims[F.extra[0]].n; [0, 0.2, 0.4, 0.6, 0.8, 0.95].forEach((u) => quadro(sx, fr(ch, F.extra[0], Math.round(u * (n - 1)), 82, 136, 1.0, 6), 'quadro ' + Math.round(u * (n - 1))));
+  const sx = linha(meio, 'gap:4px');
+  if (F.extra[2]) F.extra[2].forEach(([a, i, r]) => quadro(sx, fr(ch, a, i, 82, 136, 1.0, 6), r));   // sequência montada (a risada: 4 notas)
+  else { const n = ch.anims[F.extra[0]].n; [0, 0.2, 0.4, 0.6, 0.8, 0.95].forEach((u) => quadro(sx, fr(ch, F.extra[0], Math.round(u * (n - 1)), 82, 136, 1.0, 6), 'quadro ' + Math.round(u * (n - 1)))); }
   meio.appendChild(el(`<div class="info" style="margin-top:6px"><b>Como se mexe:</b> ${F.mexe}</div>`));
   // direita: texto + paleta
   const dir = el('<div style="flex:1;min-width:0"></div>'); corpo.appendChild(dir);
@@ -186,6 +189,8 @@ if (PG === 'historia') {
   const barra = el(`<div style="position:relative;height:74px;width:${larg}px;border:3px solid #000;border-radius:10px;overflow:hidden"></div>`); corpo.appendChild(barra);
   SEG.forEach(([a, b, n, l, c]) => barra.appendChild(el(`<div style="position:absolute;left:${a / T * larg}px;width:${(b - a) / T * larg}px;top:0;bottom:0;background:${c};border-right:2px solid #000;
     font:15px Lilita;color:#fff;padding:6px;line-height:1.1;overflow:hidden">${n}<br><span style="font:12px Nunito;opacity:.9">${l}</span></div>`)));
+  // as 3 risadas do Valdo.exe (no lugar das do Eggman): marcas dentro da parte dele
+  [296.02, 307.59, 400.12].forEach((s) => barra.appendChild(el(`<div style="position:absolute;left:${s / T * larg}px;top:40px;bottom:0;border-left:3px solid #ff4a4a;font:12px Lilita;color:#ffd6d6;padding-left:3px">HA!</div>`)));
   const mm = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const marcas = el(`<div style="position:relative;height:40px;width:${larg}px;font:13px Lilita;color:#ffb3b3"></div>`); corpo.appendChild(marcas);
   [[0, 'início'], [106.85, 'plano de cinema'], [133.15, ''], [238.36, 'cinema'], [290.14, 'PISCA-PISCA (os 3)'], [406.62, 'cinema final'], [499.15, 'APAGÃO VERMELHO']].forEach(([s, t], i) =>
@@ -197,7 +202,8 @@ if (PG === 'historia') {
     const d = el(`<div style="width:378px"><img src="../build/QuartaFeiraDeCinzas/images/qfc/${f}.png" style="width:378px;height:${f === 'tt_cine' ? 172 : 172}px;object-fit:cover;border:3px solid #000;border-radius:10px;display:block"><div class="info" style="font-size:13px;margin-top:2px">${t}</div></div>`); L.appendChild(d); });
   const B2 = linha(corpo, 'gap:24px;margin-top:6px');
   infos(B2, [['Dreno de Vida', 'cada nota da turma puxa um pouco da vida do BF (nunca mata). Mais forte no Difícil; mais forte ainda nas partes do Toninho.'],
-    ['Notas Cinza', 'pretas com borda vermelha: NÃO aperta (perde vida e a tela chia).'], ['Notas Confete', 'douradas: o confete que sobrou do Carnaval. Acertou = recupera vida (contador na tela).']], 'width:760px');
+    ['Notas Cinza', 'pretas com borda vermelha: NÃO aperta (perde vida e a tela chia).'], ['Notas Confete', 'douradas: o confete que sobrou do Carnaval. Acertou = recupera vida (contador na tela).'],
+    ['Risada do Valdo', 'como a do Eggman no original: 3 vezes (4:56, 5:07 e 6:40), "HA! HA! HA! HA!" no ritmo; as setas dele ficam vermelhas e a câmera chega mais perto a cada "HA".']], 'width:760px');
   infos(B2, [['Plano de cinema', 'BF de costas, grande, Toninho de frente pra câmera, faixas pretas, câmera parada, brasas subindo.'],
     ['Como desbloquear', 'é escondida: aparece no Story Mode e no Freeplay depois de zerar a <b>Semana Final (Zona VIP)</b> no Story Mode.'],
     ['Música', 'Triple Trouble (VS Sonic.exe), cantada pela turma com as chromatics de cada um a partir do MIDI de HowToAvenge101.']], 'width:740px');

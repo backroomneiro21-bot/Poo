@@ -65,6 +65,39 @@
 			"anim": "hey",
 			"indices": [],
 			"name": "valdo-exe singUP"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "risada1",
+			"indices": [],
+			"name": "valdo-exe risada1"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "risada2",
+			"indices": [],
+			"name": "valdo-exe risada2"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "risadaFim",
+			"indices": [],
+			"name": "valdo-exe risadaFim"
 		}
 	],
 	"no_antialiasing": false,

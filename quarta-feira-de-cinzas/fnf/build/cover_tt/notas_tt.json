@@ -43132,9 +43132,10 @@
 "quem": "eggman",
 "seta": 1,
 "dur_midi": 0.1807230000000004,
-"sil": "fala08",
+"sil": "risada_ha1",
 "alvo": 58,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 1
 },
 {
 "t": 296.1999,
@@ -43144,9 +43145,10 @@
 "quem": "eggman",
 "seta": 1,
 "dur_midi": 0.13554225000001452,
-"sil": "fala10",
+"sil": "risada_ha2",
 "alvo": 54,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 2
 },
 {
 "t": 296.3807,
@@ -43156,9 +43158,10 @@
 "quem": "eggman",
 "seta": 2,
 "dur_midi": 0.13554225000001452,
-"sil": "fala13",
+"sil": "risada_ha1",
 "alvo": 61,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 3
 },
 {
 "t": 296.5614,
@@ -43168,9 +43171,10 @@
 "quem": "eggman",
 "seta": 2,
 "dur_midi": 0.13554225000001452,
-"sil": "fala10",
+"sil": "risada_ha2",
 "alvo": 58,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 4
 },
 {
 "t": 302.5252,
@@ -43684,9 +43688,10 @@
 "quem": "eggman",
 "seta": 1,
 "dur_midi": 0.1807230000000004,
-"sil": "fala08",
+"sil": "risada_ha1",
 "alvo": 58,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 1
 },
 {
 "t": 307.7662,
@@ -43696,9 +43701,10 @@
 "quem": "eggman",
 "seta": 1,
 "dur_midi": 0.1807230000000004,
-"sil": "fala08",
+"sil": "risada_ha2",
 "alvo": 59,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 2
 },
 {
 "t": 307.9469,
@@ -43708,9 +43714,10 @@
 "quem": "eggman",
 "seta": 2,
 "dur_midi": 0.09036149999997178,
-"sil": "fala10",
+"sil": "risada_ha1",
 "alvo": 58,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 3
 },
 {
 "t": 308.1277,
@@ -43720,9 +43727,10 @@
 "quem": "eggman",
 "seta": 2,
 "dur_midi": 0.09036149999997178,
-"sil": "fala11",
+"sil": "risada_ha2",
 "alvo": 54,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 4
 },
 {
 "t": 314.0915,
@@ -47992,9 +48000,10 @@
 "quem": "eggman",
 "seta": 1,
 "dur_midi": 0.1807230000000004,
-"sil": "fala02",
+"sil": "risada_ha1",
 "alvo": 61,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 1
 },
 {
 "t": 400.2964,
@@ -48004,9 +48013,10 @@
 "quem": "eggman",
 "seta": 1,
 "dur_midi": 0.1807230000000004,
-"sil": "fala08",
+"sil": "risada_ha2",
 "alvo": 58,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 2
 },
 {
 "t": 400.4771,
@@ -48016,9 +48026,10 @@
 "quem": "eggman",
 "seta": 2,
 "dur_midi": 0.09036149999997178,
-"sil": "fala12",
+"sil": "risada_ha3",
 "alvo": 70,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 3
 },
 {
 "t": 400.6578,
@@ -48028,9 +48039,10 @@
 "quem": "eggman",
 "seta": 2,
 "dur_midi": 0.09036149999997178,
-"sil": "fala10",
+"sil": "risada_ha2",
 "alvo": 58,
-"voz": "valdo"
+"voz": "valdo",
+"risada": 4
 }
 ]
 }

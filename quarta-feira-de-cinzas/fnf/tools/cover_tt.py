@@ -4,11 +4,13 @@
 # O MIDI começa 4 tempos antes do chart do port: com −4 tempos (1,644 s) as notas caem em cima das notas do chart (mediana 0 ms).
 # Sem amostras faladas no MIDI (como a 2Hot tinha), quem escolhe a palavra/vogal de cada nota é a SETA do chart naquela nota:
 # a mesma seta numa região de tom vira sempre a mesma palavra.
+# Risada: na parte do Valdo, as 3 risadas do Eggman viram "HA! HA! HA! HA!" do Valdo (tools/risada.py).
 # Saída: build/cover_tt/ (Voices-Opponent.wav = turma + onda quadrada, Voices-Player.wav = BF, Inst.wav, cover_tt.wav, notas_tt.json)
 import os, sys, json, subprocess, numpy as np, soundfile as sf, mido, glob
 from scipy.signal import butter, sosfilt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Silaba, Fala, FP
 import voz_bf
+from risada import Risada
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); TT = os.path.join(AQ, 'fontes', 'triple_trouble')
 OUT = os.path.join(AQ, 'build', 'cover_tt'); os.makedirs(OUT, exist_ok=True)
 SR = 44100; OFF = -4 * 60 / 146
@@ -45,8 +47,15 @@ def setas_chart():
             if n[1] >= 0: S[(n[1] < 4) == s['mustHitSection']].append((n[0] / 1000, n[1] % 4))
     return {k: (np.array([a for a, _ in sorted(v)]), np.array([b for _, b in sorted(v)])) for k, v in S.items()}
 
+def risadas_chart():
+    # a risada do Eggman: no port, as 12 notas do oponente marcadas 'Hurt Note' (passos 2888, 3016 e 4040, 4 colcheias cada) —
+    # as mesmas que o script da risada do Sonic.exe 2.5 (eggmanLauch.lua) troca pela animação 'laugh'
+    c = json.load(open(os.path.join(TT, 'triple-trouble.json')))['song']
+    return np.array(sorted(n[0] / 1000 for s in c['notes'] for n in s['sectionNotes']
+                           if n[1] >= 0 and isinstance(n[2], (int, float)) and len(n) > 3 and n[3] == 'Hurt Note' and (n[1] < 4) != s['mustHitSection']))
+
 if __name__ == '__main__':
-    R = notas_midi(); SET = setas_chart()
+    R = notas_midi(); SET = setas_chart(); RISO = risadas_chart(); RIS = Risada()
     orig = le_mono(os.path.join(TT, 'Voices.ogg')); N = len(orig)
     hf = 220; Ef = np.sqrt(np.convolve(orig.astype(np.float64) ** 2, np.ones(882) / 882, 'same')[::hf]); dBp = 20 * np.log10(Ef + 1e-6)
     inicios = np.array(sorted({n['t'] for v in R.values() for n in v}))
@@ -79,6 +88,17 @@ if __name__ == '__main__':
             alvo = n['midi'] + OIT
             while alvo > TETO: alvo -= 12
             while alvo < PISO: alvo += 12
+            if nm == 'eggman' and len(RISO) and np.abs(RISO - n['t']).min() < 0.04:   # RISADA: "HA!" na nota, em cima da batida
+                k_ = int(np.abs(RISO - n['t']).argmin()); i_r = 0
+                while k_ - i_r - 1 >= 0 and RISO[k_ - i_r] - RISO[k_ - i_r - 1] < 0.25: i_r += 1
+                ultimo = k_ + 1 >= len(RISO) or RISO[k_ + 1] - RISO[k_] > 0.25
+                passo = (RISO[k_ + 1] - RISO[k_]) if not ultimo else (RISO[k_] - RISO[k_ - 1])
+                y, pre_s = RIS.ha(alvo, passo, i_r, ultimo)
+                g = 0.15 * 1.15 / (np.sqrt(np.mean(y[int(pre_s * SR):int((pre_s + 0.08) * SR)] ** 2)) + 1e-6); g = min(g, 0.6 / (np.abs(y).max() + 1e-9))
+                y = y * g * (n['vel'] / 100)
+                n['sil'] = 'risada_' + RIS.qual(alvo, i_r); n['alvo'] = alvo; n['voz'] = voz; n['risada'] = i_r + 1
+                usadas[voz]['risada'] = usadas[voz].get('risada', 0) + 1; frase += 1
+                poe(VO, y.astype(np.float32), n['t'] + ATRASO[nm], pre_s); continue
             if i_n and n['t'] - L[i_n - 1]['t'] > 0.6: frase = 0
             if VG: s = 'ao'[n['seta'] % 2] if n['dur'] >= 0.2 else 'aoeiu'[(n['seta'] + 4 * (frase % 2)) % 5]
             else: perto = sorted(NAT, key=lambda s: abs(NAT[s] - alvo))[:3]; s = sorted(perto)[n['seta'] % len(perto)]

@@ -6,6 +6,10 @@
 #   Eggman -> Coach Valdo.exe (shopping) · Boyfriend -> BF nervoso.
 # PLANO DE CINEMA: quando é o Toninho.exe, o BF aparece de costas, grande, por cima do ombro (canto de baixo à direita),
 #   o Toninho fica de frente pra câmera (3/4), câmera parada, faixas pretas, lua vermelha e brasas.
+# RISADA DO VALDO.exe: no lugar da risada do Eggman (passos 2888, 3016 e 4040 — as notas do oponente que o port marca 'Hurt Note',
+#   as mesmas do eggmanLauch.lua do Sonic.exe 2.5): "HA! HA! HA! HA!" em 4 colcheias, na voz (tools/risada.py), na animação
+#   (um tranco por nota: risada1, risada2, risada1, risadaFim) e na câmera (Degrau de Zoom, um degrau por "HA", como no original;
+#   a resposta do BF 64 passos depois também tem os degraus).
 # MECÂNICAS: Dreno de Vida (cada nota do oponente puxa vida, nunca mata) · notas Cinza (pretas: NÃO aperta)
 #   · notas Confete (douradas: acertou = vida) · Luz de Cinzas (apagão vermelho no fim).
 # DESBLOQUEIO: semana escondida; aparece no Story Mode e no Freeplay depois de zerar a Semana Final (Zona VIP) no Story Mode.
@@ -27,7 +31,7 @@ for s in TT_['notes']:
         if n[1] < 0: evs.append((n[0], n[2], str(n[3]), str(n[4]))); continue
         if not isinstance(n[2], (int, float)): continue   # uma "nota" quebrada no chart do port (evento mal salvo na seta 7)
         bf = (n[1] < 4) == sec['mustHitSection']; tipo = n[3] if len(n) > 3 and isinstance(n[3], str) else ''
-        tipo = {'Hurt Note': 'Cinza', 'Rings Note': 'Confete'}.get(tipo, '') if bf else ''
+        tipo = {'Hurt Note': 'Cinza', 'Rings Note': 'Confete'}.get(tipo, '') if bf else ('Risada' if tipo == 'Hurt Note' else '')
         notas.append((len(secoes) - 1, round(n[0], 3), n[1] % 4 + (0 if bf else 4), round(n[2], 3), tipo))
 # eventos: no "pisca-pisca" (290,1 s) o Sonic.exe vira os outros três, pra não ligar e desligar o plano de cinema
 ev = {}
@@ -45,6 +49,16 @@ for t, nome, v1, v2 in sorted(evs, key=lambda e: e[0]):
         if novo == 'toninho-exe': poe(t, 'Change Character', 'bf', 'bf-costas'); poe(t, 'Plano de Cinema', '1', ''); T_CINE.append(t)
         elif atual == 'toninho-exe': poe(t, 'Change Character', 'bf', 'bf-nervoso'); poe(t, 'Plano de Cinema', '0', '')
         atual = novo
+# RISADA: degraus de zoom como os do original (Set Cam Zoom 0.75 > 0.85 > 0.95 > 1.05 e volta): um por "HA" do Valdo
+# e um por nota da resposta do BF, 64 passos depois (passos 2952, 3080 e 4104)
+RISO_TT = sorted(t for _, t, lane, _, tipo in notas if tipo == 'Risada')
+PASSO_TT = 60000 / 166 / 4
+for i, t in enumerate(RISO_TT):
+    if i % 4: continue
+    for t0 in (t, t + 64 * PASSO_TT):
+        for k in range(4): poe(t0 + 2 * k * PASSO_TT, 'Degrau de Zoom', str(k + 1), '')
+        poe(t0 + 8 * PASSO_TT, 'Degrau de Zoom', '0', '')
+print('Triple Trouble: risada do Valdo em', [f'{t / 1000:.2f}s' for t in RISO_TT[::4]], f'({len(RISO_TT)} notas)')
 EVENTOS_TT = [[t, ev[t]] for t in sorted(ev)]
 print('Triple Trouble: plano de cinema em', [f'{t / 1000:.1f}s' for t in T_CINE], '| eventos', sum(len(e[1]) for e in EVENTOS_TT))
 # dificuldades: Difícil = chart do port; Normal e Fácil afinam as notas do BF (espaço mínimo; o Fácil sem acordes e sem notas Cinza).
@@ -64,13 +78,14 @@ for dif in ['-easy', '', '-hard']:
     c = chart_tt(dif); js(c, 'data', 'triple-trouble', f'triple-trouble{dif}.json')
     print(f'  triple-trouble{dif or "-normal"}: BF {sum(1 for s in c["notes"] for n in s["sectionNotes"] if n[1] < 4)} notas, turma {sum(1 for s in c["notes"] for n in s["sectionNotes"] if n[1] >= 4)}')
 json.dump({'song': {'events': [], 'format': 'psych_v1'}}, open(p('data', 'triple-trouble', 'events.json'), 'w'))
-txt('Cinza\nConfete\n', 'data', 'triple-trouble', 'notetypes.txt')
+txt('Cinza\nConfete\nRisada\n', 'data', 'triple-trouble', 'notetypes.txt')
 
 # ---------------- personagens ----------------
 COR_TT = {'kaique-exe': [150, 150, 150], 'zefa-exe': [110, 26, 30], 'valdo-exe': [61, 31, 82], 'toninho-exe': [74, 45, 122]}
 for n in ['kaique-exe', 'zefa-exe', 'valdo-exe']:   # mesmo tamanho e ponto do pé dos oponentes da Dutra
     copia_sheet(n, ('images', 'characters', n))
-    js(dict(base(n, n, COR_TT[n], False, 0.9, [60, -20], [anim('idle', f'{n} idle')] + [anim('sing' + d, f'{n} sing' + d) for d in DIRS] + [anim('hey', f'{n} singUP')]),
+    ris = [anim(a, f'{n} {a}') for a in ('risada1', 'risada2', 'risadaFim')] if n == 'valdo-exe' else []
+    js(dict(base(n, n, COR_TT[n], False, 0.9, [60, -20], [anim('idle', f'{n} idle')] + [anim('sing' + d, f'{n} sing' + d) for d in DIRS] + [anim('hey', f'{n} singUP')] + ris),
             position=EPOS), 'characters', n + '.json')
 copia_sheet('toninho-exe', ('images', 'characters', 'toninho-exe'))   # quadro 1000x1000, pé em (500,950); o Lua põe no plano de cinema
 js(dict(base('toninho-exe', 'toninho-exe', COR_TT['toninho-exe'], False, 1.1, [0, 0],
@@ -186,6 +201,7 @@ local ESC = 1
 local ZC, CX, CY, BARRA = 0.85, 640, 360, 70
 local t = 0
 local N_CINZA = 34
+local zBase = nil
 
 local function img(tag, arq, x, y, cam, frente)
 	makeLuaSprite(tag, arq, x, y)
@@ -324,7 +340,17 @@ function onEvent(nome, v1, v2)
 	elseif nome == 'Change Character' and (v1 == 'dad' or v1 == '1' or v1 == 'opponent') then
 		fundo(v2); glitch(not (getSongPosition() > 289900 and getSongPosition() < 290900)); cartao(v2)
 	elseif nome == 'Plano de Cinema' then
-		if v1 == '1' then entraCine() else saiCine() end
+		if v1 == '1' then zBase = nil; entraCine() else saiCine() end
+	elseif nome == 'Degrau de Zoom' then   -- a câmera chega mais perto a cada "HA" (e volta no fim), como na risada do Eggman
+		if cine then return end
+		local k = tonumber(v1) or 0
+		if k > 0 then
+			if zBase == nil then zBase = getProperty('defaultCamZoom') end
+			local z = zBase + 0.07 * k
+			setProperty('defaultCamZoom', z); setProperty('camGame.zoom', z); cameraShake('game', 0.003 + 0.0015 * k, 0.12)
+		elseif zBase ~= nil then
+			setProperty('defaultCamZoom', zBase); zBase = nil
+		end
 	elseif nome == 'Luz de Cinzas' then   -- apagão: só os dois, em vermelho
 		local on = v1 == '1'
 		setProperty('apagao.alpha', on and 0.93 or 0)
@@ -382,9 +408,37 @@ function goodNoteHit(id, dir, tipo, sus)
 	setProperty('health', math.min(2, getProperty('health') + 0.12))
 end
 ''', 'custom_notetypes', 'Confete.lua')
+txt('''-- Risada: as 4 colcheias do "HA! HA! HA! HA!" do Coach Valdo.exe, no lugar da risada do Eggman (Triple Trouble).
+-- Como no eggmanLauch.lua do Sonic.exe: nessas notas ele nao canta pra seta, ele gargalha. Aqui cada "HA" e um tranco
+-- (risada1, risada2, risada1) em cima da batida, e o ultimo (risadaFim) abre os bracos e desaba de volta.
+local n, ult = 0, -1e9
+function onCreate()
+	for i = 0, getProperty('unspawnNotes.length') - 1 do
+		if getPropertyFromGroup('unspawnNotes', i, 'noteType') == 'Risada' then
+			setPropertyFromGroup('unspawnNotes', i, 'noAnimation', true)
+			setPropertyFromGroup('unspawnNotes', i, 'rgbShader.r', getColorFromHex('C21414'))
+			setPropertyFromGroup('unspawnNotes', i, 'rgbShader.g', getColorFromHex('FFE3E3'))
+			setPropertyFromGroup('unspawnNotes', i, 'rgbShader.b', getColorFromHex('3A0000'))
+		end
+	end
+end
+function opponentNoteHit(id, dir, tipo, sus)
+	if tipo ~= 'Risada' or sus then return end
+	local t = getSongPosition()
+	if t - ult > 300 then n = 0 end
+	ult = t; n = n + 1
+	local a = n >= 4 and 'risadaFim' or (n % 2 == 1 and 'risada1' or 'risada2')
+	playAnim('dad', a, true); setProperty('dad.specialAnim', true)
+	if n >= 4 then   -- o ultimo "HAAA": ele fica vermelho e a tela treme (sem flash, pra ver os bracos abertos)
+		setProperty('dad.color', getColorFromHex('FF4A4A')); doTweenColor('risadaCor', 'dad', 'FFFFFF', 0.55, 'quadIn')
+		cameraShake('game', 0.012, 0.35)
+	end
+end
+''', 'custom_notetypes', 'Risada.lua')
 for nome, desc in [('Dreno de Vida', 'Cada nota do oponente tira vida do BF (nunca mata).\nValor 1: força (0.5 = fraco, 1 = forte). Valor 2: não usado.'),
                    ('Plano de Cinema', 'Liga (1) ou desliga (0) o plano de cinema do Toninho.exe:\nBF de costas, câmera parada, faixas pretas.'),
-                   ('Luz de Cinzas', 'Apagão vermelho: 1 liga, 0 desliga.')]:
+                   ('Luz de Cinzas', 'Apagão vermelho: 1 liga, 0 desliga.'),
+                   ('Degrau de Zoom', 'Risada do Valdo.exe: a câmera chega mais perto um degrau (1 a 4); 0 volta pro zoom de antes.')]:
     txt(desc, 'custom_events', nome + '.txt')
 
 # ---------------- a semana secreta ----------------

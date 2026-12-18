@@ -1139,9 +1139,9 @@
   }
  },
  "valdo-exe": {
-  "w": 3328,
-  "h": 3175,
-  "n": 76,
+  "w": 3904,
+  "h": 3678,
+  "n": 102,
   "anims": {
    "idle": {
     "n": 16,
@@ -1161,6 +1161,18 @@
    },
    "singRIGHT": {
     "n": 15,
+    "loop": false
+   },
+   "risada1": {
+    "n": 5,
+    "loop": false
+   },
+   "risada2": {
+    "n": 5,
+    "loop": false
+   },
+   "risadaFim": {
+    "n": 16,
     "loop": false
    }
   }

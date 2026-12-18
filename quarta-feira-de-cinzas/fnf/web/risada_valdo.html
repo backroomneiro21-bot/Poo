@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)}body{margin:0;background:#160a0e}</style></head><body>
+<canvas id="c"></canvas>
+<script type="module">
+// quadro a quadro da RISADA do Coach Valdo.exe (Triple Trouble): risada1, risada2, risadaFim — e a sequência no ritmo
+import { VALDO_EXE } from './anims_exe.js';
+import { desenhaPose } from './desenha.js';
+await document.fonts.load('30px Lilita');
+const ch = VALDO_EXE, linhas = [['risada1', 5], ['risada2', 5], ['risadaFim', 16]], CW = 170, CH = 250, cols = 16;
+const c = document.getElementById('c'); c.width = CW * cols + 40; c.height = linhas.length * (CH + 40) + 90; const g = c.getContext('2d');
+g.fillStyle = '#160a0e'; g.fillRect(0, 0, c.width, c.height);
+g.fillStyle = '#e8c9cf'; g.font = '34px Lilita'; g.fillText('Coach Valdo.exe — RISADA (HA! HA! HA! HA!) quadro a quadro, 24 fps', 20, 48);
+// recorte: a caixa que cobre todos os quadros (o personagem é pequeno no quadro 820x820)
+const tela = (an, i) => { const cv = document.createElement('canvas'); cv.width = ch.quadro[0]; cv.height = ch.quadro[1]; desenhaPose(cv.getContext('2d'), ch, ch.anims[an].f(i), ch.origem[0], ch.origem[1]); return cv; };
+let bx0 = 1e9, by0 = 1e9, bx1 = 0, by1 = 0;
+for (const [an, n] of [...linhas, ['idle', 16]]) for (let i = 0; i < n; i++) { const cv = tela(an, i), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+  for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (d[(y * cv.width + x) * 4 + 3] > 20) { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); } }
+bx0 -= 10; by0 -= 10; bx1 += 10; by1 += 10; const BW = bx1 - bx0, BH = by1 - by0;
+linhas.forEach(([an, n], r) => { g.fillStyle = '#ff6b6b'; g.font = '24px Lilita'; g.fillText(an + '  (' + n + ' quadros)', 20, 90 + r * (CH + 40) + 22);
+  for (let i = 0; i < n; i++) { const cv = tela(an, i); const s = Math.min((CW - 8) / BW, (CH - 26) / BH);
+    const x = 20 + i * CW, y = 90 + r * (CH + 40) + 32; g.fillStyle = '#2a1418'; g.fillRect(x, y, CW - 8, CH - 4);
+    g.drawImage(cv, bx0, by0, BW, BH, x + (CW - 8 - BW * s) / 2, y + CH - 24 - BH * s, BW * s, BH * s); g.fillStyle = '#c99'; g.font = '16px Lilita'; g.fillText(String(i), x + 6, y + CH - 8); } });
+window.pronto = true;
+</script></body></html>
