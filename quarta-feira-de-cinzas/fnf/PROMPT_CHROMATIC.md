@@ -184,6 +184,8 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
 
 1. **Use as notas EXATAS da música.** Se eu mandar os MIDIs (ex.: `Pico.mid` com as notas e `Pico_atonals.mid` com as falas sem tom), use **eles**, e não uma estimativa tirada do áudio, que erra.
    - O MIDI de atonals diz **qual sample** tocar, não o tom.
+   - Sem MIDI de atonals (comum em MIDI feito por fã), quem escolhe a palavra é a **seta do chart** naquela nota: veja o passo 6.
+   - MIDI feito por fã pode estar deslocado do chart (alguns tempos a mais ou a menos no começo): **alinhe antes de tudo** (passo 6).
 2. Mude de oitava para a **mediana da melodia cair no tom natural da voz** (ex.: o Pico tem mediana D5; para uma voz em D3, use −24). Depois de mudar, confira a nota mais grave e a mais aguda.
    - Se o MIDI repete as mesmas notas em várias oitavas (o Darnell canta só C#/D em 61/62, 73/74, 85/86 e 97/98), **dobre a oitava** de quem ficar fora da voz (`PISO`/`TETO`, ex.: 37 e 62), em vez de baixar tudo em bloco: senão parte fica grave ou aguda demais.
 3. **Modo vogais no cover** (`MODO=vogais`):
@@ -198,8 +200,10 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
    - Comece cada sample `lead` segundos **antes** da nota, para a parte forte cair exatamente na batida.
    - Meça o atraso da parte forte em relação à nota. Tem que dar perto de 0 ms, igual à voz original (±5 ms).
    - Se ficar atrasado (a síntese pode empurrar a parte forte uns ms, e em palavras como "um miLHÃO" a sílaba forte é a segunda), meça no som **já sintetizado** de cada nota onde caiu a parte forte (50% do volume máximo nos primeiros ~150 ms) e mova a nota para esse ponto cair na batida. Ajuste no máximo 30 ms e corte o mesmo tanto do fim, para a nota terminar no mesmo lugar. Não faça isso em notas muito curtas (o som é curto demais pra medir). No código: `ALINHA=1` no `cover_2hot.py`.
+   - **A batida que se ouve pode não ser a grade do chart.** Meça onde as batidas do `Inst` caem em relação à grade do BPM do chart. No port da Triple Trouble, o áudio vem +7,6 ms depois da grade. Por isso cada voz entra um pouco mais tarde (`ATRASO` no `cover_tt.py`): 16 ms nas vozes de fala e vogais, 17 ms no BF e 6 ms no Toninho de sílabas, que já ataca mais tarde. A referência é sempre a **voz original**, não a grade.
 7. **Volume:**
    - Ganho de cada nota = `min(0,15 / rms, 0,6 / pico)`. Esse teto evita estouro e clique em nota curta.
+   - Se o MIDI tiver *velocity* (força da nota), multiplique o ganho por `vel / 100`.
    - Na mixagem final: passa-alta em 60 Hz, `tanh` leve, eco bem baixo (0,07) e normalização em 0,8.
 8. Gere:
    - `Voices-Player.wav` (a voz nova);
@@ -229,6 +233,96 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
    - crie uma semana só no Freeplay;
    - coloque os créditos.
 
+## Passo 6: cover com vários cantores (cada faixa do MIDI vira um personagem)
+
+Foi assim na Triple Trouble (`tools/cover_tt.py`). O MIDI do fã tem uma faixa por cantor, e cada faixa virou um personagem do mod, com a chromatic e o modo dele.
+
+1. **Tabela de papéis:** para cada cantor do MIDI, defina personagem, modo, oitava, piso e teto. Cada um segue as regras do próprio modo (k, formante, `EXCLUI` etc.). Na Triple Trouble:
+   - tails → Kaíque (fala);
+   - sonic.exe → Toninho (sílabas, piso 38);
+   - knuckles → Vó Zefa (vogais, teto 70);
+   - eggman → Coach Valdo (fala);
+   - boyfriend → BF.
+   - Nas vozes de fala, use `k = 0,03`, que deu certo no Valdo e no Trevor.
+2. **Alinhe o MIDI com o chart antes de tudo.**
+   - Leia a faixa de tempo junto com cada cantor (`mido.merge_tracks([faixa_de_tempo, faixa_do_cantor])`), senão as mudanças de BPM se perdem.
+   - Compare o começo de cada nota do MIDI com a nota mais perto no chart e ache o deslocamento que deixa a mediana em 0 ms.
+   - Na Triple Trouble, o MIDI começava 4 tempos antes do chart: −1,644 s a 146 BPM.
+3. **Sem MIDI de atonals, a seta do chart escolhe a palavra.** Pegue a seta da nota do chart que cai na mesma hora (até 40 ms). Assim, a mesma seta na mesma região de tom vira sempre a mesma palavra, e o desenho das setas aparece na voz.
+   - Modo fala: das 3 palavras com tom natural mais perto da nota, a seta escolhe uma.
+   - Modo vogais:
+     - nota longa (≥ 0,2 s): "a" ou "o", pela seta;
+     - nota curta: gira por a, o, e, i, u, conforme a seta e a frase (uma frase nova começa depois de 0,6 s sem nota).
+4. **Duração:** o MIDI de fã é feito de ouvido, então a duração vem da voz original. A nota vai até a voz cair 18 dB abaixo do pico, igual ao passo 5. Ela não pode passar do começo da próxima nota, **de qualquer cantor**.
+5. **Música com um arquivo de voz só** (o `Voices.ogg` traz os dois lados juntos):
+   - gere `Voices-Opponent.wav` com a turma e `Voices-Player.wav` com o BF;
+   - ajuste o volume dos **dois juntos** até o volume da voz original.
+6. **Trecho que o autor do MIDI deixou em áudio** (na Triple Trouble, a "onda quadrada" do Sonic.exe): coloque o áudio na hora do evento do chart que marca esse trecho.
+7. **Personagem com chromatic antiga, de sílabas (Toninho):**
+   - Use a classe `Silaba` com `formante=0`.
+   - O ataque é de 15 ms na nota curta e de 35 ms na longa.
+   - O sample começa antes da nota: `min(v0, 80 ms) × 0,7` na nota curta e `× 0,5` na longa.
+8. **BF:** use `voz_bf.canta`. Ele usa as amostras locais da chromatic do GameBanana, que **não podem ser redistribuídas**.
+   - A amostra entra 10 ms antes da nota.
+   - Uma em cada 3 notas longas de fim de frase ganha o "cai".
+9. **Conferência por cantor** (`tools/figura_cover_tt.py`):
+   - Afinação: cada nota contra o MIDI, com os dois detectores. Vale o menor erro.
+   - Tempo: o ataque da voz nova contra o da voz original.
+   - **Notas coladas** (~0,1 s cada): o "50% do pico" pega a nota anterior, que ainda está soando. Use a **maior subida de volume** (dB em 5 ms) entre −50 e +100 ms da nota.
+   - Só meça o tempo de notas com pelo menos 0,09 s e com pelo menos 0,12 s até a próxima.
+   - Resultado aprovado:
+
+     | Cantor | Afinação (mediana) | Notas até 10 cents |
+     |---|---|---|
+     | Kaíque | 2,1 cents | 96% |
+     | Toninho | 0,4 cents | 91% |
+     | Zefa | 0,5 cents | 100% |
+     | Valdo | 1,2 cents | 98% |
+     | BF | 0,6 cents | 98% |
+
+     Em todos, o tempo ficou com mediana entre −5 e 0 ms da voz original.
+
+## Passo 7: risada (ou outro som no ritmo) no lugar da do original
+
+Quando a música original tem um momento especial no ritmo, faça igual com o nosso personagem. Exemplo: a risada "HA! HA! HA! HA!" do Eggman na Triple Trouble virou a do Valdo (`tools/risada.py`).
+
+1. **Pesquise como é no original.** Procure no código do port (scripts Lua do Psych, `events.json` e as notas especiais do chart) os passos, as notas e o que acontece na tela.
+   - Na Triple Trouble, o `eggmanLauch.lua` troca o canto pela animação 'laugh' nos passos 2888, 3016 e 4040.
+   - Cada risada são 4 notas 'Hurt Note' do oponente, uma por colcheia.
+   - O 'Set Cam Zoom' sobe um degrau a cada HA e depois volta.
+   - 64 passos depois, o BF responde com 4 notas e o mesmo zoom.
+2. **Voz: use a risada de verdade do personagem que já está gravada.** Por exemplo, o `[laughs]` que o ElevenLabs já tinha gerado no meio de uma fala do Valdo. Assim não se gasta crédito.
+   - Recorte cada pulso ("ha") e, se tiver, um agudo ("hii").
+   - Não cole pedaços.
+3. **Cada "HA" é uma nota do MIDI**, feita de quatro partes:
+   - **"h" antes do ataque:**
+     - é a mesma vogal só com sopro (WORLD com f0 = 0 e aperiodicidade 1), crescendo por 38 ms;
+     - o volume é 24% do **pico** do HA (RMS em janelas de 10 ms);
+     - não use a média do HA: no "hii", que cresce devagar, o "h" ficou alto demais e a parte forte saiu 24 ms adiantada.
+   - **Pulso com voz** pelo método Fala (`k = 0,03`), **curto**:
+     - dura 62% do tempo até a próxima colcheia, no máximo 0,13 s;
+     - o volume cai exponencialmente (90 ms);
+     - o tom cai 180 cents no fim;
+     - entre um HA e outro tem que sobrar um respiro. Na primeira versão os HA saíram emendados e soavam como nota cantada.
+   - **Sopro:** uma camada baixinha por cima, com 22% do volume, porque gargalhada é rouca.
+   - **Último HA** ("HAAA↘"): até 0,3 s de duração, o tom cai 600 cents e o volume demora mais pra sumir (200 ms).
+   - **Qual pulso usar:** nota de Mi4 pra cima usa o "hii"; as outras alternam os dois pulsos.
+   - **Início:** o sample começa `38 ms + lead` antes da nota, pra parte forte cair na batida.
+   - **Ganho:** `0,15 × 1,15 / rms` dos primeiros 80 ms depois da parte forte, com o mesmo teto de pico.
+4. **Conferência** (`tools/figura_risada_tt.py`): espectrograma do original × o nosso, mais uma tabela com cada HA.
+   - **Afinação:** meça por **autocorrelação** em 3 janelas de 20 ms logo depois da parte forte. O `harvest`/`dio` se perde no HA curto com sopro: deu +31,6 cents num HA afinado, e até 4 semitons no fim que cai.
+   - **Tempo:** 50% do pico, numa janela que começa 5 ms **antes** da nota. Comece aí porque antes ainda soa a palavra anterior. A "maior subida" do passo 6 não serve aqui: pegava o "h".
+   - **Resultado aprovado:**
+     - os 12 HA ficaram até 6 cents da nota (mediana 1,5);
+     - a parte forte caiu de +10 a +19 ms da nota, que é o mesmo `ATRASO` de 16 ms do resto do cover;
+     - e ficou a no máximo 20 ms do Eggman original.
+   - Se você mudou só um trecho, compare o áudio novo com o anterior: **só** os trechos mexidos podem ter mudado.
+5. **No jogo (Psych):**
+   - Crie um tipo de nota próprio (`custom_notetypes/Risada.lua`): setas vermelhas e `noAnimation`.
+   - No `opponentNoteHit`, toque um tranco da animação de risada a cada HA e uma pose final no 4º.
+   - Faça um evento de degrau de zoom a cada HA e na resposta do BF.
+   - No último HA, tinja **só o personagem** de vermelho e trema a câmera. Um flash na tela toda esconde a pose.
+
 ## Erros que NÃO pode repetir
 
 - Vogal sustentada esticada **no modo fala**: fica bugado e robótico. No modo vogais pode, mas só com a vogal de um trecho contínuo.
@@ -250,6 +344,13 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
 - Usar fala sussurrada (`[softly]`, `[whispers]`) como fonte: sem voz, o WORLD não tem o que cantar.
 - Tirar a decisão da vogal só da nota da lista: confira a escala pronta (reconhecimento) antes de trocar uma vogal que já foi aprovada.
 - Aceitar o corte só porque o whisper ouviu a palavra "dentro" do que ouviu ("gelo virou" contém "gelo"): tem que ser a mesma palavra.
+- Usar MIDI de fã sem alinhar com o chart: na Triple Trouble, ele estava 4 tempos adiantado.
+- Alinhar a voz com a grade do chart quando o áudio do port vem atrasado (+7,6 ms): meça as batidas do `Inst` e compare com a voz original.
+- Medir o tempo de notas coladas com o "50% do pico": pega a nota anterior. Use a maior subida de volume.
+- Risada com os HA emendados: soa como nota cantada. Cada HA é curto, cai e deixa um respiro.
+- Volume do "h" pela média do HA: no pulso que cresce devagar, o "h" fica alto e a parte forte sai adiantada. Use o pico.
+- Medir a afinação de um som curto com sopro (como o HA) com `harvest`/`dio`: use autocorrelação.
+- Gerar fala nova pra risada ou grito quando já existe uma gravada: gasta crédito à toa.
 
 ## Entrega
 
@@ -258,6 +359,8 @@ Mande:
 - o cover em MP3 e a voz sozinha em MP3;
 - um gráfico mostrando a voz nova alinhada com a original nas notas;
 - o gráfico de conferência da escala (afinação, teste das vogais, espectrograma);
-- se for no jogo, uma captura de tela e um vídeo MP4 jogando.
+- no cover com vários cantores, a conferência com uma coluna por cantor (afinação e tempo);
+- na risada (ou outro som especial), o espectrograma do original × o nosso, a tabela de cada HA e um MP3 só com esses trechos;
+- se for no jogo, uma captura de tela e um vídeo MP4 jogando (com o momento especial em câmera lenta, se tiver).
 
 Explique em português simples o que mudou.

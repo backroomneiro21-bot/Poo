@@ -39,3 +39,4 @@ Sempre que for fazer chromatic scale ou cover com voz de personagem, siga o mét
 - **Padrão = modo fala**: cada nota é uma palavra inteira do personagem, só o tom vai pra nota; cortar a entrada lenta (18 ms antes da parte forte) e adiantar o sample no cover pra parte forte cair na batida.
 - **Quando o usuário pedir chromatic com "a, e, i, o, u" (só vogais, sem palavras), faça o modo vogais** descrito no prompt: vogal recortada de um trecho contínuo de voz (sem colar pedaços), mesma análise anti-chiado/anti-picote, miolo esticado devagar, uma pasta por vogal. Se pedir os dois, faça os dois.
 - Cover: notas exatas do MIDI quando existir; conferir afinação (≤10 cents) e tempo (parte forte ~0 ms da nota).
+- Cover com vários cantores (uma faixa do MIDI por personagem) e risada/som especial no ritmo: passos 6 e 7 do prompt (alinhar o MIDI com o chart, seta do chart escolhe a palavra, medir a batida do `Inst`, reaproveitar a risada já gravada).
