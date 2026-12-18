@@ -32,14 +32,6 @@
   "whisper_ouviu": "One"
  },
  "fala05": {
-  "palavra": "Lollipop",
-  "arquivo": "fnf/fontes/four_bfb/bfb24_1202.24.wav",
-  "de": 1.08,
-  "ate": 1.73,
-  "tom": 63.5,
-  "whisper_ouviu": "Lollipop!"
- },
- "fala06": {
   "palavra": "never",
   "arquivo": "fnf/fontes/four_bfb/bfb30_22.62.wav",
   "de": 5.06,
@@ -47,7 +39,7 @@
   "tom": 69.0,
   "whisper_ouviu": "Never"
  },
- "fala07": {
+ "fala06": {
   "palavra": "time",
   "arquivo": "fnf/fontes/four_bfb/bfb28_327.70.wav",
   "de": 1.065,
@@ -55,15 +47,7 @@
   "tom": 60.8,
   "whisper_ouviu": "Time"
  },
- "fala08": {
-  "palavra": "yellow",
-  "arquivo": "fnf/fontes/four_bfb/bfb30_2163.24.wav",
-  "de": 3.14,
-  "ate": 3.64,
-  "tom": 61.9,
-  "whisper_ouviu": "YELLOW"
- },
- "fala09": {
+ "fala07": {
   "palavra": "me",
   "arquivo": "fnf/fontes/four_bfb/bfb22_954.76.wav",
   "de": 3.29,
@@ -71,7 +55,7 @@
   "tom": 54.2,
   "whisper_ouviu": "me"
  },
- "fala10": {
+ "fala08": {
   "palavra": "you",
   "arquivo": "fnf/fontes/four_bfb/bfb22_368.69.wav",
   "de": 1.21,
@@ -79,7 +63,7 @@
   "tom": 52.8,
   "whisper_ouviu": "You"
  },
- "fala11": {
+ "fala09": {
   "palavra": "game",
   "arquivo": "fnf/fontes/four_bfb/bfb22_368.69.wav",
   "de": 2.34,
@@ -87,7 +71,7 @@
   "tom": 58.0,
   "whisper_ouviu": "game"
  },
- "fala12": {
+ "fala10": {
   "palavra": "away",
   "arquivo": "fnf/fontes/four_bfb/bfb30_1152.54.wav",
   "de": 2.37,
@@ -95,23 +79,7 @@
   "tom": 59.3,
   "whisper_ouviu": "Away"
  },
- "fala13": {
-  "palavra": "okay",
-  "arquivo": "fnf/fontes/four_bfb/bfb26_294.90.wav",
-  "de": 1.03,
-  "ate": 1.48,
-  "tom": 61.1,
-  "whisper_ouviu": "Okay?"
- },
- "fala14": {
-  "palavra": "immunity",
-  "arquivo": "fnf/fontes/four_bfb/bfb24_454.09.wav",
-  "de": 3.39,
-  "ate": 3.89,
-  "tom": 67.7,
-  "whisper_ouviu": "immunity"
- },
- "fala15": {
+ "fala11": {
   "palavra": "two",
   "arquivo": "fnf/fontes/four_bfb/bfb26_505.56.wav",
   "de": 2.09,
@@ -119,13 +87,102 @@
   "tom": 73.0,
   "whisper_ouviu": "too"
  },
- "fala16": {
+ "fala12": {
   "palavra": "be",
   "arquivo": "fnf/fontes/four_bfb/bfb30_35.40.wav",
-  "de": 1.14,
+  "de": 1.18,
   "ate": 1.36,
-  "tom": 71.3,
-  "whisper_ouviu": "Be"
+  "tom": 71.5,
+  "whisper_ouviu": "BEE-"
  },
- "reprovadas": []
+ "fala13": {
+  "palavra": "up",
+  "arquivo": "fnf/fontes/four_bfb/bfb26_942.58.wav",
+  "de": 4.474,
+  "ate": 4.71,
+  "tom": 70.3,
+  "whisper_ouviu": "Up!"
+ },
+ "fala14": {
+  "palavra": "no",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_65.78.wav",
+  "de": 2.34,
+  "ate": 2.62,
+  "tom": 65.0,
+  "whisper_ouviu": "No"
+ },
+ "fala15": {
+  "palavra": "win",
+  "arquivo": "fnf/fontes/four_bfb/bfb24_454.09.wav",
+  "de": 3.12,
+  "ate": 3.33,
+  "tom": 65.4,
+  "whisper_ouviu": "Win."
+ },
+ "fala16": {
+  "palavra": "back",
+  "arquivo": "fnf/fontes/four_bfb/bfb27_371.52.wav",
+  "de": 1.94,
+  "ate": 2.38,
+  "tom": 61.3,
+  "whisper_ouviu": "back"
+ },
+ "fala17": {
+  "palavra": "guys",
+  "arquivo": "fnf/fontes/four_bfb/bfb27_371.52.wav",
+  "de": 7.07,
+  "ate": 7.275,
+  "tom": 60.9,
+  "whisper_ouviu": "Guys"
+ },
+ "fala18": {
+  "palavra": "well",
+  "arquivo": "fnf/fontes/four_bfb/bfb30_1123.98.wav",
+  "de": 5.7,
+  "ate": 5.86,
+  "tom": 52.1,
+  "whisper_ouviu": "Well"
+ },
+ "fala19": {
+  "palavra": "jail",
+  "arquivo": "fnf/fontes/four_bfb/bfb22_1365.48.wav",
+  "de": 3.7,
+  "ate": 4.154,
+  "tom": 56.1,
+  "whisper_ouviu": "Jail"
+ },
+ "reprovadas": [
+  {
+   "palavra": "yellow",
+   "arquivo": "fnf/fontes/four_bfb/bfb30_2163.24.wav",
+   "de": 3.14,
+   "ate": 3.64,
+   "whisper_ouviu": "YELLOW",
+   "falha": "buraco de 90 ms no meio"
+  },
+  {
+   "palavra": "okay",
+   "arquivo": "fnf/fontes/four_bfb/bfb26_294.90.wav",
+   "de": 1.03,
+   "ate": 1.48,
+   "whisper_ouviu": "Okay?",
+   "falha": "buraco de 45 ms no meio"
+  },
+  {
+   "palavra": "Lollipop",
+   "arquivo": "fnf/fontes/four_bfb/bfb24_1202.24.wav",
+   "de": 1.08,
+   "ate": 1.73,
+   "whisper_ouviu": "Lollipop!",
+   "falha": "buraco de 80 ms no meio"
+  },
+  {
+   "palavra": "immunity",
+   "arquivo": "fnf/fontes/four_bfb/bfb24_454.09.wav",
+   "de": 3.39,
+   "ate": 3.89,
+   "whisper_ouviu": "immunity",
+   "falha": "demora 155 ms pra chegar no forte"
+  }
+ ]
 }

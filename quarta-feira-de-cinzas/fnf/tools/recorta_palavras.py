@@ -2,6 +2,8 @@
 #   python3 tools/recorta_palavras.py <nome> <palavras.json>
 #   LINGUA=en: o whisper confere em inglês (personagem que fala inglês, ex.: Four)
 #   homófona: escreva "two|too" (o nome é a 1ª; o whisper pode ouvir qualquer uma, ele escolhe a grafia sozinho)
+#   BURACO_MAX (ms, padrão 40) e CHEGA_MAX (ms, padrão 60), medidos na palavra como sai da classe Fala: reprova palavra com silêncio no meio ("o..kay", "Lolli..pop",
+#   pedaço da vizinha antes do "be") ou que demora pra chegar na parte forte ("i-MMU-nity"): no cover viram gaguejo/falha
 # palavras.json: [["ep02/vozes_v4/h04.mp3", 5.84, 6.60, "remédio"], ...]  (tempos aproximados: os do whisper)
 #   5º campo "exato": tempos já conferidos no espectrograma (não procura a emenda; só tira o silêncio das pontas)
 # Para cada palavra:
@@ -13,6 +15,7 @@
 # Saída: chromatic/fontes/<nome>_falaNN.wav (só as aprovadas, na ordem do json), chromatic/fontes/<nome>_origem.json,
 #        conceito/pranchas/<nome>_palavras_cortes.png (onda + espectrograma de cada palavra, com o que o whisper ouviu)
 import os, sys, json, glob, subprocess, unicodedata, numpy as np, soundfile as sf, pyworld as pw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chromatic import Fala
 AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); RAIZ = os.path.join(AQ, '..'); F = os.path.join(AQ, 'chromatic', 'fontes')
 SR = 44100
 nome, lista = sys.argv[1], json.load(open(sys.argv[2]))
@@ -54,22 +57,35 @@ for item in lista:
     alts = pal.split('|'); pal = alts[0]; ouviu = ouve(y); o_ = sem(ouviu)
     ok = any((p_ in o_ and len(o_) <= len(p_) + 1) or (o_ in p_ and len(o_) >= len(p_) - 1 and len(o_) >= 2) for p_ in map(sem, alts))
     ok = ok and np.abs(y).max() < 0.99 and (f0 > 0).mean() > 0.3
+    # buraco: depois de chegar perto do pico (-4 dB), trecho abaixo de -18 dB que volta acima de -8 dB; chega: ms até o -4 dB
+    # medido na palavra COMO ELA SAI na chromatic/cover (Fala corta a entrada lenta e o que vem antes da parte forte)
+    z = Fala(y, SR, pal).canta(round(midi), None, k=0.03, afina=False) if np.isfinite(midi) else y
+    db = 20 * np.log10(rms(z, int(0.005 * SR)) / rms(z, int(0.005 * SR)).max()); i0 = int(np.argmax(db > -4)); chega = i0 * 5; bur = 0; j = i0
+    while j < len(db):
+        if db[j] < -18:
+            k_ = j
+            while k_ < len(db) and db[k_] < -18: k_ += 1
+            if k_ < len(db) and (db[k_:] > -8).any(): bur = max(bur, (k_ - j) * 5)
+            j = k_
+        else: j += 1
+    falha = (f'buraco de {bur} ms no meio' if bur > float(os.environ.get('BURACO_MAX', 40)) else '') or (f'demora {chega} ms pra chegar no forte' if chega > float(os.environ.get('CHEGA_MAX', 60)) else '')
+    ok = ok and not falha
     r = dict(palavra=pal, arquivo=arq, de=round(a2 + s / SR, 3), ate=round(a2 + t / SR, 3), dur=round(len(y) / SR, 3),
-             tom=round(midi, 1), voz=round(float((f0 > 0).mean()), 2), whisper_ouviu=ouviu, aprovada=bool(ok), y=y)
+             tom=round(midi, 1), voz=round(float((f0 > 0).mean()), 2), whisper_ouviu=ouviu, aprovada=bool(ok), y=y, falha=falha)
     res.append(r)
-    print(f"  {pal:10s} {r['de']:.3f}-{r['ate']:.3f} ({r['dur']:.2f} s) tom {midi:5.1f} voz {100 * r['voz']:.0f}%  whisper ouviu: \"{ouviu}\"  {'ok' if ok else 'REPROVADA'}", flush=True)
+    print(f"  {pal:10s} {r['de']:.3f}-{r['ate']:.3f} ({r['dur']:.2f} s) tom {midi:5.1f} voz {100 * r['voz']:.0f}%  whisper ouviu: \"{ouviu}\"  {'ok' if ok else 'REPROVADA'}{' (' + falha + ')' if falha else ''}", flush=True)
 n = 0
 for r in res:
     if not r['aprovada']: continue
     n += 1; sf.write(os.path.join(F, f'{nome}_fala{n:02d}.wav'), r['y'], SR)
     orig[f'fala{n:02d}'] = {k: r[k] for k in ('palavra', 'arquivo', 'de', 'ate', 'tom', 'whisper_ouviu')}
-orig['reprovadas'] = [{k: r[k] for k in ('palavra', 'arquivo', 'de', 'ate', 'whisper_ouviu')} for r in res if not r['aprovada']]
+orig['reprovadas'] = [{k: r[k] for k in ('palavra', 'arquivo', 'de', 'ate', 'whisper_ouviu', 'falha')} for r in res if not r['aprovada']]
 json.dump(orig, open(os.path.join(F, f'{nome}_origem.json'), 'w'), indent=1, ensure_ascii=False)
 # prancha dos cortes
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 nc = 5; nl = (len(res) + nc - 1) // nc
 # 3 faixas por linha: espaço pro título, onda e espectrograma (sem o título de uma linha cair no espectrograma da de cima)
-fig, ax3 = plt.subplots(nl * 3, nc, figsize=(4.4 * nc, 4.2 * nl), facecolor='#fff6e0', gridspec_kw=dict(height_ratios=[0.75, 1, 2.2] * nl, hspace=0.05), squeeze=False)
+fig, ax3 = plt.subplots(nl * 3, nc, figsize=(4.4 * nc, 4.2 * nl), facecolor='#fff6e0', gridspec_kw=dict(height_ratios=[1.0, 1, 2.2] * nl, hspace=0.05), squeeze=False)
 for a_ in ax3[0::3].flat: a_.axis('off')
 ax = np.array([r for i in range(nl) for r in (ax3[3 * i + 1], ax3[3 * i + 2])])   # linhas: onda, espectrograma, onda, ...
 for i in range(nl * nc):
@@ -77,7 +93,7 @@ for i in range(nl * nc):
     if i >= len(res): A.axis('off'); B.axis('off'); continue
     r = res[i]; y = r['y']; tt = np.arange(len(y)) / SR; cor = '#0a7a2a' if r['aprovada'] else '#b02020'
     A.plot(tt, y, color=cor, lw=0.6); A.set_xlim(0, tt[-1]); A.set_yticks([]); A.set_xticks([])
-    A.set_title(f"{'fala%02d · ' % (sum(q['aprovada'] for q in res[:i + 1])) if r['aprovada'] else 'reprovada · '}\"{r['palavra']}\"  {r['dur']:.2f} s\nwhisper ouviu: \"{r['whisper_ouviu']}\"",
+    A.set_title(f"{'fala%02d · ' % (sum(q['aprovada'] for q in res[:i + 1])) if r['aprovada'] else 'reprovada · '}\"{r['palavra']}\"  {r['dur']:.2f} s\nwhisper ouviu: \"{r['whisper_ouviu']}\"" + (f"\n{r['falha']}" if r['falha'] else ''),
                 fontsize=11, color=cor, weight='bold')
     B.specgram(y, NFFT=1024, Fs=SR, noverlap=896, cmap='magma', vmin=-120); B.set_ylim(0, 5000); B.set_yticks([0, 2000, 4000])
 fig.suptitle(f'{nome}: palavras recortadas das falas da série (corte na emenda mais silenciosa; verde = whisper reconheceu a palavra sozinha; tempo em segundos)', fontsize=15)

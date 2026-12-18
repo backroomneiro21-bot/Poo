@@ -15,7 +15,8 @@ def ouve(y, sr):
     return ' '.join(s.text.strip() for s in seg).strip()
 res = {}
 for p in PAL:
-    oc = sorted([c for c in C if c['pal'] == p.lower()], key=lambda c: (-c['voz'], -c['p']))[:3]; achou = None
+    # só frase em que a voz é mesmo a dele (0,89 deixou passar fala de outro personagem): SIM_MIN, padrão 0,90
+    oc = sorted([c for c in C if c['pal'] == p.lower() and idx[c['arq']]['sim2'] >= float(os.environ.get('SIM_MIN', 0.90))], key=lambda c: (-c['voz'], -idx[c['arq']]['tela'], -c['p']))[:3]; achou = None
     for c in oc:
         y, sr = sf.read(os.path.join(S, c['arq'])); de = idx[c['arq']]['de']; a0, b0 = c['a'] - de, c['b'] - de
         for da, db in sorted(itertools.product((0, 0.03, 0.06, 0.09, -0.03), (0, 0.03, 0.06, -0.03)), key=lambda t: abs(t[0]) + abs(t[1])):

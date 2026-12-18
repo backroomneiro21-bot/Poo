@@ -65,14 +65,21 @@ Quando só existem os episódios (muitos personagens falando e música quase sem
 4. `identifica.py`: impressão de voz (resemblyzer) de cada frase.
    - 1ª referência: falas conferidas no vídeo de um episódio antigo (BFB 2).
    - 2ª passada: a referência vira a média das frases dos próprios episódios pedidos, com ele na tela e voz parecida. A voz muda um pouco entre temporadas.
-   - Corte: parecença ≥ 0,89. Em 0,89 ainda passou 1 fala de outro personagem ("Flower"). Para a escolha final, use ≥ 0,90 **e confira cada palavra escolhida no quadro do vídeo** (quem está na tela, de boca mexendo).
+   - Corte: parecença ≥ 0,89. Em 0,89 ainda passou 1 fala de outro personagem ("Flower"). Para a escolha final, use ≥ 0,90 (`SIM_MIN`, padrão 0,90 no `busca_corte.py`) **e confira cada palavra escolhida no quadro do vídeo** (quem está na tela, de boca mexendo).
 5. `separa.py`: tira a música de cada frase com o **demucs** (`htdemucs`, faixa `vocals`). A música que sobra fica, na mediana, 15 dB abaixo da voz.
 6. `candidatas.py` → escolha as palavras → `recorta_palavras.py` com `LINGUA=en`.
    - Palavra homófona: escreva `"two|too"` no JSON (o whisper escolhe a grafia sozinho).
    - Palavra curta colada na vizinha em fala rápida ("you go"): a emenda mais silenciosa encolhe o corte. O script volta pros tempos do whisper quando o corte fica menor que 60% do original.
    - Se o whisper reprovar: `busca_corte.py` testa até 3 ocorrências da palavra, andando começo e fim de 30 em 30 ms, **com o mesmo acabamento do `recorta_palavras.py`** (sem isso, o "you" aparado virava "Yeah"). Use os tempos achados como `"exato"`.
+   - **Palavra com silêncio no meio ou demorada reprova sozinha.** O `recorta_palavras.py` mede a palavra do jeito que ela sai da `Fala` (já sem a entrada lenta). Reprova se tiver buraco de mais de 40 ms no meio (`BURACO_MAX`) ou se demorar mais de 60 ms pra chegar na parte forte (`CHEGA_MAX`). No Four saíram "yellow" (90 ms entre YEL e LOW), "okay" (45 ms no k), "Lollipop" (80 ms no p) e "immunity" (155 ms até o MU). No 2Hot as notas têm 0,06–0,08 s, então essas palavras viravam gaguejo ou só um zumbido.
+   - Ouça o que vem **antes** da palavra: o "be" antigo tinha o fim do "ever" e 70 ms de silêncio antes do "be". Recorte de novo (o whisper tem que ouvir a palavra começando, ex.: "BEE-").
+   - Prefira palavra de uma sílaba, que já começa forte: "now", "go", "one", "time", "me", "you", "up", "no", "win", "back", "guys", "well", "jail".
 7. Vogais: `tools/four_vogais_candidatos.json` + `escolhe_vogais.py` (mesmo filtro: ≥ 0,90 e personagem na tela).
-8. `ficha_voz.py`: ficha com episódio e minuto de cada palavra e vogal, quem falou e quanto de música saiu. **Sem quadro do desenho**: o episódio, os quadros e a voz separada ficam só locais (`fontes/four_bfb/`, `chromatic/four*/` no `.gitignore`).
+8. `ficha_voz.py`: ficha com episódio e minuto de cada palavra e vogal, quem falou e quanto de música o demucs tirou de baixo da fala. **Sem quadro do desenho**: o episódio, os quadros e a voz separada ficam só locais (`fontes/four_bfb/`, `chromatic/four*/` no `.gitignore`).
+9. `perfil_voz.py`: **como é a voz do personagem, antes de escolher a oitava do cover.** Mede a altura da fala (5%, 25%, mediana, 75%, 95%, 99%), quanto o tom anda numa frase e o timbre (F1/F2 comparado com homem, mulher e criança). Também desenha onde caem as notas do cover.
+   - `python3 -I tools/voz_de_episodio/perfil_voz.py <pasta>/sep four 'Four' four_antes:'antes' four:'agora'` → `conceito/pranchas/four_perfil_voz.png`.
+   - Four: fala A3–D#4 na metade do tempo, mediana C4, abaixo de D#3 quase nunca, grito até C#5. Numa frase o tom anda 17 semitons (voz de desenho, muito expressiva). Timbre entre mulher e criança (F1 ~700 Hz, F2 ~2000 Hz).
+   - Regra: **nenhuma nota do cover abaixo dos 5% da fala dele.** Use `PISO` perto dos 25% (Four: `PISO=55`, então tudo abaixo de G3 sobe uma oitava). As notas agudas podem ir até os gritos (99%).
 
 ## Passo 2: preparar cada palavra (análise)
 
@@ -242,10 +249,12 @@ O slide (também chamado portamento ou glide) é o tom deslizando de uma altura 
      - Fala: `ALINHA=1 VOZ=valdo OITAVA=-12 KF=0.03 EXCLUI=fala04 python3 tools/cover_2hot.py`. Com `KF=0.06`, "querido" e "lindo" ficavam 10–15 cents fora o tempo todo, e o "TUDO!" gritado (rouco) chegava a 130 cents. Com `KF=0.03` e sem o "tudo" no cover: 99% das notas até 10 cents (mediana 1,3). Tom mediano D4 com o mesmo brilho da fala original (2,27 kHz contra 2,29 kHz): não fica fino.
      - Vogais: `ALINHA=1 VOZ=valdo MODO=vogais OITAVA=-24 PISO=43 python3 tools/cover_2hot.py`. As vogais dele vêm da fala calma (A#2–D3), então não precisa de `FFIX`.
      - Conferência: `python3 tools/figura_cover_2hot_eu.py valdo valdo:'MODO FALA' valdo_vogais:'MODO VOGAIS'`.
-   - **Four (BFB, fala em torno de C4):** 16 palavras, chromatic C3–C6 (`escala_personagem.py four 48 84`, `escala_vogais.py four 48 84`).
-     - Fala: `ALINHA=1 VOZ=four OITAVA=-12 KF=0.03 python3 tools/cover_2hot.py`.
-     - Vogais: `ALINHA=1 VOZ=four MODO=vogais OITAVA=-12 python3 tools/cover_2hot.py`. As vogais dele vêm da fala calma (A#3–D#4), então `-12` (mediana D4) e não `-24`.
-     - Resultado: 99% das notas até 10 cents nos dois modos. Brilho da fala cantada igual ao da fala original (3,4 kHz contra 3,5 kHz).
+   - **Four (BFB, fala em torno de C4):** 19 palavras de uma sílaba, sem buraco no meio, e chromatic C3–C6 (`escala_personagem.py four 48 84`, `escala_vogais.py four 48 84`).
+     - Fala: `ALINHA=1 VOZ=four OITAVA=-12 PISO=55 KF=0.03 python3 tools/cover_2hot.py`.
+     - Vogais: `ALINHA=1 VOZ=four MODO=vogais OITAVA=-12 PISO=55 python3 tools/cover_2hot.py`. As vogais dele vêm da fala calma (A#3–D#4), então `-12` e não `-24`.
+     - **Sem o `PISO=55` ficava "grossa":** só com `OITAVA=-12`, 78 notas caíam em C#3/D3, abaixo de tudo que ele fala. Ainda saíam 2,5 dB mais baixas. Com o `PISO`, elas viram C#4/D4 e o cover fica em A3–D5.
+     - Resultado: 100% das notas até 10 cents nos dois modos (mediana 0,4 e 0,3 cent). Parte forte a −3 ms da nota. O pulo de volume entre notas caiu de 1,9 para 1,1 dB (fala) e de 1,3 para 0,7 dB (vogais). Notas com buraco de verdade no meio: de 52 para 7 (fala).
+     - Brilho da fala cantada igual ao da fala original (3,4 kHz contra 3,5 kHz).
      - Tempo: o histograma "voz nova − Pico" mostra notas a ±60 ms **nos mesmos lugares nos dois modos**. É onde o próprio Pico canta fora da nota do MIDI, e não erro da voz nova. Confira medindo a parte forte direto contra a nota do MIDI (no Four: mediana −2 ms, nenhuma nota atrasada).
      - Vídeo do cover (sem jogo): `python3 tools/video_cover_voz.py four 'título'`. Mostra o espectro em notas da voz, a palavra de cada nota e a onda da música.
 10. **Dueto (uma voz no Pico e outra no Darnell):**
@@ -382,6 +391,9 @@ Quando a música original tem um momento especial no ritmo, faça igual com o no
 - Procurar corte novo sem o mesmo acabamento do `recorta_palavras.py`: o corte que passou na busca reprova depois.
 - Reprovar palavra homófona ("two" ouvido como "too"): use `"two|too"`.
 - Tentar baixar do YouTube por site "downloader" quando ele pede login: não burle. Use um acervo público ou peça o arquivo.
+- Usar palavra com silêncio no meio ("yel..low", "o..kay", "Lolli..pop"), com pedaço da vizinha antes (o "be" com o fim do "ever") ou que demora pra chegar na parte forte ("i-MMU-nity"): no cover, a nota curta pega só o começo e vira gaguejo ou falha. Deixe o `recorta_palavras.py` reprovar (`BURACO_MAX`, `CHEGA_MAX`).
+- Pôr nota do cover abaixo da fala do personagem (abaixo dos 5% do `perfil_voz.py`): a voz de desenho fica "grossa", com cara de homem adulto. Meça o perfil antes e ajuste o `PISO`.
+- Medir "buraco no meio da nota" com janela que escorrega no tempo (220 amostras chamadas de 5 ms): a conta vai saindo do lugar e acusa buraco que não existe. Use o passo certo e ignore 30 ms de cada ponta.
 
 ## Entrega
 
