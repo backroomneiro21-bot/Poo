@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#241a33;color:#fff;font-family:Nunito}
+.top{position:absolute;left:40px;top:22px} h1{font-family:Lilita;font-weight:400;font-size:64px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #120818}
+.sub{font-size:22px;font-weight:800;opacity:.9;margin-top:4px}
+.serie{position:absolute;right:40px;top:26px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;opacity:.9}.serie b{display:block;font-size:36px;font-weight:400;color:#fff}
+#linha{position:absolute;left:40px;top:128px;width:1840px;height:200px;background:rgba(255,255,255,.06);border:4px solid #120818;border-radius:20px}
+.grid{position:absolute;left:40px;top:346px;width:1840px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px 12px}
+.cena{display:flex;gap:12px;background:#fff;color:#2b1f1c;border:5px solid #120818;border-radius:18px;height:172px;padding:8px;position:relative;overflow:hidden}
+.cena img{width:246px;height:139px;object-fit:cover;border:4px solid #120818;border-radius:12px;flex:none}
+.cena .n{position:absolute;left:14px;top:112px;font-family:Lilita;font-size:24px;color:#fff;background:#120818;border-radius:10px;padding:0 10px}
+.cena h3{font-family:Lilita;font-weight:400;font-size:24px;margin:0 0 2px;line-height:1}
+.cena .onde{font-size:14px;font-weight:800;opacity:.7;margin-bottom:3px;line-height:1.15}
+.cena p{margin:0;font-size:15.2px;line-height:1.18}
+.cena .tom{position:absolute;left:268px;bottom:6px;font-family:Lilita;font-size:14px;padding:1px 10px;border-radius:9px;border:3px solid #120818}
+.cena .tempo{position:absolute;left:auto !important;right:12px;bottom:4px;font-family:Lilita;font-size:14px;opacity:.75}
+</style></head><body>
+<div class="top"><h1>MAPA DO EPISÓDIO 7 · "GAROA"</h1><div class="sub">Aparecida → Guarulhos → São Paulo, domingo 12h30 → 21h22 · KM 240 → 402 · 39 °C → 12 °C · gelo 9h50 → 0h58 · 29 gotas · 7:22, 48 planos</div></div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>
+<canvas id="linha" width="1840" height="200"></canvas>
+<div class="grid" id="g"></div>
+<script type="module">
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const TOM = { 'AÇÃO': '#ff8a3d', 'AÇÃO + HUMOR': '#ffb347', 'AÇÃO + DRAMA': '#e0344a', 'HUMOR': '#ffd23a', 'LÁGRIMAS': '#4fc0c0', 'CORAÇÃO': '#ff6fb5', 'SUSPENSE': '#b04aff', 'LUTO': '#9a7cff', 'GANCHO': '#5fe06a' };
+const C = [
+  { t: [0, 16.8], f: 220, nome: 'Dois mil faróis', onde: 'Marginal Tietê · domingo 20h50 · garoa', tom: 'AÇÃO', txt: 'Um rio de motos. Jairzão: "Ô, Rio de Janeiro! Bem-vindo a São Paulo, meu!" Tempo estimado: 25 minutos. Oito horas antes…' },
+  { t: [16.8, 32.2], f: 890, nome: 'Aqui não entra Pix!', onde: 'Santuário de Aparecida · 12h30 · 39 °C', tom: 'AÇÃO + HUMOR', txt: 'O comboio do Valdo invade o estacionamento atrás de R$ 1 milhão. A Irmã Socorro segura a fila de SUVs no megafone.' },
+  { t: [32.2, 79.9], f: 1880, nome: 'O sequestro', onde: 'Esplanada · helicóptero do Valdo', tom: 'AÇÃO + DRAMA', txt: '"Desculpa, doutora." O Brutus leva a Helena no ombro. "A doutora… pela bolsa." "Eu nunca cancelei uma entrega!" "NÃO TRAZ A AMOSTRA!"' },
+  { t: [79.9, 124.3], f: 3337, nome: 'O Rei do Corredor', onde: 'Via Dutra · 31 °C → 19 °C · a frente fria', tom: 'HUMOR', txt: 'O Kaíque pede o zap do Jairzão para 50 milhões de pessoas, e ele atende. "Corredor não é estrada… é coração."' },
+  { t: [124.3, 158.1], f: 4300, nome: 'Me espera acordada?', onde: 'Cabine da Saudade · saída para Guarulhos', tom: 'LÁGRIMAS', txt: 'A Bia mostra o desenho da Saudade. "Espero!" A placa de casa passa pela janela e a Mari segue em frente, em silêncio.' },
+  { t: [158.1, 194.1], f: 5250, nome: 'Essa tá paga', onde: 'Debaixo do viaduto · Guarulhos · 18h30', tom: 'CORAÇÃO', txt: 'Mari solta as carretas. Jairzão dá a primeira moto da vida dele ao Toninho. Duas mil bolsas vermelhas iguais.' },
+  { t: [194.1, 245.1], f: 7260, nome: 'Recusar não é cancelar', onde: 'Ponte das Bandeiras · 21h00 · 13 °C', tom: 'SUSPENSE', txt: 'A Helena lê "PEDIDO #3801", olha nos olhos do Valdo e mente pela primeira vez: "…É a amostra." O trato é quebrado. Toninho aperta RECUSAR.' },
+  { t: [245.1, 292.6], f: 7520, nome: 'Dois mil motores', onde: 'Ponte das Bandeiras · Rio Tietê', tom: 'AÇÃO + HUMOR', txt: 'Um assobio e tudo ronca. Estilete, fuga na garupa, TCHIBUM. "Esse rio… é pior que zumbi!" O abraço vai pro relatório.' },
+  { t: [292.6, 321.5], f: 9400, nome: 'O barulho', onde: 'SUV do Valdo · portão do Butantan · 21h18', tom: 'SUSPENSE', txt: '"Anil? ANIL?!" No portão, a horda inteira: o ronco trouxe todos. "Desliga tudo!" Silêncio.' },
+  { t: [321.5, 358.0], f: 10620, nome: 'Rainha da Dutra', onde: 'Cabine da Saudade', tom: 'LÁGRIMAS', txt: '"Ninguém dirige a Saudade além de mim." O boné no painel, o áudio no celular, o rádio para ninguém: "Última viagem."' },
+  { t: [358.0, 399.4], f: 11400, nome: 'A buzina', onde: 'Avenida Vital Brasil', tom: 'LUTO', txt: 'BÔÔÔÔM. A horda vai atrás dela. "A mamãe te ama do tamanho da Dutra. Ida… e volta." O vidro trinca. A buzina para. Só a garoa.' },
+  { t: [399.4, 442.5], f: 12560, nome: 'O bueiro', onde: 'Portão do Instituto Butantan · 21h22', tom: 'GANCHO', txt: '"Ela abriu o portão! VAI!" Dr. Kenji: "Helena!" Faróis. CRASH. O tubo trincado rola para o bueiro. No próximo episódio… o final.' },
+];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const g = document.getElementById('g');
+C.forEach((c, i) => { const d = document.createElement('div'); d.className = 'cena';
+  d.innerHTML = `<img src="/ep07/amostras/mapa/f${String(c.f).padStart(5, '0')}.jpg"><span class="n">${i + 1}</span><div><h3>${c.nome}</h3><div class="onde">${c.onde}</div><p>${c.txt}</p></div>
+  <span class="tom" style="background:${TOM[c.tom]}">${c.tom}</span><span class="tempo" style="left:auto;right:14px">${mmss(c.t[0])}–${mmss(c.t[1])}</span>`; g.appendChild(d); });
+const cv = document.getElementById('linha'), x = cv.getContext('2d'), T = 442.5, X0 = 150, X1 = 1810, px = (t) => X0 + (t / T) * (X1 - X0);
+x.font = '20px Lilita'; x.textBaseline = 'middle';
+C.forEach((c, i) => { const a = px(c.t[0]), b = px(c.t[1]); x.fillStyle = TOM[c.tom]; x.fillRect(a, 150, b - a, 34); x.strokeStyle = '#120818'; x.lineWidth = 3; x.strokeRect(a, 150, b - a, 34);
+  x.fillStyle = '#120818'; x.textAlign = 'center'; if (b - a > 26) x.fillText(String(i + 1), (a + b) / 2, 168); });
+x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('CENAS', 18, 168);
+const curvas = [['EMOÇÃO', '#ff6fb5', [0.3, 0.25, 0.6, 0.35, 0.9, 0.75, 0.6, 0.5, 0.55, 0.92, 1.0, 0.85]], ['HUMOR', '#ffd23a', [0.55, 0.6, 0.3, 0.8, 0.2, 0.45, 0.25, 0.75, 0.4, 0.05, 0.0, 0.0]], ['AÇÃO', '#ff8a3d', [0.6, 0.55, 0.8, 0.25, 0.05, 0.3, 0.45, 1.0, 0.5, 0.2, 0.75, 0.95]]];
+curvas.forEach(([nome, cor, v], k) => { const pts = C.map((c, i) => [px((c.t[0] + c.t[1]) / 2), 135 - v[i] * 110]);
+  x.beginPath(); x.moveTo(px(0), pts[0][1]); pts.forEach((p, i) => { if (i === 0) return x.lineTo(...p); const q = pts[i - 1]; const mx = (q[0] + p[0]) / 2; x.bezierCurveTo(mx, q[1], mx, p[1], p[0], p[1]); }); x.lineTo(px(T), pts[pts.length - 1][1]);
+  x.lineWidth = 6; x.strokeStyle = cor; x.stroke(); x.fillStyle = cor; x.fillText(nome, 18, 34 + k * 34); });
+[0, 60, 120, 180, 240, 300, 360, 442.5].forEach((s) => { x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '16px Lilita'; x.textAlign = 'center'; x.fillText(mmss(s), px(s), 194); });
+const FIM = [-1e9, -1e9, -1e9];
+[[6.5, 'Jairzão'], [18.6, 'título', 1], [29, '"Aqui não entra Pix!"'], [36, '"Desculpa, doutora."', 1], [57, '"nunca cancelei"'], [75, '"não é cliente"', 1], [88, 'a frente fria'], [101, 'a live', 1], [112, '"é coração"'], [127, 'a Bia', 1], [145, '"Espero!"'], [153, 'Guarulhos', 1], [167, 'solta as carretas'], [180, '"Essa tá paga."', 1], [200, '"5 estrelas!"'], [222, '"É a amostra."', 1], [241, 'RECUSAR'], [250, 'o assobio', 1], [262, 'o estilete'], [272, 'TCHIBUM', 1], [287, 'o abraço'], [296, '"ANIL?!"', 1], [310, '"Desliga tudo!"'], [330, 'o boné', 1], [345, 'o áudio'], [360, 'BÔÔÔÔM', 1], [374, '"Ida… e volta."'], [383.4, 'a buzina para', 1], [394, 'Mariana Lopes'], [411, '"Helena!"', 1], [417, 'CRASH'], [428, 'o tubo', 1], [437, 'o final']].forEach(([s, t]) => { x.font = '15px Lilita'; const w = x.measureText(t).width, cx = px(s), a = cx - w / 2 - 4, b = cx + w / 2 + 4; let k = FIM.findIndex((f) => a > f + 6); if (k < 0) k = FIM.indexOf(Math.min(...FIM)); FIM[k] = b; const y = 12 + k * 24;
+  x.fillStyle = 'rgba(36,26,51,.88)'; x.fillRect(a, y - 10, b - a, 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(t, cx, y + 1); x.fillRect(cx - 1, y + 10, 2, 6); });
+await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+window.ready = true;
+</script></body></html>

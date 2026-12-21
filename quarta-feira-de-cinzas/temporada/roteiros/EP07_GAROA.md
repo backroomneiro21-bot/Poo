@@ -181,3 +181,22 @@ Toninho, chorando dentro do capacete, gira a chave da CG e acelera na garoa. O p
 | **Som** | Dois mil motores, buzinas de moto, garoa constante, TCHIBUM, a buzina da Saudade longa até parar (o silêncio depois é o som mais alto do episódio), batida do SUV, o tubo tilintando na sarjeta |
 | **Música** | Tema do Jairzão (guitarra suja e paulistana); piano no telefonema da Bia; só a buzina e a garoa na morte da Mari |
 | **Planos-chave** | (1) o rio de faróis; (2) Valdo no megafone do helicóptero; (3) a seta de Guarulhos passando pela janela; (4) duas mil bolsas vermelhas; (5) "RECUSAR"; (6) a Helena mentindo; (7) Baltazar saltando no Tietê; (8) o boné no painel; (9) a buzina parando; (10) o tubo indo para o bueiro |
+
+## Versão final produzida
+| Item | Como ficou no episódio |
+|---|---|
+| **Duração** | 7:22 · 48 planos · 12 cenas (mapa em `ep07/mapa_ep07.png`) · 1920×1080 · 30 fps |
+| **Motor** | Motor v4 em three.js, sem Blender: personagens 3D com esqueleto, mãos com dedos, rosto animado, cabelo e tecido com balanço, garoa, asfalto molhado com reflexo, brilho dos faróis e profundidade de campo |
+| **Remake** | 11 personagens refeitos (Toninho, Mari, Helena, Baltazar, Kaíque, Valdo, Brutus, Jairzão, Bia, Socorro, Kenji), com ficha própria em `ep07/fichas/` |
+| **Falas** | As 58 falas gravadas em ElevenLabs v4 valem como texto final. Estreiam as vozes do Jairzão e da Bia |
+| **Gelo / gotas / KM** | GELO 9:50 → 0:58 · GOTAS 29 · KM 240 → 402 de 402 |
+| **Relógio** | A abertura (20h50) mostra a Marginal antes do flashback; a ponte acontece às 21h00; o portão, às 21h18; a batida, às 21h22 |
+| **O tubo falso** | O rótulo "PEDIDO #3801" aparece em detalhe antes da mentira da Helena. O Valdo só descobre dentro do SUV, pelo cheiro do anil |
+| **Mari** | Solta as carretas em Guarulhos; deixa boné, foto do pai e desenho da Bia no painel; o celular com o áudio passa para o Toninho pela janela. O corpo não aparece: só o boné, o vidro trincado e a marca da mão |
+| **A buzina** | Toca sem parar por 25 segundos, por cima do áudio para a Bia, e morre quando a mão escorrega. Depois não há música, só a garoa, até a fala do narrador |
+| **Memorial** | "MARIANA LOPES · A RAINHA DA DUTRA · 402 km · ida e volta", com a turma e os motoboys parados na garoa e o Jairzão de capacete na mão |
+| **Toninho** | Capacete vermelho com faixa, CG do Jairzão, celular da Mari no bolso. Termina ralado no asfalto, vivo, olhando o tubo |
+| **Gancho** | O tubo gira na enxurrada, trinca e para na beira da grade do bueiro. Narrador: "No próximo episódio… o final. Quarta-Feira de Cinzas." |
+| **Música** | Guitarra suja do Jairzão · duelo da ponte · suspense do rótulo · piano da Bia (mesmo tema na estrada) · despedida da Mari em violão e violino · luto · corrida final · fecho |
+| **Som** | 158 efeitos: dois mil motores, garoa contínua, TCHIBUM, estilete, horda, batida seguida de zumbido, tubo tilintando na sarjeta · master −14 LUFS |
+| **Arquivos** | `ep07/story.js`, `ep07/cenas_a.js`, `ep07/cenas_b.js`, `ep07/sets.js`, `ep07/hud.js`, `ep07/beats.mjs`, `ep07/montar_ep07.py`, `engine3d/v4/`, thumbnail `youtube/thumbnail_ep07.png`, textos em `youtube/copiar_ep07/` |
