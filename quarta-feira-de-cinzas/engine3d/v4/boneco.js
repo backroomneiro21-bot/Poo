@@ -49,8 +49,8 @@ export class Boneco {
     this.bra = new Tubos([{ nr: 10, ns: 18 }, { nr: 10, ns: 18 }]); peca(this.g, this.bra.geo, tinta(C.membro), { din: true, esp: E * 0.8, cor: C.tinta });
     this.manga = def.manga ?? 0.4; this.man = new Tubos([{ nr: 16, ns: 17 }, { nr: 16, ns: 17 }]); if (this.manga > 0) peca(this.g, this.man.geo, def.mangaTex ? tinta('#ffffff', { map: tela(512, 512, def.mangaTex) }) : tinta(def.mangaCor || '#cccccc'), { din: true, esp: E * 0.9, cor: C.tinta });
     // pernas (calça)
-    this.per = new Tubos([{ nr: 16, ns: 20 }, { nr: 16, ns: 20 }]); this.calca = def.calca ?? 0.95; this.pel = new Tubos([{ nr: 10, ns: 16 }, { nr: 10, ns: 16 }]); peca(this.g, this.pel.geo, tinta(def.meia || C.membro), { din: true, esp: E * 0.8, cor: C.tinta });
-    if (this.calca > 0) peca(this.g, this.per.geo, def.calcaTex ? tinta('#ffffff', { map: tela(256, 512, def.calcaTex) }) : tinta(def.calcaCor || '#33507e'), { din: true, esp: E * 0.9, cor: C.tinta });
+    this.per = new Tubos([{ nr: 16, ns: 20 }, { nr: 16, ns: 20 }]); this.calca = def.calca ?? 0.95; this.pel = new Tubos([{ nr: 10, ns: 16 }, { nr: 10, ns: 16 }]); this.mPel = peca(this.g, this.pel.geo, tinta(def.meia || C.membro), { din: true, esp: E * 0.8, cor: C.tinta });
+    if (this.calca > 0) this.mPer = peca(this.g, this.per.geo, def.calcaTex ? tinta('#ffffff', { map: tela(256, 512, def.calcaTex) }) : tinta(def.calcaCor || '#33507e'), { din: true, esp: E * 0.9, cor: C.tinta });
     // saia / barra de casaco
     if (def.saia) { this.sai = new Tubos([{ nr: 32, ns: 10 }]); peca(this.g, this.sai.geo, def.saia.tex ? tinta('#ffffff', { map: tela(1024, 256, def.saia.tex) }) : tinta(def.saia.cor), { din: true, esp: E, cor: C.tinta }); }
     // mãos
@@ -68,7 +68,7 @@ export class Boneco {
     this.root = V(); this.Q = new THREE.Quaternion(); }
   zera() { for (const k in this.m) this.m[k].novo = true; for (const c of this.cadeias) c.novo = true; }
   // a: {x,y,z,yaw,tomb:[rx,rz],pose:{...},face,olha:[mundo],voz:{ab,la,re},t,vel}
-  passo(a, dt, W) { const t = a.t, P = { ...POSE0, ...(a.pose || {}) }, m = this.m, vel = a.vel || 1, sm = this.semente; const g = this.g; const e = this.esc * (a.s || 1);
+  passo(a, dt, W) { { const v = !a.semPernas; this.mPel.visible = v; if (this.mPer) this.mPer.visible = v; for (const s of this.sap) s.visible = v; } const t = a.t, P = { ...POSE0, ...(a.pose || {}) }, m = this.m, vel = a.vel || 1, sm = this.semente; const g = this.g; const e = this.esc * (a.s || 1);
     g.position.set(a.x || 0, a.y || 0, a.z || 0); g.rotation.set(a.tomb ? a.tomb[0] : 0, a.yaw || 0, a.tomb ? a.tomb[1] || 0 : 0, 'YXZ'); g.scale.setScalar(e); g.updateMatrixWorld(true); const inv = M4.copy(g.matrixWorld).invert().clone();
     const vivo = a.parado ? 0 : 1; const resp = Math.sin(t * (a.ofega ? 9.5 : 1.75) + sm) * (a.ofega ? 1.9 : 1) * vivo, bal = Math.sin(t * 0.62 + sm * 2.3) * vivo * (P.bal ?? 1);
     const vz = m.voz.vai(a.voz ? [a.voz.ab || 0, a.voz.la || 0, a.voz.re || 0] : [0, 0, 0], dt), fa = vz[0];
