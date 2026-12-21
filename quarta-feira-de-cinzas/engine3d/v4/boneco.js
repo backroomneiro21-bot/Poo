@@ -71,7 +71,7 @@ export class Boneco {
   passo(a, dt, W) { const t = a.t, P = { ...POSE0, ...(a.pose || {}) }, m = this.m, vel = a.vel || 1, sm = this.semente; const g = this.g; const e = this.esc * (a.s || 1);
     g.position.set(a.x || 0, a.y || 0, a.z || 0); g.rotation.set(a.tomb ? a.tomb[0] : 0, a.yaw || 0, a.tomb ? a.tomb[1] || 0 : 0, 'YXZ'); g.scale.setScalar(e); g.updateMatrixWorld(true); const inv = M4.copy(g.matrixWorld).invert().clone();
     const vivo = a.parado ? 0 : 1; const resp = Math.sin(t * (a.ofega ? 9.5 : 1.75) + sm) * (a.ofega ? 1.9 : 1) * vivo, bal = Math.sin(t * 0.62 + sm * 2.3) * vivo * (P.bal ?? 1);
-    const vz = m.voz.vai(a.voz ? [a.voz.ab, a.voz.la, a.voz.re] : [0, 0, 0], dt), fa = vz[0];
+    const vz = m.voz.vai(a.voz ? [a.voz.ab || 0, a.voz.la || 0, a.voz.re || 0] : [0, 0, 0], dt), fa = vz[0];
     const qd = m.quad.vai([P.quad[0] + bal * 0.008, P.quad[1] + (P.bal === 0 ? 0 : -Math.abs(bal) * 0.0015), P.quad[2], ...P.qr], dt, vel), tr = m.tor.vai([P.tor[0] + resp * 0.006 + fa * 0.012, P.tor[1], P.tor[2] - bal * 0.012], dt, vel);
     const qP = qE(qd[3], qd[4], qd[5]), qC = qP.clone().multiply(qE(tr[0], tr[1], tr[2])); const pel = V(qd[0], D.quadY + qd[1], qd[2]);
     // coluna

@@ -1,0 +1,24 @@
+// Luz dos cenários do Ep. 7 (motor v4): a tarde quente de Aparecida, a Dutra escurecendo com a frente fria, e a noite de garoa em São Paulo.
+import { LUZ as L6 } from '/ep06/luz.js';
+const mix = (a, b, k) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)); const f = (x) => Math.round(x).toString(16).padStart(2, '0'); const r = { ...a }; for (const q in b) { const x = a[q], y = b[q]; if (typeof y === 'number') r[q] = (x ?? 0) + (y - (x ?? 0)) * k; else if (typeof y === 'string' && y[0] === '#' && typeof x === 'string') { const p = h(x), s = h(y); r[q] = '#' + p.map((v, i) => f(v + (s[i] - v) * k)).join(''); } else if (y && typeof y === 'object') r[q] = Object.fromEntries(Object.keys(y).map((z) => [z, ((x && x[z]) ?? 0) + (y[z] - ((x && x[z]) ?? 0)) * k])); else r[q] = k > 0.5 ? y : x; } return r; };
+export const misturaLuz = mix;
+const noite = { sky: '#8a98c8', ground: '#5e4a50', hemi: 1.32, sun: '#b8c8f8', sunI: 1.15, az: 60, el: 52, fog: '#27304a', fogNear: 30, fogFar: 420, skyTop: '#10162a', skyHor: '#4e4658', skyLow: '#2a2c3c', stars: 0, glow: '#6a4a40', sat: 1.14, gain: '#f6f6ff', lift: '#06070e', vig: 0.36, shadowExt: 22, inkFar: 300, tint: '#dfe4ff', rim: '#ffb673', rimK: 0.55, molhado: 0.75, brilho: { k: 0.50, th: 0.98 } };
+export const LUZ = { ...L6,
+  // 1 e 5: Marginal e Ponte das Bandeiras às 21h, garoa, sódio laranja no asfalto
+  marginal: noite,
+  ponte: { ...noite, sky: '#94a0ce', hemi: 1.4, sunI: 1.25, fog: '#2c3550', fogFar: 520, rimK: 0.6 },
+  // 3: Aparecida, 12h30, 39 °C
+  tarde: { ...L6.pino, sat: 1.16, rim: '#fff0c8', rimK: 0.30, brilho: { k: 0.12, th: 1.0 } },
+  tardeSeq: { ...L6.pino, sat: 1.0, gain: '#fff0dc', vig: 0.52, rim: '#ffe4b0', rimK: 0.34, brilho: { k: 0.14, th: 1.0 } },
+  // 4: a Dutra no fim do dia (31° -> 25° -> 19°)
+  dutraA: { sky: '#dfe4f0', ground: '#6a6a5c', hemi: 1.05, sun: '#ffdca8', sunI: 1.15, az: 200, el: 34, fog: '#b8bcc8', fogNear: 80, fogFar: 900, skyTop: '#5a78b0', skyHor: '#e8d8c8', skyLow: '#c8c0b8', sunDisc: '#fff2d0', sunSize: 0.018, glow: '#e8c8a0', stars: 0, sat: 1.06, gain: '#fff6ea', lift: '#07080c', vig: 0.4, shadowExt: 50, inkFar: 700, tint: '#fff2e4', rim: '#ffe2b0', rimK: 0.34, brilho: { k: 0.16, th: 1.0 } },
+  dutraB: { sky: '#9aa2ba', ground: '#4e4c52', hemi: 1.0, sun: '#f0b088', sunI: 0.85, az: 195, el: 14, fog: '#7e8296', fogNear: 50, fogFar: 620, skyTop: '#3c4462', skyHor: '#c89a88', skyLow: '#7a7280', sunDisc: '#ffd8b0', sunSize: 0.0, glow: '#c87a5a', stars: 0, sat: 1.04, gain: '#f6f2f6', lift: '#07080e', vig: 0.46, shadowExt: 40, inkFar: 600, tint: '#eee6ee', rim: '#ffc090', rimK: 0.42, molhado: 0.1, brilho: { k: 0.26, th: 1.0 } },
+  dutraC: { sky: '#868eb4', ground: '#524a58', hemi: 1.25, sun: '#c0b4dc', sunI: 0.95, az: 195, el: 24, fog: '#434a66', fogNear: 34, fogFar: 460, skyTop: '#1c2340', skyHor: '#7a5a6a', skyLow: '#3a3a50', stars: 0, glow: '#a0584a', sat: 1.1, gain: '#f4f2ff', lift: '#06070e', vig: 0.46, shadowExt: 30, inkFar: 460, tint: '#e2e0f6', rim: '#ffb478', rimK: 0.5, molhado: 0.3, brilho: { k: 0.42, th: 1.0 } },
+  // cabine por dentro, à noite em Guarulhos e na Vital Brasil
+  cabA: { sky: '#8a90b8', ground: '#4a4250', hemi: 1.15, sun: '#c8b8e8', sunI: 0.55, az: 20, el: 30, fog: '#3a405c', fogNear: 34, fogFar: 460, skyTop: '#1c2340', skyHor: '#7a5a6a', skyLow: '#3a3a50', stars: 0, glow: '#a0584a', sat: 1.1, gain: '#f6f4ff', lift: '#07070e', vig: 0.5, shadowExt: 8, inkFar: 300, tint: '#e6e2f6', rim: '#ffb478', rimK: 0.6, brilho: { k: 0.42, th: 1.0 } },
+  viaduto: { ...noite, sky: '#949cc8', ground: '#66545a', hemi: 1.4, sun: '#c8c0ec', sunI: 1.0, fog: '#363c58', fogNear: 30, fogFar: 330, skyTop: '#1a2140', skyHor: '#8a5a62', skyLow: '#3a3a50', glow: '#b0604a', molhado: 0.35, rimK: 0.6 },
+  butantan: { ...noite, sky: '#90a0d0', hemi: 1.38, sun: '#c0d0fa', sunI: 1.25, fog: '#2a3450', fogNear: 34, fogFar: 380, rimK: 0.55 },
+  casa: { sky: '#ffe8d0', ground: '#8a6a5a', hemi: 1.15, sun: '#ffdcb0', sunI: 0.7, az: 60, el: 45, fog: '#5a4a4a', fogNear: 20, fogFar: 90, skyTop: '#101628', skyHor: '#2a2c44', stars: 0, sat: 1.1, gain: '#fff6ea', lift: '#080608', vig: 0.42, shadowExt: 5, inkFar: 60, rim: '#ffe0a8', rimK: 0.45, brilho: { k: 0.28, th: 1.0 } },
+  garagem: { sky: '#d8c8d0', ground: '#4a3a3a', hemi: 0.95, sun: '#ffe2c0', sunI: 0.85, az: 70, el: 55, fog: '#2a2228', fogNear: 14, fogFar: 60, skyTop: '#101628', skyHor: '#2a2c44', stars: 0, sat: 1.14, gain: '#fff4ec', lift: '#080608', vig: 0.5, shadowExt: 8, inkFar: 60, rim: '#ff8a5a', rimK: 0.7, brilho: { k: 0.45, th: 1.0 } },
+  suv: { sky: '#b0a4d8', ground: '#5a4468', hemi: 1.35, sun: '#c0c4f4', sunI: 1.0, az: 80, el: 30, fog: '#1a1c2c', fogNear: 10, fogFar: 60, skyTop: '#0c1020', skyHor: '#1a1c2c', stars: 0, sat: 1.12, gain: '#f4f0ff', lift: '#07060c', vig: 0.56, shadowExt: 4, inkFar: 60, rim: '#c080ff', rimK: 0.7, molhado: 0.4, brilho: { k: 0.45, th: 1.0 } },
+};

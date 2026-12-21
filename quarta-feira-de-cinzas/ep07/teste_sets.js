@@ -1,0 +1,9 @@
+// teste dos cenários: quadro f = câmera nº f
+import * as SETS from '/ep07/sets.js'; import { LUZ } from '/ep07/luz.js';
+export const TOTAL = 100, FPS = 30; let X = {}; const Q = new URLSearchParams(location.search), so = Q.get('so');
+export async function init(E) { for (const k of ['tiete', 'dutra7', 'viaduto', 'butantan', 'casaBia', 'garagem', 'suvInt']) if (!so || so.includes(k)) X[k] = SETS[k](E); if (so && so.includes('saudade')) X.saudade = SETS.saudade(E); }
+export const CAMS = [
+  [[-34, 2.4, 60], [-38, 3.4, 0], 50, 'tiete', 'marginal', 0], [[-10, 14, 60], [6, 5, 0], 50, 'tiete', 'ponte', -4], [[-9, 8.4, 5.5], [6, 7.6, 0], 48, 'tiete', 'ponte', 6.5], [[70, 24, 90], [30, 2, 10], 50, 'tiete', 'ponte', 0],
+  [[160, 3.4, 5], [230, 4, 0], 45, 'dutra7', 'dutraA', 0], [[1120, 4, 5], [1180, 5, 1], 42, 'dutra7', 'dutraC', 0], [[-18, 2.2, 26], [6, 4.4, -4], 52, 'viaduto', 'viaduto', 0], [[30, 14, 50], [0, 3, -4], 50, 'viaduto', 'viaduto', 0],
+  [[0, 2.0, 26], [0, 5, -60], 45, 'butantan', 'butantan', 0], [[-6.6, 0.9, -1.4], [-8.4, 0.0, -4.6], 45, 'butantan', 'butantan', 0], [[26, 16, 60], [0, 2, -20], 50, 'butantan', 'butantan', 0], [[0, 1.3, 2.3], [0, 1.2, -2], 58, 'casaBia', 'casa'], [[0, 1.5, 3.2], [0, 1.9, -4], 60, 'garagem', 'garagem', 0], [[0, 1.2, 1.1], [0, 1.05, -1], 60, 'suvInt', 'suv'] ];
+export const frame = (f, E) => { const c = CAMS[f % CAMS.length]; if (X.butantan) { X.butantan.abre(+(Q.get('ab') || 0)); X.butantan.tubo.visible = true; X.butantan.tubo.position.set(-7.7, 0.06, -3.2); X.butantan.tubo.rotation.set(Math.PI / 2, 0, 0.6); } return { t: 2 + f, set: c[3], light: LUZ[c[4]], cam: { pos: c[0], look: c[1], fov: c[2] }, dof: { focus: 10, cinf: 0 }, ink: 1.5, actors: [], fx: [], lights: [], refl: c[5] !== undefined ? { y: c[5], k: 1 } : null, chuva: ['marginal', 'ponte', 'butantan'].includes(c[4]) ? { k: 1 } : null, ini: f, bonecos: [] }; };
