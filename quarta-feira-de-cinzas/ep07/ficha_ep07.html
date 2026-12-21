@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;font-family:Nunito;color:#2b1f1c;overflow:hidden}
+.top{position:absolute;left:40px;top:20px;display:flex;align-items:center;gap:18px} h1{font-family:Lilita;font-weight:400;font-size:70px;margin:0;line-height:1}
+.selo{font-family:Lilita;font-size:24px;color:#fff;background:#e0242a;border:4px solid #2b1f1c;border-radius:14px;padding:2px 14px;transform:rotate(-4deg);white-space:nowrap}
+.tag{font-family:Lilita;font-size:21px;letter-spacing:1px;opacity:.75}
+.sub{position:absolute;left:40px;top:94px;font-size:21px;font-weight:800}
+.serie{position:absolute;right:40px;top:24px;font-family:Lilita;font-size:22px;text-align:right;line-height:1.05}.serie b{display:block;font-size:36px;font-weight:400}
+.card{position:absolute;border:5px solid #2b1f1c;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.62)}
+.lab{font-family:Lilita;font-size:19px;position:absolute;left:14px;top:8px;z-index:3;background:#fff;color:#2b1f1c;border-radius:9px;padding:0 9px;line-height:1.35}
+#vistas{left:40px;top:134px;width:930px;height:452px} #antes{left:990px;top:134px;width:450px;height:452px} #info{left:1460px;top:134px;width:420px;height:906px;padding:14px 20px;font-size:18px;line-height:1.27}
+#rostos{left:40px;top:600px;width:1400px;height:216px} #mom{left:40px;top:830px;width:1400px;height:210px;border:0;background:none;border-radius:0}
+.vlab{position:absolute;font-family:Lilita;font-size:18px;background:#2b1f1c;color:#fff;padding:1px 12px;border-radius:10px;transform:translateX(-50%);white-space:nowrap;z-index:3}
+.info p{margin:0 0 .5em} .info b{font-family:Lilita;font-weight:400;font-size:1.08em;letter-spacing:.3px}
+.frase{font-family:Lilita;font-size:1.5em;line-height:1.08;margin:2px 0 .6em}
+.box{border-radius:14px;padding:8px 12px;margin-top:8px;color:#fff;background:#2b1f1c}.box b{color:#ffd23a}
+.fotos{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+.fotos div{position:relative;border:4px solid #2b1f1c;border-radius:14px;overflow:hidden;background:#000}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos span{position:absolute;left:6px;right:6px;top:6px;font-family:Lilita;font-size:16px;line-height:1.1;color:#fff;background:rgba(43,31,28,.86);border-radius:8px;padding:3px 8px}
+.seta{position:absolute;left:204px;top:190px;font-family:Lilita;font-size:50px;z-index:4;color:#e0242a;-webkit-text-stroke:2px #2b1f1c}
+.alt{position:absolute;right:14px;top:8px;font-family:Lilita;font-size:19px;background:#fff;color:#2b1f1c;border:3px solid #2b1f1c;border-radius:10px;padding:0 10px;z-index:3}
+body.morto{color:#f3e9d6} body.morto #info{background:rgba(255,255,255,.08)} body.morto .card{border-color:#f3e9d6} body.morto .box{background:#f3e9d6;color:#3a2440} body.morto .box b{color:#8a2f6a}
+body.morto .fotos div{border-color:#f3e9d6} body.morto .frase{color:#ffd23a}
+</style></head><body><div id="w"></div>
+<script type="module">
+import { drawChar3, CAST } from '/engine3d/chars.js';
+import { FICHAS } from '/temporada/personagens/fichas_t1.js'; import { E7 } from './fichas_ep07.js';
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const id = new URLSearchParams(location.search).get('id'), P = E7[id], F = FICHAS.find((f) => f.id === id), K = P.v4 || id, FI = '/ep07/fichas/v4/';
+if (P.morto) document.body.classList.add('morto');
+const im = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = `${FI}${K}-vistas.jpg`; });
+const px = document.createElement('canvas'); px.width = px.height = 1; const pg = px.getContext('2d', { willReadFrequently: true }); pg.drawImage(im, 20, 20, 8, 8, 0, 0, 1, 1); const [r, g, b] = pg.getImageData(0, 0, 1, 1).data; const cor = `rgb(${r},${g},${b})`;
+document.body.style.background = P.morto ? '#3a2440' : `color-mix(in srgb, ${cor} 72%, ${F.cor} 28%)`;
+const w = document.getElementById('w'), M = P.morto;
+w.innerHTML = `<div class="top"><h1 style="color:${M ? '#ffd23a' : '#2b1f1c'}">${F.id === 'toninho' ? 'Toninho' : F.nome}</h1><span class="selo" style="${M ? 'background:#5a3a6a;border-color:#f3e9d6' : ''}">${P.selo}</span><span class="tag">MODELO NOVO v4 · ${P.novo ? 'ESTREIA NO EP. 7' : 'DEPOIS DO EP. 7'}</span></div>
+<div class="sub">${F.completo} · ${F.idade} · ${F.origem}</div><div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Ep. 7 · Garoa</div>
+<div class="card" id="vistas" style="background:${cor}"><span class="lab">MODELO 3D NOVO · FRENTE, 3/4, PERFIL E COSTAS</span><span class="alt">${F.altura}</span><img src="${FI}${K}-vistas.jpg" style="position:absolute;left:50%;bottom:0;height:444px;transform:translateX(-50%)"></div>
+<div class="card" id="antes" style="background:${cor}"><span class="lab">MODELO ANTIGO → REMAKE</span><div class="seta">→</div></div>
+<div class="card" id="rostos" style="background:${cor}"></div>
+<div class="card info" id="info"><div class="frase">${P.frase}</div><p><b>QUEM É:</b> ${P.quem}</p><p><b>NO EP. 7:</b> ${P.ep}</p><p><b>${M ? 'COMO FOI:' : 'COMO ESTÁ:'}</b> ${P.como}</p><p><b>RELAÇÕES:</b> ${P.rel}</p><p><b>O QUE MUDOU NO MODELO:</b> ${P.modelo}</p>
+<div class="box"><b>${M ? 'EM MEMÓRIA:' : 'PRÓXIMO EPISÓDIO:'}</b> ${P.prox}</div></div>
+<div class="card" id="mom"><div class="fotos" id="fo"></div></div>`;
+// antes (2D/3D v3) -> agora (v4, recorte da vista de frente)
+const A = document.getElementById('antes'); const c2 = document.createElement('canvas'); c2.width = 880; c2.height = 936; c2.style = 'position:absolute;left:0;top:0;width:440px;height:468px'; A.appendChild(c2); const g2 = c2.getContext('2d'); g2.scale(2, 2);
+const o = CAST[P.cast3 || F.cast]; g2.fillStyle = 'rgba(43,31,28,.10)'; g2.beginPath(); g2.ellipse(108, 402, 70, 10, 0, 0, 6.3); g2.fill();
+g2.save(); g2.translate(108, 400); const s3 = (P.s3 || (o.kid ? 0.56 : 0.47)); g2.scale(s3, s3); drawChar3(g2, o, P.o3 || {}); g2.restore();
+// medidas do boneco da frente em cada imagem de vistas: centro x, topo, pé; e topo da cabeça nos rostos
+const [cx, y0, y1, ry] = { toninhoCap: [237, 135, 1053, 349], mari: [234, 145, 1054, 363], baltazar: [279, 152, 1055, 347], helena: [205, 142, 1053, 365], kaique: [260, 68, 850, 356], valdo: [270, 98, 1007, 336], brutus: [319, 178, 1054, 375], jairzao: [255, 93, 1054, 303], bia: [263, 52, 738, 374], socorro: [262, 113, 906, 386], kenji: [215, 157, 1053, 378] }[K];
+document.querySelector('#vistas img').style.bottom = `${-(1050 - y1) * 444 / 1080}px`;
+const alvo = { kaique: 312, bia: 270, brutus: 378, socorro: 325, helena: 340 }[K] || 356, esc = alvo / (y1 - y0);
+const dv = document.createElement('div'); dv.style = `position:absolute;left:${K === 'valdo' ? 222 : 233}px;top:36px;width:${K === 'valdo' ? 214 : 192}px;height:374px;overflow:hidden`; dv.innerHTML = `<img src="${FI}${K}-vistas.jpg" style="position:absolute;width:${1920 * esc}px;left:${(K === 'valdo' ? 107 : 96) - cx * esc}px;top:${366 - y1 * esc}px">`; A.appendChild(dv);
+[['ANTES (v3)', 108], ['AGORA (v4)', 329]].forEach(([t, x]) => { const l = document.createElement('span'); l.className = 'vlab'; l.style.left = x + 'px'; l.style.top = '412px'; l.textContent = t; A.appendChild(l); });
+// expressões
+const R = document.getElementById('rostos'), er = 0.54; // 5 recortes, um por expressão
+(P.ex || []).forEach((t, i) => { const c = 1920 / 2 + (i - 2) * 384, d = document.createElement('div'); d.style = `position:absolute;left:${i * 278 + 37}px;top:0;width:204px;height:206px;overflow:hidden`;
+  d.innerHTML = `<img src="${FI}${K}-rostos.jpg" style="position:absolute;width:${1920 * er}px;left:${102 - c * er}px;top:${(i === 0 ? 14 : 14) - (ry - 4) * er}px">`; R.appendChild(d);
+  const l = document.createElement('span'); l.className = 'vlab'; l.style.left = `${i * 278 + 139}px`; l.style.top = '176px'; l.style.fontSize = '16px'; l.textContent = t; R.appendChild(l); });
+const fo = document.getElementById('fo'); for (const [f, t] of P.fotos) { const d = document.createElement('div'); d.innerHTML = `<img src="/ep07/teste/fotos/f${String(f).padStart(5, '0')}.jpg"><span>${t}</span>`; fo.appendChild(d); }
+await Promise.all([...document.images].map((m) => m.complete ? 0 : new Promise((r) => { m.onload = m.onerror = r; })));
+const inf = document.getElementById('info'); let fs = 23; inf.style.fontSize = fs + 'px'; while (inf.scrollHeight > inf.clientHeight + 1 && fs > 12) { fs -= 0.25; inf.style.fontSize = fs + 'px'; }
+window.fsFinal = fs; window.ready = true;
+</script></body></html>

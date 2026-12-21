@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:Lilita;color:#2b1f1c;background:url(/ep07/fichas/v4/grupo.jpg) center/cover}
+h1{position:absolute;left:0;right:0;top:34px;text-align:center;margin:0;font-size:78px;font-weight:400;line-height:1} h2{position:absolute;left:0;right:0;top:118px;text-align:center;margin:0;font:800 28px Nunito}
+.n{position:absolute;top:884px;transform:translateX(-50%);text-align:center;font-size:23px;background:#2b1f1c;color:#fff;border-radius:12px;padding:3px 13px;white-space:nowrap}.n small{display:block;font:800 15px Nunito;opacity:.85}.m{background:#5a3a6a;color:#ffd23a}
+</style></head><body><h1>O ELENCO DO EP. 7 "GAROA"</h1><h2>Onze personagens refeitos do zero em 3D: esqueleto, rosto animado, cabelo, roupa e mãos com dedos</h2><script>
+const N=[['Dr. Kenji','estreia no portão'],['Irmã Socorro','a dona do portão'],['Brutus','a culpa'],['Coach Valdo','o vilão'],['Dra. Helena','mentiu uma vez'],['Toninho','o corredor'],['Mari ✝','Rainha da Dutra',1],['Bia','estreia'],['Baltazar','salvamento aquático'],['Kaíque','50 milhões'],['Jairzão','estreia']];
+N.forEach(([a,b,m],i)=>{const d=document.createElement('div');d.className='n'+(m?' m':'');d.style.left=(960+(i-5)*170)+'px';d.style.top=(i%2?800:862)+'px';d.innerHTML=a+'<small>'+b+'</small>';document.body.appendChild(d)});document.fonts.ready.then(()=>{window.ready=true});
+</script></body></html>
