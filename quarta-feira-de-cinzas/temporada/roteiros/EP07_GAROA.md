@@ -74,7 +74,7 @@ O comboio do Valdo invade o estacionamento: SUVs pretos, caminhonetes, caçadore
 
 **[2:26] MARI:** Solta as carretas. Agora a Saudade é só coração.
 
-*Jairzão empurra uma CG 160 vermelha velha, com baú, até o Toninho.*
+*Jairzão empurra uma CG 125 vermelha velha, com baú, até o Toninho.*
 
 **[2:29] JAIRZÃO:** Minha primeira moto. Trinta e um anos. Cuida dela.
 **[2:32] TONINHO:** Seu Jair… eu ainda tava pagando a minha.
@@ -174,7 +174,7 @@ Toninho, chorando dentro do capacete, gira a chave da CG e acelera na garoa. O p
 | Item | Detalhe |
 |---|---|
 | **Cenários** | Esplanada de Aparecida (dia, 39 °C) · Dutra no Vale do Paraíba (montagem, céu escurecendo) · viaduto em Guarulhos com placa verde de saída · Marginal Tietê na garoa (pistas largas, rio escuro, prédios acesos, outdoors) · Ponte das Bandeiras (arcos, parapeito, SUVs fechando a ponte) · Av. Vital Brasil e portão do Butantan (prédio histórico amarelo-claro, palmeiras, portão de ferro, bueiro) |
-| **Veículos** | Helicóptero do Valdo · SUVs pretos · Saudade só com o cavalo, sem carretas · **CG 160 vermelha do Jairzão** (passa para o Toninho) · moto do Jairzão · 2.000 motos |
+| **Veículos** | Helicóptero do Valdo · SUVs pretos · Saudade só com o cavalo, sem carretas · **CG 125 vermelha do Jairzão** (passa para o Toninho) · moto do Jairzão · 2.000 motos |
 | **Objetos** | Bolsas vermelhas iguais · lenço azul · tubo falso "PEDIDO #3801" · abraçadeira e estilete · guarda-chuva · boné verde da Mari, desenho da Bia, foto do pai no painel · celular da Mari com o áudio · rádio PX · tubo **trincado** |
 | **Estados** | Toninho: capacete, molhado de garoa, depois ralado. Helena: jaleco rasgado, pulsos marcados. Baltazar e Kaíque: cobertos de lodo do Tietê. Mari: sem boné na cena final. Valdo: terno molhado. Brutus: guarda-chuva. |
 | **Sangue** | Médio: a mão no para-brisa da Saudade (nunca o corpo); arranhões do Toninho |

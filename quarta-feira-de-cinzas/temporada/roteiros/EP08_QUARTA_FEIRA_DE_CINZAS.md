@@ -184,7 +184,7 @@ Aviões de combate a incêndio soltam névoa azul sobre os blocos. Na Rua do Blo
 | Item | Detalhe |
 |---|---|
 | **Cenários** | Portão e sarjeta do Butantan na garoa (com o bueiro) · laboratório (biorreatores, lupa, telas) · SP congelada (Paulista, Minhocão, Theatro Municipal) · pátio do Butantan com caminhões-pipa · torre do Valdo (vídeo) · **Avenida Paulista** com o MASP (vão vermelho), prédios, antenas, trio elétrico · casa em Guarulhos · Rua do Bloco no Rio de dia · vestiário do 2º GBM · barraca "Tapioca da Vó Zefa" |
-| **Veículos** | SUV amassado do Valdo · cabine da Saudade com a bandeira · caminhões-pipa · **trio elétrico "Bloco da Quarta-Feira"** · CG 160 vermelha · aviões de combate a incêndio |
+| **Veículos** | SUV amassado do Valdo · cabine da Saudade com a bandeira · caminhões-pipa · **trio elétrico "Bloco da Quarta-Feira"** · CG 125 vermelha · aviões de combate a incêndio |
 | **Objetos** | Tubo trincado, frigideira da Vó (no pedestal do microfone e depois na parede), lenço azul, boné verde da Mari, celular com o áudio, desenho da Bia, maquininha do Rapidinho, isopor de açaí com sprays, caixa de remédio de farinha, garrafas de cura, esguichos de neblina, toalha da Jussara |
 | **Estados** | Toninho: testa enfaixada, depois limpo e de camisa nova. Helena: sem jaleco na live. Valdo: testa cortada, terno encharcado, depois mordido, zumbi, curado e destruído. Rose: curada, baiana suja de cinco dias. Jussara: curada, de toalha. Kaíque: fone de DJ. Baltazar: de volta à farda limpa. |
 | **Sangue** | Médio, com humor: a mordida no Valdo, ao vivo. A cabine da Saudade só aparece de fora, com a bandeira. |

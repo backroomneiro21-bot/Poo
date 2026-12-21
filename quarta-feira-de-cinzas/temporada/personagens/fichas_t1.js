@@ -227,7 +227,7 @@ export const FICHAS = [
     arco: 'Da live ao asfalto: "Essa tá paga." No Ep. 8 descobre que, sem confiança, ninguém abre a porta.',
     destino: 'VIVO. Lidera a entrega da cura nas ruas de SP.', destCor: '#2f8a5a',
     expr: ['laugh', 'grin', 'wink', 'smirk', 'shock', 'scream', 'determined', 'worried', 'smile'],
-    hero: { expr: 'grin', R: 'point' }, objetos: [['celular', 'o zap do Brasil'], ['keys', 'chave da CG 160'], ['bolsa', 'bolsa vermelha'], ['capCam', 'câmera do capacete']],
+    hero: { expr: 'grin', R: 'point' }, objetos: [['celular', 'o zap do Brasil'], ['keys', 'chave da CG 125'], ['bolsa', 'bolsa vermelha'], ['capCam', 'câmera do capacete']],
     evo: [{ ausente: true, st: 'Corredor da Marginal' }, { ausente: true, st: '—' }, { ausente: true, st: '—' }, { ausente: true, st: '—' }, { ausente: true, st: '—' }, { ausente: true, st: 'Assiste a live' },
       { st: '"Essa tá paga."', expr: 'grin', R: 'holdUp', propR: 'keys', dano: { molhado: 0.8 } }, { st: '"Ninguém abre a porta."', expr: 'worried', dano: { sujo: 0.3 } }] },
 
