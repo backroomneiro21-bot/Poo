@@ -50,3 +50,13 @@ ep06/*.mp4
 ep06/*.zip
 ep06/teste/
 ep06/entrega_tmp/
+
+# Ep. 7: gerados (cortes, quadros, mix, vídeo, entrega) e status com links temporários
+ep07/vozes_trim/
+ep07/frames/
+ep07/mix/
+ep07/*.mp4
+ep07/*.zip
+ep07/teste/
+ep07/entrega_tmp/
+ep07/status/
