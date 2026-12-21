@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(../engine3d/LilitaOne.ttf)}@font-face{font-family:Nunito;src:url(../engine3d/Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;width:1920px;background:#241630;color:#fff;font-family:Nunito;padding:44px 48px 40px}
+h1{font-family:Lilita;font-weight:400;font-size:84px;line-height:1;margin:0;color:#ffd23a}
+.s{font-size:28px;font-weight:700;margin:10px 0 30px;color:#e4d8ee}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:30px 32px}
+.c{background:#33213f;border-radius:18px;padding:16px 16px 18px}
+.p{display:grid;grid-template-columns:1fr 1fr;gap:10px}.p div{position:relative}.p img{width:100%;display:block;border-radius:10px}
+.t{position:absolute;left:10px;top:10px;font-family:Lilita;font-size:21px;padding:3px 12px;border-radius:8px;background:#d2303c;color:#fff}.t.d{background:#1f8f5a}
+h2{font-family:Lilita;font-weight:400;font-size:31px;line-height:1.1;margin:14px 4px 4px}h2 i{font-style:normal;color:#ffd23a;margin-right:8px}
+.c p{margin:0 4px;font-size:22px;line-height:1.3;font-weight:600;color:#e4d8ee}</style>
+<h1>ERROS DE GRAVAÇÃO</h1><div class="s">Quarta-Feira de Cinzas · o teste que deu errado e a cena que foi para o ar</div><div class="g" id="g"></div>
+<script>
+const C=[['6_6465','EP. 6','A frase mais heroica do Baltazar','A câmera gravou uma parede. Ele nem apareceu.'],
+['6_9167','EP. 6','Valdo sem cabeça','Um milhão no Pix, oferecido por um terno.'],
+['6_4440','EP. 6','A revelação da farinha, de costas','O momento mais sério da Helena, visto da nuca.'],
+['3_8143','EP. 3','O brinde ao Tião','Trinta caminhoneiros de luto e só dava para ver boné.'],
+['4_6422','EP. 4','O susto do Valdo','Era para mostrar a cara dele. Só apareceu o cabelo.'],
+['5_7737','EP. 5','Baltazar pronto para fugir','Ele contou até três virado para a porta.'],
+['5_1122','EP. 5','A ordem da Mari','Ela deu o plano da fuga de costas para a câmera.'],
+['4_5102','EP. 4','A testa do Brutus','Ele falava da filha e a câmera era baixa demais para ele.']];
+g.innerHTML=C.map(([f,e,t,x])=>`<div class="c"><div class="p"><div><img src="erros/ep${f}_antes.jpg"><span class="t">TESTE</span></div><div><img src="erros/ep${f}_depois.jpg"><span class="t d">NO AR</span></div></div><h2><i>${e}</i>${t}</h2><p>${x}</p></div>`).join('')
+</script>
