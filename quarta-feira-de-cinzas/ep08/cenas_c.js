@@ -27,7 +27,7 @@ export const bspM = (st, t, k, o = {}) => BSP.forEach(([x, z], i) => { const yaw
 export const TEL = [[-29, 28.6, 20], [-29, 28.6, 4], [-29, 28.6, -12], [22.4, 39.2, 33.5], [22.4, 45.6, 0], [22.2, 51.4, -33.5]]; // jatos no alto dos prédios
 export const jatosAlto = (st, t, k = 1, n = 46) => TEL.forEach(([x, y, z], i) => jato(st, t + i * 0.21, [x, y, z], [x < 0 ? 0.92 : -0.92, 0.22, 0.12 * S(i * 2.3)], 21, n, 0.9 * k, 2.1));
 // foliões da avenida: dançam, a névoa chega, caem, acordam sentados e depois levantam
-const POS = Array.from({ length: 1080 }, (_, i) => { const l = Math.floor(i / 15), c = i % 15; return [-13.4 + c * 1.91 + (hs(i * 3.3) - 0.5) * 1.2, -72 + l * 1.75 + (hs(i * 5.7) - 0.5) * 1.3]; });
+export const POS = Array.from({ length: 1080 }, (_, i) => { const l = Math.floor(i / 15), c = i % 15; return [-13.4 + c * 1.91 + (hs(i * 3.3) - 0.5) * 1.2, -72 + l * 1.75 + (hs(i * 5.7) - 0.5) * 1.3]; });
 export const foliao = (st, t, o = {}) => { const X = W.P, zt = trioZ(t), chega = cl((t - SH.trio.t0) / 9); let nB = 0; POS.forEach(([x0, z], i) => { let x = x0; if (o.pula && o.pula(x, z, i)) return; if (Math.abs(x) < 2.6 && z > zt - 4.5 && z < zt + 15.4) return; const k = 0.95 + hs(i * 3.1) * 0.13, w = t * 6.6 + i * 1.7; const d = o.onda ? t - o.onda(x, z, i) : -1; const u = ez(cl(chega * 1.7 - hs(i * 7.7) * 0.7)); if (u <= 0) return; const s = x0 < 0 ? -1 : 1; x = lerp(s * (20 + hs(i) * 8), x0, u); const yb = u < 1 ? -s * PI / 2 : yawDe([x, z], [0, zt - 6]) + 0.6 * S(w * 0.25);
     if (d < 0) { X.zumbis.poe(x, 0.05 * Math.abs(S(w * 0.5)), z, yb, t * 1.1 + hs(i * 5), k, 0.07 * S(w * 0.5), 0.15 * S(w * 0.5 + 1)); return; }
     if (d < 0.55) { const q = ezi(d / 0.55); X.zumbis.poe(x, 0.12 * q, z, yb, 0.3, k, -1.45 * q, 0.1); if (d < 0.3 && nB < 60) { nB++; st.fx.push({ p: [x, 1.2, z], s: 1.5, cel: 5, col: '#8fe4ff', a: 0.5 * (1 - d / 0.3), add: 1 }); } return; }
@@ -37,8 +37,8 @@ export const foliao = (st, t, o = {}) => { const X = W.P, zt = trioZ(t), chega =
 // janelas: abre numa onda a partir da janela da Dona Neide
 const JT = (d0, espera = 0.0) => (j) => { const N = W.P.J[W.P.nJ]; const r = Math.hypot(j.z - N.z, (j.y - N.y) * 0.9); return d0 + espera + r * 0.055 + hs(j.id * 3.7) * 0.5; };
 export const janelas = (st, t, abre, o = {}) => { const X = W.P; X.F.poe((j) => ezo(cl((t - abre(j)) / 0.45))); X.J.forEach((j, i) => { const d = t - abre(j) - 0.25; if (d < 0 || (o.pula && o.pula(i))) return; const u = ezo(cl(d / 0.5)), n = 1 + (hs(i * 7.1) > 0.62 ? 1 : 0); for (let q = 0; q < n; q++) X.gente.poe(j.gx + 0.55 * (1 - u) + 0.06 * S(t * 2 + i), j.gy + 0.03 * S(t * 2.6 + i * 3), j.z + (n > 1 ? (q ? 0.38 : -0.38) : 0.15 * S(i)), OESTE + 0.12 * S(t + i * 2), 5, 0.98 + hs(i + q * 5) * 0.08, 0.05 * S(t * 2.2 + i), 0); }); };
-const motosT = (st, t) => { const z = trioZ(t); for (let k = 0; k < 14; k++) { const s = k % 2 ? 1 : -1; W.P.motos.poe(s * (4.6 + (k % 3) * 1.5), 0, z + 17.5 + Math.floor(k / 2) * 2.6, NORTE, 0.03 * S(t * 2 + k)); } };
-const cen = (st, t, L, o = {}) => { baseP(st, L, { garoa: o.garoa ?? 0.8 }); W.P.rel.draw('10:' + String(Math.floor(cl((t - SH.trio.t0) / 60) * 20)).padStart(2, '0'), '16°C'); };
+export const motosT = (st, t) => { const z = trioZ(t); for (let k = 0; k < 14; k++) { const s = k % 2 ? 1 : -1; W.P.motos.poe(s * (4.6 + (k % 3) * 1.5), 0, z + 17.5 + Math.floor(k / 2) * 2.6, NORTE, 0.03 * S(t * 2 + k)); } };
+export const cen = (st, t, L, o = {}) => { baseP(st, L, { garoa: o.garoa ?? 0.8 }); W.P.rel.draw('10:' + String(Math.floor(cl((t - SH.trio.t0) / 60) * 20)).padStart(2, '0'), '16°C'); };
 
 export const CENAS = {
   // ================= 6. VENENO =================
