@@ -86,6 +86,7 @@ for i, p, k in (('bo01', -.7, 1.06), ('bo01', .7, .95), ('bo02', .75, 1.09), ('b
     a = vel(ler(os.path.join(A8, 'vozes_trim', i + '.wav')), k); poe(reverb(a, 2.0, .35, 250, 5000), LN[i]['t0'] + .02 + .03 * rng.random(), .42, p)
 
 # ---------- ambientes ----------
+for i, g in (('lente', .16), ('live1', .14), ('live2', .10), ('live3', .06), ('dificil', .10), ('facil', .12)): G = gl('predio_amb'); G[ix(SH[i]['t0']):ix(SH[i]['t1'])] = np.maximum(G[ix(SH[i]['t0']):ix(SH[i]['t1'])], g)   # som de sala: silêncio com ar, não silêncio digital
 # na casa da Bia a garoa vira telhado; no abraço ela é o único som
 AE = np.zeros(N); AD = np.zeros(N)
 if 'garoa' in GL_: LOOP['garoa'] = rmsn(banda(LOOP['garoa'], 250, None), .1)
