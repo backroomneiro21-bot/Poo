@@ -44,7 +44,7 @@ export const E8 = {
     quem: 'O Rei do Corredor, lenda dos motoboys de São Paulo. Barulhento por fora, coração mole por dentro.',
     ep: 'Fica em silêncio diante da cabine da Mari, sai com dois mil motoboys de porta em porta e leva uma chinelada da Dona Neide. Deixa a cura no tapete mesmo assim. Depois dirige o trio elétrico.',
     rel: 'Ídolo e agora parceiro do Toninho. A garrafa que ele não levou embora salvou o Léo.',
-    fim: 'Volante do trio "Bloco da Quarta-Feira", com a Paulista inteira atrás.', fotos: [[4830, '"Não tem gelo."'], [6900, '"É a cura. Pro seu menino."'], [7470, '"Ninguém abriu."'], [13250, 'A Paulista curada']] },
+    fim: 'No volante do Trio da Cura, com a Paulista inteira atrás.', fotos: [[4830, '"Não tem gelo."'], [6900, '"É a cura. Pro seu menino."'], [7470, '"Ninguém abriu."'], [13250, 'A Paulista curada']] },
   kenji: { selo: 'MULTIPLICOU A CURA', frase: '"Eu preciso de vinte gotas vivas."', ex: ['PREOCUPADO', 'DECIDIDO', 'SURPRESA', 'ALÍVIO', 'SORRISO'],
     quem: 'Virologista do Butantan, colega da Helena há trinta anos. Educado até com o apocalipse.',
     ep: 'Abraça a Helena sem dizer nada, precisa de 20 gotas e recebe 21. O biorreator dele transforma isso em dois milhões de litros em três dias. Faz a conta do gelo de cabeça: um quilo por baú.',

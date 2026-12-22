@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lilita;src:url(/engine3d/LilitaOne.ttf)} @font-face{font-family:Nunito;src:url(/engine3d/Nunito.ttf)}
+*{box-sizing:border-box} body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#241a33;color:#fff;font-family:Nunito}
+.top{position:absolute;left:40px;top:22px} h1{font-family:Lilita;font-weight:400;font-size:64px;margin:0;line-height:1;color:#ffd23a;-webkit-text-stroke:3px #120818}
+.sub{font-size:22px;font-weight:800;opacity:.9;margin-top:4px}
+.serie{position:absolute;right:40px;top:26px;text-align:right;font-family:Lilita;font-size:22px;line-height:1.1;opacity:.9}.serie b{display:block;font-size:36px;font-weight:400;color:#fff}
+#linha{position:absolute;left:40px;top:128px;width:1840px;height:200px;background:rgba(255,255,255,.06);border:4px solid #120818;border-radius:20px}
+.grid{position:absolute;left:40px;top:346px;width:1840px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px 12px}
+.cena{display:flex;gap:12px;background:#fff;color:#2b1f1c;border:5px solid #120818;border-radius:18px;height:172px;padding:8px;position:relative;overflow:hidden}
+.cena img{width:246px;height:139px;object-fit:cover;border:4px solid #120818;border-radius:12px;flex:none}
+.cena .n{position:absolute;left:14px;top:112px;font-family:Lilita;font-size:24px;color:#fff;background:#120818;border-radius:10px;padding:0 10px}
+.cena h3{font-family:Lilita;font-weight:400;font-size:24px;margin:0 0 2px;line-height:1}
+.cena .onde{font-size:14px;font-weight:800;opacity:.7;margin-bottom:3px;line-height:1.15}
+.cena p{margin:0;font-size:15.2px;line-height:1.18}
+.cena .tom{position:absolute;left:268px;bottom:6px;font-family:Lilita;font-size:14px;padding:1px 10px;border-radius:9px;border:3px solid #120818}
+.cena .tempo{position:absolute;left:auto !important;right:12px;bottom:4px;font-family:Lilita;font-size:14px;opacity:.75}
+.cena .vem{position:absolute;left:14px;top:12px;font-family:Lilita;font-size:14px;color:#2b1f1c;background:#ffd23a;border:3px solid #120818;border-radius:8px;padding:0 7px}
+.cena img{height:148px}</style></head><body>
+<div class="top"><h1>MAPA DO EPISÓDIO 8 · O FINAL</h1><div class="sub">Episódio pronto · 10:52 · quadros do vídeo final · Butantan → Paulista → Guarulhos → Serra → Rio</div></div>
+<div class="serie">SÉRIE ANIMADA<b>QUARTA-FEIRA DE CINZAS</b>Brasil Z</div>
+<canvas id="linha" width="1840" height="200"></canvas>
+<div class="grid" id="g"></div>
+<script type="module">
+await document.fonts.load('40px Lilita'); await document.fonts.load('20px Nunito');
+const TOM = { 'AÇÃO': '#ff8a3d', 'AÇÃO + HUMOR': '#ffb347', 'AÇÃO + DRAMA': '#e0344a', 'HUMOR': '#ffd23a', 'LÁGRIMAS': '#4fc0c0', 'CORAÇÃO': '#ff6fb5', 'SUSPENSE': '#b04aff', 'LUTO': '#9a7cff', 'GANCHO': '#5fe06a' };
+const C = [
+  { t: [0, 62.7], ep: 7, nome: 'Quem dança com a vó', onde: 'Portão do Butantan · domingo 21h22 · 12 °C', tom: 'SUSPENSE', txt: '"Então joga no bueiro." "Cura vende uma vez. Doença vende todo mês." O Kaíque, com a frigideira. O Brutus escolhe: "Entrega aí, moleque."' },
+  { t: [62.7, 107.1], ep: 6, nome: 'Viva', onde: 'Laboratório · 22h20 · gelo 0:00', tom: 'SUSPENSE', txt: '"Eu preciso de vinte gotas vivas." "Tem vinte e uma." O Toninho não aperta Concluir: a entrega ainda não chegou em quem precisa.' },
+  { t: [107.1, 149.1], ep: 5, nome: 'O museu', onde: 'São Paulo congelada · três noites a 11 °C', tom: 'LUTO', txt: 'Milhares de estátuas dançando na garoa. O Kaíque dorme abraçado na frigideira. "Isso aqui é da Bia." "Eu sei o endereço."' },
+  { t: [149.1, 217.9], ep: 3, nome: 'O gelo do Tião', onde: 'Pátio do Butantan · quarta, 9h · 16 °C', tom: 'CORAÇÃO', txt: 'O rádio da Mari chia: "Rainha… na escuta?" O caminhão dele chega. "Duas toneladas. Atrasou… mas chegou." Preço: cinco estrelas.' },
+  { t: [217.9, 272.2], ep: 4, nome: 'Veneno', onde: 'Torre do Valdo · Bela Vista, 5º andar', tom: 'AÇÃO + DRAMA', txt: 'O Valdo diz que a cura é veneno. Duas mil portas, nenhuma aberta, e o gelo derretendo. "Então fala fácil." "Eu não sei." "Eu sei."' },
+  { t: [272.2, 360], ep: 1, nome: 'Abre a janela', onde: 'Live de 120 milhões · Avenida Paulista, 10h', tom: 'CORAÇÃO', txt: '"Oi. Meu nome é Helena." Uma janela abre, depois a cidade. Trio, marchinha, névoa. "Mãe…? Por que eu tô de astronauta?"' },
+  { t: [360, 434.1], ep: 5, nome: 'Cabe todo mundo', onde: 'No meio da Paulista · dez minutos depois', tom: 'LÁGRIMAS', txt: 'O Valdo vira zumbi. Sobrou um gole de cura, e está na mão do Kaíque. "Ele vendeu farinha pra vó." O menino decide.' },
+  { t: [434.1, 460.5], ep: 1, nome: 'Entrega concluída', onde: 'Avenida Paulista · o Xote da Vó Zefa', tom: 'CORAÇÃO', txt: '"Doutora, a senhora avisou." "Avisei. Mas quem entregou foi ele." No app, duas pendências: Tião e Beatriz.' },
+  { t: [460.5, 505.3], ep: 7, nome: 'Acordada', onde: 'Guarulhos · quarta, 16h · garoa fina', tom: 'LÁGRIMAS', txt: '"Minha mãe mandou eu esperar acordada." O boné, o áudio. Depois dele, sem música, sem narrador, sem fala.' },
+  { t: [505.3, 548.9], ep: 3, nome: 'Ida e volta', onde: 'Via Dutra e Serra das Araras · quinta', tom: 'LUTO', txt: 'Nenhuma palavra. O KM anda para trás: 402 → 0. Quatro cruzes. Cinco estrelas: "Gelo de primeira." O farol pisca duas vezes.' },
+  { t: [548.9, 590.2], ep: 2, nome: 'Mãe', onde: 'Rio de Janeiro · quinta · 38 °C', tom: 'CORAÇÃO', txt: '"MÃE!" é a primeira palavra depois da voz da Mari. No quartel, a chamada: "Presente!" "Demorou, sargento." "Guarnição completa."' },
+  { t: [590.2, 652.7], ep: 5, nome: 'Comendo direito', onde: 'Rua do Bloco · uma semana depois · créditos', tom: 'HUMOR', txt: '"Goma, sal… O que que faltou?" "Paciência." Manaus chama. Ele termina a tapioca primeiro. "Pedido aceito." Créditos com os desenhos da Bia.' },
+];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const g = document.getElementById('g');
+C.forEach((c, i) => { const d = document.createElement('div'); d.className = 'cena';
+  d.innerHTML = `<img src="/ep08/mapa_final/${String(i + 1).padStart(2, '0')}.jpg"><span class="n">${i + 1}</span><div><h3>${c.nome}</h3><div class="onde">${c.onde}</div><p>${c.txt}</p></div>
+  <span class="tom" style="background:${TOM[c.tom]}">${c.tom}</span><span class="tempo" style="left:auto;right:14px">${mmss(c.t[0])}–${mmss(c.t[1])}</span>`; g.appendChild(d); });
+const cv = document.getElementById('linha'), x = cv.getContext('2d'), T = 652.7, X0 = 150, X1 = 1810, px = (t) => X0 + (t / T) * (X1 - X0);
+x.font = '20px Lilita'; x.textBaseline = 'middle';
+C.forEach((c, i) => { const a = px(c.t[0]), b = px(c.t[1]); x.fillStyle = TOM[c.tom]; x.fillRect(a, 150, b - a, 34); x.strokeStyle = '#120818'; x.lineWidth = 3; x.strokeRect(a, 150, b - a, 34);
+  x.fillStyle = '#120818'; x.textAlign = 'center'; if (b - a > 26) x.fillText(String(i + 1), (a + b) / 2, 168); });
+x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('CENAS', 18, 168);
+const curvas = [['EMOÇÃO', '#ff6fb5', [0.45, 0.6, 0.7, 0.92, 0.45, 0.8, 0.88, 0.7, 1, 0.97, 0.95, 0.75]], ['HUMOR', '#ffd23a', [0.2, 0.1, 0.15, 0.3, 0.4, 0.6, 0.5, 0.55, 0, 0.05, 0.6, 0.6]], ['AÇÃO', '#ff8a3d', [0.75, 0.3, 0.1, 0.35, 0.55, 0.95, 0.5, 0.25, 0.05, 0.1, 0.2, 0.15]]];
+curvas.forEach(([nome, cor, v], k) => { const pts = C.map((c, i) => [px((c.t[0] + c.t[1]) / 2), 135 - v[i] * 110]);
+  x.beginPath(); x.moveTo(px(0), pts[0][1]); pts.forEach((p, i) => { if (i === 0) return x.lineTo(...p); const q = pts[i - 1]; const mx = (q[0] + p[0]) / 2; x.bezierCurveTo(mx, q[1], mx, p[1], p[0], p[1]); }); x.lineTo(px(T), pts[pts.length - 1][1]);
+  x.lineWidth = 6; x.strokeStyle = cor; x.stroke(); x.fillStyle = cor; x.fillText(nome, 18, 34 + k * 34); });
+[0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 645].forEach((s) => { x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '16px Lilita'; x.textAlign = 'center'; x.fillText(mmss(s), px(s), 194); });
+const FIM = [-1e9, -1e9, -1e9];
+[[15.7, "\"joga no bueiro\""], [20.6, "\"doença vende todo mês\""], [40.2, "\"Entrega aí, moleque.\""], [83.7, "\"…Viva.\""], [110.1, "as estátuas"], [140.6, "o boné"], [166.5, "\"na escuta?\""], [188.7, "\"Atrasou… mas chegou.\""], [219.0, "\"VENENO!\""], [247.3, "ninguém abre"], [273.7, "\"Meu nome é Helena.\""], [305.7, "\"Abre a janela.\""], [332.7, "a marchinha"], [360.7, "\"Pix AQUI!\""], [408.7, "\"Cabe todo mundo.\""], [420.9, "\"Era farinha.\""], [438.4, "o xote"], [468.3, "\"acordada\""], [483.7, "o áudio"], [498.3, "SILÊNCIO"], [531.5, "⭐⭐⭐⭐⭐"], [551.2, "\"MÃE!\""], [575.0, "\"Presente!\""], [599.3, "\"Paciência.\""], [624.6, "\"Pedido aceito.\""]].forEach(([s, t]) => { x.font = '15px Lilita'; const w = x.measureText(t).width, cx = px(s), a = cx - w / 2 - 4, b = cx + w / 2 + 4; let k = FIM.findIndex((f) => a > f + 6); if (k < 0) k = FIM.indexOf(Math.min(...FIM)); FIM[k] = b; const y = 12 + k * 24;
+  x.fillStyle = 'rgba(36,26,51,.88)'; x.fillRect(a, y - 10, b - a, 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(t, cx, y + 1); x.fillRect(cx - 1, y + 10, 2, 6); });
+await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+window.ready = true;
+</script></body></html>
