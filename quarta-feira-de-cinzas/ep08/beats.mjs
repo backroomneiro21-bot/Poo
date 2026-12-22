@@ -101,7 +101,7 @@ export const SEQ = [
   { id: 'avioes', d: 4.2, mus: ['nada', 0], sfx: [['aviao', 0, 0.9], ['cura_som', 1.6, 0.5], ['cigarra', 0, 0.35]] },
   { id: 'mae', L: ['k11', 'r01'], pre: 2.3, gap: 0.8, post: 3.4, mus: ['tema', 1.0], sfx: [['cigarra', 0, 0.3], ['moto_para', 0.0, 0.7], ['passos_corre', 'k11-0.5', 0.7], ['passos_corre', 'r01-0.5', 0.5], ['abraca', 'r01+0.6', 0.8], ['frig_leve', 'r01+0.8', 0.5]] },
   { id: 'minhaavo', L: ['k12'], pre: 0.6, post: 2.2, mus: ['tema', 0.7], sfx: [['cigarra', 0, 0.2]] },
-  { id: 'escala', L: ['b04', 'bo03', 'bo04', 'bo05'], pre: 1.0, gap: [0.45, 0.22, 0.22], post: 2.4, mus: ['tema', 0.45], sfx: [['presente4', 'bo05+0.2', 1.0], ['presente5', 'bo05+1.2', 1.0], ['passo_pesado', 'b04+0.25', 0.5]] },
+  { id: 'escala', L: ['b04', 'bo03', 'bo04', 'bo05'], pre: 1.0, gap: [0.45, 0.22, 2.05], post: 1.1, mus: ['tema', 0.45], sfx: [['presente4', 'bo04+0.2', 1.0], ['presente5', 'bo04+1.15', 1.0], ['passo_pesado', 'b04+0.25', 0.5]] },
   { id: 'jussara', L: ['ju01', 'b05'], pre: 1.9, gap: 0.8, post: 2.0, mus: ['tema', 0.5], sfx: [['porta_range', 0.8, 0.4], ['pinga', 1.3, 0.4]] },
   // 13 — COMENDO DIREITO (uma semana depois)
   { id: 'barraca', d: 4.0, mus: ['tapioca', 0.8], sfx: [['rua_viva', 0, 0.6], ['chapa', 1.4, 0.5]] },
