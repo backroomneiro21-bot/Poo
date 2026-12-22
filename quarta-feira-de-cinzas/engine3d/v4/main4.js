@@ -256,7 +256,8 @@ function placeSun(L, focus) {
 
 // ---------- bonecos 3D ----------
 const BON = new Map(); let ultF = -10, ultIni = -1; const MUNDO = { vento: new THREE.Vector3() };
-const defDe = (n) => { const m = /^(moto|zumbi|romeiro|seg)(\d+)$/.exec(n); return m ? { moto: motoboy, zumbi, romeiro, seg: seguranca }[m[1]](+m[2]) : ELENCO[n]; };
+export const FIGURANTES = {}; // nome -> fn(semente), registrado pelo episódio
+const defDe = (n) => { const m = /^(moto|zumbi|romeiro|seg)(\d+)$/.exec(n); if (!m) { const q = /^([a-zA-Z]+)(\d+)$/.exec(n); if (q && FIGURANTES[q[1]]) return FIGURANTES[q[1]](+q[2]); } return m ? { moto: motoboy, zumbi, romeiro, seg: seguranca }[m[1]](+m[2]) : ELENCO[n]; };
 const bonecoDe = (a) => { const k = (a.id || a.c) + '|' + a.c; let b = BON.get(k); if (!b) { b = new Boneco(defDe(a.c)); scene.add(b.g); b.sombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, fog: true })); b.sombra.rotation.x = -Math.PI / 2; b.sombra.userData.ndSkip = true; b.sombra.renderOrder = 1; b.sombra.visible = false; scene.add(b.sombra); BON.set(k, b); } return b; };
 const simula = (S, dt, novo) => { MUNDO.vento.set(...(S.vento || [0, 0, 0])); for (const a of S.bonecos || []) { const b = bonecoDe(a); if (novo || b.ini !== S.ini || b.f !== S.f - 1) { b.zera(); const n = a.aquece ?? 10; for (let i = 0; i < n; i++) b.passo({ ...a, t: a.t - (n - i) / 30 }, 1 / 30, MUNDO); } b.passo(a, dt, MUNDO); b.f = S.f; b.ini = S.ini; } };
 const desenhaBonecos = (S) => { for (const b of BON.values()) { b.g.visible = false; b.sombra.visible = false; } for (const a of S.bonecos || []) { const b = bonecoDe(a); b.g.visible = true; segura(b, a.seg); if (b.bolsa) b.bolsa.visible = a.bolsa !== false; b.g.updateMatrixWorld(true); _v.setFromMatrixPosition(b.soq.cab.matrixWorld); const d = Math.max(0.2, _v.distanceTo(camera.position)), px = 0.55 * b.g.scale.x / (2 * d * Math.tan(rx(camera.fov) / 2)) * H; b.pinta(px > 330 ? 1024 : px > 130 ? 640 : px > 50 ? 320 : 160);
@@ -311,7 +312,7 @@ export const mergeStatic = (root) => {
 const loadGLB = (url, merge = true) => new Promise((ok, err) => new GLTFLoader().load(url, (g) => { toonify(g.scene); ok(merge ? mergeStatic(g.scene) : g.scene); }, undefined, err));
 const groups = {}; const set = (name) => (groups[name] || (groups[name] = (() => { const g = new THREE.Group(); g.name = name; g.visible = false; scene.add(g); return g; })()));
 
-export const E = { pisoMolhado, molhado, Boneco, defDe, seguraProp: segura, KH, MUNDO, THREE, L3, drawChar2, drawChar3, mergeStatic, scene, camera, renderer, sky, hemi, sun, pts, set, groups, loadGLB, W: 1280, H: 720, UNIT, CAST, FXI };
+export const E = { FIGURANTES, pisoMolhado, molhado, Boneco, defDe, seguraProp: segura, KH, MUNDO, THREE, L3, drawChar2, drawChar3, mergeStatic, scene, camera, renderer, sky, hemi, sun, pts, set, groups, loadGLB, W: 1280, H: 720, UNIT, CAST, FXI };
 
 // ---------- HUD (2D por cima) ----------
 const out = document.createElement('canvas'); out.width = W; out.height = H; const og = out.getContext('2d');
