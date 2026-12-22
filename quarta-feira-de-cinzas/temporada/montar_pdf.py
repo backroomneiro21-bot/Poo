@@ -1,5 +1,5 @@
 # Junta o plano da temporada e os roteiros Ep. 3–8 num HTML bonito e gera o PDF pelo Chromium.
-import markdown, pathlib, subprocess, sys
+import markdown, pathlib, re, subprocess, sys
 R = pathlib.Path(__file__).parent
 docs = [R / 'PLANO_DA_TEMPORADA.md'] + sorted((R / 'roteiros').glob('EP0*.md'))
 css = """
@@ -25,7 +25,7 @@ hr{border:none;border-top:2px dashed #d9cdb8;margin:6mm 0}
 """
 corpo = ['<div class="capa"><div class="t">QUARTA-FEIRA<br>DE CINZAS</div><div class="s">Brasil Z · Temporada 1<br>Plano da temporada e roteiros completos (Ep. 3 a 8)</div><img src="../visuais/mapa_temporada_v2.png"></div>']
 for d in docs:
-    corpo.append('<div class="doc">' + markdown.markdown(d.read_text(), extensions=['tables']) + '</div>')
+    corpo.append('<div class="doc">' + markdown.markdown(re.sub(r'\n\*\*\[', '  \n**[', d.read_text()), extensions=['tables']) + '</div>')
 html = f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(corpo)}</body></html>'
 out = R / 'pdf' / 'temporada1_roteiros.html'; out.write_text(html)
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{out}');await p.waitForTimeout(800);

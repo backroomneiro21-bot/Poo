@@ -82,8 +82,10 @@ O quilômetro do placar é o **quilômetro rodado desde o Rio** (a Dutra tem 402
 | Dom 21h22 | Portão do Butantan | 402 | 0h58 | 12 °C | O tubo rola para o bueiro |
 | Dom 22h20 | Laboratório | 402 | 0h00 | 11 °C | Ep. 8: "Viva." 21 gotas. |
 | Dom → Qua | São Paulo | — | — | 9–17 °C | 3 noites de frente fria: a horda vira estátua à noite |
+| Qua 09h | Pátio do Butantan | — | — | 16 °C | **O gelo do Tião chega em São Paulo** (duas toneladas, um quilo por baú) |
 | **Qua 10h** | **Avenida Paulista** | — | — | 16 °C, garoa | **Quarta-Feira de Cinzas:** o trio da cura |
 | Qua 16h | Guarulhos | — | — | — | Toninho entrega o boné da Mari para a Bia |
+| Qui, amanhecer | Dutra e Serra das Araras | 402 → 0 | — | — | As quatro cruzes; as cinco estrelas do Tião |
 | Qui | Rio de Janeiro | — | — | 38 °C | Dona Rose curada. Cabo Jussara curada. |
 
 **Conta do gelo:** GELO = 30h − (tempo desde sábado 16h20). Todas as linhas da tabela batem com essa conta.
@@ -99,9 +101,9 @@ O quilômetro do placar é o **quilômetro rodado desde o Rio** (a Dutra tem 402
 | **Clientes VIP do Valdo** | 4–5 | O Valdo liga o som do shopping e os abandona para a horda. | Mostra que o Valdo não é só um golpista engraçado: ele mata. |
 | **Vó Zefa** (71) | 5 | Segura o corredor e depois a porta corta-fogo. O coração para. Não foi mordida: o remédio da pressão ficou no Rio, e o que o Valdo vendeu no shopping era **farinha**. | O coração da série. Ela morre "de pé, do jeito que queria". Kaíque herda a frigideira, Toninho amarra o lenço azul dela na bolsa. A morte dela leva a Helena a arriscar a cura no Baltazar, e por isso descobrem a diluição. |
 | **Mari, a Rainha da Dutra** (31) | 7 | Entra com a Saudade no meio da horda que cerca o Butantan e segura a buzina para puxar todos para longe do portão. A buzina para. | Fecha o gancho do Ep. 2 (a buzina que fez a Dutra inteira virar a cabeça). Ela escolhe a missão em vez de buscar a filha a 10 km dali. Toninho faz a última entrega dela no Ep. 8. |
-| *(fora de cena)* Equipe de 6 do Baltazar | 2 | Nunca voltou do bloco. | Culpa do Baltazar, que vira coragem. |
+| *(fora de cena)* Equipe de 6 do Baltazar | 2 | Não voltou do bloco. Virou folião; é curada na quinta-feira (Ep. 8, a chamada). | Culpa do Baltazar, que vira coragem. |
 
-**Quem quase morre:** Baltazar (mordido no Ep. 5, curado no Ep. 6: é o primeiro ser humano curado) e Valdo (mordido pelos próprios clientes no Ep. 8, curado e preso).
+**Quem quase morre:** Baltazar (mordido no Ep. 5, curado no Ep. 6: é o primeiro ser humano curado) e Valdo (mordido pelos próprios clientes no Ep. 8, curado pelo Kaíque e preso).
 
 **Quem nunca morre (regra da série):** Kaíque (12 anos) não se machuca de forma grave e não aparece coberto de sangue. No máximo arranhões e lama do Tietê.
 
@@ -161,6 +163,12 @@ E a comédia não para: é ela que deixa a tristeza bater mais forte (ver os rot
 | Ep. 4: Brutus mostra a foto da filha no celular | Ep. 8: "Tenho uma filha da idade dele." Ele entrega o tubo ao Toninho |
 | Ep. 4: o frasco vazio de "ZUMBI ZERO" que o Kaíque pega na banca | Ep. 6: vira o borrifador da cura de verdade ("Agora sim, Zumbi Zero.") |
 | Ep. 3: foto da Bia no painel da Saudade | Ep. 7: videochamada · Ep. 8: a entrega |
+| Ep. 3: "Duas toneladas pro Carnaval de São Paulo" (Tião) | Ep. 8: a carga chega na Quarta-Feira de Cinzas e mantém a cura viva |
+| Ep. 3: "Pra você… cinco estrelas no aplicativo" (Tião) | Ep. 8: Toninho paga na Serra, sem falar nada |
+| Ep. 3: Mari pisca o farol duas vezes para o pai | Ep. 8: Toninho pisca o farol para ela |
+| Ep. 5: "Meu coração é velho, menino. Mas é grande. Cabe todo mundo." | Ep. 8: Kaíque cura o Valdo |
+| Ep. 5: "a tapioca é goma, sal… e paciência" | Ep. 8: Kaíque queima a primeira tapioca |
+| Ep. 7: "Me espera acordada?" "Espero!" | Ep. 8: "Eu tô acordada desde domingo." |
 | Ep. 6: GOTAS 29 | Ep. 8: o tubo trincado chega com 21, e o Butantan precisa de 20 |
 
 ---
@@ -188,6 +196,8 @@ E a comédia não para: é ela que deixa a tristeza bater mais forte (ver os rot
 | **Jairzão, o "Rei do Corredor"** (Jair Batista, 49) | 7, 8 | Motoboy mais famoso de SP, 31 anos de corredor, ídolo do Toninho no YouTube | Vivo |
 | **Bia** (Beatriz Lopes, 8) | 3 (foto), 7 (vídeo), 8 | Filha da Mari; desenha caminhões | Recebe a última entrega da mãe |
 | **Dona Rose** (Rosemary Ferreira, 38) | 2, 8 | Mãe do Kaíque, a baiana do turbante azul | Curada no Ep. 8 |
+| **Cida** (caminhoneira do posto) | 3 (sem fala), 8 | Traz o caminhão de gelo do Tião até São Paulo | Viva |
+| **Dona Neide** (60) e **Léo** (19) | 8 | Mãe e filho da Bela Vista; a primeira janela que se abre | Léo é curado no Ep. 8 |
 | **Cabo Jussara** (Jussara Lima, 29) | 2, 8 | Da equipe do Baltazar | Curada no Ep. 8 |
 
 ### Mapa de relações (resumo)
@@ -223,8 +233,8 @@ Na cabine, com a contagem regressiva correndo, a Helena olha para as 40 gotas qu
 ### Ep. 7 — "Garoa" (km 240 → 402 · GELO 10h → 0h58 · domingo, da tarde à noite)
 O exército do Valdo invade a esplanada e o Brutus leva a Helena ("Desculpa, doutora"). Pelo helicóptero, o Valdo dá o ultimato: *"A doutora pela bolsa. Ponte das Bandeiras, nove da noite."* Kaíque chama os motoboys de SP pela live. Em Guarulhos, a Bia liga: a Mari escolhe a missão. Aparece o **Jairzão** com **dois mil motoboys** e dá uma moto ao Toninho. A Mari solta as carretas: *"Agora a Saudade é só coração."* Na ponte, debaixo de garoa a 13 °C, a Helena **mente pela primeira vez** ("É a amostra") ao conferir o tubo falso. O Valdo trai o acordo, mas dois mil motores roncam juntos. A horda da Marginal sobe a ponte, o Jairzão resgata a Helena e duas mil bolsas vermelhas iguais se espalham por São Paulo. Kaíque cai no Tietê, o Baltazar mergulha atrás e os zumbis param na margem (regra 5): *"Esse rio é pior que zumbi."* No Butantan, o ronco dos motores trouxe a horda até o portão. A **Mari** entra com a Saudade e segura a **buzina**: *"Filha, a mamãe te ama do tamanho da Dutra."* A buzina para. **Gancho:** o SUV do Valdo, que deduziu que todo motoboy ia para o mesmo endereço, acerta a moto do Toninho, e o tubo rola trincado pelo asfalto molhado em direção ao bueiro.
 
-### Ep. 8 — "Quarta-Feira de Cinzas" (km 402 · GELO 0h58 → 0h · domingo 21h22 → quarta → quinta · **6 minutos**)
-Um sapato enorme para o tubo: é o Brutus. O Kaíque fica na frente do Toninho com a frigideira: *"Quem dança com a vó… dança no chão."* O Brutus entrega o tubo: *"Entrega aí, moleque."* No laboratório, às 22h20, o GELO chega a 00:00 com 21 gotas, e o Kenji precisava de 20. *"Viva."* São três noites de biorreator, e a frente fria transforma SP num museu de estátuas dançando. Na **Quarta-Feira de Cinzas** há dois milhões de litros de cura, mas o Valdo espalhou nos celulares que a cura do Butantan é veneno e ninguém abre a porta. A Helena faz a live mais vista da história (120 milhões) e fala simples: *"Abre a janela."* O **trio elétrico** na Paulista toca a marchinha, os foliões de SP vêm dançar e as mangueiras dos bombeiros mais a garoa espalham a cura. Os próprios clientes do Valdo, que confiaram no ZUMBI ZERO, mordem o Valdo ao vivo. A névoa cura o Valdo, e o Toninho entrega a maquininha: *"Taxa de entrega: nove mil, novecentos e noventa e nove. Aceita Pix?"* **"Entrega concluída ⭐⭐⭐⭐⭐ — Avaliação da cliente: Ele me escutou."** Epílogo: Guarulhos (a Bia), o Rio (Rose e Jussara) e a frigideira da Vó pendurada na parede. Último plano: *"Novo pedido: Rio → Manaus · 4.300 km. Aceitar?"* *"…Pedido aceito."*
+### Ep. 8 — "Quarta-Feira de Cinzas" (km 402 → 0 · GELO 0h58 → 0h · domingo 21h22 → quarta → quinta → uma semana depois · **10 minutos**)
+Um sapato enorme para o tubo: é o Brutus. O Valdo, pela primeira vez sem voz de palco, manda jogar no bueiro: *"Cura vende uma vez. Doença vende todo mês."* O Kaíque fica na frente do Toninho com a frigideira: *"Quem dança com a vó… dança no chão."* O Brutus entrega o tubo. No laboratório, o GELO chega a 00:00 com 21 gotas, e o Kenji precisava de 20: *"Viva."* São três noites de biorreator, com SP virando um museu de estátuas dançando. Na **Quarta-Feira de Cinzas**, a cura precisa de gelo para ir de porta em porta, e não tem gelo em São Paulo. O rádio da Saudade chia: *"Rainha… na escuta?"* É a **Cida**, com os trinta caminhoneiros e **o caminhão do Tião**: *"Duas toneladas pro Carnaval de São Paulo. Atrasou… mas chegou."* Mas o Valdo espalha que a cura é veneno e ninguém abre a porta. A Helena faz a live mais vista da história (120 milhões) e fala simples: *"Abre a janela."* A Dona Neide abre primeiro e o filho dela acorda. O **trio elétrico** toca a marchinha na Paulista, e as mangueiras mais a garoa espalham a cura. Os próprios clientes mordem o Valdo, e **dez minutos depois** ele vira. Sobrou um gole de cura, na mão do Kaíque: *"Ele vendeu farinha pra vó."* E depois: *"…Cabe todo mundo."* Em Guarulhos, a Bia: *"Eu tô acordada desde domingo."* Depois do áudio da Mari, **ninguém fala e nada toca** até o Rio. Na Dutra, o KM anda para trás. Na Serra há quatro cruzes (Jorge, Tião, Josefa e Mariana), e o Toninho paga a dívida: ⭐⭐⭐⭐⭐ *"Gelo de primeira."* A próxima palavra é *"MÃE!"*. A guarnição do Baltazar responde à chamada. Uma semana depois, a barraca da Vó reabre com o Kaíque na chapa. *"Novo pedido: Rio → Manaus · 4.300 km. Aceitar?"* Ele termina a tapioca primeiro. *"…Pedido aceito."* Créditos com os desenhos da Bia.
 
 ---
 
@@ -251,7 +261,13 @@ Um sapato enorme para o tubo: é o Brutus. O Kaíque fica na frente do Toninho c
 19. **O Toninho prometeu voltar pela Rose e foi a Guarulhos. E a promessa?** Na quarta à tarde ele vai a Guarulhos; na quinta leva o Kaíque de moto até o Rio (Ep. 8).
 20. **O que acontece com o isopor de açaí?** Fica com o Valdo; ele aparece no Ep. 8 vendendo "ZUMBI ZERO" de dentro dele.
 21. **Bateria dos celulares?** Tomada 24 V na cabine da Saudade, gerador do posto e do shopping, power bank do Kaíque (está na mochila desde o Ep. 2).
-22. **Os heróis matam zumbi?** Nunca. Derrubam, prendem, congelam e distraem. Quem abandona gente para morrer é o Valdo.
+22. **O que aconteceu com o corpo do Tião e o da Vó?** Os caminhoneiros do posto foram buscar os dois. As cruzes estão na Serra, ao lado da do Jorge (Ep. 8).
+23. **O gelo do Tião não derreteu de sábado a quarta?** Não: o caminhão tem motor de frio próprio, e os caminhoneiros mantiveram ligado (Ep. 8).
+24. **Duas toneladas dão conta?** Só dos baús: duas toneladas para dois mil motoboys dão um quilo cada. Os caminhões-pipa saem da câmara fria do Butantan (Ep. 8).
+25. **Por que a névoa não curou o Valdo logo?** Ele se trancou no SUV com os vidros fechados. Dez minutos depois, quando saiu, os tanques já tinham secado (Ep. 8).
+26. **O gole do frasco do Baltazar não estava vencido?** Não: ele encheu de cura nova na quarta de manhã e guardou no gelo do Tião (Ep. 8).
+27. **A Bia não viu nada na TV?** A avó tirou a TV da tomada no domingo (Ep. 8).
+28. **Os heróis matam zumbi?** Nunca. Derrubam, prendem, congelam e distraem. Quem abandona gente para morrer é o Valdo.
 
 ---
 
