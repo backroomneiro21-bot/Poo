@@ -1,0 +1,20 @@
+// Luz dos cenários do Ep. 8: noite de garoa, laboratório, a quarta-feira cinza, a Paulista que vai clareando, Guarulhos, a volta com sol e o Rio.
+import { LUZ as L7, misturaLuz } from '/ep07/luz.js'; export { misturaLuz };
+const noite = L7.butantan;
+const cinza = { sky: '#d3dcea', ground: '#7c7f88', hemi: 1.55, sun: '#e8eefa', sunI: 1.05, az: 40, el: 58, fog: '#b9c3d0', fogNear: 60, fogFar: 520, skyTop: '#8fa0b6', skyHor: '#cfd6de', skyLow: '#b4bcc6', stars: 0, sat: 1.10, gain: '#f8faff', lift: '#07080c', vig: 0.30, shadowExt: 26, inkFar: 420, tint: '#f0f4ff', rim: '#eef4ff', rimK: 0.30, molhado: 0.55, brilho: { k: 0.18, th: 1.0 } };
+const sol = { sky: '#dcecff', ground: '#a0927a', hemi: 1.36, sun: '#fff0cc', sunI: 1.95, az: 130, el: 50, fog: '#cfe2ee', fogNear: 120, fogFar: 1400, skyTop: '#2f78dc', skyHor: '#c4def4', skyLow: '#e0e8dc', stars: 0, sat: 1.2, gain: '#fffaf0', lift: '#06060a', tint: '#fffaf0', vig: 0.24, shadowExt: 26, inkFar: 700, rim: '#fff4d8', rimK: 0.34, brilho: { k: 0.16, th: 1.0 } };
+export const LUZ = { ...L7,
+  sarjeta: { ...noite, hemi: 1.42, rimK: 0.7 },
+  lab: { sky: '#e4f2ff', ground: '#8492a4', hemi: 1.34, sun: '#f0f8ff', sunI: 0.95, az: 50, el: 62, fog: '#2a3648', fogNear: 20, fogFar: 90, skyTop: '#101a2c', skyHor: '#1e2a40', stars: 0, sat: 1.12, gain: '#f4faff', lift: '#06080c', vig: 0.40, shadowExt: 7, inkFar: 70, rim: '#8fe0ff', rimK: 0.55, brilho: { k: 0.40, th: 1.0 } },
+  museu: { ...noite, sky: '#8fa8dc', hemi: 1.34, sun: '#cfe0ff', sunI: 1.45, fog: '#2c3c5c', fogNear: 30, fogFar: 360, skyTop: '#0e1730', skyHor: '#34486c', skyLow: '#26344e', tint: '#dce8ff', rim: '#a8dcff', rimK: 0.75, molhado: 0.8 },
+  aurora: { ...cinza, sky: '#b8c0dc', hemi: 1.35, sun: '#ffd2b0', sunI: 1.25, az: 80, el: 18, skyTop: '#5a6a8c', skyHor: '#e8b8a0', skyLow: '#a8a4b0', fog: '#a8a8b8', tint: '#fbeeea', vig: 0.4, rim: '#ffd0a8', rimK: 0.5 },
+  cinza, patio: { ...cinza },
+  apto: { sky: '#fff0dc', ground: '#8a7262', hemi: 1.34, sun: '#ffecd0', sunI: 1.0, az: 60, el: 50, fog: '#3a3230', fogNear: 20, fogFar: 90, skyTop: '#8fa0b6', skyHor: '#cfd6de', stars: 0, sat: 1.10, gain: '#fff6ea', lift: '#080608', vig: 0.46, shadowExt: 6, inkFar: 60, rim: '#cfe4ff', rimK: 0.5, brilho: { k: 0.24, th: 1.0 } },
+  torre: { sky: '#d8c8ff', ground: '#54407a', hemi: 1.10, sun: '#ffe8c8', sunI: 1.0, az: 40, el: 40, fog: '#5a5a7a', fogNear: 40, fogFar: 300, skyTop: '#8fa0b6', skyHor: '#cfd6de', stars: 0, sat: 1.18, gain: '#fbf4ff', lift: '#07060c', vig: 0.40, shadowExt: 8, inkFar: 100, rim: '#d09aff', rimK: 0.7, brilho: { k: 0.35, th: 1.0 } },
+  paulista: { ...cinza, fogNear: 70, fogFar: 640, shadowExt: 34 },
+  curada: { ...cinza, sky: '#dfe8f4', hemi: 1.55, sun: '#fff0d4', sunI: 1.35, az: 55, el: 42, skyTop: '#86a4c8', skyHor: '#e8e2d4', skyLow: '#cfd2d2', fog: '#ccd4da', tint: '#fbf8f0', rim: '#fff0cc', rimK: 0.42, fogNear: 80, fogFar: 700 },
+  guarulhos: { ...cinza, sky: '#ccd4e2', hemi: 1.42, sun: '#f4e6d8', sunI: 0.95, az: 60, el: 34, skyTop: '#8492a8', skyHor: '#d8d0c8', skyLow: '#b8b6b8', fog: '#b4b8c2', fogNear: 40, fogFar: 320, tint: '#f6f2f0', shadowExt: 14 },
+  sol, estrada1: { ...cinza, fogNear: 60, fogFar: 700, shadowExt: 40, inkFar: 700, sunI: 1.1, skyHor: '#e8d8c8', molhado: 0.4 }, serraDia: { ...sol, sky: '#e4ecff', sun: '#ffe6b0', az: 110, el: 34, skyTop: '#3f86dc', skyHor: '#f0e4c8', skyLow: '#dce4d4', fog: '#d4dfe0', tint: '#fff8ea', sunI: 2.0, vig: 0.28 },
+  rio: { ...sol, sky: '#e2ecff', sun: '#fff0c4', sunI: 2.05, az: 150, el: 60 }, rioTarde: { ...sol, sky: '#ffe8d0', ground: '#a88a6a', sun: '#ffd08a', sunI: 1.95, az: 72, el: 26, skyTop: '#5a8cd0', skyHor: '#ffd4a0', skyLow: '#f0c8a0', fog: '#ecd0b4', fogNear: 60, fogFar: 600, tint: '#fff2e0', rim: '#ffd890', rimK: 0.55, vig: 0.32 },
+  gbm: { sky: '#fff0dc', ground: '#8a6a54', hemi: 1.16, sun: '#fff0cc', sunI: 1.4, az: 20, el: 40, fog: '#c8b8a8', fogNear: 40, fogFar: 160, skyTop: '#2f78dc', skyHor: '#c4def4', stars: 0, sat: 1.16, gain: '#fff8ec', lift: '#070608', vig: 0.36, shadowExt: 16, inkFar: 120, rim: '#ffe8b8', rimK: 0.5, brilho: { k: 0.24, th: 1.0 } },
+};

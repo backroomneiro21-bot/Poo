@@ -43,9 +43,9 @@ export const motoV4 = (pai, o = {}) => { const { cor = '#d42c26', cor2 = '#26262
 export const poeMoto = (m, { x = 0, y = 0, z = 0, yaw = 0, inc = 0, emp = 0, dist = 0, vira = 0 }) => { m.visible = true; m.position.set(x, y, z); m.rotation.set(emp, yaw, inc, 'YXZ'); m.userData.anda(dist); m.userData.vira(vira); };
 
 // ---------- multidão de motoboys (instanciada) ----------
-const jun = (ps) => mergeGeometries(ps.map(([g, m = {}]) => { const q = lim(g.clone()); q.applyMatrix4(new THREE.Matrix4().compose(V(m.x || 0, m.y || 0, m.z || 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(m.rx || 0, m.ry || 0, m.rz || 0)), Array.isArray(m.s) ? V(...m.s) : V(1, 1, 1))); return q; }), false);
-const cap = (pts, r, nr = 6, n = 6) => tubo(pts, r, { nr, n });
-const inst = (pai, geo, cor, N, col) => { const m = new THREE.InstancedMesh(geo, typeof cor === 'string' ? tinta(cor) : cor, N); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.userData.dyn = true; if (col) { for (let i = 0; i < N; i++) m.setColorAt(i, col(i)); } m.count = 0; pai.add(m); return m; };
+export const jun = (ps) => mergeGeometries(ps.map(([g, m = {}]) => { const q = lim(g.clone()); q.applyMatrix4(new THREE.Matrix4().compose(V(m.x || 0, m.y || 0, m.z || 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(m.rx || 0, m.ry || 0, m.rz || 0)), Array.isArray(m.s) ? V(...m.s) : V(1, 1, 1))); return q; }), false);
+export const cap = (pts, r, nr = 6, n = 6) => tubo(pts, r, { nr, n });
+export const inst = (pai, geo, cor, N, col) => { const m = new THREE.InstancedMesh(geo, typeof cor === 'string' ? tinta(cor) : cor, N); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.userData.dyn = true; if (col) { for (let i = 0; i < N; i++) m.setColorAt(i, col(i)); } m.count = 0; pai.add(m); return m; };
 export const multidaoMotos = (pai, N, seed = 1) => { const r = rngS(seed * 977 + 5); const rr = (h, z, w = 0.05) => [new THREE.TorusGeometry(R - w, w, 6, 16), { ry: Math.PI / 2, y: R, z: z + h }];
   const preto = jun([rr(0, ZF), rr(0, ZT), [caixaR(0.18, 0.24, 0.28, 0.03, 1), { y: 0.40, z: 0.0 }], [cap([[0, 0.8, 0], [0, 0.82, -0.7]], 0.09)], [cap([[0.32, 1.0, 0.18], [0, 0.98, 0.27], [-0.32, 1.0, 0.18]], 0.018)], [cap([[0, R, ZF], [0, 0.92, 0.28]], 0.05)], [cap([[0, R, ZT], [0, 0.72, -0.4]], 0.05)]]);
   const casq = jun([[esfera(0.13, 10, 8, 1, 0.85, 1.6), { y: 0.785, z: 0.08 }], [caixaR(0.09, 0.05, 0.36, 0.02, 1), { y: 0.60, z: 0.62, rx: 0.2 }]]);
