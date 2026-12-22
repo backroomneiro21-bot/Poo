@@ -66,3 +66,10 @@ compilado/quadros/
 compilado/*.mp4
 compilado/*.wav
 compilado/*.log*
+
+# Ep. 8: gerados (cortes, quadros, mix, vídeo, entrega) e status com links temporários
+ep08/mix/
+ep08/status/
+ep08/entrega/
+ep08/entrega_tmp/
+ep08/*.mp4
