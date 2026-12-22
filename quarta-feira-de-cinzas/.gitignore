@@ -61,3 +61,8 @@ ep07/teste/
 ep07/entrega_tmp/
 ep07/status/
 ep07/entrega_zip/
+# compilado Eps. 1–7: gerados
+compilado/quadros/
+compilado/*.mp4
+compilado/*.wav
+compilado/*.log*
