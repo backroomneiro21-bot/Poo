@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { V, TAU, rad, lerp, ss, tinta, peca, grade, calota, dir, caixaR, esfera, cil, tubo, tela, rngS } from '/engine3d/v4/malha.js';
 import { sapatoSocial, bota, sapatoGeo } from '/engine3d/v4/boneco.js';
-import { ELENCO, bolsa, zumbi, comSemCap, base, dobras, atras, cinto, linha, botao, texto, raio, lapela, mancha, coracao, bone, aba, mecha, oculos, capaceteMoto, capaceteBombeiro, bigode, alca, lencoVo, cabCurto, cabToninho, calcaJeans, terno, farda, jaqueta, na, bord, bordA, X, Y, TW, TH, TI, E3, pick, toninhoBase } from '/engine3d/v4/elenco.js';
+import { ELENCO, bolsa, zumbi, motoboy, comSemCap, base, dobras, atras, cinto, linha, botao, texto, raio, lapela, mancha, coracao, bone, aba, mecha, oculos, capaceteMoto, capaceteBombeiro, bigode, alca, lencoVo, cabCurto, cabToninho, calcaJeans, terno, farda, jaqueta, na, bord, bordA, X, Y, TW, TH, TI, E3, pick, toninhoBase } from '/engine3d/v4/elenco.js';
 const PI = Math.PI;
 
 // ---------- peças de roupa e corpo que faltavam ----------
@@ -94,6 +94,8 @@ ELENCO.reporter = { nome: 'Repórter', alt: 1.67, semente: 20.2, roupa: terno('#
 
 // ---------- figurantes ----------
 export const FIG = {
+  // motoboy de capacete na mão (cabelo aparece)
+  motoS: (s) => { const m = motoboy(s), cb = ['#2a1a14', '#1a1410', '#4a2e1c', '#8a8a8a'][s % 4]; return { ...m, nome: 'Motoboy sem capacete ' + s, rosto: { ...m.rosto, sobC: cb }, adereco: (cab, R, E) => { cabCurto(cab, R, E, cb, [[0, 48 - (s % 3) * 5], [40, 56], [76, 92], [180, 116]], 0.018 + (s % 3) * 0.006); if (s % 3 === 1) bigode(cab, R, E, cb, 0.9, 104); } }; },
   // folião curado: mesma fantasia, pele de gente
   folia: (s) => { const z = zumbi(s); return { ...z, nome: 'Folião curado ' + s, cores: { ...z.cores, membro: '#3a271d', nariz: undefined, pele: '#fbfaf6' }, rosto: { sobC: z.rosto.sobC, sobG: 2.8, cilio: s % 2 === 0, olT: 1.05 + (s % 3) * 0.06 } }; },
   // caçadores de recompensa "VIP": camisa polo e crachá roxo

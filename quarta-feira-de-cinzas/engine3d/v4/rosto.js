@@ -6,7 +6,7 @@ const TI = '#23150f';
 export const NEUTRO = { olE: 1, olD: 1, px: 0, py: 0, esc: 0, lid: 0, lidA: 0, sob: 0, fel: 0, bE: 0, bD: 0, aE: 0, aD: 0, cS: 0.35, bw: 17, ab: 0, sor: 0.2, rnd: 0, den: 0, lin: 0, as: 0, tr: 0, grit: 0, blu: 0, lag: 0, suo: 0, tam: 1 };
 // expressões: só o que muda do neutro
 export const EXP = {
-  neutro: {},
+  neutro: {}, dormindo: { sor: 0.30, bw: 11, ab: 2.2, olE: 0.03, olD: 0.03, bE: 1.5, bD: 1.5, aE: -7, aD: -7, blu: 0.2 },
   sorriso: { sor: 0.75, bw: 20, bE: 1.5, bD: 1.5, sob: 0.18, blu: 0.15 },
   feliz: { sor: 0.95, bw: 25, ab: 7, den: 1, bE: 3, bD: 3, sob: 0.25, blu: 0.25, cS: 0.6 },
   riso: { sor: 1, bw: 27, ab: 17, den: 1, lin: 1, fel: 1, bE: 4, bD: 4, blu: 0.3, cS: 0.7 },
