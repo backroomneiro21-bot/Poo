@@ -1,0 +1,12 @@
+// fundos das thumbnails do Ep. 8 (cena do próprio episódio, personagens posados para a capa)
+// ?capa=paulista -> Toninho, Kaíque e a turma na Paulista curada | ?capa=bia -> a Bia com o boné da mãe
+import * as S from './story.js'; import { P } from '/engine3d/v4/poses.js'; import * as Q8 from './poses8.js';
+export const TOTAL = S.TOTAL, FPS = S.FPS; export const init = S.init;
+const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams(), q = (k, d) => +(Q.get(k) ?? d), PI = Math.PI;
+export function frame(f, E) { const st = S.frame(f, E); st.hud = () => {}; st.flash = 0; st.fade = 0; st.sat = 1.14; if (Q.get('capa') === 'bia') { st.dof = undefined; const p = st.cam.pos, l = st.cam.look; st.cam = { ...st.cam, pos: [p[0] + q('dx', 0), p[1] + q('dy', 0), p[2] + q('dz', 0)], look: [l[0] + q('lx', 0), l[1] + q('ly', 0), l[2] + q('lz', 0)], fov: q('fov', st.cam.fov) }; return st; }
+  const z0 = q('z0', -8), cx = q('cx', 0); st.bonecos = st.bonecos.filter((b) => b.z > z0 + 3.2 && !(Math.abs(b.x) < 2 && b.y < 0.5 && b.z < z0 + 5)); const cam = [cx + q('px', 0.05), q('cy', 0.92), z0 - q('d', 3.2)], ol = [cam[0] - 0.1, cam[1] + 0.35, cam[2]];
+  const bo = (c, x, z, yaw, pose, face, o = {}) => st.bonecos.push({ c, id: 'th' + c, x: cx + x, y: 0, z: z0 + z, yaw, t: 1.2, pose: { bal: 0, ...pose }, face, molh: 0.35, olha: ol, olhaK: 0.75, semPisca: true, ...o });
+  bo('toninhoFaixa', -0.42, 0, PI + 0.06, { ...P.parado, mD: [-0.46, 1.86, 0.16], maoD: 'punho', mE: [0.24, 1.00, 0.30], tor: [-0.05, 0, -0.05], cab: [-0.04, 0, 0.05] }, 'feliz');
+  bo('kaique', -1.24, -0.42, PI - 0.16, { ...Q8.FRIGA2(0, 0), bal: 0, cab: [-0.05, 0, -0.06], ...(q('kp', 0) ? { mD: [-0.36, 1.50, 0.30], mE: [0.22, 1.02, 0.28] } : {}) }, 'riso', { seg: { D: 'frigideira' } });
+  bo('baltazar', -1.72, 1.15, PI - 0.30, { ...P.parado, mD: [-0.44, 1.95, 0.05], maoD: 'punho' }, 'riso'); bo('helena', 0.34, 1.0, PI + 0.16, { ...P.parado, mE: [0.06, 1.12, 0.24], mD: [-0.05, 1.10, 0.25] }, 'ternura'); bo('jairzao', -2.9, 1.9, PI - 0.4, { ...P.parado, mE: [0.4, 1.9, 0.1], maoE: 'punho' }, 'riso');
+  st.cam = { ...st.cam, pos: cam, look: [cx + q('lx', 0.15), q('ly', 1.42), z0], fov: q('fov', 46), roll: 0 }; st.dof = { focus: q('d', 3.2), cinf: 0.9 }; st.lights = [...(st.lights || []), { p: [cx - 1.2, 2.6, z0 - 2.2], c: '#ffe2b0', i: q('li', 9), d: 9 }, { p: [cx + 1.6, 2.2, z0 - 1.8], c: '#a8e4ff', i: 4, d: 7 }]; return st; }
